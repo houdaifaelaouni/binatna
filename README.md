@@ -22,6 +22,20 @@ npm run test:api   # end-to-end backend checks (webhook, passes, boarding)
 npm start          # build, then serve the app and API together on :8788
 ```
 
+## Hosting on Vercel + Supabase
+
+- **Database:** Supabase Postgres. Set `DATABASE_URL` to the project's *transaction pooler* connection
+  string (port 6543). Tables are created on the first request in a private `tripcelona` schema with
+  row level security on, so Supabase's public REST API cannot read them. `supabase/schema.sql` has the
+  same SQL if you prefer to run it yourself.
+- **API:** `api/index.mjs` is a Vercel Function; `vercel.json` rewrites every `/api/*` path to it and
+  every other path to the SPA. Staff sessions and PIN throttling live in the database, so they work
+  across serverless instances.
+- **Vercel environment variables:** `DATABASE_URL`, `STAFF_PIN`, `STRIPE_WEBHOOK_SECRET`, plus the
+  public `VITE_*` ones. Stripe's webhook endpoint is `https://<your-domain>/api/stripe/webhook`.
+- Locally nothing changes: without `DATABASE_URL` the API uses SQLite. `npm run test:api:pg` runs the
+  same suite against a Postgres database (`TEST_DATABASE_URL`).
+
 ## How a booking works
 
 1. **Browse** — `/` lists the departures that are on sale, with live place counts.
@@ -113,7 +127,8 @@ issues **no** passes. If you change a price in `src/data/trips.ts`, change it th
 | `PORT` | API | API port, default 8788 |
 | `STAFF_PIN` | API | PIN for boarding and the `/dashboard` login; both are disabled when empty |
 | `STRIPE_WEBHOOK_SECRET` | API | `whsec_…` signing secret; webhook returns 503 when empty |
-| `DB_PATH` | API | SQLite location, default `.data/tripcelona.db` |
+| `DB_PATH` | API | SQLite location, default `.data/tripcelona.db` (local only) |
+| `DATABASE_URL` | API | Supabase Postgres connection string; when set, used instead of SQLite |
 
 Never put a Stripe secret key in a `VITE_` variable; the app only links to Stripe-hosted pages.
 
@@ -124,7 +139,7 @@ Never put a Stripe secret key in a `VITE_` variable; the app only links to Strip
 It is gated by `STAFF_PIN`:
 
 - `POST /api/staff/login` checks the PIN and sets an HttpOnly, SameSite=Lax `tc_staff` cookie that
-  lasts 12 hours. Sessions are kept in memory, so restarting the API signs everyone out.
+  lasts 12 hours. Sessions are stored (hashed) in the database.
 - Wrong PINs are throttled per IP: 8 failures in 10 minutes return `429` until the window passes.
 - `POST /api/staff/logout` deletes the session and clears the cookie. `GET /api/staff/requests`
   answers `401` without a session and is never cached.
@@ -137,7 +152,7 @@ It is gated by `STAFF_PIN`:
   (an HttpOnly session cookie); rotating it signs everyone out at once. `/staff` itself is still
   unlisted rather than authenticated, and the driver's PIN is kept in `sessionStorage`.
 - Only the staff login is rate limited. The API otherwise runs unthrottled on one SQLite file, and
-  sessions live in memory; for more than a couple of coaches a day, put it behind a real host with
+  staff accounts are a single shared PIN; for more than a couple of coaches a day, put it behind a real host with
   backups, HTTPS and per-user staff accounts.
 - Requests do not reserve places; the team confirms availability before sending the payment link.
 

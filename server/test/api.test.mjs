@@ -2,22 +2,38 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
-import { openDb } from "../db.mjs";
+import { sqliteStore } from "../store-sqlite.mjs";
+import { postgresStore } from "../store-postgres.mjs";
 import { createApp } from "../app.mjs";
 import { signPayload } from "../stripe.mjs";
 import { TRIPS } from "../trips.mjs";
 
 const SECRET = "whsec_test_secret";
 const PIN = "4821";
-let server, base;
+let server, base, store;
+
+// Runs against SQLite by default; set TEST_DATABASE_URL to run the same suite against Postgres.
+async function makeStore() {
+  if (!process.env.TEST_DATABASE_URL) return sqliteStore(":memory:");
+  const s = postgresStore(process.env.TEST_DATABASE_URL);
+  await s.init();
+  const { default: postgres } = await import("postgres");
+  const sql = postgres(process.env.TEST_DATABASE_URL, { onnotice: () => {} });
+  await sql`TRUNCATE tripcelona.passes, tripcelona.requests, tripcelona.stripe_events, tripcelona.staff_sessions, tripcelona.login_failures`;
+  await sql.end();
+  return s;
+}
 
 before(async () => {
-  const db = openDb(":memory:");
-  server = createServer(createApp({ db, env: { STAFF_PIN: PIN, STRIPE_WEBHOOK_SECRET: SECRET } }));
+  store = await makeStore();
+  server = createServer(createApp({ store, env: { STAFF_PIN: PIN, STRIPE_WEBHOOK_SECRET: SECRET } }));
   await new Promise((r) => server.listen(0, r));
   base = `http://localhost:${server.address().port}`;
 });
-after(() => server.close());
+after(async () => {
+  server.close();
+  await store.close();
+});
 
 const post = (path, body, headers = {}) =>
   fetch(base + path, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
@@ -162,8 +178,7 @@ test("wrong PINs are throttled after 8 failures", async () => {
 });
 
 test("webhook answers 503 when no secret is configured", async () => {
-  const db = openDb(":memory:");
-  const s = createServer(createApp({ db, env: {} }));
+  const s = createServer(createApp({ store, env: {} }));
   await new Promise((r) => s.listen(0, r));
   const res = await fetch(`http://localhost:${s.address().port}/api/stripe/webhook`, { method: "POST", body: "{}" });
   assert.equal(res.status, 503);

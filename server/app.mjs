@@ -46,38 +46,19 @@ function clean(s, max) {
   return typeof s === "string" ? s.trim().slice(0, max) : "";
 }
 
-export function createApp({ db, env = process.env, staticDir = null }) {
+export function createApp({ store, env = process.env, staticDir = null }) {
   const staffPin = env.STAFF_PIN || "";
   const webhookSecret = env.STRIPE_WEBHOOK_SECRET || "";
-  const secureCookie = env.NODE_ENV === "production";
-  const sessions = new Map(); // token -> expiresAt
-  const failures = new Map(); // ip -> [timestamps]
-
-  const q = {
-    getRequest: db.prepare("SELECT * FROM requests WHERE id = ?"),
-    getRequestBySession: db.prepare("SELECT * FROM requests WHERE stripe_session_id = ?"),
-    insertRequest: db.prepare(`INSERT INTO requests
-      (id, trip_id, places, name, email, phone, amount_cents, status, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, 'awaiting_payment', ?, ?)`),
-    refreshRequest: db.prepare(`UPDATE requests SET trip_id = ?, places = ?, name = ?, email = ?, phone = ?,
-      amount_cents = ?, updated_at = ? WHERE id = ?`),
-    markPaid: db.prepare(`UPDATE requests SET status = ?, paid_cents = ?, stripe_session_id = ?, stripe_email = ?,
-      places = ?, paid_at = ?, updated_at = ? WHERE id = ?`),
-    passesFor: db.prepare("SELECT * FROM passes WHERE request_id = ? ORDER BY seat"),
-    insertPass: db.prepare("INSERT INTO passes (code, request_id, seat, passenger, issued_at) VALUES (?, ?, ?, ?, ?)"),
-    getPass: db.prepare("SELECT * FROM passes WHERE code = ?"),
-    board: db.prepare("UPDATE passes SET boarded_at = ? WHERE code = ? AND boarded_at IS NULL"),
-    seenEvent: db.prepare("SELECT 1 FROM stripe_events WHERE id = ?"),
-    recordEvent: db.prepare("INSERT OR IGNORE INTO stripe_events (id, received_at) VALUES (?, ?)"),
-    allRequests: db.prepare("SELECT * FROM requests ORDER BY trip_id, created_at DESC"),
-    allPasses: db.prepare("SELECT * FROM passes ORDER BY request_id, seat"),
-  };
+  const secureCookie = env.NODE_ENV === "production" || !!env.VERCEL;
+  const trustProxy = !!env.VERCEL || env.TRUST_PROXY === "1";
+  const hashToken = (t) => createHash("sha256").update(t).digest("hex");
 
   function publicPass(p) {
     return { code: p.code, seat: p.seat, passenger: p.passenger, issuedAt: p.issued_at, boardedAt: p.boarded_at };
   }
 
-  function publicRequest(r, passes = q.passesFor.all(r.id)) {
+  async function publicRequest(r, passes) {
+    passes ??= await store.passesFor(r.id);
     return {
       id: r.id,
       tripId: r.trip_id,
@@ -93,26 +74,22 @@ export function createApp({ db, env = process.env, staticDir = null }) {
     };
   }
 
-  function issuePasses(req, places, at) {
+  function newPasses(req, places) {
+    const out = [];
+    const used = new Set();
     for (let seat = 1; seat <= places; seat++) {
-      const passenger = seat === 1 ? req.name : `${req.name} +${seat - 1}`;
-      // retry on the (very unlikely) code collision
-      for (let attempt = 0; attempt < 5; attempt++) {
-        try {
-          q.insertPass.run(randomCode(10), req.id, seat, passenger, at);
-          break;
-        } catch (e) {
-          if (String(e.message).includes("UNIQUE constraint failed: passes.request_id")) return;
-          if (attempt === 4) throw e;
-        }
-      }
+      let code;
+      do code = randomCode(10); while (used.has(code));
+      used.add(code);
+      out.push({ code, seat, passenger: seat === 1 ? req.name : `${req.name} +${seat - 1}` });
     }
+    return out;
   }
 
   // ---- Stripe webhook --------------------------------------------------
-  function handleCheckoutCompleted(session) {
+  async function handleCheckoutCompleted(session) {
     const ref = typeof session.client_reference_id === "string" ? session.client_reference_id.trim().toUpperCase() : "";
-    const req = ref ? q.getRequest.get(ref) : null;
+    const req = REQ_ID_RE.test(ref) ? await store.getRequest(ref) : null;
     if (!req) return { handled: false, reason: "unknown_reference" };
     if (session.payment_status && session.payment_status !== "paid") return { handled: false, reason: "not_paid" };
     if (req.status === "paid") return { handled: true, reason: "already_paid" };
@@ -120,25 +97,17 @@ export function createApp({ db, env = process.env, staticDir = null }) {
     const trip = getTrip(req.trip_id);
     const expected = quoteCents(req.trip_id, req.places);
     const paid = Number(session.amount_total) || 0;
-    const at = now();
     const email = clean(session.customer_details?.email ?? session.customer_email ?? "", 200).toLowerCase() || null;
+    const base = { paidCents: paid, sessionId: typeof session.id === "string" ? session.id : null, email, at: now() };
 
-    db.exec("BEGIN IMMEDIATE");
-    try {
-      if (paid < expected) {
-        q.markPaid.run("underpaid", paid, session.id ?? null, email, req.places, at, at, req.id);
-      } else {
-        // A customer who raised the quantity on Stripe paid for extra places: honour them, capped.
-        const paidPlaces = Math.min(MAX_PLACES, Math.max(req.places, Math.floor(paid / trip.priceCents)));
-        q.markPaid.run("paid", paid, session.id ?? null, email, paidPlaces, at, at, req.id);
-        issuePasses(req, paidPlaces, at);
-      }
-      db.exec("COMMIT");
-    } catch (e) {
-      db.exec("ROLLBACK");
-      throw e;
+    if (paid < expected) {
+      await store.settle(req.id, { ...base, status: "underpaid", places: req.places }, []);
+      return { handled: true, status: "underpaid" };
     }
-    return { handled: true, status: paid < expected ? "underpaid" : "paid" };
+    // A customer who raised the quantity on Stripe paid for extra places: honour them, capped.
+    const places = Math.min(MAX_PLACES, Math.max(req.places, Math.floor(paid / trip.priceCents)));
+    const changed = await store.settle(req.id, { ...base, status: "paid", places }, newPasses(req, places));
+    return { handled: true, status: "paid", ...(changed ? {} : { reason: "already_paid" }) };
   }
 
   // ---- helpers ---------------------------------------------------------
@@ -154,6 +123,7 @@ export function createApp({ db, env = process.env, staticDir = null }) {
   }
 
   function readBody(req) {
+    if (Buffer.isBuffer(req.rawBody)) return Promise.resolve(req.rawBody);
     return new Promise((resolveBody, reject) => {
       const chunks = [];
       let size = 0;
@@ -187,28 +157,19 @@ export function createApp({ db, env = process.env, staticDir = null }) {
     return out;
   }
 
-  function hasSession(req) {
+  async function hasSession(req) {
     const token = cookies(req).tc_staff;
     if (!token) return false;
-    const exp = sessions.get(token);
-    if (!exp) return false;
-    if (exp < Date.now()) {
-      sessions.delete(token);
-      return false;
-    }
-    return true;
+    const exp = await store.getSessionExpiry(hashToken(token));
+    return !!exp && exp > Date.now();
   }
 
   function clientIp(req) {
-    return req.socket.remoteAddress || "unknown";
-  }
-
-  function recentFailures(ip) {
-    const cutoff = Date.now() - LOGIN_WINDOW_MS;
-    const list = (failures.get(ip) || []).filter((t) => t > cutoff);
-    if (list.length) failures.set(ip, list);
-    else failures.delete(ip);
-    return list;
+    if (trustProxy) {
+      const fwd = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+      if (fwd) return fwd;
+    }
+    return req.socket?.remoteAddress || "unknown";
   }
 
   function cookieHeader(value, maxAge) {
@@ -243,18 +204,17 @@ export function createApp({ db, env = process.env, staticDir = null }) {
       const amount = quoteCents(tripId, places);
       const at = now();
       const existingId = clean(b.id, 20).toUpperCase();
-      const existing = REQ_ID_RE.test(existingId) ? q.getRequest.get(existingId) : null;
-      if (existing && existing.status === "awaiting_payment") {
-        q.refreshRequest.run(tripId, places, name, email, phone, amount, at, existing.id);
-        return send(res, 200, publicRequest(q.getRequest.get(existing.id)));
+      const fields = { trip_id: tripId, places, name, email, phone, amount_cents: amount, updated_at: at };
+      if (REQ_ID_RE.test(existingId) && (await store.refreshRequest(existingId, fields))) {
+        return send(res, 200, await publicRequest(await store.getRequest(existingId)));
       }
-      let id;
       for (let i = 0; i < 10; i++) {
-        id = `TC-${randomCode(6)}`;
-        if (!q.getRequest.get(id)) break;
+        const id = `TC-${randomCode(6)}`;
+        if (await store.insertRequest({ id, ...fields, created_at: at })) {
+          return send(res, 201, await publicRequest(await store.getRequest(id)));
+        }
       }
-      q.insertRequest.run(id, tripId, places, name, email, phone, amount, at, at);
-      return send(res, 201, publicRequest(q.getRequest.get(id)));
+      throw new Error("could not allocate a reference");
     }
 
     if (path === "/api/requests/lookup" && method === "POST") {
@@ -264,8 +224,8 @@ export function createApp({ db, env = process.env, staticDir = null }) {
       const sessionId = clean(b.sessionId, 200);
       if (!EMAIL_RE.test(email)) return send(res, 400, { error: "Enter the email you booked with" });
       let r = null;
-      if (sessionId) r = q.getRequestBySession.get(sessionId);
-      if (!r && REQ_ID_RE.test(reference)) r = q.getRequest.get(reference);
+      if (sessionId) r = await store.getRequestBySession(sessionId);
+      if (!r && REQ_ID_RE.test(reference)) r = await store.getRequest(reference);
       if (!r) {
         return send(res, 404, {
           error: sessionId && !reference ? "pending" : "not_found",
@@ -277,14 +237,15 @@ export function createApp({ db, env = process.env, staticDir = null }) {
       if (r.email !== email && r.stripe_email !== email) {
         return send(res, 404, { error: "not_found", message: "That email does not match this booking." });
       }
-      return send(res, 200, publicRequest(r));
+      return send(res, 200, await publicRequest(r));
     }
 
     let m = path.match(/^\/api\/requests\/([A-Za-z0-9-]+)$/);
     if (m && method === "GET") {
-      const r = q.getRequest.get(m[1].toUpperCase());
+      const id = m[1].toUpperCase();
+      const r = REQ_ID_RE.test(id) ? await store.getRequest(id) : null;
       if (!r) return send(res, 404, { error: "not_found" });
-      return send(res, 200, publicRequest(r));
+      return send(res, 200, await publicRequest(r));
     }
 
     if (path === "/api/stripe/webhook" && method === "POST") {
@@ -299,22 +260,21 @@ export function createApp({ db, env = process.env, staticDir = null }) {
       } catch {
         return send(res, 400, { error: "invalid json" });
       }
-      if (event.id && q.seenEvent.get(event.id)) return send(res, 200, { received: true, duplicate: true });
       let result = { handled: false, reason: "ignored_type" };
       if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
-        result = handleCheckoutCompleted(event.data?.object ?? {});
+        result = await handleCheckoutCompleted(event.data?.object ?? {});
       }
-      if (event.id) q.recordEvent.run(event.id, now());
+      if (typeof event.id === "string") await store.claimEvent(event.id, now()); // audit log; handling is idempotent
       return send(res, 200, { received: true, ...result });
     }
 
     m = path.match(/^\/api\/passes\/([A-Za-z0-9]+)(\/board)?$/);
     if (m) {
       const code = m[1].toUpperCase();
-      const pass = PASS_RE.test(code) ? q.getPass.get(code) : null;
+      const pass = PASS_RE.test(code) ? await store.getPass(code) : null;
       if (!m[2] && method === "GET") {
         if (!pass) return send(res, 404, { error: "not_found" });
-        const r = q.getRequest.get(pass.request_id);
+        const r = await store.getRequest(pass.request_id);
         return send(res, 200, {
           ...publicPass(pass),
           requestId: r.id,
@@ -328,11 +288,11 @@ export function createApp({ db, env = process.env, staticDir = null }) {
         if (!staffPin) return send(res, 503, { error: "staff_pin_not_configured" });
         if (!safeEqual(req.headers["x-staff-pin"] || "", staffPin)) return send(res, 401, { error: "wrong_pin" });
         if (!pass) return send(res, 404, { error: "not_found" });
-        const r = q.getRequest.get(pass.request_id);
+        const r = await store.getRequest(pass.request_id);
         if (r.status !== "paid") return send(res, 409, { error: "not_paid" });
-        const info = q.board.run(now(), code);
-        const fresh = q.getPass.get(code);
-        if (info.changes === 0) return send(res, 409, { error: "already_boarded", boardedAt: fresh.boarded_at });
+        const boarded = await store.board(code, now());
+        const fresh = await store.getPass(code);
+        if (!boarded) return send(res, 409, { error: "already_boarded", boardedAt: fresh.boarded_at });
         return send(res, 200, { ok: true, ...publicPass(fresh) });
       }
     }
@@ -340,44 +300,44 @@ export function createApp({ db, env = process.env, staticDir = null }) {
     if (path === "/api/staff/login" && method === "POST") {
       if (!staffPin) return send(res, 503, { error: "staff_pin_not_configured" });
       const ip = clientIp(req);
-      if (recentFailures(ip).length >= LOGIN_MAX_FAILURES) {
+      if ((await store.countFailures(ip, Date.now() - LOGIN_WINDOW_MS)) >= LOGIN_MAX_FAILURES) {
         return send(res, 429, { error: "too_many_attempts" }, { "retry-after": String(LOGIN_WINDOW_MS / 1000) });
       }
       const b = await readJson(req);
       if (!safeEqual(String(b.pin ?? ""), staffPin)) {
-        failures.set(ip, [...recentFailures(ip), Date.now()]);
+        await store.addFailure(ip, Date.now());
         return send(res, 401, { error: "wrong_pin" });
       }
-      failures.delete(ip);
+      await store.clearFailures(ip, Date.now() - LOGIN_WINDOW_MS);
       const token = randomBytes(32).toString("base64url");
-      sessions.set(token, Date.now() + SESSION_TTL_MS);
+      await store.addSession(hashToken(token), Date.now() + SESSION_TTL_MS);
       return send(res, 200, { ok: true }, { "set-cookie": cookieHeader(token, SESSION_TTL_MS / 1000) });
     }
 
     if (path === "/api/staff/session" && method === "GET") {
-      return send(res, 200, { authenticated: hasSession(req), staffPinConfigured: !!staffPin });
+      return send(res, 200, { authenticated: await hasSession(req), staffPinConfigured: !!staffPin });
     }
 
     if (path === "/api/staff/logout" && method === "POST") {
       const token = cookies(req).tc_staff;
-      if (token) sessions.delete(token);
+      if (token) await store.deleteSession(hashToken(token));
       return send(res, 200, { ok: true }, { "set-cookie": cookieHeader("", 0) });
     }
 
     if (path === "/api/staff/requests" && method === "GET") {
-      if (!hasSession(req)) return send(res, 401, { error: "unauthorized" });
-      const passes = q.allPasses.all();
+      if (!(await hasSession(req))) return send(res, 401, { error: "unauthorized" });
+      const passes = await store.allPasses();
       const byReq = new Map();
       for (const p of passes) {
         if (!byReq.has(p.request_id)) byReq.set(p.request_id, []);
         byReq.get(p.request_id).push(p);
       }
-      const requests = q.allRequests.all().map((r) => ({
-        ...publicRequest(r, byReq.get(r.id) || []),
+      const requests = await Promise.all((await store.allRequests()).map(async (r) => ({
+        ...(await publicRequest(r, byReq.get(r.id) || [])),
         email: r.email,
         phone: r.phone,
         stripeEmail: r.stripe_email,
-      }));
+      })));
       return send(res, 200, { requests });
     }
 
