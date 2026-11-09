@@ -56,7 +56,7 @@ export default function Scan() {
         navigator.vibrate?.(80);
         return navigate(`/verify/${code}`);
       }
-      if (text) setHint("That QR code is not a Tripcelona pass.");
+      if (text) setHint("That QR code is not a Binatna pass.");
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

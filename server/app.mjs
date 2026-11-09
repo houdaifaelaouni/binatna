@@ -39,7 +39,7 @@ function safeEqual(a, b) {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const REQ_ID_RE = /^TC-[A-Z0-9]{6}$/;
+const REQ_ID_RE = /^BN-[A-Z0-9]{6}$/;
 const PASS_RE = /^[A-Z0-9]{10}$/;
 
 function clean(s, max) {
@@ -158,7 +158,7 @@ export function createApp({ store, env = process.env, staticDir = null }) {
   }
 
   async function hasSession(req) {
-    const token = cookies(req).tc_staff;
+    const token = cookies(req).bn_staff;
     if (!token) return false;
     const exp = await store.getSessionExpiry(hashToken(token));
     return !!exp && exp > Date.now();
@@ -173,7 +173,7 @@ export function createApp({ store, env = process.env, staticDir = null }) {
   }
 
   function cookieHeader(value, maxAge) {
-    return `tc_staff=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secureCookie ? "; Secure" : ""}`;
+    return `bn_staff=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secureCookie ? "; Secure" : ""}`;
   }
 
   // ---- routes ----------------------------------------------------------
@@ -209,7 +209,7 @@ export function createApp({ store, env = process.env, staticDir = null }) {
         return send(res, 200, await publicRequest(await store.getRequest(existingId)));
       }
       for (let i = 0; i < 10; i++) {
-        const id = `TC-${randomCode(6)}`;
+        const id = `BN-${randomCode(6)}`;
         if (await store.insertRequest({ id, ...fields, created_at: at })) {
           return send(res, 201, await publicRequest(await store.getRequest(id)));
         }
@@ -319,7 +319,7 @@ export function createApp({ store, env = process.env, staticDir = null }) {
     }
 
     if (path === "/api/staff/logout" && method === "POST") {
-      const token = cookies(req).tc_staff;
+      const token = cookies(req).bn_staff;
       if (token) await store.deleteSession(hashToken(token));
       return send(res, 200, { ok: true }, { "set-cookie": cookieHeader("", 0) });
     }

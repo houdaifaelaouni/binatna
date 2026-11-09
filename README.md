@@ -1,6 +1,6 @@
-# Tripcelona
+# Binatna
 
-Booking site for **Tripcelona**, a day-trip company from Barcelona: a place-count catalogue, a
+Booking site for **Binatna**, a day-trip company from Barcelona: a place-count catalogue, a
 WhatsApp booking request, a confirmation desk that sends the Stripe payment link, and boarding
 passes that are issued automatically when Stripe confirms the payment — then checked on board.
 
@@ -25,7 +25,7 @@ npm start          # build, then serve the app and API together on :8788
 ## Hosting on Vercel + Supabase
 
 - **Database:** Supabase Postgres. Set `DATABASE_URL` to the project's *transaction pooler* connection
-  string (port 6543). Tables are created on the first request in a private `tripcelona` schema with
+  string (port 6543). Tables are created on the first request in a private `binatna` schema with
   row level security on, so Supabase's public REST API cannot read them. `supabase/schema.sql` has the
   same SQL if you prefer to run it yourself.
 - **API:** `api/index.mjs` is a Vercel Function; `vercel.json` rewrites every `/api/*` path to it and
@@ -93,7 +93,7 @@ npm start          # build, then serve the app and API together on :8788
 | `POST /api/staff/logout` | Ends the staff session |
 | `GET /api/staff/requests` | All requests, payments and passes for `/dashboard`; 401 without a session |
 
-The database is SQLite at `.data/tripcelona.db` (`DB_PATH` overrides it), created on first run.
+The database is SQLite at `.data/binatna.db` (`DB_PATH` overrides it), created on first run.
 
 ### Stripe setup
 
@@ -127,7 +127,7 @@ issues **no** passes. If you change a price in `src/data/trips.ts`, change it th
 | `PORT` | API | API port, default 8788 |
 | `STAFF_PIN` | API | PIN for boarding and the `/dashboard` login; both are disabled when empty |
 | `STRIPE_WEBHOOK_SECRET` | API | `whsec_…` signing secret; webhook returns 503 when empty |
-| `DB_PATH` | API | SQLite location, default `.data/tripcelona.db` (local only) |
+| `DB_PATH` | API | SQLite location, default `.data/binatna.db` (local only) |
 | `DATABASE_URL` | API | Supabase Postgres connection string; when set, used instead of SQLite |
 
 Never put a Stripe secret key in a `VITE_` variable; the app only links to Stripe-hosted pages.
@@ -138,7 +138,7 @@ Never put a Stripe secret key in a `VITE_` variable; the app only links to Strip
 (awaiting payment, paid, underpaid) and every pass with passenger, code and boarded time.
 It is gated by `STAFF_PIN`:
 
-- `POST /api/staff/login` checks the PIN and sets an HttpOnly, SameSite=Lax `tc_staff` cookie that
+- `POST /api/staff/login` checks the PIN and sets an HttpOnly, SameSite=Lax `bn_staff` cookie that
   lasts 12 hours. Sessions are stored (hashed) in the database.
 - Wrong PINs are throttled per IP: 8 failures in 10 minutes return `429` until the window passes.
 - `POST /api/staff/logout` deletes the session and clears the cookie. `GET /api/staff/requests`

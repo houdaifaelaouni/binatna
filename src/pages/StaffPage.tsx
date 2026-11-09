@@ -34,7 +34,7 @@ export default function StaffPage() {
         <p className="mt-3 text-ink-soft">Open the staff link from a customer's WhatsApp message, or enter a reference.</p>
         <form className="mt-6 flex gap-2" onSubmit={(e) => { e.preventDefault(); setParams({ r: manual.trim().toUpperCase() }); }}>
           <label htmlFor="ref" className="sr-only">Reference</label>
-          <input id="ref" className="field font-mono uppercase" placeholder="TC-XXXXXX" value={manual} onChange={(e) => setManual(e.target.value)} />
+          <input id="ref" className="field font-mono uppercase" placeholder="BN-XXXXXX" value={manual} onChange={(e) => setManual(e.target.value)} />
           <button className="btn btn-pine">Open</button>
         </form>
         <p className="mt-6 text-sm"><Link className="underline" to="/dashboard">Booking desk</Link> · <Link className="underline" to="/scan">Scanner</Link></p>

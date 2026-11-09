@@ -19,7 +19,7 @@ async function makeStore() {
   await s.init();
   const { default: postgres } = await import("postgres");
   const sql = postgres(process.env.TEST_DATABASE_URL, { onnotice: () => {} });
-  await sql`TRUNCATE tripcelona.passes, tripcelona.requests, tripcelona.stripe_events, tripcelona.staff_sessions, tripcelona.login_failures`;
+  await sql`TRUNCATE binatna.passes, binatna.requests, binatna.stripe_events, binatna.staff_sessions, binatna.login_failures`;
   await sql.end();
   return s;
 }
@@ -77,7 +77,7 @@ test("request validation and server-side price", async () => {
 
   const { res, body } = await createRequest({ amountCents: 1 });
   assert.equal(res.status, 201);
-  assert.match(body.id, /^TC-[A-Z0-9]{6}$/);
+  assert.match(body.id, /^BN-[A-Z0-9]{6}$/);
   assert.equal(body.amountCents, 7000);
   assert.equal(body.status, "awaiting_payment");
 
@@ -90,7 +90,7 @@ test("webhook rejects missing or bad signatures", async () => {
   const raw = JSON.stringify({ id: "evt_x", type: "checkout.session.completed", data: { object: {} } });
   let res = await fetch(base + "/api/stripe/webhook", { method: "POST", body: raw });
   assert.equal(res.status, 400);
-  res = await webhook({ client_reference_id: "TC-AAAAAA" }, { secret: "whsec_wrong" });
+  res = await webhook({ client_reference_id: "BN-AAAAAA" }, { secret: "whsec_wrong" });
   assert.equal(res.status, 400);
   const stale = `t=${Math.floor(Date.now() / 1000) - 3600},v1=00`;
   res = await fetch(base + "/api/stripe/webhook", { method: "POST", headers: { "stripe-signature": stale }, body: raw });
@@ -158,7 +158,7 @@ test("staff session gates the booking desk", async () => {
   res = await post("/api/staff/login", { pin: PIN });
   assert.equal(res.status, 200);
   const cookie = res.headers.get("set-cookie");
-  assert.match(cookie, /tc_staff=.+; Path=\/; HttpOnly; SameSite=Lax; Max-Age=43200/);
+  assert.match(cookie, /bn_staff=.+; Path=\/; HttpOnly; SameSite=Lax; Max-Age=43200/);
   const jar = cookie.split(";")[0];
   assert.equal((await (await fetch(base + "/api/staff/session", { headers: { cookie: jar } })).json()).authenticated, true);
   res = await fetch(base + "/api/staff/requests", { headers: { cookie: jar } });

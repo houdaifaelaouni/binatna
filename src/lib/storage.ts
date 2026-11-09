@@ -16,7 +16,7 @@ function write(store: () => Storage, key: string, value: unknown) {
 }
 
 export type SavedPass = { code: string; tripTitle: string; passenger: string; savedAt: string; demo?: boolean };
-const SAVED = "tc_saved_passes";
+const SAVED = "bn_saved_passes";
 
 export const savedPasses = () => read<SavedPass[]>(() => localStorage, SAVED, []);
 export function savePass(p: Omit<SavedPass, "savedAt">) {
@@ -25,17 +25,17 @@ export function savePass(p: Omit<SavedPass, "savedAt">) {
 }
 
 // The open request per trip, so a second tap refreshes it instead of creating a duplicate.
-const LAST_REQ = (tripId: string) => `tc_request_${tripId}`;
+const LAST_REQ = (tripId: string) => `bn_request_${tripId}`;
 export const lastRequest = (tripId: string) => read<string | null>(() => localStorage, LAST_REQ(tripId), null);
 export const setLastRequest = (tripId: string, id: string) => write(() => localStorage, LAST_REQ(tripId), id);
 
-const PIN = "tc_driver_pin";
+const PIN = "bn_driver_pin";
 export const driverPin = () => read<string>(() => sessionStorage, PIN, "");
 export const setDriverPin = (pin: string) => write(() => sessionStorage, PIN, pin);
 
 // Old local demo checkout (preview of the pass UI, never touches the API)
 export type DemoBooking = { id: string; tripId: string; places: number; name: string; codes: string[]; createdAt: string };
-const DEMO = "tc_demo_bookings";
+const DEMO = "bn_demo_bookings";
 export const demoBookings = () => read<DemoBooking[]>(() => localStorage, DEMO, []);
 export const demoBooking = (id: string) => demoBookings().find((b) => b.id === id);
 export function saveDemoBooking(b: DemoBooking) {

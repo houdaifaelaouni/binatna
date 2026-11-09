@@ -1,15 +1,20 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { TEAM_NUMBER, prettyNumber } from "../lib/whatsapp";
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, size = "md" }: { light?: boolean; size?: "md" | "lg" }) {
+  const mark = size === "lg" ? "h-11 w-11" : "h-9 w-9";
   return (
-    <Link to="/" className={`flex items-center gap-2 ${light ? "text-paper" : "text-ink"}`} aria-label="Tripcelona home">
-      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden>
-        <rect width="32" height="32" rx="6" fill="#1E4A3E" />
-        <path d="M6 22 L13 12 L18 18 L21 14 L26 22 Z" fill="#E7A33A" />
-        <circle cx="23" cy="9" r="3" fill="#F3F0E7" />
-      </svg>
-      <span className="font-display text-2xl font-bold uppercase tracking-wide">Tripcelona</span>
+    <Link to="/" className={`group flex items-center gap-2.5 ${light ? "text-paper" : "text-ink"}`} aria-label="Binatna home">
+      {/* The mark is painted through a mask so it takes the text colour in light and dark areas. */}
+      <span
+        aria-hidden
+        className={`${mark} shrink-0 bg-current`}
+        style={{ WebkitMask: "url(/binatna-mark.png) center / contain no-repeat", mask: "url(/binatna-mark.png) center / contain no-repeat" }}
+      />
+      <span className="flex flex-col leading-none">
+        <span className={`font-display font-bold uppercase tracking-[0.12em] ${size === "lg" ? "text-3xl" : "text-[1.6rem]"}`}>Binatna</span>
+        <span className={`mt-0.5 font-display text-[0.62rem] font-semibold uppercase tracking-[0.32em] ${light ? "text-amber" : "text-pine"}`}>Day trips · Barcelona</span>
+      </span>
     </Link>
   );
 }
@@ -35,7 +40,7 @@ export default function Layout() {
       <footer className="mt-16 bg-ink text-paper/80">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-3">
           <div>
-            <Logo light />
+            <Logo light size="lg" />
             <p className="mt-3 text-sm">Day trips from Barcelona by coach. Small groups, real guides, back for dinner.</p>
           </div>
           <div className="text-sm">
@@ -49,7 +54,7 @@ export default function Layout() {
             <p><Link className="underline" to="/pass">Find a saved pass</Link></p>
           </div>
         </div>
-        <p className="border-t border-paper/10 py-4 text-center text-xs text-paper/50">© {new Date().getFullYear()} Tripcelona · Payments handled by Stripe</p>
+        <p className="border-t border-paper/10 py-4 text-center text-xs text-paper/50">© {new Date().getFullYear()} Binatna · Payments handled by Stripe</p>
       </footer>
     </div>
   );

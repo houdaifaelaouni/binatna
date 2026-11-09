@@ -75,7 +75,7 @@ export default function GeneratePass() {
       <p className="kicker">After payment</p>
       <h1 className="mt-2 text-5xl font-bold uppercase">Get your boarding pass</h1>
       <p className="mt-3 text-ink-soft">
-        {sessionId ? "Thanks for paying! Confirm the email you booked with and we'll open your pass." : "Enter the email you booked with and your booking reference (it starts with TC-)."}
+        {sessionId ? "Thanks for paying! Confirm the email you booked with and we'll open your pass." : "Enter the email you booked with and your booking reference (it starts with BN-)."}
       </p>
       <form className="mt-6 space-y-4 rounded-xl bg-card p-6 shadow-sm" onSubmit={(e) => { e.preventDefault(); lookup(); }}>
         <div>
@@ -84,7 +84,7 @@ export default function GeneratePass() {
         </div>
         <div>
           <label htmlFor="reference" className="label">Booking reference {sessionId && <span className="normal-case tracking-normal">(if asked)</span>}</label>
-          <input id="reference" className="field font-mono uppercase" placeholder="TC-XXXXXX" value={reference} onChange={(e) => setReference(e.target.value)} required={!sessionId} />
+          <input id="reference" className="field font-mono uppercase" placeholder="BN-XXXXXX" value={reference} onChange={(e) => setReference(e.target.value)} required={!sessionId} />
         </div>
         {message && <Notice tone={message.tone}>{message.text}</Notice>}
         <button className="btn btn-pine w-full" disabled={busy}>{busy ? "Checking…" : "Show my pass"}</button>

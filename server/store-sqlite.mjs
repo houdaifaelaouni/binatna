@@ -3,7 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
-export function sqliteStore(path = process.env.DB_PATH || ".data/tripcelona.db") {
+export function sqliteStore(path = process.env.DB_PATH || ".data/binatna.db") {
   if (path !== ":memory:") mkdirSync(dirname(resolve(path)), { recursive: true });
   const db = new DatabaseSync(path);
   db.exec(`

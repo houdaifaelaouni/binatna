@@ -17,7 +17,7 @@ export function buildTeamMessage(req: BookingRequest, contact?: Contact) {
     staff.searchParams.set("r", req.id);
   }
   return [
-    `Hola Tripcelona! I'd like to book:`,
+    `Hola Binatna! I'd like to book:`,
     ``,
     `Ref: ${req.id}`,
     `Trip: ${req.tripTitle}${trip ? ` (${longDate(departureDate(trip))}, ${trip.departTime})` : ""}`,
