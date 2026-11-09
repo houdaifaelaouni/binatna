@@ -182,7 +182,14 @@ export function createApp({ store, env = process.env, staticDir = null }) {
     const method = req.method;
 
     if (path === "/api/health" && method === "GET") {
-      return send(res, 200, { ok: true, databaseConfigured: true, webhookConfigured: !!webhookSecret, staffPinConfigured: !!staffPin });
+      let databaseReachable = true;
+      try {
+        await store.init?.();
+      } catch (e) {
+        databaseReachable = false;
+        console.error("database check failed:", e.code || "", e.message);
+      }
+      return send(res, databaseReachable ? 200 : 503, { ok: databaseReachable, databaseConfigured: true, databaseReachable, webhookConfigured: !!webhookSecret, staffPinConfigured: !!staffPin });
     }
 
     if (path === "/api/requests" && method === "POST") {

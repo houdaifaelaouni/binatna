@@ -57,7 +57,7 @@ function webhook(session, { secret = SECRET, type = "checkout.session.completed"
 
 test("health reports configuration", async () => {
   const body = await (await fetch(base + "/api/health")).json();
-  assert.deepEqual(body, { ok: true, databaseConfigured: true, webhookConfigured: true, staffPinConfigured: true });
+  assert.deepEqual(body, { ok: true, databaseConfigured: true, databaseReachable: true, webhookConfigured: true, staffPinConfigured: true });
 });
 
 test("client and server prices match", () => {

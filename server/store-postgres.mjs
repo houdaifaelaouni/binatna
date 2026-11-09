@@ -28,9 +28,30 @@ ALTER TABLE binatna.login_failures ENABLE ROW LEVEL SECURITY;
 
 export function postgresStore(url = process.env.DATABASE_URL) {
   // prepare:false keeps it compatible with Supabase's transaction pooler (port 6543).
-  const sql = postgres(url, { prepare: false, max: 1, idle_timeout: 20, connect_timeout: 10, onnotice: () => {} });
+  const open = (u) => postgres(u, { prepare: false, max: 1, idle_timeout: 20, connect_timeout: 10, onnotice: () => {} });
+  // Supabase's shared pooler lives at aws-0-<region> or aws-1-<region> depending on the project.
+  // Try the configured host first, then the other one, and keep whichever answers.
+  const candidates = [url];
+  const m = /@aws-([01])-/.exec(url);
+  if (m) candidates.push(url.replace(`@aws-${m[1]}-`, `@aws-${m[1] === "0" ? "1" : "0"}-`));
+  let sql = open(url);
   let ready = null;
-  const init = () => (ready ??= sql.unsafe(SCHEMA_SQL).catch((e) => { ready = null; throw e; }));
+  async function connect() {
+    let lastError;
+    for (const [i, u] of candidates.entries()) {
+      const s = i === 0 ? sql : open(u);
+      try {
+        await s.unsafe(SCHEMA_SQL);
+        sql = s;
+        return;
+      } catch (e) {
+        lastError = e;
+        if (i > 0) s.end({ timeout: 1 }).catch(() => {});
+      }
+    }
+    throw lastError;
+  }
+  const init = () => (ready ??= connect().catch((e) => { ready = null; throw e; }));
   const one = async (q) => { await init(); const rows = await q(); return rows[0] ? { ...rows[0] } : null; };
   const many = async (q) => { await init(); return (await q()).map((r) => ({ ...r })); };
 
