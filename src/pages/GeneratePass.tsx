@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, ApiError, type BookingRequest } from "../lib/api";
-import { TRIPS } from "../data/trips";
+import { MAX_PLACES, TRIPS } from "../data/trips";
 import { savePass } from "../lib/storage";
 import { TEAM_NUMBER, waLink } from "../lib/whatsapp";
 import { Notice, Page } from "../components/Layout";
@@ -11,7 +11,9 @@ import { Notice, Page } from "../components/Layout";
 export default function GeneratePass() {
   const [params] = useSearchParams();
   const sessionId = params.get("session_id") || "";
-  const [form, setForm] = useState({ tripId: params.get("trip") || "", name: "", email: "", phone: "" });
+  const [form, setForm] = useState({ tripId: params.get("trip") || "", places: "1", name: "", email: "", phone: "" });
+  // Without a Stripe webhook the server trusts the form, so the customer says how many places they paid for.
+  const [askPlaces, setAskPlaces] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: "info" | "warn" | "error"; text: string } | null>(null);
@@ -21,6 +23,7 @@ export default function GeneratePass() {
   const navigate = useNavigate();
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => { api.health().then((h) => setAskPlaces(!h.webhookConfigured)).catch(() => {}); }, []);
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
 
@@ -30,7 +33,7 @@ export default function GeneratePass() {
     setErrors({});
     if (!isRetry) setMessage(null);
     try {
-      const r = await api.claimPasses({ ...form, sessionId: sessionId || undefined });
+      const r = await api.claimPasses({ ...form, places: Number(form.places), sessionId: sessionId || undefined });
       r.passes.forEach((p) => savePass({ code: p.code, tripTitle: r.tripTitle, passenger: p.passenger }));
       if (r.passes.length === 1) return navigate(`/pass/${r.passes[0].code}`);
       setResult(r);
@@ -78,7 +81,7 @@ export default function GeneratePass() {
       <p className="kicker">After payment</p>
       <h1 className="mt-2 text-5xl font-bold uppercase">Get your boarding pass</h1>
       <p className="mt-3 text-ink-soft">
-        {sessionId ? "Thanks for paying! " : ""}Fill in your details and we'll create your QR boarding pass. Use the same email you entered on the Stripe payment page.
+        {sessionId ? "Thanks for paying! " : ""}Fill in your details and we'll create your QR boarding pass.
       </p>
       <form className="mt-6 space-y-4 rounded-xl bg-card p-6 shadow-sm" onSubmit={(e) => { e.preventDefault(); submit(); }} noValidate>
         <div>
@@ -89,13 +92,22 @@ export default function GeneratePass() {
           </select>
           {err("tripId")}
         </div>
+        {askPlaces && (
+          <div>
+            <label htmlFor="places" className="label">Number of places</label>
+            <select id="places" className="field" value={form.places} onChange={set("places")}>
+              {Array.from({ length: MAX_PLACES }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+            </select>
+            {err("places")}
+          </div>
+        )}
         <div>
           <label htmlFor="name" className="label">Full name</label>
           <input id="name" className="field" autoComplete="name" value={form.name} onChange={set("name")} required />
           {err("name")}
         </div>
         <div>
-          <label htmlFor="email" className="label">Email used on Stripe</label>
+          <label htmlFor="email" className="label">Email</label>
           <input id="email" type="email" className="field" autoComplete="email" value={form.email} onChange={set("email")} required />
           {err("email")}
         </div>

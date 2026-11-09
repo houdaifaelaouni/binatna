@@ -41,7 +41,7 @@ export const api = {
   getRequest: (id: string) => call<BookingRequest>(`/api/requests/${encodeURIComponent(id)}`),
   lookup: (b: { email: string; reference?: string; sessionId?: string }) =>
     call<BookingRequest>("/api/requests/lookup", { method: "POST", body: JSON.stringify(b) }),
-  claimPasses: (b: { sessionId?: string; tripId: string; name: string; email: string; phone?: string }) =>
+  claimPasses: (b: { sessionId?: string; tripId: string; places?: number; name: string; email: string; phone?: string }) =>
     call<BookingRequest>("/api/passes/claim", { method: "POST", body: JSON.stringify(b) }),
   getPass: (code: string) => call<PassDetails>(`/api/passes/${encodeURIComponent(code)}`),
   board: (code: string, pin: string) =>

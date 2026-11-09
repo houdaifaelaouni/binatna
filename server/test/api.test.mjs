@@ -19,7 +19,7 @@ async function makeStore() {
   await s.init();
   const { default: postgres } = await import("postgres");
   const sql = postgres(process.env.TEST_DATABASE_URL, { onnotice: () => {} });
-  await sql`TRUNCATE binatna.passes, binatna.requests, binatna.stripe_events, binatna.staff_sessions, binatna.login_failures`;
+  await sql`TRUNCATE binatna.passes, binatna.requests, binatna.stripe_events, binatna.staff_sessions, binatna.login_failures, binatna.stripe_payments`;
   await sql.end();
   return s;
 }
@@ -223,4 +223,21 @@ test("plain payment link without session id falls back to the Stripe email", asy
   assert.equal((await res.json()).passes.length, 1);
   const none = await post("/api/passes/claim", { tripId: "girona", name: "Leo Vidal", email: "leo@example.com" });
   assert.equal(none.status, 404); // that payment is already used
+});
+
+test("without a webhook secret the pass form issues passes for the places entered", async () => {
+  const s2 = createServer(createApp({ store, env: { STAFF_PIN: PIN } }));
+  await new Promise((r) => s2.listen(0, r));
+  const b2 = `http://localhost:${s2.address().port}`;
+  const claim = (b) => fetch(b2 + "/api/passes/claim", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ tripId: "montserrat", name: "Joan Mas", email: "joan@example.com", places: 3, sessionId: "cs_open", ...b }) });
+  assert.equal((await claim({ places: 0 })).status, 400);
+  const res = await claim();
+  assert.equal(res.status, 201);
+  const r = await res.json();
+  assert.equal(r.passes.length, 3);
+  assert.equal(r.status, "paid");
+  const again = await (await claim()).json(); // reloading the form with the same Stripe session
+  assert.equal(again.id, r.id);
+  s2.close();
 });

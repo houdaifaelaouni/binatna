@@ -143,6 +143,18 @@ export function postgresStore(url = process.env.DATABASE_URL) {
         return true;
       });
     },
+    async insertPaidRequest(r, passes) {
+      await init();
+      await sql.begin(async (tx) => {
+        await tx`INSERT INTO binatna.requests (id, trip_id, places, name, email, phone, amount_cents, status, paid_cents,
+          stripe_session_id, stripe_email, created_at, updated_at, paid_at)
+          VALUES (${r.id}, ${r.trip_id}, ${r.places}, ${r.name}, ${r.email}, ${r.phone}, ${r.amount_cents}, 'paid', ${r.paid_cents},
+          ${r.session_id}, ${r.stripe_email}, ${r.at}, ${r.at}, ${r.at})`;
+        for (const p of passes) {
+          await tx`INSERT INTO binatna.passes (code, request_id, seat, passenger, issued_at) VALUES (${p.code}, ${r.id}, ${p.seat}, ${p.passenger}, ${r.at})`;
+        }
+      });
+    },
     close: () => sql.end({ timeout: 2 }),
   };
 }

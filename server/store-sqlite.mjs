@@ -119,6 +119,18 @@ export function sqliteStore(path = process.env.DB_PATH || ".data/binatna.db") {
         throw e;
       }
     },
+    // A paid request created straight from the pass form (no payment check), with its passes.
+    async insertPaidRequest(r, passes) {
+      db.exec("BEGIN IMMEDIATE");
+      try {
+        s.insertPaid.run(r.id, r.trip_id, r.places, r.name, r.email, r.phone, r.amount_cents, r.paid_cents, r.session_id, r.stripe_email, r.at, r.at, r.at);
+        for (const p of passes) s.insertPass.run(p.code, r.id, p.seat, p.passenger, r.at);
+        db.exec("COMMIT");
+      } catch (e) {
+        db.exec("ROLLBACK");
+        throw e;
+      }
+    },
     async close() { db.close(); },
   };
 }

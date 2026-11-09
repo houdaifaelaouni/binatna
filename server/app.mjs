@@ -275,6 +275,23 @@ export function createApp({ store, env = process.env, staticDir = null }) {
         return send(res, 200, await publicRequest(linked));
       }
 
+      // No webhook secret: the owner chose to trust the form. Issue passes for the places entered.
+      if (!webhookSecret) {
+        const places = Number(b.places);
+        if (!Number.isInteger(places) || places < 1 || places > MAX_PLACES) {
+          return send(res, 400, { error: "invalid", errors: { places: `Choose 1 to ${MAX_PLACES} places` } });
+        }
+        const at = now();
+        for (let i = 0; i < 10; i++) {
+          const r = { id: `BN-${randomCode(6)}`, trip_id: tripId, places, name, email, phone, amount_cents: places * trip.priceCents,
+            paid_cents: places * trip.priceCents, session_id: sessionId || null, stripe_email: null, at };
+          if (await store.getRequest(r.id)) continue;
+          await store.insertPaidRequest(r, newPasses(r, places));
+          return send(res, 201, await publicRequest(await store.getRequest(r.id)));
+        }
+        throw new Error("could not allocate a reference");
+      }
+
       const payment = sessionId ? await store.getPayment(sessionId) : await store.openPaymentByEmail(email);
       if (!payment) {
         return send(res, 404, { error: "pending", message: "We have not received Stripe's confirmation of your payment yet." });
