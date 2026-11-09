@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { getTrip, departureDate, placesLeft, MAX_PLACES } from "../data/trips";
+import { getTrip, departureDate, placesLeft, MAX_PLACES, type Trip } from "../data/trips";
 import { euros, longDate } from "../lib/format";
 import { api, ApiError } from "../lib/api";
 import { setLastRequest, lastRequest } from "../lib/storage";
@@ -18,6 +18,7 @@ export default function TripPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
+  const [fallbackUrl, setFallbackUrl] = useState("");
 
   if (!trip) {
     return (
@@ -36,6 +37,7 @@ export default function TripPage() {
     if (!trip) return;
     setBusy(true);
     setFailure("");
+    setFallbackUrl("");
     setErrors({});
     // Open the WhatsApp window synchronously so pop-up blockers allow it, then point it at the message.
     const win = window.open("", "_blank");
@@ -47,9 +49,18 @@ export default function TripPage() {
       if (win) win.location.href = url;
       navigate(`/request/${req.id}`, { state: { ...form, opened: !!win } });
     } catch (err) {
-      win?.close();
-      if (err instanceof ApiError && err.body?.errors) setErrors(err.body.errors);
-      else setFailure("We could not reach the booking system. Check your connection and try again.");
+      if (err instanceof ApiError && err.body?.errors) {
+        win?.close();
+        setErrors(err.body.errors);
+      } else {
+        // The booking system is down: don't lose the booking. Send the full request on WhatsApp instead.
+        const url = waLink(TEAM_NUMBER, fallbackMessage(trip, places, form));
+        if (win) win.location.href = url;
+        setFallbackUrl(url);
+        setFailure(win
+          ? "Our booking system is busy, so we opened WhatsApp with your request written out. Just press Send and we'll confirm by hand."
+          : "Our booking system is busy. Tap below to send your request on WhatsApp instead, and we'll confirm by hand.");
+      }
     } finally {
       setBusy(false);
     }
@@ -103,7 +114,12 @@ export default function TripPage() {
               <Field id="phone" label="WhatsApp number" error={errors.phone} hint="With country code, e.g. +34 600 123 456"><input id="phone" type="tel" className="field" autoComplete="tel" value={form.phone} onChange={set("phone")} required /></Field>
             </div>
 
-            {failure && <div className="mt-4"><Notice tone="error">{failure}</Notice></div>}
+            {failure && (
+              <div className="mt-4 space-y-3">
+                <Notice tone="warn">{failure}</Notice>
+                {fallbackUrl && <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="btn btn-wa w-full">Send on WhatsApp</a>}
+              </div>
+            )}
 
             <button type="submit" className="btn btn-wa mt-6 w-full" disabled={busy || left === 0}>
               {busy ? "Sending…" : left === 0 ? "Sold out" : "Request on WhatsApp"}
@@ -125,4 +141,19 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
       {error && <p className="mt-1 text-sm text-rust">{error}</p>}
     </div>
   );
+}
+
+function fallbackMessage(trip: Trip, places: number, c: { name: string; email: string; phone: string }) {
+  return [
+    `Hola Binatna! I'd like to book:`,
+    ``,
+    `Trip: ${trip.title} (${longDate(departureDate(trip))}, ${trip.departTime})`,
+    `Places: ${places}`,
+    `Total: ${euros(trip.priceCents * places)}`,
+    `Name: ${c.name}`,
+    `Email: ${c.email}`,
+    `WhatsApp: ${c.phone}`,
+    ``,
+    `(Sent without a reference: the booking system was unavailable.)`,
+  ].join("\n");
 }

@@ -16,6 +16,10 @@ export default async function handler(req, res) {
     const qs = url.searchParams.toString();
     req.url = `/api/${original}${qs ? `?${qs}` : ""}`;
   }
+  if (!app && req.url.split("?")[0] === "/api/health") {
+    res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
+    return res.end(JSON.stringify({ ok: false, databaseConfigured: false, webhookConfigured: !!process.env.STRIPE_WEBHOOK_SECRET, staffPinConfigured: !!process.env.STAFF_PIN }));
+  }
   if (!app) {
     res.writeHead(503, { "content-type": "application/json" });
     return res.end(JSON.stringify({ error: "database_not_configured", message: "Set DATABASE_URL in the Vercel project settings." }));

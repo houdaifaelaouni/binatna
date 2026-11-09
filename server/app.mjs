@@ -182,7 +182,7 @@ export function createApp({ store, env = process.env, staticDir = null }) {
     const method = req.method;
 
     if (path === "/api/health" && method === "GET") {
-      return send(res, 200, { ok: true, webhookConfigured: !!webhookSecret, staffPinConfigured: !!staffPin });
+      return send(res, 200, { ok: true, databaseConfigured: true, webhookConfigured: !!webhookSecret, staffPinConfigured: !!staffPin });
     }
 
     if (path === "/api/requests" && method === "POST") {
