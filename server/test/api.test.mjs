@@ -1,0 +1,171 @@
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+import { openDb } from "../db.mjs";
+import { createApp } from "../app.mjs";
+import { signPayload } from "../stripe.mjs";
+import { TRIPS } from "../trips.mjs";
+
+const SECRET = "whsec_test_secret";
+const PIN = "4821";
+let server, base;
+
+before(async () => {
+  const db = openDb(":memory:");
+  server = createServer(createApp({ db, env: { STAFF_PIN: PIN, STRIPE_WEBHOOK_SECRET: SECRET } }));
+  await new Promise((r) => server.listen(0, r));
+  base = `http://localhost:${server.address().port}`;
+});
+after(() => server.close());
+
+const post = (path, body, headers = {}) =>
+  fetch(base + path, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
+
+async function createRequest(over = {}) {
+  const res = await post("/api/requests", {
+    tripId: "andorra", places: 2, name: "Marta Puig", email: "Marta@Example.com", phone: "+34 600 111 222", ...over,
+  });
+  return { res, body: await res.json() };
+}
+
+let evt = 0;
+function webhook(session, { secret = SECRET, type = "checkout.session.completed" } = {}) {
+  const raw = JSON.stringify({ id: `evt_${++evt}`, type, data: { object: session } });
+  return fetch(base + "/api/stripe/webhook", {
+    method: "POST",
+    headers: { "content-type": "application/json", "stripe-signature": signPayload(raw, secret) },
+    body: raw,
+  });
+}
+
+test("health reports configuration", async () => {
+  const body = await (await fetch(base + "/api/health")).json();
+  assert.deepEqual(body, { ok: true, webhookConfigured: true, staffPinConfigured: true });
+});
+
+test("client and server prices match", () => {
+  const src = readFileSync(new URL("../../src/data/trips.ts", import.meta.url), "utf8");
+  for (const [id, t] of Object.entries(TRIPS)) {
+    const block = src.slice(src.indexOf(`id: "${id}"`));
+    const price = Number(block.match(/priceCents:\s*(\d+)/)[1]);
+    assert.equal(price, t.priceCents, `price mismatch for ${id}`);
+  }
+});
+
+test("request validation and server-side price", async () => {
+  const bad = await post("/api/requests", { tripId: "nowhere", places: 99, name: "", email: "x", phone: "1" });
+  assert.equal(bad.status, 400);
+  const { errors } = await bad.json();
+  assert.ok(errors.tripId && errors.places && errors.name && errors.email && errors.phone);
+
+  const { res, body } = await createRequest({ amountCents: 1 });
+  assert.equal(res.status, 201);
+  assert.match(body.id, /^TC-[A-Z0-9]{6}$/);
+  assert.equal(body.amountCents, 7000);
+  assert.equal(body.status, "awaiting_payment");
+
+  const refreshed = await (await post("/api/requests", { id: body.id, tripId: "andorra", places: 3, name: "Marta Puig", email: "marta@example.com", phone: "+34600111222" })).json();
+  assert.equal(refreshed.id, body.id);
+  assert.equal(refreshed.amountCents, 10500);
+});
+
+test("webhook rejects missing or bad signatures", async () => {
+  const raw = JSON.stringify({ id: "evt_x", type: "checkout.session.completed", data: { object: {} } });
+  let res = await fetch(base + "/api/stripe/webhook", { method: "POST", body: raw });
+  assert.equal(res.status, 400);
+  res = await webhook({ client_reference_id: "TC-AAAAAA" }, { secret: "whsec_wrong" });
+  assert.equal(res.status, 400);
+  const stale = `t=${Math.floor(Date.now() / 1000) - 3600},v1=00`;
+  res = await fetch(base + "/api/stripe/webhook", { method: "POST", headers: { "stripe-signature": stale }, body: raw });
+  assert.equal(res.status, 400);
+});
+
+test("underpayment issues no passes", async () => {
+  const { body } = await createRequest();
+  const res = await webhook({ id: "cs_under", client_reference_id: body.id, amount_total: 3500, payment_status: "paid" });
+  assert.equal(res.status, 200);
+  const r = await (await fetch(`${base}/api/requests/${body.id}`)).json();
+  assert.equal(r.status, "underpaid");
+  assert.equal(r.passes.length, 0);
+});
+
+let paidRequest, passCode;
+test("full payment issues one pass per place, idempotently", async () => {
+  const { body } = await createRequest();
+  const session = { id: "cs_paid", client_reference_id: body.id, amount_total: 7000, payment_status: "paid", customer_details: { email: "pay@example.com" } };
+  assert.equal((await webhook(session)).status, 200);
+  assert.equal((await webhook(session)).status, 200); // Stripe retry with a new event id
+  const r = await (await fetch(`${base}/api/requests/${body.id}`)).json();
+  assert.equal(r.status, "paid");
+  assert.equal(r.paidCents, 7000);
+  assert.equal(r.passes.length, 2);
+  assert.notEqual(r.passes[0].code, r.passes[1].code);
+  paidRequest = r;
+  passCode = r.passes[0].code;
+});
+
+test("post-payment lookup by session or reference + email", async () => {
+  let res = await post("/api/requests/lookup", { sessionId: "cs_paid", email: "marta@example.com" });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).passes.length, 2);
+  res = await post("/api/requests/lookup", { reference: paidRequest.id.toLowerCase(), email: "PAY@example.com" });
+  assert.equal(res.status, 200);
+  res = await post("/api/requests/lookup", { reference: paidRequest.id, email: "someone@else.com" });
+  assert.equal(res.status, 404);
+  res = await post("/api/requests/lookup", { sessionId: "cs_unknown", email: "marta@example.com" });
+  assert.equal((await res.json()).error, "pending");
+});
+
+test("pass details and boarding with the staff PIN", async () => {
+  const pass = await (await fetch(`${base}/api/passes/${passCode}`)).json();
+  assert.equal(pass.valid, true);
+  assert.equal(pass.tripId, "andorra");
+  assert.equal(pass.boardedAt, null);
+
+  let res = await post(`/api/passes/${passCode}/board`, {});
+  assert.equal(res.status, 401);
+  res = await post(`/api/passes/${passCode}/board`, {}, { "x-staff-pin": "0000" });
+  assert.equal(res.status, 401);
+  res = await post(`/api/passes/${passCode}/board`, {}, { "x-staff-pin": PIN });
+  assert.equal(res.status, 200);
+  res = await post(`/api/passes/${passCode}/board`, {}, { "x-staff-pin": PIN });
+  assert.equal(res.status, 409);
+  assert.equal((await res.json()).error, "already_boarded");
+  res = await post(`/api/passes/ZZZZZZZZZZ/board`, {}, { "x-staff-pin": PIN });
+  assert.equal(res.status, 404);
+});
+
+test("staff session gates the booking desk", async () => {
+  let res = await fetch(base + "/api/staff/requests");
+  assert.equal(res.status, 401);
+  res = await post("/api/staff/login", { pin: PIN });
+  assert.equal(res.status, 200);
+  const cookie = res.headers.get("set-cookie");
+  assert.match(cookie, /tc_staff=.+; Path=\/; HttpOnly; SameSite=Lax; Max-Age=43200/);
+  const jar = cookie.split(";")[0];
+  assert.equal((await (await fetch(base + "/api/staff/session", { headers: { cookie: jar } })).json()).authenticated, true);
+  res = await fetch(base + "/api/staff/requests", { headers: { cookie: jar } });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("cache-control"), "no-store");
+  const { requests } = await res.json();
+  assert.ok(requests.some((r) => r.id === paidRequest.id && r.passes.length === 2 && r.passes[0].boardedAt));
+  await post("/api/staff/logout", {}, { cookie: jar });
+  res = await fetch(base + "/api/staff/requests", { headers: { cookie: jar } });
+  assert.equal(res.status, 401);
+});
+
+test("wrong PINs are throttled after 8 failures", async () => {
+  for (let i = 0; i < 8; i++) assert.equal((await post("/api/staff/login", { pin: "nope" })).status, 401);
+  assert.equal((await post("/api/staff/login", { pin: "nope" })).status, 429);
+  assert.equal((await post("/api/staff/login", { pin: PIN })).status, 429);
+});
+
+test("webhook answers 503 when no secret is configured", async () => {
+  const db = openDb(":memory:");
+  const s = createServer(createApp({ db, env: {} }));
+  await new Promise((r) => s.listen(0, r));
+  const res = await fetch(`http://localhost:${s.address().port}/api/stripe/webhook`, { method: "POST", body: "{}" });
+  assert.equal(res.status, 503);
+  s.close();
+});

@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b211c;
+  --color-ink-soft: #4a524b;
+  --color-paper: #f3f0e7;
+  --color-paper-deep: #e8e3d4;
+  --color-card: #fbf9f3;
+  --color-pine: #1e4a3e;
+  --color-pine-deep: #153529;
+  --color-amber: #e7a33a;
+  --color-amber-deep: #c9861f;
+  --color-rust: #b5482f;
+  --color-line: #d6cfbd;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    min-height: 100dvh;
+  }
+  h1, h2, h3, .display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+    line-height: 1.02;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-display text-lg font-semibold uppercase tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-amber text-ink hover:bg-amber-deep; }
+  .btn-pine { @apply bg-pine text-paper hover:bg-pine-deep; }
+  .btn-ghost { @apply border-2 border-ink/80 text-ink hover:bg-ink hover:text-paper; }
+  .btn-wa { @apply bg-[#1f8f4e] text-white hover:bg-[#177a41]; }
+
+  .field { @apply block w-full rounded-md border-2 border-line bg-card px-3 py-2.5 text-base text-ink placeholder:text-ink-soft/60 focus:border-pine focus:outline-none; }
+  .label { @apply mb-1 block text-sm font-semibold uppercase tracking-wider text-ink-soft; }
+  .kicker { @apply font-display text-sm font-semibold uppercase tracking-[0.2em] text-pine; }
+
+  /* A ticket strip with a perforated stub */
+  .ticket {
+    @apply relative flex flex-col overflow-hidden rounded-lg bg-card shadow-[0_1px_0_#d6cfbd,0_8px_24px_-12px_rgba(27,33,28,0.35)] sm:flex-row;
+  }
+  .stub {
+    @apply relative flex shrink-0 flex-col items-center justify-center gap-1 bg-pine px-6 py-5 text-paper sm:w-44;
+  }
+  .perf-v::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    background: radial-gradient(circle at 6px 8px, var(--color-paper) 5px, transparent 5.5px) 0 0 / 12px 16px repeat-y;
+  }
+  .perf-h { position: relative; }
+  .perf-h::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -6px;
+    height: 12px;
+    background: radial-gradient(circle at 8px 6px, var(--color-paper) 5px, transparent 5.5px) 0 0 / 16px 12px repeat-x;
+  }
+  @media (max-width: 639px) {
+    .perf-v::before {
+      left: 0; right: 0; top: -6px; bottom: auto; width: auto; height: 12px;
+      background: radial-gradient(circle at 8px 6px, var(--color-paper) 5px, transparent 5.5px) 0 0 / 16px 12px repeat-x;
+    }
+  }
+
+  .board {
+    @apply rounded-lg bg-ink p-4 font-mono text-[13px] text-amber shadow-inner;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px);
+  }
+  .flap { @apply rounded-sm bg-[#262d27] px-1.5 py-0.5; }
+}
+
+@keyframes blink { 50% { opacity: 0.25; } }
+.blink { animation: blink 1.2s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
