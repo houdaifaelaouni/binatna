@@ -16,49 +16,49 @@ export default function PayPage() {
 
   useEffect(() => {
     if (!ref) {
-      setError("This payment link is missing its booking reference.");
+      setError("A este enlace de pago le falta la referencia de la reserva.");
       return;
     }
-    api.getRequest(ref).then((r) => { setReq(r); setLastRequest(r.tripId, r.id); }).catch(() => setError(`We could not find booking ${ref}.`));
+    api.getRequest(ref).then((r) => { setReq(r); setLastRequest(r.tripId, r.id); }).catch(() => setError(`No hemos encontrado la reserva ${ref}.`));
   }, [ref]);
 
-  if (error) return <Page narrow><Notice tone="error">{error}</Notice><a className="btn btn-wa mt-4" href={waLink(TEAM_NUMBER, `Hola! Problem with payment link ${ref}`)}>Message us</a></Page>;
-  if (!req) return <Page narrow><p className="text-ink-soft">Loading…</p></Page>;
+  if (error) return <Page narrow><Notice tone="error">{error}</Notice><a className="btn btn-wa mt-4" href={waLink(TEAM_NUMBER, `¡Hola! Tengo un problema con el enlace de pago ${ref}`)}>Escríbenos</a></Page>;
+  if (!req) return <Page narrow><p className="text-ink-soft">Cargando…</p></Page>;
 
   const trip = getTrip(req.tripId);
   const url = stripeUrl(req.tripId, req.id);
 
   return (
     <Page narrow>
-      <p className="kicker">Payment · {req.id}</p>
+      <p className="kicker">Pago · {req.id}</p>
       <h1 className="mt-2 text-5xl font-bold uppercase">{req.tripTitle}</h1>
-      {trip && <p className="mt-2 text-lg text-ink-soft">{longDate(departureDate(trip))} · departs {trip.departTime} from {trip.meetingPoint}</p>}
+      {trip && <p className="mt-2 text-lg text-ink-soft">{longDate(departureDate(trip))} · salida a las {trip.departTime} desde {trip.meetingPoint}</p>}
 
       {req.status === "paid" ? (
         <div className="mt-8 space-y-4">
-          <Notice tone="ok">This booking is already paid.</Notice>
-          <Link className="btn btn-pine" to={`/generate-pass?ref=${req.id}`}>Get your boarding pass</Link>
+          <Notice tone="ok">Esta reserva ya está pagada.</Notice>
+          <Link className="btn btn-pine" to={`/generate-pass?ref=${req.id}`}>Consigue tu billete</Link>
         </div>
       ) : (
         <>
           <div className="ticket mt-8">
             <div className="flex-1 p-5">
-              <p className="label">You are paying for</p>
-              <p className="text-2xl font-semibold">{req.places} place{req.places > 1 ? "s" : ""} · {req.name}</p>
-              <p className="mt-3 text-sm text-ink-soft">On the Stripe page, set the <strong>quantity to {req.places}</strong> so the total matches. Passes are issued only when the full amount is received.</p>
+              <p className="label">Estás pagando</p>
+              <p className="text-2xl font-semibold">{req.places} plaza{req.places > 1 ? "s" : ""} · {req.name}</p>
+              <p className="mt-3 text-sm text-ink-soft">En la página de Stripe, pon la <strong>cantidad en {req.places}</strong> para que el total coincida.</p>
             </div>
             <div className="stub perf-v">
               <span className="text-xs uppercase tracking-widest text-paper/70">Total</span>
               <span className="font-display text-4xl font-bold">{euros(req.amountCents)}</span>
             </div>
           </div>
-          {req.status === "underpaid" && <div className="mt-4"><Notice tone="error">We received {euros(req.paidCents ?? 0)}, less than the total. Please message the booking team before paying again.</Notice></div>}
+          {req.status === "underpaid" && <div className="mt-4"><Notice tone="error">Hemos recibido {euros(req.paidCents ?? 0)}, menos que el total. Escribe al equipo de reservas antes de volver a pagar.</Notice></div>}
           {url ? (
-            <a href={url} className="btn btn-primary mt-6 w-full">Pay {euros(req.amountCents)} on Stripe</a>
+            <a href={url} className="btn btn-primary mt-6 w-full">Pagar {euros(req.amountCents)} con Stripe</a>
           ) : (
-            <div className="mt-6"><Notice tone="warn">Online payment is not set up for this trip yet. Please message the booking team.</Notice></div>
+            <div className="mt-6"><Notice tone="warn">El pago online todavía no está disponible para esta excursión. Escribe al equipo de reservas.</Notice></div>
           )}
-          <p className="mt-3 text-center text-xs text-ink-soft">You will be taken to Stripe's secure checkout. We never see your card details.</p>
+          <p className="mt-3 text-center text-xs text-ink-soft">Irás a la página de pago segura de Stripe. Nunca vemos los datos de tu tarjeta.</p>
         </>
       )}
     </Page>

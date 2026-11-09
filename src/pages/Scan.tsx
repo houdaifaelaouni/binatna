@@ -56,7 +56,7 @@ export default function Scan() {
         navigator.vibrate?.(80);
         return navigate(`/verify/${code}`);
       }
-      if (text) setHint("That QR code is not a Binatna pass.");
+      if (text) setHint("Ese código QR no es un billete de Binatna.");
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -64,27 +64,27 @@ export default function Scan() {
 
   return (
     <Page narrow>
-      <p className="kicker">Driver</p>
-      <h1 className="mt-2 text-5xl font-bold uppercase">Scan a pass</h1>
+      <p className="kicker">Conductor</p>
+      <h1 className="mt-2 text-5xl font-bold uppercase">Escanear un billete</h1>
       <div className="mt-6 overflow-hidden rounded-xl bg-ink">
         <video ref={video} className={`aspect-square w-full object-cover ${status === "running" ? "" : "hidden"}`} playsInline muted />
         {status !== "running" && (
           <div className="flex aspect-square flex-col items-center justify-center gap-4 p-6 text-center text-paper">
-            <p className="text-paper/80">Point the camera at the QR code on the passenger's phone.</p>
-            <button type="button" className="btn btn-primary" onClick={start}>Start camera</button>
+            <p className="text-paper/80">Apunta la cámara al código QR del móvil del pasajero.</p>
+            <button type="button" className="btn btn-primary" onClick={start}>Abrir la cámara</button>
           </div>
         )}
       </div>
       <canvas ref={canvas} className="hidden" />
       <div className="mt-4 space-y-2">
-        {status === "denied" && <Notice tone="warn">Camera access was refused. Allow it in the browser settings, or type the code below.</Notice>}
-        {status === "unsupported" && <Notice tone="warn">This browser cannot open the camera. Type the code below.</Notice>}
+        {status === "denied" && <Notice tone="warn">Se ha denegado el acceso a la cámara. Permítelo en los ajustes del navegador o escribe el código abajo.</Notice>}
+        {status === "unsupported" && <Notice tone="warn">Este navegador no puede abrir la cámara. Escribe el código abajo.</Notice>}
         {hint && <Notice tone="warn">{hint}</Notice>}
       </div>
-      <form className="mt-6 flex gap-2" onSubmit={(e) => { e.preventDefault(); const c = codeFromScan(typed.replace(/[\s-]/g, "")); if (c) navigate(`/verify/${c}`); else setHint("A pass code has 10 letters and numbers."); }}>
-        <label htmlFor="typed" className="sr-only">Pass code</label>
-        <input id="typed" className="field font-mono uppercase tracking-widest" placeholder="Type the code" value={typed} onChange={(e) => setTyped(e.target.value)} />
-        <button className="btn btn-pine">Check</button>
+      <form className="mt-6 flex gap-2" onSubmit={(e) => { e.preventDefault(); const c = codeFromScan(typed.replace(/[\s-]/g, "")); if (c) navigate(`/verify/${c}`); else setHint("El código de un billete tiene 10 letras y números."); }}>
+        <label htmlFor="typed" className="sr-only">Código del billete</label>
+        <input id="typed" className="field font-mono uppercase tracking-widest" placeholder="Escribe el código" value={typed} onChange={(e) => setTyped(e.target.value)} />
+        <button className="btn btn-pine">Comprobar</button>
       </form>
     </Page>
   );

@@ -40,14 +40,14 @@ export default function GeneratePass() {
     } catch (e) {
       const body = e instanceof ApiError ? e.body : null;
       if (body?.error === "pending" && tries.current++ < 10) {
-        setMessage({ tone: "info", text: "Waiting for Stripe to confirm your payment…" });
+        setMessage({ tone: "info", text: "Esperando a que Stripe confirme tu pago…" });
         timer.current = window.setTimeout(() => submit(true), 3000);
       } else if (body?.error === "pending") {
-        setMessage({ tone: "warn", text: "We have not received your payment from Stripe yet. If you have just paid, try again in a minute, using the same email as on the payment page." });
+        setMessage({ tone: "warn", text: "Todavía no hemos recibido tu pago de Stripe. Si acabas de pagar, inténtalo de nuevo en un minuto con el mismo email que en la página de pago." });
       } else if (body?.errors) {
         setErrors(body.errors);
       } else {
-        setMessage({ tone: "error", text: body?.message || "We could not reach the booking system. Please try again." });
+        setMessage({ tone: "error", text: body?.message || "No hemos podido conectar con el sistema de reservas. Inténtalo de nuevo." });
       }
     } finally {
       setBusy(false);
@@ -57,15 +57,15 @@ export default function GeneratePass() {
   if (result) {
     return (
       <Page narrow>
-        <p className="kicker">Paid · {result.id}</p>
-        <h1 className="mt-2 text-5xl font-bold uppercase">Your boarding passes</h1>
-        <p className="mt-2 text-ink-soft">{result.tripTitle}. One pass per passenger: share each one with the person travelling.</p>
+        <p className="kicker">Pagado · {result.id}</p>
+        <h1 className="mt-2 text-5xl font-bold uppercase">Tus billetes</h1>
+        <p className="mt-2 text-ink-soft">{result.tripTitle}. Un billete por pasajero: comparte cada uno con la persona que viaja.</p>
         <ul className="mt-6 space-y-3">
           {result.passes.map((p) => (
             <li key={p.code}>
               <Link to={`/pass/${p.code}`} className="ticket items-center !flex-row hover:ring-2 hover:ring-amber">
                 <span className="flex-1 p-4"><span className="block font-semibold">{p.passenger}</span><span className="font-mono text-sm text-ink-soft">{p.code}</span></span>
-                <span className="px-5 font-display text-lg font-semibold uppercase text-pine">Open →</span>
+                <span className="px-5 font-display text-lg font-semibold uppercase text-pine">Abrir →</span>
               </Link>
             </li>
           ))}
@@ -78,23 +78,23 @@ export default function GeneratePass() {
 
   return (
     <Page narrow>
-      <p className="kicker">After payment</p>
-      <h1 className="mt-2 text-5xl font-bold uppercase">Get your boarding pass</h1>
+      <p className="kicker">Después del pago</p>
+      <h1 className="mt-2 text-5xl font-bold uppercase">Consigue tu billete</h1>
       <p className="mt-3 text-ink-soft">
-        {sessionId ? "Thanks for paying! " : ""}Fill in your details and we'll create your QR boarding pass.
+        {sessionId ? "¡Gracias por tu pago! " : ""}Rellena tus datos y crearemos tu billete con código QR.
       </p>
       <form className="mt-6 space-y-4 rounded-xl bg-card p-6 shadow-sm" onSubmit={(e) => { e.preventDefault(); submit(); }} noValidate>
         <div>
-          <label htmlFor="trip" className="label">Trip</label>
+          <label htmlFor="trip" className="label">Excursión</label>
           <select id="trip" className="field" value={form.tripId} onChange={set("tripId")} required>
-            <option value="">Choose your trip</option>
+            <option value="">Elige tu excursión</option>
             {TRIPS.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
           </select>
           {err("tripId")}
         </div>
         {askPlaces && (
           <div>
-            <label htmlFor="places" className="label">Number of places</label>
+            <label htmlFor="places" className="label">Número de plazas</label>
             <select id="places" className="field" value={form.places} onChange={set("places")}>
               {Array.from({ length: MAX_PLACES }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
             </select>
@@ -102,7 +102,7 @@ export default function GeneratePass() {
           </div>
         )}
         <div>
-          <label htmlFor="name" className="label">Full name</label>
+          <label htmlFor="name" className="label">Nombre completo</label>
           <input id="name" className="field" autoComplete="name" value={form.name} onChange={set("name")} required />
           {err("name")}
         </div>
@@ -112,13 +112,13 @@ export default function GeneratePass() {
           {err("email")}
         </div>
         <div>
-          <label htmlFor="phone" className="label">WhatsApp number <span className="normal-case tracking-normal">(optional)</span></label>
+          <label htmlFor="phone" className="label">Número de WhatsApp <span className="normal-case tracking-normal">(opcional)</span></label>
           <input id="phone" type="tel" className="field" autoComplete="tel" placeholder="+34 600 123 456" value={form.phone} onChange={set("phone")} />
         </div>
         {message && <Notice tone={message.tone}>{message.text}</Notice>}
-        <button className="btn btn-pine w-full" disabled={busy}>{busy ? "Checking your payment…" : "Generate my pass"}</button>
+        <button className="btn btn-pine w-full" disabled={busy}>{busy ? "Generando…" : "Generar mi billete"}</button>
       </form>
-      <p className="mt-6 text-sm text-ink-soft">Trouble? <a className="underline" href={waLink(TEAM_NUMBER, "Hola! I paid but can't generate my pass.")}>Message the booking team</a>.</p>
+      <p className="mt-6 text-sm text-ink-soft">¿Algún problema? <a className="underline" href={waLink(TEAM_NUMBER, "¡Hola! He pagado pero no puedo generar mi billete.")}>Escribe al equipo de reservas</a>.</p>
     </Page>
   );
 }

@@ -35,18 +35,18 @@ export default function PassPage() {
       })
       .catch((e) => {
         if (fromDemo()) return;
-        setError(e instanceof ApiError && e.status === 404 ? "No pass with that code." : "We could not reach the booking system. If you saved this pass before, try again with a connection.");
+        setError(e instanceof ApiError && e.status === 404 ? "No existe ningún billete con ese código." : "No hemos podido conectar con el sistema de reservas. Inténtalo de nuevo con conexión.");
       });
   }, [code]);
 
-  if (error) return <Page narrow><Notice tone="error">{error}</Notice><p className="mt-4"><Link className="underline" to="/pass">Find another pass</Link></p></Page>;
-  if (!pass) return <Page narrow><p className="text-ink-soft">Loading pass…</p></Page>;
+  if (error) return <Page narrow><Notice tone="error">{error}</Notice><p className="mt-4"><Link className="underline" to="/pass">Buscar otro billete</Link></p></Page>;
+  if (!pass) return <Page narrow><p className="text-ink-soft">Cargando billete…</p></Page>;
   return (
     <Page narrow>
       <PassCard pass={pass} />
       <div className="mt-6 flex justify-center gap-3 print:hidden">
-        <button type="button" className="btn btn-ghost" onClick={() => window.print()}>Print</button>
-        <Link to="/pass" className="btn btn-ghost">All my passes</Link>
+        <button type="button" className="btn btn-ghost" onClick={() => window.print()}>Imprimir</button>
+        <Link to="/pass" className="btn btn-ghost">Todos mis billetes</Link>
       </div>
     </Page>
   );

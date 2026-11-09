@@ -23,8 +23,8 @@ export default function TripPage() {
   if (!trip) {
     return (
       <Page narrow>
-        <h1 className="text-5xl font-bold uppercase">Trip not found</h1>
-        <p className="mt-3"><Link className="underline" to="/">Back to all departures</Link></p>
+        <h1 className="text-5xl font-bold uppercase">Excursión no encontrada</h1>
+        <p className="mt-3"><Link className="underline" to="/">Volver a todas las salidas</Link></p>
       </Page>
     );
   }
@@ -58,8 +58,8 @@ export default function TripPage() {
         if (win) win.location.href = url;
         setFallbackUrl(url);
         setFailure(win
-          ? "Our booking system is busy, so we opened WhatsApp with your request written out. Just press Send and we'll confirm by hand."
-          : "Our booking system is busy. Tap below to send your request on WhatsApp instead, and we'll confirm by hand.");
+          ? "Nuestro sistema de reservas está ocupado, así que hemos abierto WhatsApp con tu solicitud escrita. Pulsa Enviar y te confirmaremos a mano."
+          : "Nuestro sistema de reservas está ocupado. Pulsa abajo para enviar tu solicitud por WhatsApp y te confirmaremos a mano.");
       }
     } finally {
       setBusy(false);
@@ -85,46 +85,46 @@ export default function TripPage() {
               ))}
             </ul>
             <dl className="mt-8 grid gap-4 rounded-lg border-2 border-line p-5 sm:grid-cols-2">
-              <div><dt className="label">Date</dt><dd className="text-lg font-semibold">{longDate(departureDate(trip))}</dd></div>
-              <div><dt className="label">Times</dt><dd className="text-lg font-semibold">{trip.departTime} → {trip.returnTime}</dd></div>
-              <div className="sm:col-span-2"><dt className="label">Meeting point</dt><dd className="text-lg font-semibold">{trip.meetingPoint}</dd></div>
+              <div><dt className="label">Fecha</dt><dd className="text-lg font-semibold">{longDate(departureDate(trip))}</dd></div>
+              <div><dt className="label">Horario</dt><dd className="text-lg font-semibold">{trip.departTime} → {trip.returnTime}</dd></div>
+              <div className="sm:col-span-2"><dt className="label">Punto de encuentro</dt><dd className="text-lg font-semibold">{trip.meetingPoint}</dd></div>
             </dl>
           </div>
 
           <form onSubmit={submit} noValidate className="h-fit rounded-xl bg-card p-6 shadow-[0_8px_30px_-14px_rgba(27,33,28,0.4)]">
             <div className="flex items-baseline justify-between">
-              <h2 className="text-3xl font-bold uppercase">Request places</h2>
-              <span className={`text-sm font-semibold ${left <= 15 ? "text-rust" : "text-pine"}`}>{left} left</span>
+              <h2 className="text-3xl font-bold uppercase">Reserva tus plazas</h2>
+              <span className={`text-sm font-semibold ${left <= 15 ? "text-rust" : "text-pine"}`}>{left} libres</span>
             </div>
 
             <div className="mt-5">
-              <span className="label" id="places-label">Places</span>
+              <span className="label" id="places-label">Plazas</span>
               <div className="flex items-center gap-3" role="group" aria-labelledby="places-label">
-                <button type="button" className="btn btn-ghost !h-12 !w-12 !p-0 !text-2xl" onClick={() => setPlaces(Math.max(1, places - 1))} disabled={places <= 1} aria-label="One fewer place">−</button>
+                <button type="button" className="btn btn-ghost !h-12 !w-12 !p-0 !text-2xl" onClick={() => setPlaces(Math.max(1, places - 1))} disabled={places <= 1} aria-label="Una plaza menos">−</button>
                 <output className="w-12 text-center font-display text-4xl font-bold" aria-live="polite">{places}</output>
-                <button type="button" className="btn btn-ghost !h-12 !w-12 !p-0 !text-2xl" onClick={() => setPlaces(Math.min(max, places + 1))} disabled={places >= max} aria-label="One more place">+</button>
+                <button type="button" className="btn btn-ghost !h-12 !w-12 !p-0 !text-2xl" onClick={() => setPlaces(Math.min(max, places + 1))} disabled={places >= max} aria-label="Una plaza más">+</button>
                 <span className="ml-auto text-right text-sm text-ink-soft">{euros(trip.priceCents)} × {places}<br /><strong className="font-display text-3xl text-ink">{euros(total)}</strong></span>
               </div>
               {errors.places && <p className="mt-1 text-sm text-rust">{errors.places}</p>}
             </div>
 
             <div className="mt-5 space-y-4">
-              <Field id="name" label="Full name" error={errors.name}><input id="name" className="field" autoComplete="name" value={form.name} onChange={set("name")} required /></Field>
+              <Field id="name" label="Nombre completo" error={errors.name}><input id="name" className="field" autoComplete="name" value={form.name} onChange={set("name")} required /></Field>
               <Field id="email" label="Email" error={errors.email}><input id="email" type="email" className="field" autoComplete="email" value={form.email} onChange={set("email")} required /></Field>
-              <Field id="phone" label="WhatsApp number" error={errors.phone} hint="With country code, e.g. +34 600 123 456"><input id="phone" type="tel" className="field" autoComplete="tel" value={form.phone} onChange={set("phone")} required /></Field>
+              <Field id="phone" label="Número de WhatsApp" error={errors.phone} hint="Con prefijo de país, p. ej. +34 600 123 456"><input id="phone" type="tel" className="field" autoComplete="tel" value={form.phone} onChange={set("phone")} required /></Field>
             </div>
 
             {failure && (
               <div className="mt-4 space-y-3">
                 <Notice tone="warn">{failure}</Notice>
-                {fallbackUrl && <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="btn btn-wa w-full">Send on WhatsApp</a>}
+                {fallbackUrl && <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="btn btn-wa w-full">Enviar por WhatsApp</a>}
               </div>
             )}
 
             <button type="submit" className="btn btn-wa mt-6 w-full" disabled={busy || left === 0}>
-              {busy ? "Sending…" : left === 0 ? "Sold out" : "Request on WhatsApp"}
+              {busy ? "Enviando…" : left === 0 ? "Agotado" : "Solicitar por WhatsApp"}
             </button>
-            <p className="mt-3 text-center text-xs text-ink-soft">Nothing is charged yet. We confirm availability, then send you a Stripe payment link.</p>
+            <p className="mt-3 text-center text-xs text-ink-soft">Todavía no se cobra nada. Confirmamos la disponibilidad y te enviamos un enlace de pago de Stripe.</p>
           </form>
         </div>
       </Page>
@@ -145,15 +145,15 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
 
 function fallbackMessage(trip: Trip, places: number, c: { name: string; email: string; phone: string }) {
   return [
-    `Hola Binatna! I'd like to book:`,
+    `¡Hola Binatna! Me gustaría reservar:`,
     ``,
-    `Trip: ${trip.title} (${longDate(departureDate(trip))}, ${trip.departTime})`,
-    `Places: ${places}`,
+    `Excursión: ${trip.title} (${longDate(departureDate(trip))}, ${trip.departTime})`,
+    `Plazas: ${places}`,
     `Total: ${euros(trip.priceCents * places)}`,
-    `Name: ${c.name}`,
+    `Nombre: ${c.name}`,
     `Email: ${c.email}`,
     `WhatsApp: ${c.phone}`,
     ``,
-    `(Sent without a reference: the booking system was unavailable.)`,
+    `(Enviado sin referencia: el sistema de reservas no estaba disponible.)`,
   ].join("\n");
 }

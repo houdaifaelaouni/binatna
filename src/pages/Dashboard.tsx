@@ -6,9 +6,9 @@ import { dateTime, euros, shortDate } from "../lib/format";
 import { Notice, Page } from "../components/Layout";
 
 const STATUS = {
-  awaiting_payment: { label: "Awaiting payment", cls: "bg-amber/25 text-ink" },
-  paid: { label: "Paid", cls: "bg-pine text-paper" },
-  underpaid: { label: "Underpaid", cls: "bg-rust text-paper" },
+  awaiting_payment: { label: "Pendiente de pago", cls: "bg-amber/25 text-ink" },
+  paid: { label: "Pagado", cls: "bg-pine text-paper" },
+  underpaid: { label: "Pago incompleto", cls: "bg-rust text-paper" },
 } as const;
 
 export default function Dashboard() {
@@ -27,14 +27,14 @@ export default function Dashboard() {
       setState("ready");
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) setState("login");
-      else setError("Cannot reach the API.");
+      else setError("No se puede conectar con el servidor.");
     }
   }, []);
 
   useEffect(() => {
     api.staffSession()
       .then((s) => (!s.staffPinConfigured ? setState("disabled") : s.authenticated ? load() : setState("login")))
-      .catch(() => setError("Cannot reach the API. Is `npm run api` running?"));
+      .catch(() => setError("No se puede conectar con el servidor."));
   }, [load]);
 
   async function login(e: React.FormEvent) {
@@ -45,7 +45,7 @@ export default function Dashboard() {
       setPin("");
       await load();
     } catch (err) {
-      setError(err instanceof ApiError && err.status === 429 ? "Too many wrong PINs. Wait 10 minutes and try again." : "Wrong PIN.");
+      setError(err instanceof ApiError && err.status === 429 ? "Demasiados PIN incorrectos. Espera 10 minutos y vuelve a intentarlo." : "PIN incorrecto.");
     }
   }
 
@@ -77,18 +77,18 @@ export default function Dashboard() {
       .sort((a, b) => (b.issuedAt || "").localeCompare(a.issuedAt || ""));
   }, [requests, query]);
 
-  if (state === "disabled") return <Page narrow><Notice tone="warn">The booking desk is disabled because STAFF_PIN is not set on the server.</Notice></Page>;
-  if (state === "loading") return <Page narrow>{error ? <Notice tone="error">{error}</Notice> : <p className="text-ink-soft">Loading…</p>}</Page>;
+  if (state === "disabled") return <Page narrow><Notice tone="warn">El panel está desactivado porque STAFF_PIN no está configurado en el servidor.</Notice></Page>;
+  if (state === "loading") return <Page narrow>{error ? <Notice tone="error">{error}</Notice> : <p className="text-ink-soft">Cargando…</p>}</Page>;
   if (state === "login") {
     return (
       <Page narrow>
-        <p className="kicker">Staff</p>
-        <h1 className="mt-2 text-5xl font-bold uppercase">Booking desk</h1>
+        <p className="kicker">Personal</p>
+        <h1 className="mt-2 text-5xl font-bold uppercase">Panel de reservas</h1>
         <form onSubmit={login} className="mt-6 max-w-sm space-y-3">
-          <label htmlFor="pin" className="label">Staff PIN</label>
+          <label htmlFor="pin" className="label">PIN del personal</label>
           <input id="pin" type="password" inputMode="numeric" autoComplete="current-password" className="field text-2xl tracking-[0.4em]" value={pin} onChange={(e) => setPin(e.target.value)} required />
           {error && <Notice tone="error">{error}</Notice>}
-          <button className="btn btn-pine w-full">Sign in</button>
+          <button className="btn btn-pine w-full">Entrar</button>
         </form>
       </Page>
     );
@@ -98,18 +98,18 @@ export default function Dashboard() {
     <Page>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="kicker">Staff</p>
-          <h1 className="mt-2 text-5xl font-bold uppercase">Booking desk</h1>
+          <p className="kicker">Personal</p>
+          <h1 className="mt-2 text-5xl font-bold uppercase">Panel de reservas</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link className="btn btn-pine !py-2" to="/scan">Scan a pass</Link>
-          <button className="btn btn-ghost !py-2" onClick={load}>Refresh</button>
-          <button className="btn btn-ghost !py-2" onClick={logout}>Sign out</button>
+          <Link className="btn btn-pine !py-2" to="/scan">Escanear billete</Link>
+          <button className="btn btn-ghost !py-2" onClick={load}>Actualizar</button>
+          <button className="btn btn-ghost !py-2" onClick={logout}>Salir</button>
         </div>
       </div>
 
       <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[["Paid", euros(totals.paid)], ["Outstanding", euros(totals.outstanding)], ["Passes issued", totals.passes], ["Boarded", totals.boarded]].map(([k, v]) => (
+        {[["Pagado", euros(totals.paid)], ["Pendiente", euros(totals.outstanding)], ["Billetes emitidos", totals.passes], ["Embarcados", totals.boarded]].map(([k, v]) => (
           <div key={k} className="rounded-lg bg-card p-4 ring-1 ring-line"><dt className="label">{k}</dt><dd className="font-display text-4xl font-bold">{v}</dd></div>
         ))}
       </dl>
@@ -117,22 +117,22 @@ export default function Dashboard() {
       <div className="mt-8 flex gap-2 border-b-2 border-line" role="tablist">
         {(["passes", "requests"] as const).map((v) => (
           <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)} className={`-mb-0.5 border-b-4 px-4 py-2 font-display text-xl font-semibold uppercase ${view === v ? "border-amber text-ink" : "border-transparent text-ink-soft"}`}>
-            {v === "passes" ? `Passes (${totals.passes})` : `Requests (${requests.length})`}
+            {v === "passes" ? `Billetes (${totals.passes})` : `Solicitudes (${requests.length})`}
           </button>
         ))}
       </div>
 
       {view === "passes" && (
         <section className="mt-6">
-          <label htmlFor="q" className="label">Search passes</label>
-          <input id="q" className="field max-w-md" placeholder="Code, name, reference or trip" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <label htmlFor="q" className="label">Buscar billetes</label>
+          <input id="q" className="field max-w-md" placeholder="Código, nombre, referencia o excursión" value={query} onChange={(e) => setQuery(e.target.value)} />
           {passes.length === 0 ? (
-            <p className="mt-6 text-ink-soft">{query ? "No pass matches that search." : "No passes generated yet. They appear here as soon as a customer pays."}</p>
+            <p className="mt-6 text-ink-soft">{query ? "Ningún billete coincide con la búsqueda." : "Todavía no hay billetes. Aparecerán aquí en cuanto un cliente genere el suyo."}</p>
           ) : (
             <div className="mt-4 overflow-x-auto rounded-lg ring-1 ring-line">
               <table className="w-full min-w-[640px] bg-card text-left text-sm">
                 <thead className="bg-paper-deep text-xs uppercase tracking-wider text-ink-soft">
-                  <tr><th className="p-3">Pass</th><th className="p-3">Passenger</th><th className="p-3">Trip</th><th className="p-3">Issued</th><th className="p-3">Status</th><th className="p-3"></th></tr>
+                  <tr><th className="p-3">Billete</th><th className="p-3">Pasajero</th><th className="p-3">Excursión</th><th className="p-3">Emitido</th><th className="p-3">Estado</th><th className="p-3"></th></tr>
                 </thead>
                 <tbody>
                   {passes.map((p) => (
@@ -142,9 +142,9 @@ export default function Dashboard() {
                       <td className="p-3">{p.tripTitle}{getTrip(p.tripId) && <div className="text-xs text-ink-soft">{shortDate(departureDate(getTrip(p.tripId)!))}</div>}</td>
                       <td className="p-3 text-xs">{p.issuedAt ? dateTime(p.issuedAt) : "—"}</td>
                       <td className="p-3">
-                        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${p.boardedAt ? "bg-pine text-paper" : "bg-amber/25 text-ink"}`}>{p.boardedAt ? `Boarded ${dateTime(p.boardedAt)}` : "Not boarded"}</span>
+                        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${p.boardedAt ? "bg-pine text-paper" : "bg-amber/25 text-ink"}`}>{p.boardedAt ? `Embarcado ${dateTime(p.boardedAt)}` : "Sin embarcar"}</span>
                       </td>
-                      <td className="p-3 text-right"><Link className="btn btn-ghost !px-3 !py-1 !text-sm" to={`/verify/${p.code}`}>{p.boardedAt ? "View" : "Check in"}</Link></td>
+                      <td className="p-3 text-right"><Link className="btn btn-ghost !px-3 !py-1 !text-sm" to={`/verify/${p.code}`}>{p.boardedAt ? "Ver" : "Embarcar"}</Link></td>
                     </tr>
                   ))}
                 </tbody>
@@ -155,22 +155,22 @@ export default function Dashboard() {
       )}
 
       {view === "requests" && <>
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by status">
+      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filtrar por estado">
         {(["all", "awaiting_payment", "paid", "underpaid"] as const).map((f) => (
           <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={`rounded-full px-4 py-1.5 text-sm font-semibold ${filter === f ? "bg-ink text-paper" : "bg-paper-deep text-ink"}`}>
-            {f === "all" ? "All" : STATUS[f].label}
+            {f === "all" ? "Todas" : STATUS[f].label}
           </button>
         ))}
       </div>
 
-      {groups.length === 0 && <p className="mt-8 text-ink-soft">No requests yet.</p>}
+      {groups.length === 0 && <p className="mt-8 text-ink-soft">Todavía no hay solicitudes.</p>}
       {groups.map(({ trip, items }) => (
         <section key={trip?.id ?? "other"} className="mt-8">
-          <h2 className="text-3xl font-bold uppercase">{trip ? `${trip.title} · ${shortDate(departureDate(trip))}` : "Other"}</h2>
+          <h2 className="text-3xl font-bold uppercase">{trip ? `${trip.title} · ${shortDate(departureDate(trip))}` : "Otras"}</h2>
           <div className="mt-3 overflow-x-auto rounded-lg ring-1 ring-line">
             <table className="w-full min-w-[720px] bg-card text-left text-sm">
               <thead className="bg-paper-deep text-xs uppercase tracking-wider text-ink-soft">
-                <tr><th className="p-3">Ref</th><th className="p-3">Customer</th><th className="p-3">Places</th><th className="p-3">Quote</th><th className="p-3">Paid</th><th className="p-3">Status</th><th className="p-3">Passes</th></tr>
+                <tr><th className="p-3">Ref.</th><th className="p-3">Cliente</th><th className="p-3">Plazas</th><th className="p-3">Importe</th><th className="p-3">Pagado</th><th className="p-3">Estado</th><th className="p-3">Billetes</th></tr>
               </thead>
               <tbody>
                 {items.map((r) => (
@@ -187,7 +187,7 @@ export default function Dashboard() {
                           {r.passes.map((p) => (
                             <li key={p.code} className="whitespace-nowrap">
                               <Link className="font-mono underline" to={`/verify/${p.code}`}>{p.code}</Link> {p.passenger}
-                              <span className={`ml-1 text-xs ${p.boardedAt ? "text-pine font-semibold" : "text-ink-soft"}`}>{p.boardedAt ? `✓ ${dateTime(p.boardedAt)}` : "not boarded"}</span>
+                              <span className={`ml-1 text-xs ${p.boardedAt ? "text-pine font-semibold" : "text-ink-soft"}`}>{p.boardedAt ? `✓ ${dateTime(p.boardedAt)}` : "sin embarcar"}</span>
                             </li>
                           ))}
                         </ul>

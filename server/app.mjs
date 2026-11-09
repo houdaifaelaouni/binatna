@@ -207,11 +207,11 @@ export function createApp({ store, env = process.env, staticDir = null }) {
       const email = clean(b.email, 200).toLowerCase();
       const phone = clean(b.phone, 30).replace(/[^\d+]/g, "");
       const errors = {};
-      if (!trip) errors.tripId = "Unknown trip";
-      if (!Number.isInteger(places) || places < 1 || places > MAX_PLACES) errors.places = `Choose 1 to ${MAX_PLACES} places`;
-      if (name.length < 2) errors.name = "Enter your name";
-      if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email";
-      if (phone.replace(/\D/g, "").length < 8) errors.phone = "Enter your WhatsApp number with country code";
+      if (!trip) errors.tripId = "Excursión desconocida";
+      if (!Number.isInteger(places) || places < 1 || places > MAX_PLACES) errors.places = `Elige de 1 a ${MAX_PLACES} plazas`;
+      if (name.length < 2) errors.name = "Escribe tu nombre";
+      if (!EMAIL_RE.test(email)) errors.email = "Escribe un email válido";
+      if (phone.replace(/\D/g, "").length < 8) errors.phone = "Escribe tu número de WhatsApp con prefijo de país";
       if (Object.keys(errors).length) return send(res, 400, { error: "invalid", errors });
 
       const amount = quoteCents(tripId, places);
@@ -235,7 +235,7 @@ export function createApp({ store, env = process.env, staticDir = null }) {
       const email = clean(b.email, 200).toLowerCase();
       const reference = clean(b.reference, 20).toUpperCase();
       const sessionId = clean(b.sessionId, 200);
-      if (!EMAIL_RE.test(email)) return send(res, 400, { error: "Enter the email you booked with" });
+      if (!EMAIL_RE.test(email)) return send(res, 400, { error: "Escribe el email con el que reservaste" });
       let r = null;
       if (sessionId) r = await store.getRequestBySession(sessionId);
       if (!r && REQ_ID_RE.test(reference)) r = await store.getRequest(reference);
@@ -243,12 +243,12 @@ export function createApp({ store, env = process.env, staticDir = null }) {
         return send(res, 404, {
           error: sessionId && !reference ? "pending" : "not_found",
           message: sessionId && !reference
-            ? "We have not received Stripe's confirmation yet. Enter your booking reference, or try again in a moment."
-            : "No booking matches that reference.",
+            ? "Todavía no hemos recibido la confirmación de Stripe. Escribe tu referencia o inténtalo de nuevo en un momento."
+            : "Ninguna reserva coincide con esa referencia.",
         });
       }
       if (r.email !== email && r.stripe_email !== email) {
-        return send(res, 404, { error: "not_found", message: "That email does not match this booking." });
+        return send(res, 404, { error: "not_found", message: "Ese email no coincide con esta reserva." });
       }
       return send(res, 200, await publicRequest(r));
     }
@@ -263,15 +263,15 @@ export function createApp({ store, env = process.env, staticDir = null }) {
       const tripId = clean(b.tripId, 40);
       const trip = getTrip(tripId);
       const errors = {};
-      if (!trip) errors.tripId = "Choose your trip";
-      if (name.length < 2) errors.name = "Enter your full name";
-      if (!EMAIL_RE.test(email)) errors.email = "Enter the email you used on Stripe";
+      if (!trip) errors.tripId = "Elige tu excursión";
+      if (name.length < 2) errors.name = "Escribe tu nombre completo";
+      if (!EMAIL_RE.test(email)) errors.email = "Escribe un email válido";
       if (Object.keys(errors).length) return send(res, 400, { error: "invalid", errors });
 
       // Paid through a link that carried a booking reference: the passes already exist.
       const linked = sessionId ? await store.getRequestBySession(sessionId) : null;
       if (linked) {
-        if (linked.email !== email && linked.stripe_email !== email) return send(res, 404, { error: "not_found", message: "That email does not match this payment." });
+        if (linked.email !== email && linked.stripe_email !== email) return send(res, 404, { error: "not_found", message: "Ese email no coincide con este pago." });
         return send(res, 200, await publicRequest(linked));
       }
 
@@ -279,7 +279,7 @@ export function createApp({ store, env = process.env, staticDir = null }) {
       if (!webhookSecret) {
         const places = Number(b.places);
         if (!Number.isInteger(places) || places < 1 || places > MAX_PLACES) {
-          return send(res, 400, { error: "invalid", errors: { places: `Choose 1 to ${MAX_PLACES} places` } });
+          return send(res, 400, { error: "invalid", errors: { places: `Elige de 1 a ${MAX_PLACES} plazas` } });
         }
         const at = now();
         for (let i = 0; i < 10; i++) {
@@ -294,10 +294,10 @@ export function createApp({ store, env = process.env, staticDir = null }) {
 
       const payment = sessionId ? await store.getPayment(sessionId) : await store.openPaymentByEmail(email);
       if (!payment) {
-        return send(res, 404, { error: "pending", message: "We have not received Stripe's confirmation of your payment yet." });
+        return send(res, 404, { error: "pending", message: "Todavía no hemos recibido la confirmación de tu pago de Stripe." });
       }
       if (payment.email && payment.email !== email) {
-        return send(res, 404, { error: "not_found", message: "Use the same email you entered on the Stripe payment page." });
+        return send(res, 404, { error: "not_found", message: "Usa el mismo email que pusiste en la página de pago de Stripe." });
       }
       if (payment.request_id) {
         const r = await store.getRequest(payment.request_id);
@@ -305,7 +305,7 @@ export function createApp({ store, env = process.env, staticDir = null }) {
       }
       const places = Math.min(MAX_PLACES, Math.floor(payment.amount_cents / trip.priceCents));
       if (places < 1) {
-        return send(res, 400, { error: "amount_mismatch", message: `This payment does not cover a place on ${trip.title}. Check the trip you chose.` });
+        return send(res, 400, { error: "amount_mismatch", message: `Este pago no cubre una plaza en ${trip.title}. Revisa la excursión elegida.` });
       }
       const at = now();
       for (let i = 0; i < 10; i++) {

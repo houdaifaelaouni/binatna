@@ -15,7 +15,7 @@ import Verify from "./pages/Verify";
 import { DemoCheckout, DemoConfirmation } from "./pages/DemoCheckout";
 
 function NotFound() {
-  return <Page narrow><h1 className="text-6xl font-bold uppercase">Wrong platform</h1><p className="mt-3">That page does not exist. <Link className="underline" to="/">See departures</Link>.</p></Page>;
+  return <Page narrow><h1 className="text-6xl font-bold uppercase">Andén equivocado</h1><p className="mt-3">Esta página no existe. <Link className="underline" to="/">Ver salidas</Link>.</p></Page>;
 }
 
 export default function App() {

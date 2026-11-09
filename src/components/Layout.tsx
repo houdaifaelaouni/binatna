@@ -4,7 +4,7 @@ import { TEAM_NUMBER, prettyNumber } from "../lib/whatsapp";
 export function Logo({ light = false, size = "md" }: { light?: boolean; size?: "md" | "lg" }) {
   const mark = size === "lg" ? "h-11 w-11" : "h-9 w-9";
   return (
-    <Link to="/" className={`group flex items-center gap-2.5 ${light ? "text-paper" : "text-ink"}`} aria-label="Binatna home">
+    <Link to="/" className={`group flex items-center gap-2.5 ${light ? "text-paper" : "text-ink"}`} aria-label="Inicio de Binatna">
       {/* The mark is painted through a mask so it takes the text colour in light and dark areas. */}
       <span
         aria-hidden
@@ -13,24 +13,24 @@ export function Logo({ light = false, size = "md" }: { light?: boolean; size?: "
       />
       <span className="flex flex-col leading-none">
         <span className={`font-display font-bold uppercase tracking-[0.12em] ${size === "lg" ? "text-3xl" : "text-[1.6rem]"}`}>Binatna</span>
-        <span className={`mt-0.5 font-display text-[0.62rem] font-semibold uppercase tracking-[0.32em] ${light ? "text-amber" : "text-pine"}`}>Day trips · Barcelona</span>
+        <span className={`mt-0.5 font-display text-[0.62rem] font-semibold uppercase tracking-[0.18em] whitespace-nowrap ${light ? "text-amber" : "text-pine"}`}>Excursiones · Barcelona</span>
       </span>
     </Link>
   );
 }
 
 const nav = ({ isActive }: { isActive: boolean }) =>
-  `font-display text-base font-semibold uppercase tracking-wider ${isActive ? "text-pine underline decoration-amber decoration-2 underline-offset-4" : "text-ink-soft hover:text-ink"}`;
+  `whitespace-nowrap font-display text-sm sm:text-base font-semibold uppercase tracking-wider ${isActive ? "text-pine underline decoration-amber decoration-2 underline-offset-4" : "text-ink-soft hover:text-ink"}`;
 
 export default function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-line bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <Logo />
-          <nav className="flex items-center gap-5">
-            <NavLink to="/" end className={nav}>Trips</NavLink>
-            <NavLink to="/pass" className={nav}>My pass</NavLink>
+          <nav className="flex items-center gap-3 sm:gap-5">
+            <NavLink to="/" end className={nav}>Viajes</NavLink>
+            <NavLink to="/pass" className={nav}>Mi billete</NavLink>
           </nav>
         </div>
       </header>
@@ -41,20 +41,20 @@ export default function Layout() {
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-3">
           <div>
             <Logo light size="lg" />
-            <p className="mt-3 text-sm">Day trips from Barcelona by coach. Small groups, real guides, back for dinner.</p>
+            <p className="mt-3 text-sm">Excursiones de un día desde Barcelona en autocar. Grupos pequeños, guías de verdad y de vuelta para cenar.</p>
           </div>
           <div className="text-sm">
-            <p className="kicker !text-amber">Booking team</p>
+            <p className="kicker !text-amber">Equipo de reservas</p>
             <p className="mt-2">WhatsApp <a className="underline" href={`https://wa.me/${TEAM_NUMBER}`}>{prettyNumber(TEAM_NUMBER)}</a></p>
-            <p>Every day, 09:00 to 21:00</p>
+            <p>Todos los días, de 09:00 a 21:00</p>
           </div>
           <div className="text-sm">
-            <p className="kicker !text-amber">Already paid?</p>
-            <p className="mt-2"><Link className="underline" to="/generate-pass">Get your boarding pass</Link></p>
-            <p><Link className="underline" to="/pass">Find a saved pass</Link></p>
+            <p className="kicker !text-amber">¿Ya has pagado?</p>
+            <p className="mt-2"><Link className="underline" to="/generate-pass">Consigue tu billete</Link></p>
+            <p><Link className="underline" to="/pass">Buscar un billete guardado</Link></p>
           </div>
         </div>
-        <p className="border-t border-paper/10 py-4 text-center text-xs text-paper/50">© {new Date().getFullYear()} Binatna · Payments handled by Stripe</p>
+        <p className="border-t border-paper/10 py-4 text-center text-xs text-paper/50">© {new Date().getFullYear()} Binatna · Pagos gestionados por Stripe</p>
       </footer>
     </div>
   );
