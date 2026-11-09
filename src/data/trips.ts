@@ -15,13 +15,14 @@ export type Trip = {
   dayOffset: number; // sample departure, days from today
   duration: string;
   scene: "mountain" | "coast" | "peaks" | "town" | "valley";
+  photos?: { src: string; alt: string; credit?: string }[]; // real photos in public/photos/; the illustration is used when empty
 };
 
 export const TRIPS: Trip[] = [
   {
     id: "andorra",
-    boardName: "ANDORRA",
-    title: "Día de compras en Andorra",
+    boardName: "ANDORRA · GRANDVALIRA",
+    title: "VIAJE A ANDORRA 🇦🇩 Y GRANDVALIRA CON BINATNA",
     region: "Principado de Andorra",
     blurb: "Directos por el túnel del Cadí hasta Andorra la Vella para un día entero de compras libres de impuestos en Meritxell.",
     highlights: ["Cinco horas en Andorra la Vella", "Compras libres de impuestos", "Trae tu pasaporte o DNI"],
@@ -34,6 +35,7 @@ export const TRIPS: Trip[] = [
     dayOffset: 3,
     duration: "13½ h",
     scene: "peaks",
+    photos: [],
   },
 ];
 

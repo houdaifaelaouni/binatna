@@ -71,7 +71,9 @@ export default function TripPage() {
   return (
     <>
       <div className="relative">
-        <Scene scene={trip.scene} className="h-48 w-full sm:h-64" />
+        {trip.photos?.length
+          ? <img src={trip.photos[0].src} alt={trip.photos[0].alt} className="h-56 w-full object-cover sm:h-96" />
+          : <Scene scene={trip.scene} className="h-48 w-full sm:h-64" />}
       </div>
       <Page>
         <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
@@ -79,6 +81,16 @@ export default function TripPage() {
             <p className="kicker">{trip.region}</p>
             <h1 className="mt-2 text-5xl font-bold uppercase sm:text-6xl">{trip.title}</h1>
             <p className="mt-4 text-lg text-ink-soft">{trip.blurb}</p>
+            {trip.photos && trip.photos.length > 1 && (
+              <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {trip.photos.slice(1).map((p) => (
+                  <figure key={p.src}>
+                    <img src={p.src} alt={p.alt} className="aspect-[4/3] w-full rounded-md object-cover" loading="lazy" />
+                    {p.credit && <figcaption className="mt-1 text-[10px] text-ink-soft">{p.credit}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
             <ul className="mt-6 space-y-2">
               {trip.highlights.map((h) => (
                 <li key={h} className="flex gap-3"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-amber" />{h}</li>

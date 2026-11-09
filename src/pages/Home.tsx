@@ -38,7 +38,9 @@ function TicketStrip({ trip }: { trip: Trip }) {
   const pct = Math.round((trip.booked / trip.capacity) * 100);
   return (
     <article className="ticket">
-      <Scene scene={trip.scene} className="h-36 w-full shrink-0 sm:h-auto sm:w-56" />
+      {trip.photos?.length
+        ? <img src={trip.photos[0].src} alt={trip.photos[0].alt} className="h-48 w-full shrink-0 object-cover sm:h-auto sm:w-64" loading="lazy" />
+        : <Scene scene={trip.scene} className="h-36 w-full shrink-0 sm:h-auto sm:w-56" />}
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div>
           <p className="kicker">{trip.region}</p>
