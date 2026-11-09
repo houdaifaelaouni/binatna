@@ -275,12 +275,12 @@ export function createApp({ store, env = process.env, staticDir = null }) {
         return send(res, 200, await publicRequest(linked));
       }
 
-      // No webhook secret: the owner chose to trust the form. Issue passes for the places entered.
+      // No webhook secret: the owner chose to trust the form. One payment (Stripe session) = one ticket, once.
       if (!webhookSecret) {
-        const places = Number(b.places);
-        if (!Number.isInteger(places) || places < 1 || places > MAX_PLACES) {
-          return send(res, 400, { error: "invalid", errors: { places: `Elige de 1 a ${MAX_PLACES} plazas` } });
+        if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) {
+          return send(res, 400, { error: "no_session", message: "Abre este formulario desde el enlace de Stripe, justo después de pagar." });
         }
+        const places = 1;
         const at = now();
         for (let i = 0; i < 10; i++) {
           const r = { id: `BN-${randomCode(6)}`, trip_id: tripId, places, name, email, phone, amount_cents: places * trip.priceCents,
@@ -303,8 +303,8 @@ export function createApp({ store, env = process.env, staticDir = null }) {
         const r = await store.getRequest(payment.request_id);
         return send(res, 200, await publicRequest(r));
       }
-      const places = Math.min(MAX_PLACES, Math.floor(payment.amount_cents / trip.priceCents));
-      if (places < 1) {
+      const places = 1; // one ticket per payment
+      if (payment.amount_cents < trip.priceCents) {
         return send(res, 400, { error: "amount_mismatch", message: `Este pago no cubre una plaza en ${trip.title}. Revisa la excursión elegida.` });
       }
       const at = now();

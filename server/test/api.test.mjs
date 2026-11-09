@@ -186,11 +186,11 @@ test("webhook answers 503 when no secret is configured", async () => {
 });
 
 test("sold count adds up paid places per trip", async () => {
-  const before = await (await fetch(`${base}/api/trips/girona/sold`)).json();
-  const { body } = await createRequest({ tripId: "girona", places: 3 });
-  await createRequest({ tripId: "girona", places: 4 }); // unpaid: not counted
+  const before = await (await fetch(`${base}/api/trips/andorra/sold`)).json();
+  const { body } = await createRequest({ tripId: "andorra", places: 3 });
+  await createRequest({ tripId: "andorra", places: 4 }); // unpaid: not counted
   await webhook({ id: "cs_sold", client_reference_id: body.id, amount_total: 10500, payment_status: "paid" });
-  const after = await (await fetch(`${base}/api/trips/girona/sold`)).json();
+  const after = await (await fetch(`${base}/api/trips/andorra/sold`)).json();
   assert.equal(after.paidPlaces - before.paidPlaces, 3);
   assert.equal((await fetch(`${base}/api/trips/nowhere/sold`)).status, 404);
 });
@@ -203,13 +203,13 @@ test("plain payment link: webhook records the payment, the form claims it once",
 
   assert.equal((await claim({ sessionId: "cs_unknown" })).status, 404); // webhook not in yet
   assert.equal((await claim({ sessionId: "cs_plain", email: "other@example.com" })).status, 404);
-  assert.equal((await claim({ sessionId: "cs_plain", tripId: "pyrenees" })).status, 400); // €70 < €79
+  assert.equal((await claim({ sessionId: "cs_plain", tripId: "montserrat" })).status, 400); // trip no longer on sale
   const first = await claim({ sessionId: "cs_plain" });
   assert.equal(first.status, 201);
   const r = await first.json();
   assert.equal(r.status, "paid");
-  assert.equal(r.places, 2); // €70 / €35
-  assert.equal(r.passes.length, 2);
+  assert.equal(r.places, 1); // one ticket per payment
+  assert.equal(r.passes.length, 1);
   const again = await (await claim({ sessionId: "cs_plain" })).json();
   assert.equal(again.id, r.id);
   assert.deepEqual(again.passes.map((p) => p.code), r.passes.map((p) => p.code));
@@ -218,26 +218,29 @@ test("plain payment link: webhook records the payment, the form claims it once",
 
 test("plain payment link without session id falls back to the Stripe email", async () => {
   await webhook({ id: "cs_mail", amount_total: 3500, payment_status: "paid", customer_details: { email: "leo@example.com" } });
-  const res = await post("/api/passes/claim", { tripId: "girona", name: "Leo Vidal", email: "leo@example.com" });
+  const res = await post("/api/passes/claim", { tripId: "andorra", name: "Leo Vidal", email: "leo@example.com" });
   assert.equal(res.status, 201);
   assert.equal((await res.json()).passes.length, 1);
-  const none = await post("/api/passes/claim", { tripId: "girona", name: "Leo Vidal", email: "leo@example.com" });
+  const none = await post("/api/passes/claim", { tripId: "andorra", name: "Leo Vidal", email: "leo@example.com" });
   assert.equal(none.status, 404); // that payment is already used
 });
 
-test("without a webhook secret the pass form issues passes for the places entered", async () => {
+test("without a webhook secret each Stripe payment gives exactly one ticket, once", async () => {
   const s2 = createServer(createApp({ store, env: { STAFF_PIN: PIN } }));
   await new Promise((r) => s2.listen(0, r));
   const b2 = `http://localhost:${s2.address().port}`;
   const claim = (b) => fetch(b2 + "/api/passes/claim", { method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ tripId: "montserrat", name: "Joan Mas", email: "joan@example.com", places: 3, sessionId: "cs_open", ...b }) });
-  assert.equal((await claim({ places: 0 })).status, 400);
+    body: JSON.stringify({ tripId: "andorra", name: "Joan Mas", email: "joan@example.com", places: 3, sessionId: "cs_test_open1", ...b }) });
+  assert.equal((await claim({ sessionId: "" })).status, 400); // opened without paying
+  assert.equal((await claim({ sessionId: "made-up" })).status, 400);
   const res = await claim();
   assert.equal(res.status, 201);
   const r = await res.json();
-  assert.equal(r.passes.length, 3);
+  assert.equal(r.passes.length, 1); // asking for 3 places still gives one ticket
   assert.equal(r.status, "paid");
   const again = await (await claim()).json(); // reloading the form with the same Stripe session
   assert.equal(again.id, r.id);
+  assert.equal(again.passes[0].code, r.passes[0].code);
+  assert.equal((await claim({ email: "someone@else.com" })).status, 404); // same payment, another person
   s2.close();
 });

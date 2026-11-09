@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, ApiError, type BookingRequest } from "../lib/api";
-import { MAX_PLACES, TRIPS } from "../data/trips";
+import { TRIPS } from "../data/trips";
 import { savePass } from "../lib/storage";
 import { TEAM_NUMBER, waLink } from "../lib/whatsapp";
 import { Notice, Page } from "../components/Layout";
@@ -11,9 +11,8 @@ import { Notice, Page } from "../components/Layout";
 export default function GeneratePass() {
   const [params] = useSearchParams();
   const sessionId = params.get("session_id") || "";
-  const [form, setForm] = useState({ tripId: params.get("trip") || "", places: "1", name: "", email: "", phone: "" });
-  // Without a Stripe webhook the server trusts the form, so the customer says how many places they paid for.
-  const [askPlaces, setAskPlaces] = useState(true);
+  // One payment gives one ticket. With a single trip on sale it is chosen for the customer.
+  const [form, setForm] = useState({ tripId: params.get("trip") || (TRIPS.length === 1 ? TRIPS[0].id : ""), name: "", email: "", phone: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: "info" | "warn" | "error"; text: string } | null>(null);
@@ -23,7 +22,6 @@ export default function GeneratePass() {
   const navigate = useNavigate();
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  useEffect(() => { api.health().then((h) => setAskPlaces(!h.webhookConfigured)).catch(() => {}); }, []);
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
 
@@ -33,7 +31,7 @@ export default function GeneratePass() {
     setErrors({});
     if (!isRetry) setMessage(null);
     try {
-      const r = await api.claimPasses({ ...form, places: Number(form.places), sessionId: sessionId || undefined });
+      const r = await api.claimPasses({ ...form, sessionId: sessionId || undefined });
       r.passes.forEach((p) => savePass({ code: p.code, tripTitle: r.tripTitle, passenger: p.passenger }));
       if (r.passes.length === 1) return navigate(`/pass/${r.passes[0].code}`);
       setResult(r);
@@ -81,26 +79,18 @@ export default function GeneratePass() {
       <p className="kicker">Después del pago</p>
       <h1 className="mt-2 text-5xl font-bold uppercase">Consigue tu billete</h1>
       <p className="mt-3 text-ink-soft">
-        {sessionId ? "¡Gracias por tu pago! " : ""}Rellena tus datos y crearemos tu billete con código QR.
+        {sessionId ? "¡Gracias por tu pago! " : ""}Rellena tus datos y crearemos tu billete con código QR. Cada pago da derecho a un billete.
       </p>
       <form className="mt-6 space-y-4 rounded-xl bg-card p-6 shadow-sm" onSubmit={(e) => { e.preventDefault(); submit(); }} noValidate>
-        <div>
+        {TRIPS.length > 1 && <div>
           <label htmlFor="trip" className="label">Excursión</label>
           <select id="trip" className="field" value={form.tripId} onChange={set("tripId")} required>
             <option value="">Elige tu excursión</option>
             {TRIPS.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
           </select>
           {err("tripId")}
-        </div>
-        {askPlaces && (
-          <div>
-            <label htmlFor="places" className="label">Número de plazas</label>
-            <select id="places" className="field" value={form.places} onChange={set("places")}>
-              {Array.from({ length: MAX_PLACES }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
-            </select>
-            {err("places")}
-          </div>
-        )}
+        </div>}
+        {TRIPS.length === 1 && <p className="font-semibold">{TRIPS[0].title} · 1 plaza</p>}
         <div>
           <label htmlFor="name" className="label">Nombre completo</label>
           <input id="name" className="field" autoComplete="name" value={form.name} onChange={set("name")} required />
