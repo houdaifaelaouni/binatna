@@ -194,3 +194,33 @@ test("sold count adds up paid places per trip", async () => {
   assert.equal(after.paidPlaces - before.paidPlaces, 3);
   assert.equal((await fetch(`${base}/api/trips/nowhere/sold`)).status, 404);
 });
+
+test("plain payment link: webhook records the payment, the form claims it once", async () => {
+  const session = { id: "cs_plain", amount_total: 7000, payment_status: "paid", customer_details: { email: "Ana@Example.com" } };
+  const w = await (await webhook(session)).json();
+  assert.equal(w.status, "recorded");
+  const claim = (b) => post("/api/passes/claim", { tripId: "andorra", name: "Ana Soler", email: "ana@example.com", ...b });
+
+  assert.equal((await claim({ sessionId: "cs_unknown" })).status, 404); // webhook not in yet
+  assert.equal((await claim({ sessionId: "cs_plain", email: "other@example.com" })).status, 404);
+  assert.equal((await claim({ sessionId: "cs_plain", tripId: "pyrenees" })).status, 400); // €70 < €79
+  const first = await claim({ sessionId: "cs_plain" });
+  assert.equal(first.status, 201);
+  const r = await first.json();
+  assert.equal(r.status, "paid");
+  assert.equal(r.places, 2); // €70 / €35
+  assert.equal(r.passes.length, 2);
+  const again = await (await claim({ sessionId: "cs_plain" })).json();
+  assert.equal(again.id, r.id);
+  assert.deepEqual(again.passes.map((p) => p.code), r.passes.map((p) => p.code));
+  assert.equal((await fetch(`${base}/api/passes/${r.passes[0].code}`)).status, 200);
+});
+
+test("plain payment link without session id falls back to the Stripe email", async () => {
+  await webhook({ id: "cs_mail", amount_total: 3500, payment_status: "paid", customer_details: { email: "leo@example.com" } });
+  const res = await post("/api/passes/claim", { tripId: "girona", name: "Leo Vidal", email: "leo@example.com" });
+  assert.equal(res.status, 201);
+  assert.equal((await res.json()).passes.length, 1);
+  const none = await post("/api/passes/claim", { tripId: "girona", name: "Leo Vidal", email: "leo@example.com" });
+  assert.equal(none.status, 404); // that payment is already used
+});

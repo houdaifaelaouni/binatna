@@ -3,19 +3,13 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { api, type BookingRequest } from "../lib/api";
 import { getTrip, departureDate } from "../data/trips";
 import { euros, longDate } from "../lib/format";
-import { TEAM_NUMBER, encodePayload, prettyNumber, waLink } from "../lib/whatsapp";
+import { TEAM_NUMBER, prettyNumber, waLink } from "../lib/whatsapp";
 import { Notice, Page } from "../components/Layout";
 
 type Contact = { name: string; email: string; phone: string };
 
 export function buildTeamMessage(req: BookingRequest, contact?: Contact) {
   const trip = getTrip(req.tripId);
-  const staff = new URL("/staff", window.location.origin);
-  if (contact) {
-    staff.searchParams.set("d", encodePayload({ id: req.id, trip: req.tripId, places: req.places, name: contact.name, email: contact.email, phone: contact.phone, total: req.amountCents }));
-  } else {
-    staff.searchParams.set("r", req.id);
-  }
   return [
     `Hola Binatna! I'd like to book:`,
     ``,
@@ -26,8 +20,6 @@ export function buildTeamMessage(req: BookingRequest, contact?: Contact) {
     contact ? `Name: ${contact.name}` : `Name: ${req.name}`,
     contact ? `Email: ${contact.email}` : null,
     contact ? `WhatsApp: ${contact.phone}` : null,
-    ``,
-    `Staff: ${staff.toString()}`,
   ].filter((l) => l !== null).join("\n");
 }
 

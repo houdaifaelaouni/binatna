@@ -14,6 +14,11 @@ CREATE TABLE IF NOT EXISTS binatna.stripe_events (id text PRIMARY KEY, received_
 CREATE TABLE IF NOT EXISTS binatna.staff_sessions (token_hash text PRIMARY KEY, expires_at bigint NOT NULL);
 CREATE TABLE IF NOT EXISTS binatna.login_failures (ip text NOT NULL, at bigint NOT NULL);
 CREATE INDEX IF NOT EXISTS login_failures_ip ON binatna.login_failures (ip, at);
+-- Payments from plain Stripe links (no booking reference), claimed on the pass form.
+CREATE TABLE IF NOT EXISTS binatna.stripe_payments (
+  session_id text PRIMARY KEY, amount_cents integer NOT NULL, email text, created_at text NOT NULL, request_id text
+);
+ALTER TABLE binatna.stripe_payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.requests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.passes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.stripe_events ENABLE ROW LEVEL SECURITY;

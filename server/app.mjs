@@ -90,8 +90,14 @@ export function createApp({ store, env = process.env, staticDir = null }) {
   async function handleCheckoutCompleted(session) {
     const ref = typeof session.client_reference_id === "string" ? session.client_reference_id.trim().toUpperCase() : "";
     const req = REQ_ID_RE.test(ref) ? await store.getRequest(ref) : null;
-    if (!req) return { handled: false, reason: "unknown_reference" };
     if (session.payment_status && session.payment_status !== "paid") return { handled: false, reason: "not_paid" };
+    if (!req) {
+      // A plain payment link with no booking reference: keep the payment so the customer can claim it on the pass form.
+      if (typeof session.id !== "string" || !session.id) return { handled: false, reason: "no_session_id" };
+      const email = clean(session.customer_details?.email ?? session.customer_email ?? "", 200).toLowerCase() || null;
+      await store.recordPayment({ sessionId: session.id, amountCents: Number(session.amount_total) || 0, email, at: now() });
+      return { handled: true, status: "recorded" };
+    }
     if (req.status === "paid") return { handled: true, reason: "already_paid" };
 
     const trip = getTrip(req.trip_id);
@@ -245,6 +251,55 @@ export function createApp({ store, env = process.env, staticDir = null }) {
         return send(res, 404, { error: "not_found", message: "That email does not match this booking." });
       }
       return send(res, 200, await publicRequest(r));
+    }
+
+    // The post-payment form: turns a Stripe payment into passes for the chosen trip.
+    if (path === "/api/passes/claim" && method === "POST") {
+      const b = await readJson(req);
+      const sessionId = clean(b.sessionId, 200);
+      const email = clean(b.email, 200).toLowerCase();
+      const name = clean(b.name, 80);
+      const phone = clean(b.phone, 30).replace(/[^\d+]/g, "");
+      const tripId = clean(b.tripId, 40);
+      const trip = getTrip(tripId);
+      const errors = {};
+      if (!trip) errors.tripId = "Choose your trip";
+      if (name.length < 2) errors.name = "Enter your full name";
+      if (!EMAIL_RE.test(email)) errors.email = "Enter the email you used on Stripe";
+      if (Object.keys(errors).length) return send(res, 400, { error: "invalid", errors });
+
+      // Paid through a link that carried a booking reference: the passes already exist.
+      const linked = sessionId ? await store.getRequestBySession(sessionId) : null;
+      if (linked) {
+        if (linked.email !== email && linked.stripe_email !== email) return send(res, 404, { error: "not_found", message: "That email does not match this payment." });
+        return send(res, 200, await publicRequest(linked));
+      }
+
+      const payment = sessionId ? await store.getPayment(sessionId) : await store.openPaymentByEmail(email);
+      if (!payment) {
+        return send(res, 404, { error: "pending", message: "We have not received Stripe's confirmation of your payment yet." });
+      }
+      if (payment.email && payment.email !== email) {
+        return send(res, 404, { error: "not_found", message: "Use the same email you entered on the Stripe payment page." });
+      }
+      if (payment.request_id) {
+        const r = await store.getRequest(payment.request_id);
+        return send(res, 200, await publicRequest(r));
+      }
+      const places = Math.min(MAX_PLACES, Math.floor(payment.amount_cents / trip.priceCents));
+      if (places < 1) {
+        return send(res, 400, { error: "amount_mismatch", message: `This payment does not cover a place on ${trip.title}. Check the trip you chose.` });
+      }
+      const at = now();
+      for (let i = 0; i < 10; i++) {
+        const r = { id: `BN-${randomCode(6)}`, trip_id: tripId, places, name, email, phone, amount_cents: places * trip.priceCents,
+          paid_cents: payment.amount_cents, stripe_email: payment.email, at };
+        if (await store.getRequest(r.id)) continue;
+        const claimed = await store.claimPayment(payment.session_id, r, newPasses(r, places));
+        const final = claimed ? r.id : (await store.getPayment(payment.session_id)).request_id;
+        return send(res, claimed ? 201 : 200, await publicRequest(await store.getRequest(final)));
+      }
+      throw new Error("could not allocate a reference");
     }
 
     // Paid places per trip, so the confirmation desk knows which payment link block is next.

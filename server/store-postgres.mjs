@@ -19,6 +19,10 @@ CREATE TABLE IF NOT EXISTS binatna.stripe_events (id text PRIMARY KEY, received_
 CREATE TABLE IF NOT EXISTS binatna.staff_sessions (token_hash text PRIMARY KEY, expires_at bigint NOT NULL);
 CREATE TABLE IF NOT EXISTS binatna.login_failures (ip text NOT NULL, at bigint NOT NULL);
 CREATE INDEX IF NOT EXISTS login_failures_ip ON binatna.login_failures (ip, at);
+CREATE TABLE IF NOT EXISTS binatna.stripe_payments (
+  session_id text PRIMARY KEY, amount_cents integer NOT NULL, email text, created_at text NOT NULL, request_id text
+);
+ALTER TABLE binatna.stripe_payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.requests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.passes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.stripe_events ENABLE ROW LEVEL SECURITY;
@@ -116,6 +120,29 @@ export function postgresStore(url = process.env.DATABASE_URL) {
     },
     async addFailure(ip, at) { await init(); await sql`INSERT INTO binatna.login_failures (ip, at) VALUES (${ip}, ${at})`; },
     async clearFailures(ip, olderThan) { await init(); await sql`DELETE FROM binatna.login_failures WHERE ip = ${ip} OR at < ${olderThan}`; },
+    async recordPayment({ sessionId, amountCents, email, at }) {
+      await init();
+      return (await sql`INSERT INTO binatna.stripe_payments (session_id, amount_cents, email, created_at)
+        VALUES (${sessionId}, ${amountCents}, ${email}, ${at}) ON CONFLICT DO NOTHING`).count > 0;
+    },
+    getPayment: (sid) => one(() => sql`SELECT * FROM binatna.stripe_payments WHERE session_id = ${sid}`),
+    openPaymentByEmail: (email) => one(() => sql`SELECT * FROM binatna.stripe_payments
+      WHERE email = ${email} AND request_id IS NULL ORDER BY created_at DESC LIMIT 1`),
+    async claimPayment(sessionId, r, passes) {
+      await init();
+      return sql.begin(async (tx) => {
+        const res = await tx`UPDATE binatna.stripe_payments SET request_id = ${r.id} WHERE session_id = ${sessionId} AND request_id IS NULL`;
+        if (res.count === 0) return false;
+        await tx`INSERT INTO binatna.requests (id, trip_id, places, name, email, phone, amount_cents, status, paid_cents,
+          stripe_session_id, stripe_email, created_at, updated_at, paid_at)
+          VALUES (${r.id}, ${r.trip_id}, ${r.places}, ${r.name}, ${r.email}, ${r.phone}, ${r.amount_cents}, 'paid', ${r.paid_cents},
+          ${sessionId}, ${r.stripe_email}, ${r.at}, ${r.at}, ${r.at})`;
+        for (const p of passes) {
+          await tx`INSERT INTO binatna.passes (code, request_id, seat, passenger, issued_at) VALUES (${p.code}, ${r.id}, ${p.seat}, ${p.passenger}, ${r.at})`;
+        }
+        return true;
+      });
+    },
     close: () => sql.end({ timeout: 2 }),
   };
 }

@@ -23,6 +23,9 @@ export function sqliteStore(path = process.env.DB_PATH || ".data/binatna.db") {
     CREATE TABLE IF NOT EXISTS staff_sessions (token_hash TEXT PRIMARY KEY, expires_at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS login_failures (ip TEXT NOT NULL, at INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS login_failures_ip ON login_failures (ip, at);
+    CREATE TABLE IF NOT EXISTS stripe_payments (
+      session_id TEXT PRIMARY KEY, amount_cents INTEGER NOT NULL, email TEXT, created_at TEXT NOT NULL, request_id TEXT
+    );
   `);
   const p = (sql) => db.prepare(sql);
   const s = {
@@ -48,6 +51,12 @@ export function sqliteStore(path = process.env.DB_PATH || ".data/binatna.db") {
     countFailures: p("SELECT COUNT(*) AS n FROM login_failures WHERE ip = ? AND at > ?"),
     addFailure: p("INSERT INTO login_failures (ip, at) VALUES (?, ?)"),
     clearFailures: p("DELETE FROM login_failures WHERE ip = ? OR at < ?"),
+    recordPayment: p("INSERT OR IGNORE INTO stripe_payments (session_id, amount_cents, email, created_at) VALUES (?, ?, ?, ?)"),
+    getPayment: p("SELECT * FROM stripe_payments WHERE session_id = ?"),
+    openPaymentByEmail: p("SELECT * FROM stripe_payments WHERE email = ? AND request_id IS NULL ORDER BY created_at DESC LIMIT 1"),
+    claimPayment: p("UPDATE stripe_payments SET request_id = ? WHERE session_id = ? AND request_id IS NULL"),
+    insertPaid: p(`INSERT INTO requests (id, trip_id, places, name, email, phone, amount_cents, status, paid_cents, stripe_session_id,
+      stripe_email, created_at, updated_at, paid_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'paid', ?, ?, ?, ?, ?, ?)`),
   };
   const plain = (row) => (row ? { ...row } : null);
 
@@ -91,6 +100,25 @@ export function sqliteStore(path = process.env.DB_PATH || ".data/binatna.db") {
     async countFailures(ip, since) { return Number(s.countFailures.get(ip, since).n); },
     async addFailure(ip, at) { s.addFailure.run(ip, at); },
     async clearFailures(ip, olderThan) { s.clearFailures.run(ip, olderThan); },
+    async recordPayment({ sessionId, amountCents, email, at }) { return s.recordPayment.run(sessionId, amountCents, email, at).changes > 0; },
+    async getPayment(sid) { return plain(s.getPayment.get(sid)); },
+    async openPaymentByEmail(email) { return plain(s.openPaymentByEmail.get(email)); },
+    // Ties a Stripe payment to a new paid request and its passes, once. Returns false if already claimed.
+    async claimPayment(sessionId, r, passes) {
+      db.exec("BEGIN IMMEDIATE");
+      try {
+        const ok = s.claimPayment.run(r.id, sessionId).changes > 0;
+        if (ok) {
+          s.insertPaid.run(r.id, r.trip_id, r.places, r.name, r.email, r.phone, r.amount_cents, r.paid_cents, sessionId, r.stripe_email, r.at, r.at, r.at);
+          for (const p of passes) s.insertPass.run(p.code, r.id, p.seat, p.passenger, r.at);
+        }
+        db.exec("COMMIT");
+        return ok;
+      } catch (e) {
+        db.exec("ROLLBACK");
+        throw e;
+      }
+    },
     async close() { db.close(); },
   };
 }
