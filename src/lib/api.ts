@@ -37,6 +37,7 @@ export const api = {
   health: () => call<{ ok: boolean; webhookConfigured: boolean; staffPinConfigured: boolean }>("/api/health"),
   createRequest: (b: { id?: string; tripId: string; places: number; name: string; email: string; phone: string }) =>
     call<BookingRequest>("/api/requests", { method: "POST", body: JSON.stringify(b) }),
+  tripSold: (tripId: string) => call<{ tripId: string; paidPlaces: number }>(`/api/trips/${encodeURIComponent(tripId)}/sold`),
   getRequest: (id: string) => call<BookingRequest>(`/api/requests/${encodeURIComponent(id)}`),
   lookup: (b: { email: string; reference?: string; sessionId?: string }) =>
     call<BookingRequest>("/api/requests/lookup", { method: "POST", body: JSON.stringify(b) }),

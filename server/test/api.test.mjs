@@ -184,3 +184,13 @@ test("webhook answers 503 when no secret is configured", async () => {
   assert.equal(res.status, 503);
   s.close();
 });
+
+test("sold count adds up paid places per trip", async () => {
+  const before = await (await fetch(`${base}/api/trips/girona/sold`)).json();
+  const { body } = await createRequest({ tripId: "girona", places: 3 });
+  await createRequest({ tripId: "girona", places: 4 }); // unpaid: not counted
+  await webhook({ id: "cs_sold", client_reference_id: body.id, amount_total: 10500, payment_status: "paid" });
+  const after = await (await fetch(`${base}/api/trips/girona/sold`)).json();
+  assert.equal(after.paidPlaces - before.paidPlaces, 3);
+  assert.equal((await fetch(`${base}/api/trips/nowhere/sold`)).status, 404);
+});

@@ -4,7 +4,7 @@ import { api, type BookingRequest } from "../lib/api";
 import { getTrip, departureDate, placesLeft } from "../data/trips";
 import { euros, longDate } from "../lib/format";
 import { decodePayload, waLink } from "../lib/whatsapp";
-import { paymentLinkFor } from "../lib/payments";
+import { linkCapacity, paymentLinks, pickLink, stripeUrl } from "../lib/payments";
 import { Notice, Page } from "../components/Layout";
 
 const STATUS: Record<string, string> = { awaiting_payment: "Awaiting payment", paid: "Paid", underpaid: "Underpaid" };
@@ -17,13 +17,21 @@ export default function StaffPage() {
   const [error, setError] = useState("");
   const [phone, setPhone] = useState(payload?.phone || "");
   const [manual, setManual] = useState("");
+  const [sold, setSold] = useState<number | null>(null);
+  const [linkIndex, setLinkIndex] = useState<number | null>(null);
 
   useEffect(() => {
     setPhone(payload?.phone || "");
     if (!ref) return;
     setReq(null);
     setError("");
-    api.getRequest(ref).then(setReq).catch(() => setError(`No request ${ref} in the system.`));
+    api.getRequest(ref)
+      .then((r) => {
+        setReq(r);
+        setLinkIndex(null);
+        api.tripSold(r.tripId).then((s) => setSold(s.paidPlaces)).catch(() => setSold(null));
+      })
+      .catch(() => setError(`No request ${ref} in the system.`));
   }, [ref, payload]);
 
   if (!ref) {
@@ -46,26 +54,40 @@ export default function StaffPage() {
   if (!req) return <Page narrow><p className="text-ink-soft">Loading {ref}…</p></Page>;
 
   const trip = getTrip(req.tripId);
-  const left = trip ? placesLeft(trip) : 0;
+  const links = paymentLinks(req.tripId);
+  const capacity = linkCapacity(req.tripId);
+  // With payment links set, availability is the link blocks minus places already paid; otherwise the sample figure.
+  const left = capacity != null && sold != null ? Math.max(0, capacity - sold) : trip ? placesLeft(trip) : 0;
   const fits = req.places <= left;
-  const stripeReady = !!paymentLinkFor(req.tripId);
-  const origin = window.location.origin;
-  const payUrl = `${origin}/pay?r=${req.id}`;
-  const passUrl = `${origin}/generate-pass?ref=${req.id}`;
+  const chosen = linkIndex ?? pickLink(req.tripId, sold ?? 0);
+  const stripeReady = links.length > 0;
+  const payUrl = stripeUrl(req.tripId, req.id, payload?.email, chosen);
   const tampered = payload && (payload.places !== req.places || payload.trip !== req.tripId || payload.total !== req.amountCents);
+  const phoneOk = phone.replace(/\D/g, "").length >= 8;
+  const first = req.name.split(" ")[0];
 
-  const message = [
-    `Hola ${req.name.split(" ")[0]}! Your places are confirmed ✅`,
+  // Step 1: a plain confirmation with the booking details and no links.
+  const confirmation = [
+    `Hola ${first}! Your reservation with Binatna is confirmed ✅`,
     ``,
-    `${req.tripTitle}${trip ? `, ${longDate(departureDate(trip))} at ${trip.departTime}` : ""}`,
-    `${req.places} place${req.places > 1 ? "s" : ""} · ${euros(req.amountCents)} · ref ${req.id}`,
+    `Name: ${req.name}`,
+    `Trip: ${req.tripTitle}`,
+    trip ? `Date: ${longDate(departureDate(trip))}, departure ${trip.departTime}` : null,
     trip ? `Meeting point: ${trip.meetingPoint}` : null,
+    `Places: ${req.places}`,
+    `Total: ${euros(req.amountCents)}`,
+    `Reference: ${req.id}`,
     ``,
-    `1) Pay securely on Stripe (set the quantity to ${req.places}):`,
-    payUrl,
+    `We'll send you the payment link in the next message.`,
+  ].filter((l) => l !== null).join("\n");
+
+  // Step 2: the Stripe link. Stripe sends the customer on to the pass form after paying.
+  const payment = [
+    `Here is your secure payment link for ${req.tripTitle} (${req.places} place${req.places > 1 ? "s" : ""}, ${euros(req.amountCents)}):`,
+    payUrl ?? "",
     ``,
-    `2) After paying, get your boarding pass here:`,
-    passUrl,
+    req.places > 1 ? `Please set the quantity to ${req.places} on the payment page.` : null,
+    `After paying you'll be taken to a short form to get your QR boarding pass.`,
   ].filter((l) => l !== null).join("\n");
 
   return (
@@ -87,7 +109,7 @@ export default function StaffPage() {
         <Notice tone={fits ? "info" : "error"}>
           {fits ? `Availability: ${left} places left on this departure, ${req.places} requested.` : `Only ${left} places left, ${req.places} requested. Offer fewer places or another date.`}
         </Notice>
-        {!stripeReady && <Notice tone="warn">No Stripe payment link is configured for this trip. Set VITE_STRIPE_LINK_{req.tripId.toUpperCase().replace(/-/g, "_")}.</Notice>}
+        {!stripeReady && <Notice tone="warn">No Stripe payment link is set for this trip yet.</Notice>}
         {req.status === "paid" && <Notice tone="ok">Paid {euros(req.paidCents ?? 0)}. {req.passes.length} pass{req.passes.length === 1 ? "" : "es"} issued.</Notice>}
         {req.status === "underpaid" && <Notice tone="error">Stripe received {euros(req.paidCents ?? 0)}, below the {euros(req.amountCents)} quote. No passes were issued.</Notice>}
       </div>
@@ -97,12 +119,39 @@ export default function StaffPage() {
           <h2 className="text-3xl font-bold uppercase">Reply to the customer</h2>
           <label htmlFor="phone" className="label mt-4">Customer WhatsApp</label>
           <input id="phone" type="tel" className="field" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+34 600 123 456" />
-          <pre className="mt-4 whitespace-pre-wrap rounded-md bg-paper-deep p-4 font-sans text-sm">{message}</pre>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <a className={`btn btn-wa ${!fits || !stripeReady || phone.replace(/\D/g, "").length < 8 ? "pointer-events-none opacity-50" : ""}`} href={waLink(phone, message)} target="_blank" rel="noopener noreferrer" aria-disabled={!fits || !stripeReady}>
+
+          <h3 className="mt-6 text-xl font-bold uppercase">1 · Confirm the reservation</h3>
+          <pre className="mt-2 whitespace-pre-wrap rounded-md bg-paper-deep p-4 font-sans text-sm">{confirmation}</pre>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <a className={`btn btn-wa ${!fits || !phoneOk ? "pointer-events-none opacity-50" : ""}`} href={waLink(phone, confirmation)} target="_blank" rel="noopener noreferrer" aria-disabled={!fits || !phoneOk}>
+              Send confirmation
+            </a>
+            <button type="button" className="btn btn-ghost" onClick={() => navigator.clipboard?.writeText(confirmation)}>Copy</button>
+          </div>
+
+          <h3 className="mt-8 text-xl font-bold uppercase">2 · Send the payment link</h3>
+          {links.length > 1 && (
+            <fieldset className="mt-2 space-y-2">
+              <legend className="label">Stripe link</legend>
+              {links.map((l, i) => {
+                const from = i * l.places + 1;
+                return (
+                  <label key={i} className="flex items-center gap-2 text-sm">
+                    <input type="radio" name="link" checked={chosen === i} onChange={() => setLinkIndex(i)} />
+                    Link {i + 1} · places {from}–{from + l.places - 1}
+                    {i === pickLink(req.tripId, sold ?? 0) && <span className="text-xs font-semibold uppercase text-pine">next to sell</span>}
+                  </label>
+                );
+              })}
+              {sold != null && <p className="text-xs text-ink-soft">{sold} place{sold === 1 ? "" : "s"} paid on this trip so far.</p>}
+            </fieldset>
+          )}
+          <pre className="mt-2 whitespace-pre-wrap break-all rounded-md bg-paper-deep p-4 font-sans text-sm">{payment}</pre>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <a className={`btn btn-wa ${!fits || !stripeReady || !phoneOk ? "pointer-events-none opacity-50" : ""}`} href={waLink(phone, payment)} target="_blank" rel="noopener noreferrer" aria-disabled={!fits || !stripeReady}>
               Send payment link
             </a>
-            <button type="button" className="btn btn-ghost" onClick={() => navigator.clipboard?.writeText(message)}>Copy message</button>
+            <button type="button" className="btn btn-ghost" onClick={() => navigator.clipboard?.writeText(payment)}>Copy</button>
           </div>
         </section>
       )}

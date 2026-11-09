@@ -247,7 +247,15 @@ export function createApp({ store, env = process.env, staticDir = null }) {
       return send(res, 200, await publicRequest(r));
     }
 
-    let m = path.match(/^\/api\/requests\/([A-Za-z0-9-]+)$/);
+    // Paid places per trip, so the confirmation desk knows which payment link block is next.
+    let m = path.match(/^\/api\/trips\/([a-z0-9-]+)\/sold$/);
+    if (m && method === "GET") {
+      if (!getTrip(m[1])) return send(res, 404, { error: "not_found" });
+      const paid = (await store.allRequests()).filter((r) => r.trip_id === m[1] && r.status === "paid");
+      return send(res, 200, { tripId: m[1], paidPlaces: paid.reduce((s, r) => s + r.places, 0) });
+    }
+
+    m = path.match(/^\/api\/requests\/([A-Za-z0-9-]+)$/);
     if (m && method === "GET") {
       const id = m[1].toUpperCase();
       const r = REQ_ID_RE.test(id) ? await store.getRequest(id) : null;
