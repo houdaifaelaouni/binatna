@@ -58,7 +58,7 @@ export function RouteStrip({ stops }: { stops: string[] }) {
 export default function Program({ steps }: { steps: ProgramStep[] }) {
   const ref = useReveal<HTMLOListElement>();
   return (
-    <ol ref={ref} className="relative mt-6 space-y-5 border-l-2 border-dashed border-pine/30 pl-8">
+    <ol ref={ref} className="relative ml-5 mt-6 space-y-5 border-l-2 border-dashed border-pine/30 pl-8">
       {steps.map((s, i) => (
         <li key={s.time + s.title} className="reveal relative" style={{ transitionDelay: `${i * 90}ms` }}>
           <span className="absolute -left-[3.05rem] top-0 flex h-10 w-10 items-center justify-center rounded-full bg-amber text-ink shadow-md ring-4 ring-paper">

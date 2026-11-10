@@ -5,6 +5,7 @@ import { TRIPS } from "../data/trips";
 import { savePass } from "../lib/storage";
 import { TEAM_NUMBER, waLink } from "../lib/whatsapp";
 import { Notice, Page } from "../components/Layout";
+import Program, { RouteStrip } from "../components/Program";
 
 // Stripe sends the customer here after paying (with ?session_id=…). They fill in their details
 // and the server turns the confirmed payment into one QR pass per place paid.
@@ -72,9 +73,21 @@ export default function GeneratePass() {
     );
   }
 
+  const trip = TRIPS.find((t) => t.id === form.tripId) ?? TRIPS[0];
+  const hero = trip?.photos?.[0];
   const err = (k: string) => errors[k] && <p className="mt-1 text-sm text-rust">{errors[k]}</p>;
 
   return (
+    <>
+    {hero && (
+      <div className="relative overflow-hidden">
+        <img src={hero.src} alt={hero.alt} className="hero-photo h-48 w-full object-cover sm:h-72" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" aria-hidden />
+        <div className="snow" aria-hidden />
+        <p className="absolute bottom-3 left-4 right-4 font-display text-2xl font-bold uppercase text-paper sm:text-3xl">{trip?.title}</p>
+        {hero.credit && <p className="absolute right-2 top-1 text-[10px] text-white/80 drop-shadow">{hero.credit}</p>}
+      </div>
+    )}
     <Page narrow>
       <p className="kicker">Después del pago</p>
       <h1 className="mt-2 text-5xl font-bold uppercase">Consigue tu billete</h1>
@@ -109,6 +122,16 @@ export default function GeneratePass() {
         <button className="btn btn-pine w-full" disabled={busy}>{busy ? "Generando…" : "Generar mi billete"}</button>
       </form>
       <p className="mt-6 text-sm text-ink-soft">¿Algún problema? <a className="underline" href={waLink(TEAM_NUMBER, "¡Hola! He pagado pero no puedo generar mi billete.")}>Escribe al equipo de reservas</a>.</p>
+      {trip?.program && (
+        <section className="mt-12">
+          <p className="kicker">Hoja de ruta</p>
+          <h2 className="mt-1 text-4xl font-bold uppercase">Tu día</h2>
+          <div className="mt-5"><RouteStrip stops={["Barcelona", "Grandvalira", "Andorra la Vella", "Barcelona"]} /></div>
+          <Program steps={trip.program} />
+          <p className="mt-4 text-xs text-ink-soft">Horarios aproximados: pueden variar según el tráfico y la meteorología.</p>
+        </section>
+      )}
     </Page>
+    </>
   );
 }
