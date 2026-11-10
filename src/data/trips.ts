@@ -41,6 +41,7 @@ export const TRIPS: Trip[] = [
     photos: [
       { src: "/photos/grandvalira-pas-de-la-casa-grau-roig-3.jpg", alt: "Pistas de Grandvalira en Grau Roig", credit: "Foto: Alberto-g-rovi, CC BY 3.0, Wikimedia Commons" },
       { src: "/photos/pas-de-la-casa-hivern.jpg", alt: "Pas de la Casa nevado (Grandvalira)", credit: "Foto: Carlos Delgado, CC BY-SA 3.0, Wikimedia Commons" },
+      { src: "/photos/andorra-la-vella-meritxell.jpg", alt: "Avinguda Meritxell, Andorra la Vella", credit: "Foto: FrankAndProust, CC0, Wikimedia Commons" },
       { src: "/photos/grandvalira-pas-de-la-casa-grau-roig-2.jpg", alt: "Nieve en Grandvalira", credit: "Foto: Alberto-g-rovi, CC BY 3.0, Wikimedia Commons" },
     ],
     program: [
