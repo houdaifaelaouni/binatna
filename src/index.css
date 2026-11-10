@@ -96,3 +96,42 @@
 @keyframes blink { 50% { opacity: 0.25; } }
 .blink { animation: blink 1.2s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+
+/* ---- Motion: scroll reveal, hero zoom, falling snow, coach on the route ---- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+.hero-photo { animation: kenburns 18s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+
+@keyframes fall { from { transform: translateY(-10%); } to { transform: translateY(110%); } }
+.snow { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
+.snow::before, .snow::after {
+  content: ""; position: absolute; inset: -100% 0 0 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(3px 3px at 80px 120px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 150px 60px, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 210px 160px, rgba(255,255,255,0.85), transparent),
+    radial-gradient(2px 2px at 260px 20px, #fff, transparent);
+  background-size: 280px 200px;
+  animation: fall 9s linear infinite;
+  opacity: 0.8;
+}
+.snow::after { background-size: 200px 160px; animation-duration: 14s; opacity: 0.5; }
+
+.route-line { position: absolute; left: 7px; right: 7px; top: 6px; border-top: 2px dashed rgba(231,163,58,0.7); }
+@keyframes drive { 0% { left: 0%; } 45% { left: 50%; } 55% { left: 50%; } 100% { left: calc(100% - 1.5rem); } }
+.route-bus { position: absolute; top: -26px; left: 0; color: var(--color-amber); animation: drive 9s ease-in-out infinite alternate; }
+
+@keyframes floaty { 50% { transform: translateY(-6px); } }
+.floaty { animation: floaty 4s ease-in-out infinite; }
+
+.photo-zoom { overflow: hidden; }
+.photo-zoom img { transition: transform 0.7s ease; }
+.photo-zoom:hover img { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-photo, .snow::before, .snow::after, .route-bus, .floaty { animation: none; }
+}

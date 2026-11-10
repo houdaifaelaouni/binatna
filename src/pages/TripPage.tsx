@@ -7,12 +7,14 @@ import { setLastRequest, lastRequest } from "../lib/storage";
 import { buildTeamMessage } from "./RequestPage";
 import { TEAM_NUMBER, waLink } from "../lib/whatsapp";
 import Scene from "../components/Scene";
+import Program, { ProgramMini, RouteStrip, useReveal } from "../components/Program";
 import { Notice, Page } from "../components/Layout";
 
 export default function TripPage() {
   const { tripId } = useParams();
   const trip = getTrip(tripId);
   const navigate = useNavigate();
+  const galleryRef = useReveal<HTMLDivElement>();
   const [places, setPlaces] = useState(2);
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -70,10 +72,12 @@ export default function TripPage() {
 
   return (
     <>
-      <div className="relative">
+      <div className="relative overflow-hidden">
         {trip.photos?.length
-          ? <img src={trip.photos[0].src} alt={trip.photos[0].alt} className="h-56 w-full object-cover sm:h-96" />
+          ? <img src={trip.photos[0].src} alt={trip.photos[0].alt} className="hero-photo h-64 w-full object-cover sm:h-[28rem]" />
           : <Scene scene={trip.scene} className="h-48 w-full sm:h-64" />}
+        <div className="snow" aria-hidden />
+        {trip.photos?.[0]?.credit && <p className="absolute bottom-1 right-2 text-[10px] text-white/80 drop-shadow">{trip.photos[0].credit}</p>}
       </div>
       <Page>
         <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
@@ -82,10 +86,10 @@ export default function TripPage() {
             <h1 className="mt-2 text-5xl font-bold uppercase sm:text-6xl">{trip.title}</h1>
             <p className="mt-4 text-lg text-ink-soft">{trip.blurb}</p>
             {trip.photos && trip.photos.length > 1 && (
-              <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {trip.photos.slice(1).map((p) => (
-                  <figure key={p.src}>
-                    <img src={p.src} alt={p.alt} className="aspect-[4/3] w-full rounded-md object-cover" loading="lazy" />
+              <div ref={galleryRef} className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {trip.photos.slice(1).map((p, i) => (
+                  <figure key={p.src} className="reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+                    <div className="photo-zoom rounded-md"><img src={p.src} alt={p.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" /></div>
                     {p.credit && <figcaption className="mt-1 text-[10px] text-ink-soft">{p.credit}</figcaption>}
                   </figure>
                 ))}
@@ -96,6 +100,15 @@ export default function TripPage() {
                 <li key={h} className="flex gap-3"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-amber" />{h}</li>
               ))}
             </ul>
+            {trip.program && (
+              <section className="mt-10">
+                <p className="kicker">Hoja de ruta</p>
+                <h2 className="mt-1 text-4xl font-bold uppercase">Programa del viaje</h2>
+                <div className="mt-5"><RouteStrip stops={["Barcelona", "Grandvalira", "Andorra la Vella", "Barcelona"]} /></div>
+                <Program steps={trip.program} />
+                <p className="mt-4 text-xs text-ink-soft">Horarios aproximados: pueden variar según el tráfico y la meteorología.</p>
+              </section>
+            )}
             <dl className="mt-8 grid gap-4 rounded-lg border-2 border-line p-5 sm:grid-cols-2">
               <div><dt className="label">Fecha</dt><dd className="text-lg font-semibold">{longDate(departureDate(trip))}</dd></div>
               <div><dt className="label">Horario</dt><dd className="text-lg font-semibold">{trip.departTime} → {trip.returnTime}</dd></div>
@@ -119,6 +132,8 @@ export default function TripPage() {
               </div>
               {errors.places && <p className="mt-1 text-sm text-rust">{errors.places}</p>}
             </div>
+
+            {trip.program && <ProgramMini steps={trip.program} />}
 
             <div className="mt-5 space-y-4">
               <Field id="name" label="Nombre completo" error={errors.name}><input id="name" className="field" autoComplete="name" value={form.name} onChange={set("name")} required /></Field>

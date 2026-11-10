@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { TRIPS, departureDate, placesLeft, type Trip } from "../data/trips";
 import { euros, shortDate, longDate } from "../lib/format";
 import Scene, { HorizonStrip } from "../components/Scene";
+import { RouteStrip, useReveal } from "../components/Program";
 
 function DepartureBoard() {
   const rows = [...TRIPS].sort((a, b) => a.dayOffset - b.dayOffset);
@@ -67,26 +68,53 @@ function TicketStrip({ trip }: { trip: Trip }) {
   );
 }
 
+function Gallery() {
+  const ref = useReveal<HTMLElement>();
+  const trip = TRIPS[0];
+  const photos = trip.photos ?? [];
+  if (photos.length < 2) return null;
+  return (
+    <section ref={ref} className="mx-auto max-w-6xl px-4 pt-12">
+      <div className="reveal"><RouteStrip stops={["Barcelona", "Grandvalira", "Andorra la Vella", "Barcelona"]} /></div>
+      <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {photos.slice(0, 4).map((p, i) => (
+          <figure key={p.src} className={`reveal ${i === 0 ? "col-span-2 row-span-2" : ""}`} style={{ transitionDelay: `${i * 100}ms` }}>
+            <div className="photo-zoom h-full rounded-lg"><img src={p.src} alt={p.alt} className={`w-full object-cover ${i === 0 ? "h-full min-h-56" : "aspect-[4/3]"}`} loading="lazy" /></div>
+            <figcaption className="mt-1 text-xs text-ink-soft">{p.alt}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const next = [...TRIPS].sort((a, b) => a.dayOffset - b.dayOffset)[0];
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-6 pt-10 md:grid-cols-[1.2fr_1fr] md:pt-16">
-        <div>
-          <p className="kicker">Excursiones desde Barcelona</p>
-          <h1 className="mt-3 text-6xl font-bold uppercase sm:text-7xl">Salimos a las ocho.<br /><span className="text-pine">Volvemos para cenar.</span></h1>
-          <p className="mt-5 max-w-lg text-lg text-ink-soft">
-            Montañas, calas y pueblos con historia en autocar, con guía a bordo. Elige tus plazas, envía la solicitud por WhatsApp,
-            paga con Stripe y recibe tu billete en el móvil.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#departures" className="btn btn-pine">Ver salidas</a>
-            <Link to={`/trips/${next.id}`} className="btn btn-ghost">Próxima: {longDate(departureDate(next)).split(" ")[0].replace(/,$/, "")}</Link>
+      <section className="relative overflow-hidden bg-ink text-paper">
+        {next.photos?.[0] && <img src={next.photos[0].src} alt="" className="hero-photo absolute inset-0 h-full w-full object-cover opacity-70" />}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/20" aria-hidden />
+        <div className="snow" aria-hidden />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-12 pt-12 md:grid-cols-[1.2fr_1fr] md:pb-20 md:pt-20">
+          <div className="reveal in">
+            <p className="kicker !text-amber">Excursiones desde Barcelona</p>
+            <h1 className="mt-3 text-5xl font-bold uppercase sm:text-7xl">{next.title}</h1>
+            <p className="mt-5 max-w-lg text-lg text-paper/85">
+              Nieve en Grandvalira por la mañana, compras y mercado de Navidad en Andorra la Vella por la tarde.
+              Reserva por WhatsApp, paga con Stripe y recibe tu billete en el móvil.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to={`/trips/${next.id}`} className="btn btn-primary floaty">Reservar plaza · {euros(next.priceCents)}</Link>
+              <a href="#departures" className="btn border-2 border-paper/80 text-paper hover:bg-paper hover:text-ink">Ver programa</a>
+            </div>
+            <p className="mt-4 text-sm text-paper/70">Próxima salida: {longDate(departureDate(next))} · {next.departTime}</p>
           </div>
+          <DepartureBoard />
         </div>
-        <DepartureBoard />
       </section>
       <HorizonStrip />
+      <Gallery />
 
       <section id="departures" className="mx-auto max-w-6xl scroll-mt-6 px-4 py-12">
         <div className="mb-6 flex items-end justify-between gap-4">
