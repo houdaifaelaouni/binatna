@@ -10,7 +10,7 @@ export type PayLink = { url: string; places: number };
 const BLOCK = 20;
 
 const BUILT_IN: Record<string, string[]> = {
-  andorra: ["https://buy.stripe.com/14A7sL9aw0creoD673cbC0S", ""],
+  andorra: ["https://buy.stripe.com/8x2dR908R2oKgOMd4A3sI01", ""],
   montserrat: ["", ""],
   "costa-brava": ["", ""],
   girona: ["", ""],
