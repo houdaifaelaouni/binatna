@@ -35,7 +35,7 @@ export const TRIPS: Trip[] = [
     meetingPoint: "Estació del Nord, Carrer d'Alí Bei 80",
     departTime: "07:00",
     returnTime: "21:00",
-    date: "2026-11-19", // TODO: confirm the real departure date with the owner
+    date: "2026-11-28", // confirmed by the owner
     duration: "14 h",
     scene: "peaks",
     photos: [
