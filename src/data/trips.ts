@@ -14,7 +14,7 @@ export type Trip = {
   meetingPoint: string;
   departTime: string;
   returnTime: string;
-  dayOffset: number; // sample departure, days from today
+  date: string; // fixed departure date, YYYY-MM-DD (Barcelona local day)
   duration: string;
   scene: "mountain" | "coast" | "peaks" | "town" | "valley";
   photos?: { src: string; alt: string; credit?: string }[]; // real photos in public/photos/; the illustration is used when empty
@@ -35,7 +35,7 @@ export const TRIPS: Trip[] = [
     meetingPoint: "Estació del Nord, Carrer d'Alí Bei 80",
     departTime: "07:00",
     returnTime: "21:00",
-    dayOffset: 3,
+    date: "2026-11-19", // TODO: confirm the real departure date with the owner
     duration: "14 h",
     scene: "peaks",
     photos: [
@@ -61,11 +61,11 @@ export function getTrip(id: string | undefined): Trip | undefined {
   return TRIPS.find((t) => t.id === id);
 }
 
-export function departureDate(trip: Trip, today = new Date()): Date {
-  const d = new Date(today);
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + trip.dayOffset);
-  return d;
+// Fixed calendar day. Built from parts (not new Date("YYYY-MM-DD"), which is UTC)
+// so it never shifts by a day, and never changes with the day the page is opened.
+export function departureDate(trip: Trip): Date {
+  const [y, m, d] = trip.date.split("-").map(Number);
+  return new Date(y, m - 1, d, 12);
 }
 
 export function placesLeft(trip: Trip): number {

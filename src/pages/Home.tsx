@@ -5,7 +5,7 @@ import Scene, { HorizonStrip } from "../components/Scene";
 import { RouteStrip, useReveal } from "../components/Program";
 
 function DepartureBoard() {
-  const rows = [...TRIPS].sort((a, b) => a.dayOffset - b.dayOffset);
+  const rows = [...TRIPS].sort((a, b) => a.date.localeCompare(b.date));
   return (
     <div className="board" aria-label="Próximas salidas">
       <div className="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-paper/60">
@@ -89,7 +89,7 @@ function Gallery() {
 }
 
 export default function Home() {
-  const next = [...TRIPS].sort((a, b) => a.dayOffset - b.dayOffset)[0];
+  const next = [...TRIPS].sort((a, b) => a.date.localeCompare(b.date))[0];
   return (
     <>
       <section className="relative overflow-hidden bg-ink text-paper">
