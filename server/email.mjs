@@ -2,6 +2,8 @@
 // https://resend.com/docs/api-reference/emails/send-email
 // The API key is server-only: it must never be exposed through a VITE_ variable.
 
+import { ticketPdf } from "./ticket-pdf.mjs";
+
 const ENDPOINT = "https://api.resend.com/emails";
 const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
@@ -18,11 +20,19 @@ export function createMailer(env = process.env, fetchImpl = globalThis.fetch) {
   return {
     configured: Boolean(apiKey),
     from,
-    async send({ to, subject, html, text }) {
+    async send({ to, subject, html, text, attachments }) {
       const res = await fetchImpl(ENDPOINT, {
         method: "POST",
         headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
-        body: JSON.stringify({ from, to: [to], subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+        body: JSON.stringify({
+          from,
+          to: [to],
+          subject,
+          html,
+          text,
+          ...(replyTo ? { reply_to: replyTo } : {}),
+          ...(attachments?.length ? { attachments } : {}),
+        }),
         // The claim and webhook routes await this inside a 10s function, so fail fast instead of hanging.
         signal: AbortSignal.timeout(5000),
       });
@@ -97,8 +107,15 @@ export function ticketEmail({ request, trip, passes, origin = "" }) {
     ``,
     ...passes.flatMap((p) => [`${p.passenger} · plaza ${p.seat} de ${request.places}`, p.code, link(p.code), ``]),
     `Reserva: ${request.id}`,
+    `Llevas el billete en PDF adjunto, listo para enseñar en el móvil o imprimir.`,
     `¿Algún problema? WhatsApp +34 664 21 92 69.`,
   ].join("\n");
 
-  return { subject, html, text };
+  // One Binatna-branded PDF boarding pass per place, attached to the same email.
+  const pdf = ticketPdf({ request, trip, passes, origin: base });
+  const attachments = pdf?.length
+    ? [{ filename: `binatna-billete-${request.id}.pdf`, content: Buffer.from(pdf).toString("base64"), content_type: "application/pdf" }]
+    : [];
+
+  return { subject, html, text, attachments };
 }
