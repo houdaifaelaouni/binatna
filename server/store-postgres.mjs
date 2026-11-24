@@ -22,6 +22,8 @@ CREATE INDEX IF NOT EXISTS login_failures_ip ON binatna.login_failures (ip, at);
 CREATE TABLE IF NOT EXISTS binatna.stripe_payments (
   session_id text PRIMARY KEY, amount_cents integer NOT NULL, email text, created_at text NOT NULL, request_id text
 );
+CREATE TABLE IF NOT EXISTS binatna.settings (name text PRIMARY KEY, value text NOT NULL, updated_at text NOT NULL);
+ALTER TABLE binatna.settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.stripe_payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.requests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.passes ENABLE ROW LEVEL SECURITY;
@@ -104,6 +106,15 @@ export function postgresStore(url = process.env.DATABASE_URL) {
     },
     allRequests: () => many(() => sql`SELECT * FROM binatna.requests ORDER BY trip_id, created_at DESC`),
     allPasses: () => many(() => sql`SELECT * FROM binatna.passes ORDER BY request_id, seat`),
+    // Owner-set keys from /dashboard/integrations, stored as given and never returned to the browser.
+    getSetting: (name) => one(() => sql`SELECT name, value, updated_at FROM binatna.settings WHERE name = ${name}`),
+    allSettings: () => many(() => sql`SELECT name, value, updated_at FROM binatna.settings ORDER BY name`),
+    async setSetting(name, value, at) {
+      await init();
+      await sql`INSERT INTO binatna.settings (name, value, updated_at) VALUES (${name}, ${value}, ${at})
+        ON CONFLICT (name) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`;
+    },
+    async deleteSetting(name) { await init(); await sql`DELETE FROM binatna.settings WHERE name = ${name}`; },
     async addSession(hash, exp) {
       await init();
       await sql`DELETE FROM binatna.staff_sessions WHERE expires_at < ${Date.now()}`;

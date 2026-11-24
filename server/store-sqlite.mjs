@@ -26,6 +26,9 @@ export function sqliteStore(path = process.env.DB_PATH || ".data/binatna.db") {
     CREATE TABLE IF NOT EXISTS stripe_payments (
       session_id TEXT PRIMARY KEY, amount_cents INTEGER NOT NULL, email TEXT, created_at TEXT NOT NULL, request_id TEXT
     );
+    CREATE TABLE IF NOT EXISTS settings (
+      name TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL
+    );
   `);
   const p = (sql) => db.prepare(sql);
   const s = {
@@ -57,6 +60,11 @@ export function sqliteStore(path = process.env.DB_PATH || ".data/binatna.db") {
     claimPayment: p("UPDATE stripe_payments SET request_id = ? WHERE session_id = ? AND request_id IS NULL"),
     insertPaid: p(`INSERT INTO requests (id, trip_id, places, name, email, phone, amount_cents, status, paid_cents, stripe_session_id,
       stripe_email, created_at, updated_at, paid_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'paid', ?, ?, ?, ?, ?, ?)`),
+    getSetting: p("SELECT name, value, updated_at FROM settings WHERE name = ?"),
+    allSettings: p("SELECT name, value, updated_at FROM settings ORDER BY name"),
+    setSetting: p(`INSERT INTO settings (name, value, updated_at) VALUES (?, ?, ?)
+      ON CONFLICT(name) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`),
+    deleteSetting: p("DELETE FROM settings WHERE name = ?"),
   };
   const plain = (row) => (row ? { ...row } : null);
 
@@ -131,6 +139,11 @@ export function sqliteStore(path = process.env.DB_PATH || ".data/binatna.db") {
         throw e;
       }
     },
+    // Owner-set keys from /dashboard/integrations, stored as given and never returned to the browser.
+    async getSetting(name) { return plain(s.getSetting.get(name)); },
+    async allSettings() { return s.allSettings.all().map(plain); },
+    async setSetting(name, value, at) { s.setSetting.run(name, value, at); },
+    async deleteSetting(name) { s.deleteSetting.run(name); },
     async close() { db.close(); },
   };
 }

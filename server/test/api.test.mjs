@@ -2,6 +2,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { sqliteStore } from "../store-sqlite.mjs";
 import { postgresStore } from "../store-postgres.mjs";
 import { createApp } from "../app.mjs";
@@ -57,7 +58,7 @@ function webhook(session, { secret = SECRET, type = "checkout.session.completed"
 
 test("health reports configuration", async () => {
   const body = await (await fetch(base + "/api/health")).json();
-  assert.deepEqual(body, { ok: true, databaseConfigured: true, databaseReachable: true, webhookConfigured: true, staffPinConfigured: true, emailConfigured: false });
+  assert.deepEqual(body, { ok: true, databaseConfigured: true, databaseReachable: true, settingsReachable: true, webhookConfigured: true, staffPinConfigured: true, emailConfigured: false });
 });
 
 test("client and server trip data match", () => {
@@ -312,4 +313,72 @@ test("without a webhook secret each Stripe payment gives exactly one ticket, onc
   assert.equal(again.passes[0].code, r.passes[0].code);
   assert.equal((await claim({ email: "someone@else.com" })).status, 404); // same payment, another person
   s2.close();
+});
+
+test("staff store integration keys, and they apply without a redeploy", async (t) => {
+  // A session straight in the store: the PIN login is throttled by the test above, on purpose.
+  const token = "test-staff-session";
+  await store.addSession(createHash("sha256").update(token).digest("hex"), Date.now() + 60_000);
+  const jar = `bn_staff=${token}`;
+  const key = (list, name) => list.find((i) => i.name === name);
+  const listNow = async () => (await (await fetch(base + "/api/staff/integrations", { headers: { cookie: jar } })).json()).integrations;
+
+  assert.equal((await fetch(base + "/api/staff/integrations")).status, 401); // no session, no keys
+  let list = await listNow();
+  assert.equal(key(list, "RESEND_API_KEY").configured, false);
+
+  let res = await post("/api/staff/integrations", { name: "RESEND_API_KEY", value: "re_test_secret_value" }, { cookie: jar });
+  assert.equal(res.status, 200);
+  const saved = key((await res.json()).integrations, "RESEND_API_KEY");
+  assert.equal(saved.configured, true);
+  assert.equal(saved.source, "db");
+  assert.ok(!JSON.stringify(saved).includes("re_test_secret_value"), "the saved value never comes back");
+  assert.ok(!JSON.stringify(await listNow()).includes("re_test_secret_value"));
+
+  // Only the names the app actually reads can be written.
+  assert.equal((await post("/api/staff/integrations", { name: "PATH", value: "/tmp" }, { cookie: jar })).status, 400);
+  // Health picks the stored key up immediately.
+  assert.equal((await (await fetch(base + "/api/health")).json()).emailConfigured, true);
+
+  // The ticket email is sent with the stored key, from the stored setup, with no env at all.
+  const calls = [];
+  const mailFetch = async (url, init) => {
+    calls.push({ url, authorization: init.headers.authorization, body: JSON.parse(init.body) });
+    return { ok: true, json: async () => ({ id: "em_1" }) };
+  };
+  const mailerApp = createServer(createApp({ store, env: {}, mailFetch }));
+  await new Promise((r) => mailerApp.listen(0, r));
+  t.after(() => mailerApp.close());
+  const b2 = `http://localhost:${mailerApp.address().port}`;
+  const claim = await (await fetch(b2 + "/api/passes/claim", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ tripId: "andorra", name: "Iris Pou", email: "iris@example.com", sessionId: "cs_test_dbsettings" }),
+  })).json();
+  assert.equal(claim.emailSent, true);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].authorization, "Bearer re_test_secret_value");
+  assert.equal(calls[0].body.to[0], "iris@example.com");
+  assert.ok(calls[0].body.html.includes(claim.passes[0].code));
+
+  // A stored Stripe secret verifies webhooks even when the environment has no secret.
+  await post("/api/staff/integrations", { name: "STRIPE_WEBHOOK_SECRET", value: "whsec_from_dashboard" }, { cookie: jar });
+  const hookApp = createServer(createApp({ store, env: {} }));
+  await new Promise((r) => hookApp.listen(0, r));
+  t.after(() => hookApp.close());
+  const raw = JSON.stringify({ id: "evt_dbs", type: "checkout.session.completed", data: { object: {} } });
+  const hooked = await fetch(`http://localhost:${hookApp.address().port}/api/stripe/webhook`, {
+    method: "POST", headers: { "stripe-signature": signPayload(raw, "whsec_from_dashboard") }, body: raw,
+  });
+  assert.equal(hooked.status, 200);
+  assert.equal((await (await fetch(base + "/api/health")).json()).webhookConfigured, true);
+
+  // Clearing an entry falls back to the environment variables again.
+  await post("/api/staff/integrations", { name: "RESEND_API_KEY", value: "" }, { cookie: jar });
+  await post("/api/staff/integrations", { name: "STRIPE_WEBHOOK_SECRET", value: "" }, { cookie: jar });
+  list = await listNow();
+  assert.equal(key(list, "RESEND_API_KEY").configured, false);
+  assert.equal(key(list, "RESEND_API_KEY").source, null);
+  const health = await (await fetch(base + "/api/health")).json();
+  assert.equal(health.emailConfigured, false);
+  assert.equal(health.webhookConfigured, true); // still the env secret this suite runs with
 });

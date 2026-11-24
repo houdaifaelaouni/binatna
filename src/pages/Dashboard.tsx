@@ -103,6 +103,7 @@ export default function Dashboard() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Link className="btn btn-pine !py-2" to="/scan">Escanear billete</Link>
+          <Link className="btn btn-ghost !py-2" to="/dashboard/integrations">Integraciones</Link>
           <button className="btn btn-ghost !py-2" onClick={load}>Actualizar</button>
           <button className="btn btn-ghost !py-2" onClick={logout}>Salir</button>
         </div>

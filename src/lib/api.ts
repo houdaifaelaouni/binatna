@@ -17,6 +17,17 @@ export type BookingRequest = {
 };
 export type StaffRequest = BookingRequest & { email: string; phone: string; stripeEmail: string | null };
 export type PassDetails = Pass & { requestId: string; tripId: string; tripTitle: string; places: number; valid: boolean };
+/** A server-side key the owner can set from /dashboard/integrations. The value is never returned. */
+export type Integration = {
+  name: string;
+  label: string;
+  help: string;
+  url: string | null;
+  secret: boolean;
+  configured: boolean;
+  source: "db" | "env" | null;
+  updatedAt: string | null;
+};
 
 export class ApiError extends Error {
   constructor(public status: number, public body: any) {
@@ -52,4 +63,7 @@ export const api = {
   staffSession: () => call<{ authenticated: boolean; staffPinConfigured: boolean }>("/api/staff/session"),
   staffLogout: () => call<{ ok: true }>("/api/staff/logout", { method: "POST" }),
   staffRequests: () => call<{ requests: StaffRequest[] }>("/api/staff/requests"),
+  integrations: () => call<{ integrations: Integration[] }>("/api/staff/integrations"),
+  setIntegration: (name: string, value: string) =>
+    call<{ integrations: Integration[] }>("/api/staff/integrations", { method: "POST", body: JSON.stringify({ name, value }) }),
 };

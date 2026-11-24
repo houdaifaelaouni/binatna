@@ -149,6 +149,19 @@ issues **no** passes. If you change a price in `src/data/trips.ts`, change it th
 
 Never put a Stripe secret key in a `VITE_` variable; the app only links to Stripe-hosted pages.
 
+### Integration keys (`/dashboard/integrations`)
+
+Staff-only page in the booking desk for the server-side keys the API reads at runtime. Values are
+stored in the `binatna.settings` table and **win over the same environment variable**, so a key can be
+rotated without a redeploy; clearing one falls back to the environment. The API never sends a stored
+value back — the page only shows whether one is set and where it comes from, and an empty value
+deletes it.
+
+The writable names are the entries in `server/integrations.mjs` (`RESEND_API_KEY`, `EMAIL_FROM`,
+`STRIPE_WEBHOOK_SECRET`); add an entry there to expose another integration. `VITE_*` keys cannot live
+here: they are compiled into the browser bundle. Values are stored as written, so the database must
+stay private — it is the same private, RLS-protected Postgres schema the passes live in.
+
 ### Booking desk
 
 `/dashboard` is read-only: requests grouped by departure, each with its quote, paid amount, status

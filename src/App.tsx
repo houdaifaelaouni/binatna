@@ -5,6 +5,7 @@ import TripPage from "./pages/TripPage";
 import RequestPage from "./pages/RequestPage";
 import StaffPage from "./pages/StaffPage";
 import Dashboard from "./pages/Dashboard";
+import Integrations from "./pages/Integrations";
 import PayPage from "./pages/PayPage";
 import GeneratePass from "./pages/GeneratePass";
 import PaymentReturn from "./pages/PaymentReturn";
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="request/:requestId" element={<RequestPage />} />
         <Route path="staff" element={<StaffPage />} />
         <Route path="dashboard" element={<Dashboard />} />
+        <Route path="dashboard/integrations" element={<Integrations />} />
         <Route path="pay" element={<PayPage />} />
         <Route path="generate-pass" element={<GeneratePass />} />
         <Route path="payment-return" element={<PaymentReturn />} />

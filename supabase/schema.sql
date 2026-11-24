@@ -23,4 +23,7 @@ ALTER TABLE binatna.requests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.passes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.stripe_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.staff_sessions ENABLE ROW LEVEL SECURITY;
+-- Server-side keys set from /dashboard/integrations (they win over the same environment variable).
+CREATE TABLE IF NOT EXISTS binatna.settings (name text PRIMARY KEY, value text NOT NULL, updated_at text NOT NULL);
+ALTER TABLE binatna.settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE binatna.login_failures ENABLE ROW LEVEL SECURITY;

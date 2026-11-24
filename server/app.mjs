@@ -4,6 +4,7 @@ import { randomBytes, timingSafeEqual, createHash } from "node:crypto";
 import { getTrip, quoteCents, MAX_PLACES } from "./trips.mjs";
 import { verifyStripeSignature } from "./stripe.mjs";
 import { createMailer, ticketEmail } from "./email.mjs";
+import { INTEGRATIONS } from "./integrations.mjs";
 
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const LOGIN_WINDOW_MS = 10 * 60 * 1000;
@@ -47,11 +48,8 @@ function clean(s, max) {
   return typeof s === "string" ? s.trim().slice(0, max) : "";
 }
 
-export function createApp({ store, env = process.env, staticDir = null, mailer }) {
+export function createApp({ store, env = process.env, staticDir = null, mailer, mailFetch }) {
   const staffPin = env.STAFF_PIN || "";
-  const webhookSecret = env.STRIPE_WEBHOOK_SECRET || "";
-  // Resend is optional: without RESEND_API_KEY (or an injected mailer) passes are simply not emailed.
-  const mail = mailer ?? (env.RESEND_API_KEY ? createMailer(env) : null);
   const secureCookie = env.NODE_ENV === "production" || !!env.VERCEL;
   const trustProxy = !!env.VERCEL || env.TRUST_PROXY === "1";
   const hashToken = (t) => createHash("sha256").update(t).digest("hex");
@@ -180,6 +178,50 @@ export function createApp({ store, env = process.env, staticDir = null, mailer }
     return !!exp && exp > Date.now();
   }
 
+  // A key saved in /dashboard/integrations (database) wins over the same environment variable, so the
+  // owner can rotate it without a redeploy. Environment variables stay the fallback.
+  async function setting(name) {
+    try {
+      const row = store.getSetting ? await store.getSetting(name) : null;
+      if (row?.value) return row.value;
+    } catch (e) {
+      console.error("setting read failed:", name, e.message);
+    }
+    return env[name] || "";
+  }
+
+  // Resend is optional: with no API key (or an injected mailer) passes are simply not emailed.
+  async function mailerNow() {
+    if (mailer) return mailer;
+    const apiKey = await setting("RESEND_API_KEY");
+    if (!apiKey) return null;
+    return createMailer({ RESEND_API_KEY: apiKey, EMAIL_FROM: await setting("EMAIL_FROM") }, mailFetch ?? globalThis.fetch);
+  }
+
+  async function listIntegrations() {
+    const saved = new Map();
+    try {
+      for (const row of (await store.allSettings?.()) ?? []) saved.set(row.name, row);
+    } catch (e) {
+      console.error("settings read failed:", e.message);
+    }
+    return INTEGRATIONS.map((i) => {
+      const row = saved.get(i.name);
+      const fromEnv = Boolean(env[i.name]);
+      return {
+        name: i.name,
+        label: i.label,
+        help: i.help,
+        url: i.url ?? null,
+        secret: Boolean(i.secret),
+        // Never send a stored value back to the browser, only whether one is there and where from.
+        configured: Boolean(row?.value || fromEnv),
+        source: row?.value ? "db" : fromEnv ? "env" : null,
+        updatedAt: row?.updated_at ?? null,
+      };
+    });
+  }
+
   function publicOrigin(req) {
     const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
     if (!host) return env.APP_URL || "";
@@ -193,6 +235,7 @@ export function createApp({ store, env = process.env, staticDir = null, mailer }
   async function emailPasses(req, { request, passes, to }) {
     const email = to || request.email;
     if (!passes.length || !email) return false;
+    const mail = await mailerNow();
     if (!mail) return null;
     try {
       const message = ticketEmail({ request, trip: getTrip(request.trip_id), passes, origin: env.APP_URL || publicOrigin(req) });
@@ -229,7 +272,18 @@ export function createApp({ store, env = process.env, staticDir = null, mailer }
         databaseReachable = false;
         console.error("database check failed:", e.code || "", e.message);
       }
-      return send(res, databaseReachable ? 200 : 503, { ok: databaseReachable, databaseConfigured: true, databaseReachable, webhookConfigured: !!webhookSecret, staffPinConfigured: !!staffPin, emailConfigured: !!mail });
+      // Proves the settings table the integrations page writes to exists in this database.
+      let settingsReachable = databaseReachable;
+      if (databaseReachable) {
+        try {
+          await store.allSettings?.();
+        } catch (e) {
+          settingsReachable = false;
+          console.error("settings check failed:", e.code || "", e.message);
+        }
+      }
+      const [webhookConfigured, emailConfigured] = [Boolean(await setting("STRIPE_WEBHOOK_SECRET")), Boolean(await setting("RESEND_API_KEY"))];
+      return send(res, databaseReachable ? 200 : 503, { ok: databaseReachable, databaseConfigured: true, databaseReachable, settingsReachable, webhookConfigured, staffPinConfigured: !!staffPin, emailConfigured });
     }
 
     if (path === "/api/requests" && method === "POST") {
@@ -310,7 +364,7 @@ export function createApp({ store, env = process.env, staticDir = null, mailer }
       }
 
       // No webhook secret: the owner chose to trust the form. One payment (Stripe session) = one ticket, once.
-      if (!webhookSecret) {
+      if (!(await setting("STRIPE_WEBHOOK_SECRET"))) {
         if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) {
           return send(res, 400, { error: "no_session", message: "Abre este formulario desde el enlace de Stripe, justo después de pagar." });
         }
@@ -377,6 +431,7 @@ export function createApp({ store, env = process.env, staticDir = null, mailer }
     }
 
     if (path === "/api/stripe/webhook" && method === "POST") {
+      const webhookSecret = await setting("STRIPE_WEBHOOK_SECRET");
       if (!webhookSecret) return send(res, 503, { error: "webhook_not_configured" });
       const raw = await readBody(req);
       if (!verifyStripeSignature(raw, req.headers["stripe-signature"], webhookSecret)) {
@@ -450,6 +505,20 @@ export function createApp({ store, env = process.env, staticDir = null, mailer }
       const token = cookies(req).bn_staff;
       if (token) await store.deleteSession(hashToken(token));
       return send(res, 200, { ok: true }, { "set-cookie": cookieHeader("", 0) });
+    }
+
+    if (path === "/api/staff/integrations" && (method === "GET" || method === "POST")) {
+      if (!(await hasSession(req))) return send(res, 401, { error: "unauthorized" });
+      if (method === "POST") {
+        const b = await readJson(req);
+        const entry = INTEGRATIONS.find((i) => i.name === clean(b.name, 60));
+        if (!entry) return send(res, 400, { error: "unknown_integration", message: "Esa clave no la usa la aplicación." });
+        if (typeof b.value !== "string") return send(res, 400, { error: "invalid", errors: { value: "Escribe el valor" } });
+        const value = b.value.trim().slice(0, 500);
+        if (value) await store.setSetting(entry.name, value, now());
+        else await store.deleteSetting(entry.name); // empty = fall back to the environment variable
+      }
+      return send(res, 200, { integrations: await listIntegrations() });
     }
 
     if (path === "/api/staff/requests" && method === "GET") {
