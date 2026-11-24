@@ -101,6 +101,9 @@ export function createApp({ store, env = process.env, staticDir = null }) {
     if (req.status === "paid") return { handled: true, reason: "already_paid" };
 
     const trip = getTrip(req.trip_id);
+    // A stored request can point at a departure that was renamed or removed: answer 200 instead of
+    // throwing, or Stripe retries the webhook for days.
+    if (!trip) return { handled: false, reason: "unknown_trip" };
     const expected = quoteCents(req.trip_id, req.places);
     const paid = Number(session.amount_total) || 0;
     const email = clean(session.customer_details?.email ?? session.customer_email ?? "", 200).toLowerCase() || null;

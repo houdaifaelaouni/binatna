@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, type BookingRequest } from "../lib/api";
-import { getTrip, departureDate, placesLeft } from "../data/trips";
+import { getTrip, departureDate } from "../data/trips";
 import { euros, longDate } from "../lib/format";
 import { decodePayload, waLink } from "../lib/whatsapp";
-import { linkCapacity, paymentLinks, pickLink, stripeUrl } from "../lib/payments";
+import { paymentLinks, pickLink, stripeUrl } from "../lib/payments";
 import { Notice, Page } from "../components/Layout";
 
 const STATUS: Record<string, string> = { awaiting_payment: "Pendiente de pago", paid: "Pagado", underpaid: "Pago incompleto" };
@@ -55,9 +55,9 @@ export default function StaffPage() {
 
   const trip = getTrip(req.tripId);
   const links = paymentLinks(req.tripId);
-  const capacity = linkCapacity(req.tripId);
-  // With payment links set, availability is the link blocks minus places already paid; otherwise the sample figure.
-  const left = capacity != null && sold != null ? Math.max(0, capacity - sold) : trip ? placesLeft(trip) : 0;
+  // Availability is the coach's seats minus the places actually paid (live), not the payment-link
+  // blocks: once more places are sold than one link covers, the desk must still be able to sell the rest.
+  const left = trip ? Math.max(0, trip.capacity - (sold ?? trip.booked)) : 0;
   const fits = req.places <= left;
   const chosen = linkIndex ?? pickLink(req.tripId, sold ?? 0);
   const stripeReady = links.length > 0;

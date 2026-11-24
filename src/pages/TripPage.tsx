@@ -15,7 +15,7 @@ export default function TripPage() {
   const trip = getTrip(tripId);
   const navigate = useNavigate();
   const galleryRef = useReveal<HTMLDivElement>();
-  const [places, setPlaces] = useState(2);
+  const [wanted, setWanted] = useState(2);
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -32,6 +32,8 @@ export default function TripPage() {
   }
   const left = placesLeft(trip);
   const max = Math.min(MAX_PLACES, left);
+  // Two places are suggested, but never more than the departure has left (or it would 400 on submit).
+  const places = Math.min(wanted, Math.max(1, max));
   const total = trip.priceCents * places;
 
   async function submit(e: React.FormEvent) {
@@ -125,9 +127,9 @@ export default function TripPage() {
             <div className="mt-5">
               <span className="label" id="places-label">Plazas</span>
               <div className="flex items-center gap-3" role="group" aria-labelledby="places-label">
-                <button type="button" className="btn btn-ghost !h-12 !w-12 !p-0 !text-2xl" onClick={() => setPlaces(Math.max(1, places - 1))} disabled={places <= 1} aria-label="Una plaza menos">−</button>
+                <button type="button" className="btn btn-ghost !h-12 !w-12 !p-0 !text-2xl" onClick={() => setWanted(Math.max(1, places - 1))} disabled={places <= 1} aria-label="Una plaza menos">−</button>
                 <output className="w-12 text-center font-display text-4xl font-bold" aria-live="polite">{places}</output>
-                <button type="button" className="btn btn-ghost !h-12 !w-12 !p-0 !text-2xl" onClick={() => setPlaces(Math.min(max, places + 1))} disabled={places >= max} aria-label="Una plaza más">+</button>
+                <button type="button" className="btn btn-ghost !h-12 !w-12 !p-0 !text-2xl" onClick={() => setWanted(Math.max(1, Math.min(max, places + 1)))} disabled={places >= max} aria-label="Una plaza más">+</button>
                 <span className="ml-auto text-right text-sm text-ink-soft">{euros(trip.priceCents)} × {places}<br /><strong className="font-display text-3xl text-ink">{euros(total)}</strong></span>
               </div>
               {errors.places && <p className="mt-1 text-sm text-rust">{errors.places}</p>}
