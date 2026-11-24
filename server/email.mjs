@@ -23,7 +23,8 @@ export function createMailer(env = process.env, fetchImpl = globalThis.fetch) {
         method: "POST",
         headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
         body: JSON.stringify({ from, to: [to], subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
-        signal: AbortSignal.timeout(8000),
+        // The claim and webhook routes await this inside a 10s function, so fail fast instead of hanging.
+        signal: AbortSignal.timeout(5000),
       });
       if (!res.ok) throw new Error(`resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
       return (await res.json().catch(() => ({}))).id ?? null;
