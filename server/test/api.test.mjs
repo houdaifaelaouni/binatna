@@ -57,15 +57,20 @@ function webhook(session, { secret = SECRET, type = "checkout.session.completed"
 
 test("health reports configuration", async () => {
   const body = await (await fetch(base + "/api/health")).json();
-  assert.deepEqual(body, { ok: true, databaseConfigured: true, databaseReachable: true, webhookConfigured: true, staffPinConfigured: true });
+  assert.deepEqual(body, { ok: true, databaseConfigured: true, databaseReachable: true, webhookConfigured: true, staffPinConfigured: true, emailConfigured: false });
 });
 
-test("client and server prices match", () => {
+test("client and server trip data match", () => {
   const src = readFileSync(new URL("../../src/data/trips.ts", import.meta.url), "utf8");
   for (const [id, t] of Object.entries(TRIPS)) {
     const block = src.slice(src.indexOf(`id: "${id}"`));
     const price = Number(block.match(/priceCents:\s*(\d+)/)[1]);
     assert.equal(price, t.priceCents, `price mismatch for ${id}`);
+    // The ticket email prints these, so they must not drift from the catalogue either.
+    for (const key of ["date", "departTime", "meetingPoint"]) {
+      const value = block.match(new RegExp(`${key}:\\s*"([^"]+)"`))?.[1];
+      assert.equal(value, t[key], `${key} mismatch for ${id}`);
+    }
   }
 });
 
@@ -223,6 +228,70 @@ test("plain payment link without session id falls back to the Stripe email", asy
   assert.equal((await res.json()).passes.length, 1);
   const none = await post("/api/passes/claim", { tripId: "andorra", name: "Leo Vidal", email: "leo@example.com" });
   assert.equal(none.status, 404); // that payment is already used
+});
+
+test("paid passes are emailed to the customer, once per payment", async (t) => {
+  const sent = [];
+  const mailer = { async send(m) { sent.push(m); } };
+  const s = createServer(createApp({ store, env: { STRIPE_WEBHOOK_SECRET: SECRET }, mailer }));
+  await new Promise((r) => s.listen(0, r));
+  t.after(() => s.close());
+  const b2 = `http://localhost:${s.address().port}`;
+  const created = await (await fetch(b2 + "/api/requests", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ tripId: "andorra", places: 2, name: "Núria Costa", email: "nuria@example.com", phone: "+34600333444" }),
+  })).json();
+  const raw = JSON.stringify({
+    id: "evt_mailer", type: "checkout.session.completed",
+    data: { object: { id: "cs_mailer", client_reference_id: created.id, amount_total: 7000, payment_status: "paid" } },
+  });
+  const webhookTo = () => fetch(b2 + "/api/stripe/webhook", { method: "POST", headers: { "stripe-signature": signPayload(raw, SECRET) }, body: raw });
+  assert.equal((await webhookTo()).status, 200);
+  assert.equal((await webhookTo()).status, 200); // Stripe retry must not send a second email
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, "nuria@example.com");
+  assert.match(sent[0].subject, /Tus billetes/);
+  assert.match(sent[0].subject, /ANDORRA/);
+  assert.match(sent[0].html, /28 de noviembre de 2026/);
+
+  const { passes } = await (await fetch(`${b2}/api/requests/${created.id}`)).json();
+  assert.equal(passes.length, 2);
+  for (const p of passes) {
+    assert.ok(sent[0].html.includes(p.code), "the email carries every pass code");
+    assert.ok(sent[0].text.includes(`${b2}/pass/${p.code}`), "the email links every pass");
+  }
+
+  // Reloading the post-payment form opens the same passes and does not email again.
+  const claim = await (await fetch(b2 + "/api/passes/claim", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ sessionId: "cs_mailer", tripId: "andorra", name: "Núria Costa", email: "nuria@example.com" }),
+  })).json();
+  assert.equal(claim.id, created.id);
+  assert.equal(sent.length, 1);
+});
+
+test("a failed or missing mailer never blocks the ticket", async (t) => {
+  const claim = (origin, body) => fetch(origin + "/api/passes/claim", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+  });
+
+  const boom = createServer(createApp({ store, env: {}, mailer: { async send() { throw new Error("resend 500"); } } }));
+  await new Promise((r) => boom.listen(0, r));
+  t.after(() => boom.close());
+  const b3 = `http://localhost:${boom.address().port}`;
+  const failed = await claim(b3, { tripId: "andorra", name: "Pau Roca", email: "pau@example.com", sessionId: "cs_test_mailfail" });
+  assert.equal(failed.status, 201);
+  const failedBody = await failed.json();
+  assert.equal(failedBody.passes.length, 1);
+  assert.equal(failedBody.emailSent, false);
+
+  const plain = createServer(createApp({ store, env: {} }));
+  await new Promise((r) => plain.listen(0, r));
+  t.after(() => plain.close());
+  const b4 = `http://localhost:${plain.address().port}`;
+  const noMailer = await (await claim(b4, { tripId: "andorra", name: "Pau Roca", email: "pau2@example.com", sessionId: "cs_test_nomailer" })).json();
+  assert.equal(noMailer.passes.length, 1);
+  assert.equal(noMailer.emailSent, null); // nothing attempted, nothing claimed about it
 });
 
 test("without a webhook secret each Stripe payment gives exactly one ticket, once", async () => {

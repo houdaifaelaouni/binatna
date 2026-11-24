@@ -34,7 +34,9 @@ export default function GeneratePass() {
     try {
       const r = await api.claimPasses({ ...form, sessionId: sessionId || undefined });
       r.passes.forEach((p) => savePass({ code: p.code, tripTitle: r.tripTitle, passenger: p.passenger }));
-      if (r.passes.length === 1) return navigate(`/pass/${r.passes[0].code}`);
+      // Straight to the pass only when the ticket is also on its way by email; otherwise stay on the
+      // list so the customer sees that the email did not go out.
+      if (r.passes.length === 1 && r.emailSent !== false) return navigate(`/pass/${r.passes[0].code}`);
       setResult(r);
     } catch (e) {
       const body = e instanceof ApiError ? e.body : null;
@@ -59,6 +61,13 @@ export default function GeneratePass() {
         <p className="kicker">Pagado · {result.id}</p>
         <h1 className="mt-2 text-5xl font-bold uppercase">Tus billetes</h1>
         <p className="mt-2 text-ink-soft">{result.tripTitle}. Un billete por pasajero: comparte cada uno con la persona que viaja.</p>
+        <div className="mt-4">
+          <Notice tone={result.emailSent ? "ok" : "warn"}>
+            {result.emailSent
+              ? `También te hemos enviado los billetes por email a ${form.email}.`
+              : "No hemos podido enviar los billetes por email. Guárdalos desde aquí o escríbenos por WhatsApp."}
+          </Notice>
+        </div>
         <ul className="mt-6 space-y-3">
           {result.passes.map((p) => (
             <li key={p.code}>

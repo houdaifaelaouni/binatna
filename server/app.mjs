@@ -3,6 +3,7 @@ import { extname, join, normalize, resolve } from "node:path";
 import { randomBytes, timingSafeEqual, createHash } from "node:crypto";
 import { getTrip, quoteCents, MAX_PLACES } from "./trips.mjs";
 import { verifyStripeSignature } from "./stripe.mjs";
+import { createMailer, ticketEmail } from "./email.mjs";
 
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const LOGIN_WINDOW_MS = 10 * 60 * 1000;
@@ -46,9 +47,11 @@ function clean(s, max) {
   return typeof s === "string" ? s.trim().slice(0, max) : "";
 }
 
-export function createApp({ store, env = process.env, staticDir = null }) {
+export function createApp({ store, env = process.env, staticDir = null, mailer }) {
   const staffPin = env.STAFF_PIN || "";
   const webhookSecret = env.STRIPE_WEBHOOK_SECRET || "";
+  // Resend is optional: without RESEND_API_KEY (or an injected mailer) passes are simply not emailed.
+  const mail = mailer ?? (env.RESEND_API_KEY ? createMailer(env) : null);
   const secureCookie = env.NODE_ENV === "production" || !!env.VERCEL;
   const trustProxy = !!env.VERCEL || env.TRUST_PROXY === "1";
   const hashToken = (t) => createHash("sha256").update(t).digest("hex");
@@ -87,36 +90,40 @@ export function createApp({ store, env = process.env, staticDir = null }) {
   }
 
   // ---- Stripe webhook --------------------------------------------------
-  async function handleCheckoutCompleted(session) {
+  async function handleCheckoutCompleted(session, httpReq) {
     const ref = typeof session.client_reference_id === "string" ? session.client_reference_id.trim().toUpperCase() : "";
-    const req = REQ_ID_RE.test(ref) ? await store.getRequest(ref) : null;
+    const booking = REQ_ID_RE.test(ref) ? await store.getRequest(ref) : null;
     if (session.payment_status && session.payment_status !== "paid") return { handled: false, reason: "not_paid" };
-    if (!req) {
+    if (!booking) {
       // A plain payment link with no booking reference: keep the payment so the customer can claim it on the pass form.
       if (typeof session.id !== "string" || !session.id) return { handled: false, reason: "no_session_id" };
       const email = clean(session.customer_details?.email ?? session.customer_email ?? "", 200).toLowerCase() || null;
       await store.recordPayment({ sessionId: session.id, amountCents: Number(session.amount_total) || 0, email, at: now() });
       return { handled: true, status: "recorded" };
     }
-    if (req.status === "paid") return { handled: true, reason: "already_paid" };
+    if (booking.status === "paid") return { handled: true, reason: "already_paid" };
 
-    const trip = getTrip(req.trip_id);
+    const trip = getTrip(booking.trip_id);
     // A stored request can point at a departure that was renamed or removed: answer 200 instead of
     // throwing, or Stripe retries the webhook for days.
     if (!trip) return { handled: false, reason: "unknown_trip" };
-    const expected = quoteCents(req.trip_id, req.places);
+    const expected = quoteCents(booking.trip_id, booking.places);
     const paid = Number(session.amount_total) || 0;
     const email = clean(session.customer_details?.email ?? session.customer_email ?? "", 200).toLowerCase() || null;
     const base = { paidCents: paid, sessionId: typeof session.id === "string" ? session.id : null, email, at: now() };
 
     if (paid < expected) {
-      await store.settle(req.id, { ...base, status: "underpaid", places: req.places }, []);
+      await store.settle(booking.id, { ...base, status: "underpaid", places: booking.places }, []);
       return { handled: true, status: "underpaid" };
     }
     // A customer who raised the quantity on Stripe paid for extra places: honour them, capped.
-    const places = Math.min(MAX_PLACES, Math.max(req.places, Math.floor(paid / trip.priceCents)));
-    const changed = await store.settle(req.id, { ...base, status: "paid", places }, newPasses(req, places));
-    return { handled: true, status: "paid", ...(changed ? {} : { reason: "already_paid" }) };
+    const places = Math.min(MAX_PLACES, Math.max(booking.places, Math.floor(paid / trip.priceCents)));
+    const passes = newPasses(booking, places);
+    const changed = await store.settle(booking.id, { ...base, status: "paid", places }, passes);
+    if (!changed) return { handled: true, status: "paid", reason: "already_paid" };
+    // Only the call that actually issued the passes emails them, so Stripe retries stay silent.
+    await emailPasses(httpReq, { request: { ...booking, places, paid_cents: paid }, passes });
+    return { handled: true, status: "paid" };
   }
 
   // ---- helpers ---------------------------------------------------------
@@ -173,6 +180,30 @@ export function createApp({ store, env = process.env, staticDir = null }) {
     return !!exp && exp > Date.now();
   }
 
+  function publicOrigin(req) {
+    const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
+    if (!host) return env.APP_URL || "";
+    const proto = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim()
+      || (/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host) ? "http" : "https");
+    return `${proto}://${host}`;
+  }
+
+  // Emails the boarding passes. true = Resend accepted it, false = it could not be sent,
+  // null = no mailer configured. A failed send never fails the booking.
+  async function emailPasses(req, { request, passes, to }) {
+    const email = to || request.email;
+    if (!passes.length || !email) return false;
+    if (!mail) return null;
+    try {
+      const message = ticketEmail({ request, trip: getTrip(request.trip_id), passes, origin: env.APP_URL || publicOrigin(req) });
+      await mail.send({ to: email, ...message });
+      return true;
+    } catch (e) {
+      console.error("ticket email failed:", e.message);
+      return false;
+    }
+  }
+
   function clientIp(req) {
     if (trustProxy) {
       const fwd = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
@@ -198,7 +229,7 @@ export function createApp({ store, env = process.env, staticDir = null }) {
         databaseReachable = false;
         console.error("database check failed:", e.code || "", e.message);
       }
-      return send(res, databaseReachable ? 200 : 503, { ok: databaseReachable, databaseConfigured: true, databaseReachable, webhookConfigured: !!webhookSecret, staffPinConfigured: !!staffPin });
+      return send(res, databaseReachable ? 200 : 503, { ok: databaseReachable, databaseConfigured: true, databaseReachable, webhookConfigured: !!webhookSecret, staffPinConfigured: !!staffPin, emailConfigured: !!mail });
     }
 
     if (path === "/api/requests" && method === "POST") {
@@ -289,8 +320,11 @@ export function createApp({ store, env = process.env, staticDir = null }) {
           const r = { id: `BN-${randomCode(6)}`, trip_id: tripId, places, name, email, phone, amount_cents: places * trip.priceCents,
             paid_cents: places * trip.priceCents, session_id: sessionId || null, stripe_email: null, at };
           if (await store.getRequest(r.id)) continue;
-          await store.insertPaidRequest(r, newPasses(r, places));
-          return send(res, 201, await publicRequest(await store.getRequest(r.id)));
+          const passes = newPasses(r, places);
+          await store.insertPaidRequest(r, passes);
+          const created = await store.getRequest(r.id);
+          const emailSent = await emailPasses(req, { request: created, passes, to: email });
+          return send(res, 201, { ...(await publicRequest(created)), emailSent });
         }
         throw new Error("could not allocate a reference");
       }
@@ -315,9 +349,13 @@ export function createApp({ store, env = process.env, staticDir = null }) {
         const r = { id: `BN-${randomCode(6)}`, trip_id: tripId, places, name, email, phone, amount_cents: places * trip.priceCents,
           paid_cents: payment.amount_cents, stripe_email: payment.email, at };
         if (await store.getRequest(r.id)) continue;
-        const claimed = await store.claimPayment(payment.session_id, r, newPasses(r, places));
+        const passes = newPasses(r, places);
+        const claimed = await store.claimPayment(payment.session_id, r, passes);
         const final = claimed ? r.id : (await store.getPayment(payment.session_id)).request_id;
-        return send(res, claimed ? 201 : 200, await publicRequest(await store.getRequest(final)));
+        const out = await publicRequest(await store.getRequest(final));
+        if (!claimed) return send(res, 200, out);
+        const emailSent = await emailPasses(req, { request: await store.getRequest(r.id), passes, to: email });
+        return send(res, 201, { ...out, emailSent });
       }
       throw new Error("could not allocate a reference");
     }
@@ -352,7 +390,7 @@ export function createApp({ store, env = process.env, staticDir = null }) {
       }
       let result = { handled: false, reason: "ignored_type" };
       if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
-        result = await handleCheckoutCompleted(event.data?.object ?? {});
+        result = await handleCheckoutCompleted(event.data?.object ?? {}, req);
       }
       if (typeof event.id === "string") await store.claimEvent(event.id, now()); // audit log; handling is idempotent
       return send(res, 200, { received: true, ...result });

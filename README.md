@@ -31,8 +31,9 @@ npm start          # build, then serve the app and API together on :8788
 - **API:** `api/index.mjs` is a Vercel Function; `vercel.json` rewrites every `/api/*` path to it and
   every other path to the SPA. Staff sessions and PIN throttling live in the database, so they work
   across serverless instances.
-- **Vercel environment variables:** `DATABASE_URL`, `STAFF_PIN`, `STRIPE_WEBHOOK_SECRET`, plus the
-  public `VITE_*` ones. Stripe's webhook endpoint is `https://<your-domain>/api/stripe/webhook`.
+- **Vercel environment variables:** `DATABASE_URL`, `STAFF_PIN`, `STRIPE_WEBHOOK_SECRET`,
+  `RESEND_API_KEY`, `EMAIL_FROM`, plus the public `VITE_*` ones. Stripe's webhook endpoint is
+  `https://<your-domain>/api/stripe/webhook`.
 - Locally nothing changes: without `DATABASE_URL` the API uses SQLite. `npm run test:api:pg` runs the
   same suite against a Postgres database (`TEST_DATABASE_URL`).
 
@@ -52,7 +53,8 @@ npm start          # build, then serve the app and API together on :8788
 6. **Passes** — Stripe calls `POST /api/stripe/webhook`. The server verifies the signature, matches
    the reference, compares `amount_total` with the server-side price and inserts one pass per place.
    On `/generate-pass` the customer confirms their email (and reference if needed); the form finds
-   the paid request by Stripe session or reference and opens the issued pass.
+   the paid request by Stripe session or reference and opens the issued pass. The passes are also
+   emailed to the customer through Resend, once per payment.
 7. **On board** — the QR code on a pass opens `/verify/<code>`. The driver confirms with the staff
    PIN, the pass is marked boarded, and a second scan is refused. `/scan` reads the QR with the
    camera (or accepts a typed code).
@@ -113,6 +115,18 @@ The database is SQLite at `.data/binatna.db` (`DB_PATH` overrides it), created o
    In production, add the same URL as a webhook endpoint in the dashboard and use its signing
    secret.
 
+### Ticket email
+
+Passes go out by email through [Resend](https://resend.com) — plain HTTP calls from the API, no SDK.
+Set `RESEND_API_KEY`, and `EMAIL_FROM` to an address on a domain you have verified in Resend. With no
+key nothing is sent; the customer keeps the passes shown in the app, and `/api/health` reports
+`emailConfigured: false`.
+
+The email is sent once per payment — from the Stripe webhook when it issues the passes, or from the
+post-payment form when it claims a plain-link payment — and lists every passenger, code and a
+`/pass/<code>` link. A failed send never fails the booking: the API logs it and answers `emailSent:
+false` so the form can tell the customer to keep the passes on screen.
+
 **Amounts.** The webhook never trusts the browser: the expected total comes from
 `server/trips.mjs` (`priceCents × places`). A payment below that marks the request `underpaid` and
 issues **no** passes. If you change a price in `src/data/trips.ts`, change it there too.
@@ -127,6 +141,9 @@ issues **no** passes. If you change a price in `src/data/trips.ts`, change it th
 | `PORT` | API | API port, default 8788 |
 | `STAFF_PIN` | API | PIN for boarding and the `/dashboard` login; both are disabled when empty |
 | `STRIPE_WEBHOOK_SECRET` | API | `whsec_…` signing secret; webhook returns 503 when empty |
+| `RESEND_API_KEY` | API | Resend key for the ticket email; empty means no email is sent |
+| `EMAIL_FROM` | API | From address on the ticket email, on a domain verified in Resend (default `Binatna <onboarding@resend.dev>`, which Resend only delivers to your own account) |
+| `APP_URL` | API | Public origin used in the emailed pass links; defaults to the request's host |
 | `DB_PATH` | API | SQLite location, default `.data/binatna.db` (local only) |
 | `DATABASE_URL` | API | Supabase Postgres connection string; when set, used instead of SQLite |
 
@@ -172,6 +189,7 @@ It is gated by `STAFF_PIN`:
 ## Not done yet
 
 - **Place locking** while a request is pending.
-- **Email**: passes are shown in-app, not emailed.
+- **Resending**: the ticket email goes out once, when the passes are issued; there is no "resend
+  my tickets" button yet.
 - **Deployment**: the API is a Node process, so it needs a Node host with HTTPS and a public webhook
   URL; the Stripe payment links and webhook endpoint then point at that host.

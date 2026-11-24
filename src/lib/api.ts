@@ -12,6 +12,8 @@ export type BookingRequest = {
   createdAt: string;
   paidAt: string | null;
   passes: Pass[];
+  /** Only on POST /api/passes/claim: true emailed, false the send failed, null no mailer configured. */
+  emailSent?: boolean | null;
 };
 export type StaffRequest = BookingRequest & { email: string; phone: string; stripeEmail: string | null };
 export type PassDetails = Pass & { requestId: string; tripId: string; tripTitle: string; places: number; valid: boolean };
@@ -42,7 +44,7 @@ export const api = {
   lookup: (b: { email: string; reference?: string; sessionId?: string }) =>
     call<BookingRequest>("/api/requests/lookup", { method: "POST", body: JSON.stringify(b) }),
   claimPasses: (b: { sessionId?: string; tripId: string; places?: number; name: string; email: string; phone?: string }) =>
-    call<BookingRequest>("/api/passes/claim", { method: "POST", body: JSON.stringify(b) }),
+    call<BookingRequest & { emailSent?: boolean | null }>("/api/passes/claim", { method: "POST", body: JSON.stringify(b) }),
   getPass: (code: string) => call<PassDetails>(`/api/passes/${encodeURIComponent(code)}`),
   board: (code: string, pin: string) =>
     call<Pass & { ok: true }>(`/api/passes/${encodeURIComponent(code)}/board`, { method: "POST", headers: { "x-staff-pin": pin } }),
