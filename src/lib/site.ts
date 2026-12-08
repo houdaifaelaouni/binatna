@@ -1,54 +1,92 @@
-import 'server-only'
-import { cache } from 'react'
-import type { Media, Trip } from '../payload-types'
-import type { Locale } from '../i18n/config'
-import { getClient } from './payload'
-import { seatsLeftMap } from './seats'
+/**
+ * Site-wide shell content. Labels, links and contact data are copied from the
+ * live tripcelona.com header/footer (read 2026-11-10). From Sprint 8 (FR-86)
+ * contact data moves to the `settings` table so the owner can edit it.
+ */
 
-export const getSettings = cache(async (locale: Locale) => {
-  const payload = await getClient()
-  return payload.findGlobal({ slug: 'settings', locale, depth: 1 })
-})
+/**
+ * Public contact number: WhatsApp messages only, no calls. Change it here only: links, emails,
+ * ticket PDFs and the fallback for Admin > Ajustes all derive from it.
+ * The production value also lives in the `settings` table (phone/whatsapp).
+ */
+const PHONE = "+34 664 219 269";
+const PHONE_DIGITS = PHONE.replace(/[^\d]/g, "");
 
-export type TripWithSeats = Trip & { seatsLeft: number }
+export const site = {
+  name: "Binatna",
+  tagline: "Viaja tranquilo, vive intensamente",
+  phoneDisplay: PHONE,
+  // WhatsApp only (owner rule 2026-12-05): the number never opens a call.
+  phoneHref: `https://wa.me/${PHONE_DIGITS}`,
+  whatsappHref: `https://wa.me/${PHONE_DIGITS}`,
+  // TODO(PO): branded contact email. The live site shows a personal Gmail,
+  // which PRD §5.5 says must be replaced, so no email is published here.
+  email: null as string | null,
+  // Owner 2026-12-07: outside the station, at Arc de Triomf (their own Maps pin).
+  meetingPoint:
+    "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf",
+  meetingPointMapHref: "https://maps.app.goo.gl/V7QCXqumeqdD4YBFA",
+} as const;
 
-export const getTrips = cache(async (locale: Locale, opts: { upcomingOnly?: boolean; featured?: boolean } = {}) => {
-  const payload = await getClient()
-  const since = new Date(Date.now() - 12 * 3600_000).toISOString()
-  const res = await payload.find({
-    collection: 'trips',
-    locale,
-    depth: 1,
-    limit: 100,
-    sort: 'startDate',
-    where: {
-      and: [
-        { status: { in: ['published', 'closed'] } },
-        ...(opts.upcomingOnly !== false ? [{ startDate: { greater_than_equal: since } }] : []),
-        ...(opts.featured ? [{ featured: { equals: true } }] : []),
-      ],
-    },
-  })
-  const left = await seatsLeftMap(payload, res.docs)
-  return res.docs.map((t) => ({ ...t, seatsLeft: left[String(t.id)] ?? 0 })) as TripWithSeats[]
-})
+export type NavItem = { label: string; href: string; children?: NavItem[] };
 
-export const getTrip = cache(async (locale: Locale, slug: string) => {
-  const payload = await getClient()
-  const res = await payload.find({ collection: 'trips', locale, depth: 2, limit: 1, where: { and: [{ slug: { equals: slug } }, { status: { in: ['published', 'closed'] } }] } })
-  const t = res.docs[0]
-  if (!t) return null
-  const left = await seatsLeftMap(payload, [t])
-  return { ...t, seatsLeft: left[String(t.id)] ?? 0 } as TripWithSeats
-})
+export const primaryNav: NavItem[] = [
+  { label: "Inicio", href: "/" },
+  { label: "Viajes", href: "/ofertas-de-viajes" },
+  { label: "Sobre nosotros", href: "/sobre-nosotros" },
+  { label: "FAQ", href: "/preguntas-frecuentes" },
+  { label: "Contáctanos", href: "/contactanos" },
+];
 
-export function media(m: unknown, size?: 'thumb' | 'card' | 'hero'): { src: string; alt: string; w?: number; h?: number } | null {
-  if (!m || typeof m !== 'object') return null
-  const d = m as Media
-  const s = size && d.sizes?.[size]?.url ? d.sizes[size] : null
-  const src = s?.url || d.url
-  if (!src) return null
-  return { src, alt: d.alt || '', w: s?.width ?? d.width ?? undefined, h: s?.height ?? d.height ?? undefined }
-}
+/** Hero search destinations, mapped to catalog area filters. */
+export const destinations = [
+  { label: "Andorra y Grandvalira", area: "andorra" },
+  { label: "Montserrat", area: "montserrat" },
+  { label: "Costa Brava", area: "costa-brava" },
+  { label: "Girona", area: "girona" },
+  { label: "Pirineo", area: "pirineo" },
+] as const;
 
-export const isBookable = (t: TripWithSeats) => t.status === 'published' && t.seatsLeft > 0
+export const footerColumns: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: "Destinos",
+    links: [
+      { label: "Andorra", href: "/ofertas-de-viajes?area=andorra" },
+      { label: "Montserrat", href: "/ofertas-de-viajes?area=montserrat" },
+      { label: "Costa Brava", href: "/ofertas-de-viajes?area=costa-brava" },
+      { label: "Girona", href: "/ofertas-de-viajes?area=girona" },
+    ],
+  },
+  {
+    title: "Reservas",
+    links: [
+      { label: "Todos los viajes", href: "/ofertas-de-viajes" },
+      { label: "Mi reserva", href: "/reservar" },
+    ],
+  },
+  {
+    title: "Binatna",
+    links: [
+      { label: "Inicio", href: "/" },
+      { label: "Sobre nosotros", href: "/sobre-nosotros" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+  {
+    title: "Ayuda",
+    links: [
+      { label: "Preguntas frecuentes", href: "/preguntas-frecuentes" },
+      { label: "Contáctanos", href: "/contactanos" },
+      { label: "Cancelación y devoluciones", href: "/politica-de-devoluciones" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Política de privacidad", href: "/politica-de-privacidad" },
+      { label: "Condiciones de contratación", href: "/condiciones-de-contratacion" },
+      { label: "Política de cookies", href: "/politica-de-cookies" },
+      { label: "Aviso legal", href: "/aviso-legal" },
+    ],
+  },
+];

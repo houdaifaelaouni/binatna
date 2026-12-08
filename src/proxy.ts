@@ -1,31 +1,141 @@
-import { NextResponse, type NextRequest } from 'next/server'
-import { defaultLocale, locales } from './i18n/config'
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+import { canonicalRedirect, isGone, slugLookup } from "@/lib/seo/legacy";
+import { lookupRedirect } from "@/lib/seo/redirect-registry";
+import { slugExists } from "@/lib/seo/slug-registry";
+import { defaultLocale, locales, splitLocale, type Locale } from "@/lib/i18n/config";
 
-function pickLocale(req: NextRequest) {
-  const saved = req.cookies.get('lang')?.value
-  if (saved && (locales as readonly string[]).includes(saved)) return saved
-  const header = req.headers.get('accept-language') || ''
-  const prefs = header
-    .split(',')
-    .map((p) => {
-      const [tag, q] = p.trim().split(';q=')
-      return { lang: tag.toLowerCase().slice(0, 2), q: q ? parseFloat(q) : 1 }
-    })
-    .sort((a, b) => b.q - a.q)
-  for (const p of prefs) if ((locales as readonly string[]).includes(p.lang)) return p.lang
-  return defaultLocale
+/** Routes that live outside the [lang] tree and are never language-prefixed. */
+const UNLOCALIZED = /^\/(robots\.txt|sitemap\.xml|llms\.txt|wp-content\/|conductor\/)/;
+
+export async function proxy(request: NextRequest) {
+  const rawPath = request.nextUrl.pathname;
+  if (rawPath === "/admin" || rawPath.startsWith("/admin/")) return adminGate(request);
+
+  // "/es/…" is the same as the unprefixed Spanish URL: one canonical address.
+  if (/^\/es(\/|$)/.test(rawPath)) {
+    const bare = rawPath.slice(3) || "/";
+    return NextResponse.redirect(new URL(bare + request.nextUrl.search, request.url), 308);
+  }
+  const { locale, path } = splitLocale(rawPath);
+  const localized = !UNLOCALIZED.test(rawPath);
+
+  // First visit to the home page: follow the phone's language (Arabic, French).
+  // Once a language cookie exists the visitor's own choice wins.
+  if (rawPath === "/" && !request.cookies.get(LANG_COOKIE)) {
+    const preferred = preferredLocale(request.headers.get("accept-language"));
+    if (preferred !== defaultLocale) {
+      const res = NextResponse.redirect(new URL(`/${preferred}${request.nextUrl.search}`, request.url), 307);
+      res.cookies.set(LANG_COOKIE, preferred, LANG_COOKIE_OPTIONS);
+      return res;
+    }
+  }
+
+  if (locale === defaultLocale) {
+    if (isGone(path.replace(/\/+$/, ""))) {
+      return new NextResponse("Gone", {
+        status: 410,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
+      });
+    }
+    // Redirects the owner added in the admin win over the built-in legacy rules.
+    const custom = await lookupRedirect(path.replace(/\/+$/, ""));
+    if (custom) {
+      if (custom.status === 410)
+        return new NextResponse("Gone", {
+          status: 410,
+          headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
+        });
+      return NextResponse.redirect(new URL(custom.to, request.url), custom.status);
+    }
+    // Legacy WordPress URLs and trailing slashes: one 301 hop (US-33).
+    // A plain URL, not nextUrl.clone(): NextURL would put the trailing slash back.
+    const target = canonicalRedirect(path);
+    if (target)
+      return NextResponse.redirect(new URL(target + request.nextUrl.search, request.url), 301);
+  } else if (localized) {
+    // The owner's redirects also apply under /ar and /fr (same target, same language).
+    const custom = await lookupRedirect(path.replace(/\/+$/, ""));
+    if (custom && custom.status !== 410 && custom.to.startsWith("/")) {
+      const to = `/${locale}${custom.to === "/" ? "" : custom.to}`;
+      return NextResponse.redirect(new URL(to, request.url), custom.status);
+    }
+  }
+
+  // Unknown slugs get a real 404 status instead of a streamed not-found page.
+  const lookup = slugLookup(path);
+  if (lookup && !(await slugExists(lookup.kind, lookup.slug))) {
+    return NextResponse.rewrite(new URL(`/${locale}/__no-encontrada__/404`, request.url));
+  }
+  if (!localized) return NextResponse.next();
+  // Every public page lives under /[lang]; Spanish is served from /es without showing it.
+  const res = NextResponse.rewrite(
+    new URL(`/${locale}${path === "/" ? "" : path}${request.nextUrl.search}`, request.url),
+  );
+  if (request.cookies.get(LANG_COOKIE)?.value !== locale)
+    res.cookies.set(LANG_COOKIE, locale, LANG_COOKIE_OPTIONS);
+  return res;
 }
 
-export function proxy(req: NextRequest) {
-  const { pathname } = req.nextUrl
-  const first = pathname.split('/')[1]
-  if ((locales as readonly string[]).includes(first)) return NextResponse.next()
-  const url = req.nextUrl.clone()
-  url.pathname = `/${pickLocale(req)}${pathname === '/' ? '' : pathname}`
-  return NextResponse.redirect(url)
+const LANG_COOKIE = "bn_lang";
+const LANG_COOKIE_OPTIONS = { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" as const };
+
+/** Best supported language from an Accept-Language header (q-values respected). */
+export function preferredLocale(header: string | null): Locale {
+  if (!header) return defaultLocale;
+  const ranked = header
+    .split(",")
+    .map((part) => {
+      const [tag, ...params] = part.trim().split(";");
+      const q = params.find((p) => p.trim().startsWith("q="));
+      return { lang: tag.trim().slice(0, 2).toLowerCase(), q: q ? Number(q.split("=")[1]) || 0 : 1 };
+    })
+    .sort((a, b) => b.q - a.q);
+  for (const { lang } of ranked) {
+    if ((locales as readonly string[]).includes(lang)) return lang as Locale;
+  }
+  return defaultLocale;
+}
+
+/**
+ * Admin gate (US-24). Refreshes the Supabase session cookie and sends
+ * signed-out visitors to the login page. This is only the first line: every
+ * admin page and server action checks the role again on the server.
+ */
+async function adminGate(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll(cookiesToSet) {
+          for (const { name, value } of cookiesToSet) request.cookies.set(name, value);
+          response = NextResponse.next({ request });
+          for (const { name, value, options } of cookiesToSet)
+            response.cookies.set(name, value, options);
+        },
+      },
+    },
+  );
+
+  const { data } = await supabase.auth.getClaims();
+  const path = request.nextUrl.pathname;
+  const isPublicAdminPath = path === "/admin/login" || path.startsWith("/admin/auth/");
+  if (!data?.claims && !isPublicAdminPath) {
+    const login = request.nextUrl.clone();
+    login.pathname = "/admin/login";
+    login.search = "";
+    if (path !== "/admin") login.searchParams.set("next", path + request.nextUrl.search);
+    return NextResponse.redirect(login);
+  }
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
 }
 
 export const config = {
-  // Everything except the admin, APIs, Next internals and files with an extension.
-  matcher: ['/((?!admin|api|_next|.*\\..*).*)'],
-}
+  // Everything except Next internals, API routes and the health check.
+  matcher: ["/((?!_next/|api/|health$|favicon\\.ico$|icon\\.png$|brand/|photos/|video/).*)"],
+};

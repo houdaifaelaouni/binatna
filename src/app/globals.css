@@ -1,0 +1,374 @@
+@import "tailwindcss";
+/* Untitled UI tokens and plugins for the admin (src/components/uui). */
+@import "../styles/untitled-theme.css";
+@plugin "tailwindcss-react-aria-components";
+@plugin "tailwindcss-animate";
+@custom-variant label (& [data-label]);
+@custom-variant focus-input-within (&:has(input:focus));
+@utility scrollbar-hide {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  scrollbar-width: none;
+}
+@utility transition-inherit-all {
+  transition-property: inherit;
+  transition-duration: inherit;
+  transition-timing-function: inherit;
+}
+
+/*
+ * Brand (Booking.com identity): a restrained light-mode system. White canvas,
+ * a cool grey surface ladder (#f2f3f5, #e5eaee) and hairlines (#d7dee5,
+ * #bec8d2) carry hierarchy instead of shadows. Booking navy #1F4D3A (hover
+ * #111111) is the single action colour, used for primary buttons, links and
+ * focus rings. Booking cyan #2E6B52 only washes page heroes, and Booking
+ * yellow #1F4D3A is the spot-illustration accent. Display type is Inter 600
+ * with negative tracking.
+ *
+ * Legacy names (navy, yellow, blue...) are kept so older markup keeps
+ * working: "navy" is the dark brand tone, "yellow" the illustration accent.
+ * Use these through Tailwind utilities rather than raw hex values.
+ */
+@theme {
+  --color-navy: #111111;
+  --color-navy-dark: #000000;
+  --color-yellow: #cfe3d8;
+  --color-blue: #1f4d3a;
+  --color-blue-dark: #163829;
+  --color-ink: #111111;
+  --color-muted: #545e67;
+  --color-border: #e5eaee;
+  --color-border-strong: #bec8d2;
+  --color-surface: #fafaf7;
+  --color-surface-alt: #f2f3f5;
+  --color-cyan: #2e6b52;
+  --color-danger: #c00;
+  --color-success: #008234;
+  --color-whatsapp: #117c38; /* 5.3:1 with white text (WCAG AA) */
+
+  /*
+   * Shape, type, spacing and elevation follow docs/ui-rebuild/scrum-plan.md
+   * (design-file rules, Booking palette above is unchanged).
+   */
+  --radius-control: 8px; /* buttons, inputs */
+  --radius-card: 12px; /* cards, photos */
+  --radius-panel: 16px; /* large panels, sheets */
+  --radius-strip: 32px; /* chip strips */
+
+  --font-sans: var(--font-inter), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Display ramp: tracking tightens as size grows (about -4% at the top). */
+  --tracking-tight: -0.022em;
+  --tracking-tighter: -0.035em;
+  --text-3xl--letter-spacing: -0.6px;
+  --text-4xl--letter-spacing: -1px;
+  --text-5xl--letter-spacing: -1.8px;
+  --text-6xl--letter-spacing: -2.4px;
+  --text-7xl--letter-spacing: -3px;
+  --text-display-md--letter-spacing: -0.4px;
+  --text-display-xl--letter-spacing: -0.6px;
+
+  --text-base: 16px;
+  --text-base--line-height: 1.5;
+  --text-meta: 14px;
+  --text-meta--line-height: 1.43;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.23;
+  --text-badge: 11px;
+  --text-badge--line-height: 1.18;
+  --text-display-sm: 20px;
+  --text-display-sm--line-height: 1.2;
+  --text-display-sm--letter-spacing: -0.18px;
+  --text-display-md: 21px;
+  --text-display-md--line-height: 1.43;
+  --text-display-lg: 22px;
+  --text-display-lg--line-height: 1.18;
+  --text-display-lg--letter-spacing: -0.44px;
+  --text-display-xl: 28px;
+  --text-display-xl--line-height: 1.43;
+
+  /* One elevation tier (hover-floated cards, dropdowns, sticky panels). */
+  --shadow-float: 0 0 0 1px rgb(15 16 17 / 0.06), 0 8px 24px -8px rgb(15 16 17 / 0.12);
+
+  --container-site: 1280px;
+  --container-detail: 1080px;
+
+  /* rem like Tailwind's defaults, so the breakpoints sort correctly:
+     744px, 1128px, 1440px. */
+  --breakpoint-md: 46.5rem;
+  --breakpoint-lg: 70.5rem;
+  --breakpoint-xl: 90rem;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    letter-spacing: -0.003em;
+    /* Inter: single-storey a/straight l alternates for a crisper UI voice. */
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+
+  h1,
+  h2 {
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+  }
+
+  h3,
+  h4 {
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+  }
+
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-ink);
+  }
+
+  /* One visible focus style everywhere (WCAG 2.2 AA 2.4.7 / 2.4.11). */
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@utility container-detail {
+  width: 100%;
+  max-width: var(--container-detail);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* Rich text from the blog/pages editor (components/content/rich-text.tsx). */
+@layer components {
+  .rich-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 72ch;
+    overflow-wrap: anywhere;
+  }
+  .rich-text > * + * {
+    margin-top: 1em;
+  }
+  .rich-text h2 {
+    font-size: var(--text-display-lg);
+    letter-spacing: var(--text-display-lg--letter-spacing);
+    margin-top: 2em;
+  }
+  .rich-text h3 {
+    font-size: var(--text-display-sm);
+    margin-top: 1.75em;
+  }
+  .rich-text h4 {
+    font-size: 1rem;
+    margin-top: 1.5em;
+  }
+  .rich-text a {
+    color: var(--color-blue);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .rich-text a:hover {
+    color: var(--color-blue-dark);
+  }
+  .rich-text ul,
+  .rich-text ol {
+    padding-left: 1.5em;
+  }
+  .rich-text ul {
+    list-style: disc;
+  }
+  .rich-text ol {
+    list-style: decimal;
+  }
+  .rich-text li + li {
+    margin-top: 0.35em;
+  }
+  .rich-text blockquote {
+    border-left: 2px solid var(--color-blue);
+    padding-left: 1em;
+    font-size: var(--text-display-sm);
+    line-height: 1.4;
+  }
+  .rich-text img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+  .rich-text figcaption {
+    margin-top: 0.5em;
+    font-size: var(--text-caption);
+    color: var(--color-muted);
+  }
+  .rich-text hr {
+    border-color: var(--color-border);
+  }
+  .rich-text code {
+    background: var(--color-surface-alt);
+    padding: 0 0.25em;
+    border-radius: 3px;
+  }
+  .rich-table {
+    overflow-x: auto;
+  }
+  .rich-text table {
+    border-collapse: collapse;
+    min-width: 100%;
+  }
+  .rich-text th,
+  .rich-text td {
+    border: 1px solid var(--color-border-strong);
+    padding: 0.4em 0.6em;
+    text-align: left;
+    vertical-align: top;
+  }
+  .rich-text th {
+    background: var(--color-surface-alt);
+  }
+  .rich-text td > * + *,
+  .rich-text th > * + * {
+    margin-top: 0.5em;
+  }
+}
+
+/*
+ * Every single-choice dropdown gets the same chevron, drawn inside the box
+ * with room on the right. The browser's own arrow sat on the border in
+ * Chrome and Safari. Unlayered on purpose, so padding utilities on a select
+ * cannot squeeze the arrow back onto the edge. Selects styled with
+ * `appearance-none` (the home search widget) keep their own look.
+ */
+select:not([multiple]):not([size]):not(.appearance-none) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235c6068' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.125rem;
+  padding-right: 2.5rem;
+}
+
+/* Route map inside tour descriptions (components/content/route-map.tsx). */
+@layer components {
+  .rich-text .route-map {
+    max-width: none;
+  }
+  .route-map-canvas {
+    height: 22rem;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-alt);
+    overflow: hidden;
+    z-index: 0;
+    position: relative;
+  }
+  @media (max-width: 640px) {
+    .route-map-canvas {
+      height: 16rem;
+    }
+  }
+  .route-map figcaption {
+    margin-top: 0.75em;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .rich-text .route-map ol {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.1em;
+    margin-top: 0.4em;
+  }
+  .rich-text .route-map li + li {
+    margin-top: 0;
+  }
+  .route-map li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--color-ink, inherit);
+  }
+  .route-map-num,
+  .route-map-pin span {
+    display: inline-grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 999px;
+    background: var(--color-blue);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .route-map-pin span {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+    box-shadow:
+      0 0 0 3px #fff,
+      0 1px 4px rgb(0 0 0 / 0.35);
+  }
+  .route-map-pin {
+    background: none;
+    border: 0;
+  }
+  .route-map-note {
+    display: block;
+    margin-top: 0.4em;
+    font-size: 0.75rem;
+  }
+}
+@layer components {
+  .rich-text .leaflet-container img {
+    border-radius: 0;
+  }
+  .rich-text .leaflet-control-zoom a {
+    color: var(--color-ink, #111);
+    text-decoration: none;
+    font-weight: 400;
+  }
+}
+
+/* Arabic: IBM Plex Sans Arabic first, no negative tracking (it breaks joined letters). */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: 0 !important;
+}
+html[dir="rtl"] body * {
+  letter-spacing: 0 !important;
+}
+
+/* RTL: directional icons point the other way. */
+html[dir="rtl"] :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left, .lucide-arrow-up-right, .lucide-move-right) {
+  transform: scaleX(-1);
+}

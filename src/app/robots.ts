@@ -1,6 +1,28 @@
-import type { MetadataRoute } from 'next'
-import { SITE_URL } from '@/i18n/config'
+import type { MetadataRoute } from "next";
+import { locales } from "@/lib/i18n/config";
+import { siteUrl } from "@/lib/seo/site-url";
+import { indexingEnabled } from "@/lib/settings";
 
-export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: '*', allow: '/', disallow: ['/admin', '/api', '/*/booking/'] }], sitemap: `${SITE_URL}/sitemap.xml` }
+// Checkout, cart and paid-ads landings, in every language prefix.
+const PRIVATE = ["/reservar", "/carrito", "/l/"];
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  if (!(await indexingEnabled())) {
+    // Previews and pre-launch production: keep everything out of search.
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: [
+        "/admin",
+        "/api",
+        "/conductor",
+        ...PRIVATE,
+        ...locales.flatMap((l) => PRIVATE.map((p) => `/${l}${p}`)),
+      ],
+    },
+    sitemap: `${siteUrl()}/sitemap.xml`,
+  };
 }
