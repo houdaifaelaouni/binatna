@@ -49,8 +49,7 @@ export const fr: Dictionary = {
   "Saltar al contenido": "Aller au contenu",
   "Tarjetas aceptadas": "Cartes acceptées",
   "Todos los destinos": "Toutes les destinations",
-  "Binatna - Excursiones en grupo por Cataluña":
-    "Binatna - Excursions en groupe en Catalogne",
+  "Binatna - Excursiones en grupo por Cataluña": "Binatna - Excursions en groupe en Catalogne",
   "Ver excursiones": "Voir les excursions",
   "Volver al inicio": "Retour à l'accueil",
   inicio: "accueil",
@@ -792,19 +791,23 @@ export const fr: Dictionary = {
   "Añadir a Apple Wallet": "Ajouter à Apple Wallet",
   "Añadir a Google Wallet": "Ajouter à Google Wallet",
   "Binatna - Viaja tranquilo, vive intensamente": "Binatna - Voyagez sereins, vivez intensément",
-  "Excursiones de un día desde Barcelona para la comunidad árabe en España: Andorra, Montserrat, Pirineo y más. Viaja tranquilo, vive intensamente.": "Excursions d'une journée depuis Barcelone pour la communauté arabe en Espagne : Andorre, Montserrat, les Pyrénées et plus. Voyagez sereins, vivez intensément.",
+  "Excursiones de un día desde Barcelona para la comunidad árabe en España: Andorra, Montserrat, Pirineo y más. Viaja tranquilo, vive intensamente.":
+    "Excursions d'une journée depuis Barcelone pour la communauté arabe en Espagne : Andorre, Montserrat, les Pyrénées et plus. Voyagez sereins, vivez intensément.",
   "Binatna es una marca de Tripcelona S.L.": "Binatna est une marque de Tripcelona S.L.",
-  "Viajes": "Voyages",
-  "Andorra": "Andorre",
-  "Montserrat": "Montserrat",
+  Viajes: "Voyages",
+  Andorra: "Andorre",
+  Montserrat: "Montserrat",
   "Costa Brava": "Costa Brava",
-  "Girona": "Gérone",
+  Girona: "Gérone",
   "Todos los viajes": "Tous les voyages",
   "Andorra y Grandvalira": "Andorre et Grandvalira",
-  "Pirineo": "Pyrénées",
+  Pirineo: "Pyrénées",
   "Viaja tranquilo, vive intensamente": "Voyagez sereins, vivez intensément",
-  "Excursiones de un día desde Barcelona pensadas para nuestra comunidad: Andorra, Montserrat, la Costa Brava y el Pirineo. Tú eliges destino; nosotros ponemos el autocar, el guía y la logística.": "Des excursions d'une journée depuis Barcelone pensées pour notre communauté : Andorre, Montserrat, la Costa Brava et les Pyrénées. Vous choisissez la destination ; nous fournissons l'autocar, le guide et la logistique.",
-  "Excursiones de un día en autocar desde Barcelona: Andorra, Montserrat, Costa Brava y Pirineo. Viajes en grupo en árabe, español y francés. Reserva online.": "Excursions d'une journée en autocar depuis Barcelone : Andorre, Montserrat, Costa Brava et Pyrénées. Voyages en groupe en arabe, espagnol et français. Réservation en ligne.",
+  "Excursiones de un día desde Barcelona pensadas para nuestra comunidad: Andorra, Montserrat, la Costa Brava y el Pirineo. Tú eliges destino; nosotros ponemos el autocar, el guía y la logística.":
+    "Des excursions d'une journée depuis Barcelone pensées pour notre communauté : Andorre, Montserrat, la Costa Brava et les Pyrénées. Vous choisissez la destination ; nous fournissons l'autocar, le guide et la logistique.",
+  "Excursiones de un día en autocar desde Barcelona: Andorra, Montserrat, Costa Brava y Pirineo. Viajes en grupo en árabe, español y francés. Reserva online.":
+    "Excursions d'une journée en autocar depuis Barcelone : Andorre, Montserrat, Costa Brava et Pyrénées. Voyages en groupe en arabe, espagnol et français. Réservation en ligne.",
   "Hablamos tu idioma": "Nous parlons votre langue",
-  "Te atendemos en árabe, darija, español y francés, por WhatsApp y en el viaje.": "Nous vous répondons en arabe, darija, espagnol et français, sur WhatsApp et pendant le voyage.",
+  "Te atendemos en árabe, darija, español y francés, por WhatsApp y en el viaje.":
+    "Nous vous répondons en arabe, darija, espagnol et français, sur WhatsApp et pendant le voyage.",
 };

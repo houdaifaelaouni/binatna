@@ -56,7 +56,9 @@
   --radius-panel: 16px; /* large panels, sheets */
   --radius-strip: 32px; /* chip strips */
 
-  --font-sans: var(--font-inter), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans:
+    var(--font-inter), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Display ramp: tracking tightens as size grows (about -4% at the top). */
@@ -369,6 +371,14 @@ html[dir="rtl"] body * {
 }
 
 /* RTL: directional icons point the other way. */
-html[dir="rtl"] :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left, .lucide-arrow-up-right, .lucide-move-right) {
+html[dir="rtl"]
+  :is(
+    .lucide-arrow-right,
+    .lucide-arrow-left,
+    .lucide-chevron-right,
+    .lucide-chevron-left,
+    .lucide-arrow-up-right,
+    .lucide-move-right
+  ) {
   transform: scaleX(-1);
 }

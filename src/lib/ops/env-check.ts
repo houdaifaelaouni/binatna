@@ -138,10 +138,7 @@ export function checkEnv(env: Record<string, string | undefined>, target: EnvTar
     if (get("REDSYS_BASE_URL")) error("REDSYS_BASE_URL", "must not be set in production");
     if (get("PAYCOMET_BASE_URL")) error("PAYCOMET_BASE_URL", "must not be set in production");
     if (site && !/^https:\/\/(www\.)?binatnaa\.com$/.test(site.replace(/\/$/, ""))) {
-      warn(
-        "NEXT_PUBLIC_SITE_URL",
-        "is not the binatnaa.com domain (fine only before DNS cutover)",
-      );
+      warn("NEXT_PUBLIC_SITE_URL", "is not the binatnaa.com domain (fine only before DNS cutover)");
     }
     if (indexing !== "true") {
       warn(

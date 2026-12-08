@@ -35,7 +35,10 @@ export const HOME_DEFAULTS: HomeContent = {
       title: "Sin coche ni aparcamiento",
       body: "Autocar de ida y vuelta desde el centro de Barcelona.",
     },
-    { title: "Hablamos tu idioma", body: "Te atendemos en árabe, darija, español y francés, por WhatsApp y en el viaje." },
+    {
+      title: "Hablamos tu idioma",
+      body: "Te atendemos en árabe, darija, español y francés, por WhatsApp y en el viaje.",
+    },
     { title: "Salida céntrica", body: `Quedamos en ${site.meetingPoint}.` },
     {
       title: "Vuelves el mismo día",

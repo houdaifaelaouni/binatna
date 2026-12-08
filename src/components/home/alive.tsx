@@ -84,10 +84,7 @@ function Punches({ className }: { className?: string }) {
       <span aria-hidden className={`${dot} -end-2 -bottom-2 sm:hidden ${className ?? ""}`} />
       {/* Side by side: the tear line is vertical, punches top and bottom. */}
       <span aria-hidden className={`${dot} -top-2 -end-2 hidden sm:block ${className ?? ""}`} />
-      <span
-        aria-hidden
-        className={`${dot} -end-2 -bottom-2 hidden sm:block ${className ?? ""}`}
-      />
+      <span aria-hidden className={`${dot} -end-2 -bottom-2 hidden sm:block ${className ?? ""}`} />
     </>
   );
 }

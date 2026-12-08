@@ -25,7 +25,10 @@ export async function proxy(request: NextRequest) {
   if (rawPath === "/" && !request.cookies.get(LANG_COOKIE)) {
     const preferred = preferredLocale(request.headers.get("accept-language"));
     if (preferred !== defaultLocale) {
-      const res = NextResponse.redirect(new URL(`/${preferred}${request.nextUrl.search}`, request.url), 307);
+      const res = NextResponse.redirect(
+        new URL(`/${preferred}${request.nextUrl.search}`, request.url),
+        307,
+      );
       res.cookies.set(LANG_COOKIE, preferred, LANG_COOKIE_OPTIONS);
       return res;
     }
@@ -88,7 +91,10 @@ export function preferredLocale(header: string | null): Locale {
     .map((part) => {
       const [tag, ...params] = part.trim().split(";");
       const q = params.find((p) => p.trim().startsWith("q="));
-      return { lang: tag.trim().slice(0, 2).toLowerCase(), q: q ? Number(q.split("=")[1]) || 0 : 1 };
+      return {
+        lang: tag.trim().slice(0, 2).toLowerCase(),
+        q: q ? Number(q.split("=")[1]) || 0 : 1,
+      };
     })
     .sort((a, b) => b.q - a.q);
   for (const { lang } of ranked) {
