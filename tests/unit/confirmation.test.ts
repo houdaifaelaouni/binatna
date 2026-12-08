@@ -10,7 +10,7 @@ import {
 
 const booking: EmailBooking = {
   id: "6e16dbcc-5848-4289-8bcb-e49a04d25306",
-  reference: "TC-2026-0002",
+  reference: "BN-2026-0002",
   customerName: "Ana <script>",
   email: "ana@example.com",
   phone: "+34 600 000 000",
@@ -28,14 +28,14 @@ const booking: EmailBooking = {
 
 describe("booking .ics", () => {
   const ics = bookingIcs({
-    uid: `${booking.id}@tripcelona.com`,
+    uid: `${booking.id}@binatnaa.com`,
     title: "Rupit y Tavertet; día completo, con guía",
     startsAt: booking.departure.startsAt,
     endsAt: null,
     durationMinutes: 630,
     location: booking.tour.meetingPoint,
-    description: "Reserva TC-2026-0002",
-    url: "https://tripcelona.com/reservar/confirmada?id=x",
+    description: "Reserva BN-2026-0002",
+    url: "https://binatnaa.com/reservar/confirmada?id=x",
     now: new Date("2026-11-10T12:00:00Z"),
   });
 
@@ -51,9 +51,9 @@ describe("booking .ics", () => {
 describe("booking emails", () => {
   it("confirmation has reference, date, meeting point and what to bring", () => {
     const e = confirmationEmail(booking, { booking: "https://b", calendar: "https://c" });
-    expect(e.subject).toContain("TC-2026-0002");
+    expect(e.subject).toContain("BN-2026-0002");
     for (const part of [
-      "TC-2026-0002",
+      "BN-2026-0002",
       "Domingo, 22 de noviembre de 2026",
       "08:00",
       "Estació del Nord",

@@ -12,7 +12,7 @@ const bundle: TicketBundle = {
   completedAt: null,
   booking: {
     id: "00000000-0000-4000-8000-000000000001",
-    reference: "TC-2026-0042",
+    reference: "BN-2026-0042",
     status: "paid",
     customerName: "Núria Puig",
     email: "nuria@example.com",
@@ -39,7 +39,7 @@ const bundle: TicketBundle = {
   lines: [
     {
       bookingId: "00000000-0000-4000-8000-000000000001",
-      reference: "TC-2026-0042",
+      reference: "BN-2026-0042",
       slug: "andorra",
       title: "Andorra la Vella + Grandvalira",
       startsAt: "2026-12-27T07:00:00Z",
@@ -106,7 +106,7 @@ describe("Google Wallet", () => {
     const obj = claims.payload.eventTicketObjects[0];
     expect(obj.classId).toBe(claims.payload.eventTicketClasses[0].id);
     expect(obj.id).toMatch(/^3388000000012345678\.[\w.-]+$/);
-    expect(obj.barcode.alternateText).toBe("TC-2026-0042");
+    expect(obj.barcode.alternateText).toBe("BN-2026-0042");
     expect(obj.linksModuleData.uris[0].uri).toBe("https://maps.app.goo.gl/V7QCXqumeqdD4YBFA");
   });
 
@@ -152,7 +152,7 @@ describe("Apple Wallet", () => {
   it("describes the ticket as an event pass", () => {
     const json = applePassJson(signer, data);
     expect(json.eventTicket.primaryFields[0].value).toBe("Andorra la Vella + Grandvalira");
-    expect(json.barcodes[0].altText).toBe("TC-2026-0042");
+    expect(json.barcodes[0].altText).toBe("BN-2026-0042");
     expect(json.eventTicket.backFields[0].attributedValue).toContain("maps.app.goo.gl");
   });
 

@@ -7,7 +7,7 @@ import { buildTicketPdf, pdfSafe } from "@/lib/tickets/pdf";
 
 const booking: BookingDetails = {
   id: "00000000-0000-4000-8000-000000000001",
-  reference: "TC-2026-0042",
+  reference: "BN-2026-0042",
   status: "paid",
   customerName: "Núria Puig",
   email: "nuria@example.com",

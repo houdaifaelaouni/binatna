@@ -84,9 +84,9 @@ describe("PAYCOMET requests", () => {
     const body = buildFormRequest(creds, {
       order: "1234ABCDEFGH",
       amountCents: 16500,
-      description: "TC-2026-0001 · Rupit",
-      okUrl: "https://tripcelona.com/ok",
-      koUrl: "https://tripcelona.com/ko",
+      description: "BN-2026-0001 · Rupit",
+      okUrl: "https://binatnaa.com/ok",
+      koUrl: "https://binatnaa.com/ko",
     });
     expect(body).toMatchObject({
       operationType: 1,
@@ -98,8 +98,8 @@ describe("PAYCOMET requests", () => {
         amount: "16500",
         currency: "EUR",
         secure: 1,
-        urlOk: "https://tripcelona.com/ok",
-        urlKo: "https://tripcelona.com/ko",
+        urlOk: "https://binatnaa.com/ok",
+        urlKo: "https://binatnaa.com/ko",
       },
     });
   });

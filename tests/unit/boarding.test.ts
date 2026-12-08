@@ -27,10 +27,10 @@ describe("driver links", () => {
 
   it("reads the reference from any ticket QR", async () => {
     const { referenceFromScan } = await import("@/lib/tickets/driver");
-    expect(referenceFromScan("https://tripcelona.com/admin/billetes/TC-2026-0042")).toBe(
-      "TC-2026-0042",
+    expect(referenceFromScan("https://binatnaa.com/admin/billetes/BN-2026-0042")).toBe(
+      "BN-2026-0042",
     );
-    expect(referenceFromScan("TRIPCELONA:tc-2026-0007")).toBe("TC-2026-0007");
+    expect(referenceFromScan("BINATNA:bn-2026-0007")).toBe("BN-2026-0007");
     expect(referenceFromScan("%E0%A4%A")).toBeNull();
     expect(referenceFromScan("hello")).toBeNull();
   });

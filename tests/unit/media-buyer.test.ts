@@ -15,7 +15,7 @@ describe("attribution", () => {
   it("keeps UTM tags and click ids from the landing URL", () => {
     const a = attributionFromUrl(
       new URL(
-        "https://www.tripcelona.com/l/navidad?utm_source=facebook&utm_medium=paid_social&utm_campaign=andorra&fbclid=XYZ",
+        "https://binatnaa.com/l/navidad?utm_source=facebook&utm_medium=paid_social&utm_campaign=andorra&fbclid=XYZ",
       ),
       "https://l.facebook.com/",
     )!;
@@ -28,16 +28,13 @@ describe("attribution", () => {
   });
 
   it("names the platform of an untagged ad click", () => {
-    const a = attributionFromUrl(new URL("https://www.tripcelona.com/?gclid=abc"), "")!;
+    const a = attributionFromUrl(new URL("https://binatnaa.com/?gclid=abc"), "")!;
     expect(a).toMatchObject({ utm_source: "google", utm_medium: "paid", gclid: "abc" });
   });
 
   it("ignores internal navigation without tags", () => {
     expect(
-      attributionFromUrl(
-        new URL("https://www.tripcelona.com/carrito"),
-        "https://www.tripcelona.com/",
-      ),
+      attributionFromUrl(new URL("https://binatnaa.com/carrito"), "https://binatnaa.com/"),
     ).toBeNull();
   });
 
@@ -72,7 +69,7 @@ describe("conversions API payloads", () => {
     expect(normalisePhone("+33 6 12 34 56 78")).toBe("33612345678");
     const facts = {
       eventId: "b1",
-      reference: "TC-2026-0001",
+      reference: "BN-2026-0001",
       email: " Ana@Example.com ",
       phone: "666696954",
       valueCents: 7000,
@@ -86,7 +83,7 @@ describe("conversions API payloads", () => {
     expect(meta.custom_data).toMatchObject({
       value: 70,
       currency: "EUR",
-      order_id: "TC-2026-0001",
+      order_id: "BN-2026-0001",
     });
     const tt = tiktokPurchaseEvent(facts, 1_700_000_000_000);
     expect(tt.event).toBe("CompletePayment");
@@ -97,8 +94,8 @@ describe("conversions API payloads", () => {
 describe("check-in QR", () => {
   it("points at the staff check-in page of the booking", async () => {
     const { checkinUrl, isReference } = await import("@/lib/tickets/codes");
-    expect(checkinUrl("TC-2026-0001")).toMatch(/\/admin\/billetes\/TC-2026-0001$/);
-    expect(isReference("TC-2026-0001")).toBe(true);
+    expect(checkinUrl("BN-2026-0001")).toMatch(/\/admin\/billetes\/BN-2026-0001$/);
+    expect(isReference("BN-2026-0001")).toBe(true);
     expect(isReference("../etc")).toBe(false);
   });
 });

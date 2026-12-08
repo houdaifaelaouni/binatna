@@ -11,14 +11,14 @@ describe("pageMeta", () => {
 
   it("gives every page canonical, hreflang, Open Graph and a fallback image", () => {
     const m = pageMeta("fr", "/excursiones/x", { title: "X" });
-    expect(m.alternates?.canonical).toBe("/en/excursiones/x");
+    expect(m.alternates?.canonical).toBe("/fr/excursiones/x");
     expect(m.alternates?.languages).toMatchObject({
       es: "/excursiones/x",
       "x-default": "/excursiones/x",
     });
     expect(m.openGraph).toMatchObject({
-      url: "/en/excursiones/x",
-      locale: "en_GB",
+      url: "/fr/excursiones/x",
+      locale: "fr_FR",
       title: "X | Binatna",
     });
     expect(JSON.stringify(m.openGraph?.images)).toContain("hero-poster-v3.jpg");

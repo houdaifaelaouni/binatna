@@ -62,7 +62,7 @@ describe("legalTokens", () => {
     ]);
     const t = legalTokens(s);
     expect(t).toMatchObject({
-      web: "tripcelona.com",
+      web: "binatnaa.com",
       email: "hola@example.com",
       titular: "Empresa SL",
     });

@@ -16,7 +16,7 @@ describe("admin English", () => {
 
   it("leaves unknown and non-text values alone", () => {
     expect(t("El Cañón del Vero: Alquézar")).toBeNull();
-    expect(t("TC-2026-0001")).toBeNull();
+    expect(t("BN-2026-0001")).toBeNull();
     expect(t("   ")).toBeNull();
     expect(t("118 €")).toBeNull();
   });

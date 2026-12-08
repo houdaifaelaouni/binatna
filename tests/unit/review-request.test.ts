@@ -4,7 +4,7 @@ import { settingsFromRows } from "@/lib/settings";
 
 const booking: EmailBooking = {
   id: "6e16dbcc-5848-4289-8bcb-e49a04d25306",
-  reference: "TC-2026-0002",
+  reference: "BN-2026-0002",
   customerName: "Ana <b>López",
   email: "ana@example.com",
   phone: null,

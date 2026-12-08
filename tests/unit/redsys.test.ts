@@ -27,10 +27,10 @@ describe("Redsys signature", () => {
     const req = buildPaymentRequest(creds, {
       order: "1234ABCDEFGH",
       amountCents: 16500,
-      description: "TC-2026-0001 · Rupit",
-      notificationUrl: "https://tripcelona.com/api/pagos/redsys/notificacion",
-      okUrl: "https://tripcelona.com/ok",
-      koUrl: "https://tripcelona.com/ko",
+      description: "BN-2026-0001 · Rupit",
+      notificationUrl: "https://binatnaa.com/api/pagos/redsys/notificacion",
+      okUrl: "https://binatnaa.com/ok",
+      koUrl: "https://binatnaa.com/ko",
     });
     const params = decodeParameters(req.Ds_MerchantParameters);
     expect(params).toMatchObject({
