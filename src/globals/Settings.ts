@@ -21,6 +21,7 @@ export const Settings: GlobalConfig = {
               name: 'whyUs',
               type: 'array',
               label: L('علاش بيناتنا', 'Por qué Binatna', 'Pourquoi Binatna'),
+              labels: { singular: L('سبب', 'Motivo', 'Raison'), plural: L('أسباب', 'Motivos', 'Raisons') },
               maxRows: 6,
               fields: [
                 { name: 'icon', type: 'text', label: 'Emoji', admin: { placeholder: '🤝' } },

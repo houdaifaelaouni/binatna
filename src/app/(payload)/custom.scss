@@ -1,0 +1,7 @@
+
+// Lexical keeps its floating menus at left:-10000px. In Arabic (RTL) that widens the page
+// and the edit view opens scrolled to an empty area. Clip it.
+html[dir='rtl'],
+html[dir='rtl'] body {
+  overflow-x: clip;
+}
