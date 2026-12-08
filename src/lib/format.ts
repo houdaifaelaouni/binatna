@@ -1,11 +1,14 @@
-export const euros = (cents: number) =>
-  new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
+import type { Locale } from '../i18n/config'
 
-export const longDate = (d: Date) =>
-  d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+const intl = (l: Locale) => (l === 'ar' ? 'ar-MA' : l === 'fr' ? 'fr-FR' : 'es-ES')
 
-export const shortDate = (d: Date) =>
-  d.toLocaleDateString("es-ES", { weekday: "short", day: "2-digit", month: "short" });
+export const fmtDate = (d: string | Date, l: Locale, opts: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'long' }) =>
+  new Date(d).toLocaleDateString(intl(l), { timeZone: 'Europe/Madrid', ...opts })
 
-export const dateTime = (iso: string | null | undefined) =>
-  iso ? new Date(iso).toLocaleString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+export const fmtPrice = (n: number, l: Locale) =>
+  new Intl.NumberFormat(intl(l), { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n)
+
+export const lines = (s?: string | null) => (s ?? '').split('\n').map((x) => x.replace(/^[-•*]\s*/, '').trim()).filter(Boolean)
+
+export const waLink = (phone: string | null | undefined, text: string) =>
+  `https://wa.me/${(phone || '+34664219269').replace(/[^\d]/g, '')}?text=${encodeURIComponent(text)}`

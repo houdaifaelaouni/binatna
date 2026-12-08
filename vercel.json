@@ -1,14 +1,5 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vite",
-  "buildCommand": "vite build",
-  "outputDirectory": "dist",
-  "functions": { "api/index.mjs": { "maxDuration": 10 } },
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index?__path=:path*" },
-    { "source": "/((?!api/|assets/).*)", "destination": "/index.html" }
-  ],
-  "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
-  ]
+  "framework": "nextjs",
+  "buildCommand": "npm run ci",
+  "installCommand": "npm install"
 }
