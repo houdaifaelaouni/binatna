@@ -84,7 +84,7 @@ test.describe("booking", () => {
     await page.getByRole("button", { name: "Autorizar" }).click();
     await page.waitForURL(/\/reservar\/confirmada/);
     await expect(page.getByText("¡Reserva confirmada!")).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByText(/Referencia TC-/)).toHaveCount(2);
+    await expect(page.getByText(/Referencia BN-/)).toHaveCount(2);
 
     // The cart is emptied once the bookings exist.
     await page.goto("/carrito");

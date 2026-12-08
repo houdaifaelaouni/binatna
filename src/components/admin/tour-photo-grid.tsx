@@ -160,7 +160,7 @@ function SortablePhoto({
         ref={setActivatorNodeRef}
         {...attributes}
         {...listeners}
-        aria-label={`Arrastrar foto ${n}`}
+        aria-label={`${index === 0 ? "Principal · " : ""}Arrastrar foto ${n}`}
         title="Arrastra para cambiar el orden"
         className={cn(
           "group relative aspect-[4/3] cursor-grab touch-manipulation overflow-hidden rounded-lg bg-secondary outline-brand select-none focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing",

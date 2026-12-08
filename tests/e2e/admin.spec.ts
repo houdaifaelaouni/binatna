@@ -192,7 +192,7 @@ test("staff edit the home texts and menu, then restore the originals", async ({ 
   await page.waitForURL(/ok=restaurado/);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Excursiones de un día desde Barcelona",
+    "Viaja tranquilo, vive intensamente",
   );
 });
 

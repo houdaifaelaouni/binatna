@@ -50,9 +50,9 @@ async function main() {
   const { error: trError } = await db.from("content_translations").upsert({
     entity: "tour",
     entity_id: tour.id,
-    locale: "en",
+    locale: "ar",
     field: "title",
-    value: E2E.tourTitleEn,
+    value: E2E.tourTitleAr,
   });
   if (trError) throw new Error(trError.message);
 

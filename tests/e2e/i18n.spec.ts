@@ -4,17 +4,15 @@ import { E2E } from "./constants";
 
 test.describe("languages", () => {
   for (const [lang, trips, button] of [
-    ["en", "Trips"],
-    ["fr", "Excursions", "Rechercher"],
-    ["ca", "Ofertes de viatges", "Cercar"],
-    ["it", "Offerte di viaggio", "Cerca"],
+    ["ar", "الرحلات", "بحث"],
+    ["fr", "Voyages", "Rechercher"],
   ] as const) {
     test(`/${lang} renders in ${lang} with hreflang and no a11y violations`, async ({ page }) => {
       await page.goto(`/${lang}`);
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.getByRole("link", { name: trips, exact: true }).first()).toBeVisible();
       const alternates = await page.locator('link[rel="alternate"][hreflang]').count();
-      expect(alternates).toBeGreaterThanOrEqual(5);
+      expect(alternates).toBeGreaterThanOrEqual(4);
       await page.goto(`/${lang}/ofertas-de-viajes`);
       await expect(page.getByRole("button", { name: /./ }).first()).toBeVisible();
       // Let the 0.4s route-enter fade on <main> finish, or axe reads half-faded text.
@@ -28,20 +26,23 @@ test.describe("languages", () => {
   }
 
   test("tour page keeps the language through links", async ({ page }) => {
-    await page.goto(`/en/excursiones/${E2E.tourSlug}`);
-    await expect(page.getByRole("heading", { name: "Trip programme" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Book a seat", exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Book a seat", exact: true }).click();
-    await page.waitForURL(/\/en\/reservar\?/);
-    await expect(page.getByRole("heading", { name: "Checkout" })).toBeVisible();
+    await page.goto(`/fr/excursiones/${E2E.tourSlug}`);
+    await expect(page.getByRole("heading", { name: "Programme du voyage" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Réserver une place", exact: true }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Réserver une place", exact: true }).click();
+    await page.waitForURL(/\/fr\/reservar\?/);
+    await expect(page.getByRole("heading", { name: "Finaliser la commande" })).toBeVisible();
   });
 
   test("database text follows the language, with Spanish as fallback", async ({ page }) => {
-    await page.goto(`/en/excursiones/${E2E.tourSlug}`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(E2E.tourTitleEn);
+    await page.goto(`/ar/excursiones/${E2E.tourSlug}`);
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(E2E.tourTitleAr);
     // No French translation exists: the Spanish title is shown, not an empty one.
     await page.goto(`/fr/excursiones/${E2E.tourSlug}`);
-    await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(E2E.tourTitleEn);
+    await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(E2E.tourTitleAr);
     await expect(page.getByRole("heading", { level: 1 })).not.toBeEmpty();
   });
 
