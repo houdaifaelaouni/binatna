@@ -54,14 +54,9 @@ create trigger media_guard_delete before delete on public.media
   for each row execute function public.guard_media_delete();
 
 -- Media rows can only be deleted by owners (storage delete is owner-only too).
-drop policy "staff manage media" on public.media;
-create policy "staff insert media" on public.media
-  for insert to authenticated with check ((select public.is_staff()));
-create policy "staff update media" on public.media
-  for update to authenticated
-  using ((select public.is_staff())) with check ((select public.is_staff()));
-create policy "owner deletes media" on public.media
-  for delete to authenticated using ((select public.is_owner()));
+-- Staff keep "staff manage media"; a restrictive policy limits deletes to owners.
+create policy "only owner deletes media" on public.media
+  as restrictive for delete to authenticated using ((select public.is_owner()));
 
 -- Quote requests (FR-40..FR-42) and contact messages (FR-72) ---------------------
 alter table public.tour_requests
