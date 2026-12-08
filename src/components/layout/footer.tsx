@@ -1,3 +1,4 @@
+import { CurrentYear } from "@/components/layout/current-year";
 import { CookieSettingsButton } from "@/components/tracking/tracking";
 import { PAYMENT_METHODS } from "@/lib/brand-assets";
 import { ArrowUpRight, Lock, Mail, ShieldCheck } from "lucide-react";
@@ -154,8 +155,8 @@ export async function Footer({ locale }: { locale: Locale }) {
         <div className="flex flex-col gap-4 border-t border-secondary py-8 text-sm text-tertiary md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-1">
             <p>
-              © {new Date().getFullYear()} Binatna · {t("Binatna es una marca de Tripcelona S.L.")}{" "}
-              · Barcelona, {t("España")}
+              © <CurrentYear /> Binatna · {t("Binatna es una marca de Tripcelona S.L.")} ·
+              Barcelona, {t("España")}
               {site.email && (
                 <>
                   {" · "}
