@@ -1,208 +1,170 @@
-# Binatna
+# Tripcelona web
 
-Booking site for **Binatna**, a day-trip company from Barcelona: a place-count catalogue, a
-WhatsApp booking request, a confirmation desk that sends the Stripe payment link, and boarding
-passes that are issued automatically when Stripe confirms the payment — then checked on board.
+Code-native rebuild of tripcelona.com: Next.js (App Router) on Vercel, Supabase for data, auth and storage. No WordPress in the product.
 
-## Run it
+Planning docs live in [`docs/`](docs): [PRD](docs/PRD-tripcelona-rebuild.md), [execution plan](docs/EXECUTION-PLAN-tripcelona-rebuild.md), [roadmap](docs/ROADMAP-tripcelona-rebuild.md), [scrum plan](docs/SCRUM-PLAN-AND-PROMPTS.md), [decision log](docs/decisions.md). Migration inputs are in [`migration/`](migration).
 
-Needs **Node 22.5+** (the API uses `node:sqlite`). Two processes in development:
+## Requirements
 
-```bash
-npm install
-npm run dev      # app on http://localhost:3000
-npm run api      # pass API on http://localhost:8788 (Vite proxies /api)
-```
+- Node.js 22+
+- pnpm 10 (`corepack enable`)
+- Docker (only for the local Supabase stack)
 
-Copy `.env.example` to `.env.local` and restart after editing it. Other scripts:
+## Setup
 
 ```bash
-npm run build      # typecheck + production build
-npm run test:api   # end-to-end backend checks (webhook, passes, boarding)
-npm start          # build, then serve the app and API together on :8788
+pnpm install
+cp .env.example .env.local   # fill in values; never commit them
+pnpm dev                     # http://localhost:3000, health check at /health
 ```
 
-## Hosting on Vercel + Supabase
+## Commands
 
-- **Database:** Supabase Postgres. Set `DATABASE_URL` to the project's *transaction pooler* connection
-  string (port 6543). Tables are created on the first request in a private `binatna` schema with
-  row level security on, so Supabase's public REST API cannot read them. `supabase/schema.sql` has the
-  same SQL if you prefer to run it yourself.
-- **API:** `api/index.mjs` is a Vercel Function; `vercel.json` rewrites every `/api/*` path to it and
-  every other path to the SPA. Staff sessions and PIN throttling live in the database, so they work
-  across serverless instances.
-- **Vercel environment variables:** `DATABASE_URL`, `STAFF_PIN`, `STRIPE_WEBHOOK_SECRET`,
-  `RESEND_API_KEY`, `EMAIL_FROM`, plus the public `VITE_*` ones. Stripe's webhook endpoint is
-  `https://<your-domain>/api/stripe/webhook`.
-- Locally nothing changes: without `DATABASE_URL` the API uses SQLite. `npm run test:api:pg` runs the
-  same suite against a Postgres database (`TEST_DATABASE_URL`).
+| Command                             | What it does                                                 |
+| ----------------------------------- | ------------------------------------------------------------ |
+| `pnpm dev`                          | Dev server                                                   |
+| `pnpm build`                        | Production build                                             |
+| `pnpm typecheck`                    | Generate route types, then `tsc --noEmit`                    |
+| `pnpm lint`                         | ESLint (Next core-web-vitals + TypeScript + Prettier compat) |
+| `pnpm format` / `pnpm format:check` | Prettier                                                     |
+| `pnpm supabase start`               | Local Supabase stack (Docker)                                |
 
-## How a booking works
+## Supabase
 
-1. **Browse** — `/` lists the departures that are on sale, with live place counts.
-2. **Request** — on a trip page the visitor chooses the number of places, enters name, email and
-   WhatsApp number, then taps **Request**. The request is posted to `POST /api/requests`, where the
-   price is recalculated server-side, and WhatsApp opens with every detail filled in for
-   **+34 664 21 92 69**.
-3. **WhatsApp** — the pre-written message carries the reference, places and total, plus a staff
-   link. Pressing Send delivers it to the booking team's chat.
-4. **Confirmation desk** — `/staff?d=…` (opened from that message) checks availability and sends the
-   Stripe payment link plus the post-payment form link back to the customer's number.
-5. **Payment** — the customer pays on Stripe. The link carries `client_reference_id=<request id>`;
-   Stripe redirects to `/payment-return?session_id=…`, which forwards to `/generate-pass`.
-6. **Passes** — Stripe calls `POST /api/stripe/webhook`. The server verifies the signature, matches
-   the reference, compares `amount_total` with the server-side price and inserts one pass per place.
-   On `/generate-pass` the customer confirms their email (and reference if needed); the form finds
-   the paid request by Stripe session or reference and opens the issued pass. The passes are also
-   emailed to the customer through Resend, once per payment.
-7. **On board** — the QR code on a pass opens `/verify/<code>`. The driver confirms with the staff
-   PIN, the pass is marked boarded, and a second scan is refused. `/scan` reads the QR with the
-   camera (or accepts a typed code).
-8. **Booking desk** — `/dashboard` lists every request by departure with its payment status and
-   passes, so the team can see what is paid, what is outstanding and who has boarded.
+Config lives in `supabase/config.toml`, migrations in `supabase/migrations/`, database tests in `supabase/tests/`.
 
-## Routes
+Data model notes:
 
-| Route | Page |
-| --- | --- |
-| `/` | Trip catalogue, live place counts |
-| `/trips/:tripId` | Place count + request form |
-| `/request/:requestId` | Request confirmation + WhatsApp hand-off |
-| `/staff` | Confirmation desk: request → payment link |
-| `/dashboard` | Booking desk: all requests, payments and passes (staff PIN) |
-| `/pay` | Customer payment page (carries the request into Stripe) |
-| `/generate-pass` | Post-payment form: match the booking and open the issued pass |
-| `/payment-return` | Stripe redirect; forwards to `/generate-pass` |
-| `/pass` | Pass lookup plus passes saved on this device |
-| `/pass/:code` | Boarding pass (API first, local demo fallback) |
-| `/scan` | Camera QR scanner for the driver |
-| `/verify/:code` | On-board check + mark as boarded |
-| `/checkout/:bookingId`, `/confirmation/:bookingId` | Old local demo checkout, kept for previewing the pass UI |
+- RLS is on (and forced) for every table. Visitors only read published content; nobody writes through the anon key. Public forms and checkout write from server code with the service-role client (`src/lib/supabase/admin.ts`).
+- Roles live in `profiles.role` (`owner` / `editor`). New auth users get a profile with no role; only an owner can grant one.
+- Seats: `hold_seats(departure, qty)` → hold id or `null`; `confirm_hold`, `release_hold`; a pg_cron job releases expired holds every minute. Only the service role can call them.
+- `supabase/seed.sql` is **dev data** taken from `migration/content/`. Capacity values are the live-site stock seen on 2026-11-10, not confirmed capacities; see the TODO notes on each departure.
 
-## Pass API
+- With Docker: `pnpm supabase start`, then copy the printed URL and anon key into `.env.local`.
+- Without Docker: create a separate **dev** Supabase project (never use production), `pnpm supabase link --project-ref <dev-ref>`, and push migrations with `pnpm supabase db push`.
 
-| Endpoint | Purpose |
-| --- | --- |
-| `GET /api/health` | Is the API up, is the webhook secret / staff PIN configured |
-| `POST /api/requests` | Create or refresh a request; recomputes the price from `server/trips.mjs` |
-| `GET /api/requests/:id` | Status, paid amount and issued passes |
-| `POST /api/requests/lookup` | Post-payment form: match by reference or Stripe session + email |
-| `POST /api/stripe/webhook` | Signature-verified `checkout.session.completed`; issues passes |
-| `GET /api/passes/:code` | Pass details for the pass page and the scanner |
-| `POST /api/passes/:code/board` | Marks a pass boarded; requires `x-staff-pin` |
-| `POST /api/staff/login` | PIN login for the booking desk; sets an HttpOnly session cookie |
-| `GET /api/staff/session` | Whether this browser holds a staff session |
-| `POST /api/staff/logout` | Ends the staff session |
-| `GET /api/staff/requests` | All requests, payments and passes for `/dashboard`; 401 without a session |
+## Vercel
 
-The database is SQLite at `.data/binatna.db` (`DB_PATH` overrides it), created on first run.
+1. Import this repo in Vercel (framework preset: Next.js, install command `pnpm install`).
+2. Add env vars from `.env.example` per environment (Preview uses test keys only).
+3. Every PR gets a preview URL; check `<preview>/health` returns `{"status":"ok"}`.
 
-### Stripe setup
+Previews send `noindex` until launch (set in `src/app/layout.tsx`).
 
-1. In the Stripe dashboard create one product per departure and a payment link for each, with
-   **Let customers adjust quantity** enabled (max 10) and
-   **After payment → Redirect to your website** set to
-   `https://your-site/payment-return?session_id={CHECKOUT_SESSION_ID}`.
-   The Andorra trip has a slot for its live €35 link in `src/lib/payments.ts` (`BUILT_IN.andorra`,
-   empty until you paste it); `/payment-return` forwards to the pass form. Use a test-mode link while developing locally.
-2. Put each link in `VITE_STRIPE_LINK_<TRIP_ID>` in `.env.local`.
-3. Locally, forward webhooks and copy the printed secret into `STRIPE_WEBHOOK_SECRET`:
+## CI
 
-   ```bash
-   stripe listen --forward-to localhost:8788/api/stripe/webhook
-   ```
+- `.github/workflows/ci.yml` runs on every PR: typecheck, lint, format, unit tests, build, then a database job that starts Supabase, resets from migrations + seed, checks generated types are current and runs `pnpm test:db`.
+- `.github/workflows/lighthouse.yml` runs mobile Lighthouse against each successful Vercel preview, with budgets in `lighthouserc.json` (performance ≥ 0.9, accessibility ≥ 0.95, LCP ≤ 2.5 s, CLS ≤ 0.1, JS ≤ 200 KB). If Vercel preview protection is on, add a bypass token before this job can reach the preview.
 
-   In production, add the same URL as a webhook endpoint in the dashboard and use its signing
-   secret.
+## Design system
 
-### Ticket email
+Tokens live in `src/app/globals.css` (`@theme`) and map to Tailwind utilities.
 
-Passes go out by email through [Resend](https://resend.com) — plain HTTP calls from the API, no SDK.
-Set `RESEND_API_KEY`, and `EMAIL_FROM` to an address on a domain you have verified in Resend. With no
-key nothing is sent; the customer keeps the passes shown in the app, and `/api/health` reports
-`emailConfigured: false`.
+- **Colours:** `bg-navy`, `text-blue`, `border-yellow`, and so on.
+- **Shape and depth:** radii `rounded-control` (8px), `rounded-card` (14px), `rounded-panel` (20px) and `rounded-strip` (32px). There is one elevation, `shadow-float`.
+- **Type:** `text-meta`, `text-caption`, `text-badge`, `text-display-sm` to `text-display-xl`.
+- **Layout:** containers `container-site` (1280px) and `container-detail` (1080px); breakpoints `md` 744px, `lg` 1128px and `xl` 1440px.
 
-The email is sent once per payment — from the Stripe webhook when it issues the passes, or from the
-post-payment form when it claims a plain-link payment — and lists every passenger, code and a
-`/pass/<code>` link. A failed send never fails the booking: the API logs it and answers `emailSent:
-false` so the form can tell the customer to keep the passes on screen.
+Join class names with `cn()` from `src/lib/cn.ts`; it knows the custom keys.
 
-**Amounts.** The webhook never trusts the browser: the expected total comes from
-`server/trips.mjs` (`priceCents × places`). A payment below that marks the request `underpaid` and
-issues **no** passes. If you change a price in `src/data/trips.ts`, change it there too.
+Primitives are in `src/components/ui`. Several are adapted from [Opensource UI](https://opensourceui.in) (MIT; credits in `THIRD_PARTY_NOTICES.md`): buttons, icon buttons, fields, quantity stepper, password input and toast. The admin page `/admin/componentes` shows them all. The plan and the design rules are in `docs/ui-rebuild/scrum-plan.md`. Shell content (nav, footer links, contact) is in `src/lib/site.ts`.
 
-## Settings
+Screenshots: `SCREENSHOTS=1 pnpm e2e --trace off` writes desktop and mobile captures to `screenshots/`, which is gitignored.
 
-| Variable | Used by | Purpose |
-| --- | --- | --- |
-| `VITE_WHATSAPP_NUMBER` | app | Booking team's WhatsApp number, digits with country code (default `34664219269`) |
-| `VITE_STRIPE_LINK_<TRIP_ID>` | app | Stripe payment link per departure (Andorra has a built-in default) |
-| `VITE_STRIPE_PAYMENT_LINK` | app | Optional shared fallback link |
-| `PORT` | API | API port, default 8788 |
-| `STAFF_PIN` | API | PIN for boarding and the `/dashboard` login; both are disabled when empty |
-| `STRIPE_WEBHOOK_SECRET` | API | `whsec_…` signing secret; webhook returns 503 when empty |
-| `RESEND_API_KEY` | API | Resend key for the ticket email; empty means no email is sent |
-| `EMAIL_FROM` | API | From address on the ticket email, on a domain verified in Resend (default `Binatna <onboarding@resend.dev>`, which Resend only delivers to your own account) |
-| `APP_URL` | API | Public origin used in the emailed pass links; defaults to the request's host |
-| `DB_PATH` | API | SQLite location, default `.data/binatna.db` (local only) |
-| `DATABASE_URL` | API | Supabase Postgres connection string; when set, used instead of SQLite |
+## Payments (Redsys) and owner operations
 
-Never put a Stripe secret key in a `VITE_` variable; the app only links to Stripe-hosted pages.
+- Checkout → `/reservar/pendiente` (review and pay) → Redsys → `/reservar/confirmada`.
+- Redsys' server notification (`POST /api/pagos/redsys/notificacion`) is the only thing
+  that confirms a booking; replays are no-ops (`apply_payment_result`, `payment_events`).
+- Without `REDSYS_*` env vars, the pay button is replaced by a WhatsApp fallback.
+- Without `RESEND_API_KEY`/`EMAIL_FROM`, emails are logged to the server console.
 
-### Integration keys (`/dashboard/integrations`)
+Until the admin UI (Sprint 7), the owner actions run from a terminal with production env:
 
-Staff-only page in the booking desk for the server-side keys the API reads at runtime. Values are
-stored in the `binatna.settings` table and **win over the same environment variable**, so a key can be
-rotated without a redeploy; clearing one falls back to the environment. The API never sends a stored
-value back — the page only shows whether one is set and where it comes from, and an empty value
-deletes it.
+```bash
+pnpm ops resend TC-2026-0001 confirmation   # or owner_alert, payment_failed, cancellation
+pnpm ops refund TC-2026-0001                # refund one paid booking and free its seats
+pnpm ops cancel-departure <departure-uuid>  # cancel, refund every paid booking, email everyone
+```
 
-The writable names are the entries in `server/integrations.mjs` (`RESEND_API_KEY`, `EMAIL_FROM`,
-`STRIPE_WEBHOOK_SECRET`); add an entry there to expose another integration. `VITE_*` keys cannot live
-here: they are compiled into the browser bundle. Values are stored as written, so the database must
-stay private — it is the same private, RLS-protected Postgres schema the passes live in.
+## Admin (`/admin`)
 
-### Booking desk
+- Invite-only Supabase Auth. Public sign-up is off (`enable_signup = false`); the owner
+  invites people from **Equipo**, and roles live in `profiles.role` (`owner` | `editor`).
+- `src/proxy.ts` sends signed-out visitors to `/admin/login`; every admin page and server
+  action checks the role again on the server (`requireStaff` / `assertStaff`), and RLS
+  enforces the same rules in the database.
+- Editors edit tour content. Only the owner sees bookings/customer data, changes dates,
+  seats and prices, cancels departures, refunds and manages the team.
+- Optional TOTP two-step verification under **Mi cuenta**. Every admin change is written
+  to `audit_log`.
 
-`/dashboard` is read-only: requests grouped by departure, each with its quote, paid amount, status
-(awaiting payment, paid, underpaid) and every pass with passenger, code and boarded time.
-It is gated by `STAFF_PIN`:
+First owner (run once with production env):
 
-- `POST /api/staff/login` checks the PIN and sets an HttpOnly, SameSite=Lax `bn_staff` cookie that
-  lasts 12 hours. Sessions are stored (hashed) in the database.
-- Wrong PINs are throttled per IP: 8 failures in 10 minutes return `429` until the window passes.
-- `POST /api/staff/logout` deletes the session and clears the cookie. `GET /api/staff/requests`
-  answers `401` without a session and is never cached.
+```bash
+pnpm ops grant-staff owner@tu-dominio.com owner            # sends an invite email
+pnpm ops grant-staff owner@tu-dominio.com owner 'password' # or sets a password directly
+```
 
-## Security notes and limits
+Supabase dashboard settings for production: Auth → disable sign-ups, enable TOTP MFA,
+Site URL = production domain, add `https://<domain>/admin/auth/confirm` to redirect URLs.
 
-- A pass code is a capability URL: whoever holds it can view the pass. That is intended for a
-  boarding pass, but it means codes should not be posted publicly.
-- The staff PIN is shared, not per-person. It gates boarding (`x-staff-pin`) and the booking desk
-  (an HttpOnly session cookie); rotating it signs everyone out at once. `/staff` itself is still
-  unlisted rather than authenticated, and the driver's PIN is kept in `sessionStorage`.
-- Only the staff login is rate limited. The API otherwise runs unthrottled on one SQLite file, and
-  staff accounts are a single shared PIN; for more than a couple of coaches a day, put it behind a real host with
-  backups, HTTPS and per-user staff accounts.
-- Requests do not reserve places; the team confirms availability before sending the payment link.
+## Content, forms and inbox (Sprint 8)
 
-## Design and data
+- **Blog, pages and FAQs** are edited in Admin → Blog / Páginas / Preguntas frecuentes
+  (Tiptap editor, stored as JSON and sanitised on save). Draft → preview
+  (`/admin/vista-previa/...`) → publish; saving refreshes the public pages
+  (`updateTag("content")`). Legal pages (`kind = 'legal'`) can only be changed by the owner,
+  and their `[tripola dato="titular|nif|domicilio|email|telefono|web"]` tokens are filled
+  from Admin → Ajustes → Datos legales.
+- **Media library** (Admin → Medios): uploads are resized to WebP under `library/YYYY/MM`,
+  alt text is required, and an image that is still used cannot be deleted (`media_usage()`
+  plus a delete trigger). Only the owner deletes.
+- **Settings** (Admin → Ajustes, owner): phone, WhatsApp, email, socials, site banner, quote
+  extras and legal identity. Header, footer and WhatsApp buttons read them.
+- **Forms**: `/contactanos` and `/crea-tu-tour` save to `leads` / `tour_requests` first and
+  then email the owner (`OWNER_EMAIL`) and the visitor. A failed email is recorded in
+  `email_error` and never loses the submission. Honeypot field plus a per-client limit of
+  5 per 10 minutes (`hit_rate_limit()`, salted IP hash, no raw IPs stored).
+- **Inbox** (Admin → Solicitudes, owner): quote requests and contact messages with
+  status and internal notes.
+- **Legacy copy import**: see `migration/README.md`. Owner follow-ups on legal texts:
+  `docs/legal/owner-review.md`.
 
-- The layout borrows from printed coach tickets and station departure boards: a live departure
-  board beside the headline, an illustrated horizon strip, full-width ticket strips with
-  perforated price stubs, and a dark how-it-works band. Copy, illustrations and trip data are all
-  original.
-- Tokens live in `src/index.css` as a Tailwind v4 `@theme`: ink `#1B211C`, paper `#F3F0E7`, pine
-  `#1E4A3E`, amber `#E7A33A`; Barlow Condensed for display and Barlow for text.
-- Trips, prices (€59 / 65 / 35 / 35 / 79), capacities, meeting points and booked-seat counts live in
-  `src/data/trips.ts` (display) and `server/trips.mjs` (prices); `npm run test:api` fails if the prices
-  drift apart. Sample departures are generated relative to today. Trip IDs: `montserrat`,
-  `costa-brava`, `andorra`, `girona`, `pyrenees` (env keys use `_`, e.g. `VITE_STRIPE_LINK_COSTA_BRAVA`).
+## QA and launch (Sprint 9)
 
-## Not done yet
+```bash
+pnpm e2e:prepare && pnpm build   # e2e data first: tour pages prerender with departures
+pnpm e2e                         # Playwright: booking, forms, admin, axe, layout, CSP
+pnpm check:urls --base http://localhost:3000 --allow-missing-content   # legacy URL crawl
+```
 
-- **Place locking** while a request is pending.
-- **Resending**: the ticket email goes out once, when the passes are issued; there is no "resend
-  my tickets" button yet.
-- **Deployment**: the API is a Node process, so it needs a Node host with HTTPS and a public webhook
-  URL; the Stripe payment links and webhook endpoint then point at that host.
+- Legacy URLs: `src/lib/seo/legacy.ts` (checked against `migration/urls.csv` by a unit
+  test). `src/proxy.ts` applies them in one 301 hop, answers 410 for WordPress endpoints
+  and a real 404 for unknown slugs.
+- Security headers: `src/lib/seo/security-headers.ts` (CSP, HSTS on production).
+- E2E payments use the fake gateway `tests/e2e/fake-redsys.mjs` (public sandbox key).
+  The e2e server must run on the port of `NEXT_PUBLIC_SITE_URL` used at build time,
+  because Redsys notifications go there.
+- Cutover: `docs/launch/runbook.md`; sign-off: `docs/launch/go-no-go.md`.
+
+## Operations and handover (Sprint 10)
+
+- `pnpm ops health [hours]`: daily health report (stuck seat holds, payment mismatches,
+  card payments without confirmation email, failed emails, booking funnel). Exits 2 on a
+  P0. The same report is on the owner's admin home.
+- `docs/operations.md`: environments, deploys, rollback, backups, incidents, secret rotation.
+- `docs/owner-guide.md`: admin guide in Spanish with training exercises.
+- `docs/launch/hypercare-log.md`: daily log for the first week.
+- `docs/retro-and-backlog.md`: retrospective and proposed 90-day backlog.
+
+## Media pipeline
+
+```bash
+pnpm media:sync --dry-run          # what would change
+pnpm media:sync                    # download legacy originals, max 2000 px, WebP + AVIF to Storage
+pnpm media:sync --source-dir ./wp-uploads   # use local originals instead of downloading
+```
+
+Idempotent (already uploaded files are skipped; `--force` redoes them), reports skipped and
+failed files and exits non-zero on failures. When a run is clean, set `MEDIA_FROM_STORAGE=true`.
