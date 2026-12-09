@@ -4,6 +4,34 @@
 // Never add a VITE_ key here: those are baked into the browser bundle at build time.
 export const INTEGRATIONS = [
   {
+    name: "REDSYS_MERCHANT_CODE",
+    label: "Redsys · código de comercio (FUC)",
+    help: "Número de comercio que te da el banco, por ejemplo 999008881. Con el código y la clave, el pago de la web va por Redsys.",
+    url: "https://canales.redsys.es/admincanales-web/index.jsp",
+    secret: false,
+  },
+  {
+    name: "REDSYS_TERMINAL",
+    label: "Redsys · terminal",
+    help: "Número de terminal del TPV virtual. Normalmente 1.",
+    url: null,
+    secret: false,
+  },
+  {
+    name: "REDSYS_SECRET_KEY",
+    label: "Redsys · clave secreta (SHA-256)",
+    help: "Clave de firma del TPV virtual (la del entorno que uses: pruebas o real). Se ve en el portal de Redsys → Comercio → Ver clave.",
+    url: "https://canales.redsys.es/admincanales-web/index.jsp",
+    secret: true,
+  },
+  {
+    name: "REDSYS_ENV",
+    label: "Redsys · entorno",
+    help: "Escribe «live» para cobrar de verdad. Cualquier otro valor usa el entorno de pruebas de Redsys (sis-t).",
+    url: null,
+    secret: false,
+  },
+  {
     name: "STRIPE_SECRET_KEY",
     label: "Stripe · clave secreta",
     help: "Activa el pago online en la web (Stripe Checkout con el importe exacto y los gastos bancarios del 3%). Se crea en Stripe → Desarrolladores → Claves de API (sk_live_…).",

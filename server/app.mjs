@@ -5,6 +5,7 @@ import { getTrip, quoteCents, breakdown, MAX_PLACES } from "./trips.mjs";
 import { verifyStripeSignature } from "./stripe.mjs";
 import { createMailer, ticketEmail } from "./email.mjs";
 import { INTEGRATIONS } from "./integrations.mjs";
+import { REDSYS_URL, orderFor, requestIdFor, paymentForm, verifyMessage } from "./redsys.mjs";
 
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const LOGIN_WINDOW_MS = 10 * 60 * 1000;
@@ -310,6 +311,44 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
     return stripeApi("POST", "/checkout/sessions", params);
   }
 
+  // ---- Redsys (the bank's card terminal) ---------------------------------
+  async function redsysCreds() {
+    const [merchantCode, terminal, secretKey, mode] = await Promise.all(
+      ["REDSYS_MERCHANT_CODE", "REDSYS_TERMINAL", "REDSYS_SECRET_KEY", "REDSYS_ENV"].map((n) => setting(n)));
+    if (!merchantCode || !secretKey) return null;
+    return { merchantCode, terminal: terminal || "1", secretKey, live: mode.trim().toLowerCase() === "live" };
+  }
+
+  async function redsysCheckout(req, booking, creds) {
+    const trip = getTrip(booking.trip_id);
+    const origin = env.APP_URL || publicOrigin(req);
+    const fields = paymentForm(creds, {
+      order: orderFor(booking.id),
+      amountCents: booking.amount_cents,
+      description: `${booking.id} · ${booking.places} plaza${booking.places > 1 ? "s" : ""} · ${trip.title}`,
+      holder: booking.name,
+      notificationUrl: `${origin}/api/redsys/notification`,
+      okUrl: `${origin}/paid?r=${booking.id}`,
+      koUrl: `${origin}/pay?r=${booking.id}&ko=1`,
+    });
+    return { provider: "redsys", url: creds.live ? REDSYS_URL.live : REDSYS_URL.test, fields };
+  }
+
+  // A verified, authorised Redsys message (notification or the URLOK parameters) settles the booking.
+  async function applyRedsys(message, httpReq) {
+    const creds = await redsysCreds();
+    if (!creds) return { handled: false, reason: "redsys_not_configured" };
+    const v = verifyMessage(creds.secretKey, message);
+    if (!v) return { handled: false, reason: "bad_signature" };
+    if (!v.authorized) return { handled: true, status: "declined", response: v.response };
+    return handleCheckoutCompleted({
+      id: `rs_${v.order}`,
+      client_reference_id: requestIdFor(v.order),
+      amount_total: v.amountCents ?? 0,
+      payment_status: "paid",
+    }, httpReq);
+  }
+
   // ---- routes ----------------------------------------------------------
   async function api(req, res, url) {
     const path = url.pathname;
@@ -485,9 +524,11 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
       // A request created before a price change is re-priced before charging.
       const amount = quoteCents(r.trip_id, r.places);
       if (amount !== r.amount_cents) await store.refreshRequest(r.id, { trip_id: r.trip_id, places: r.places, name: r.name, email: r.email, phone: r.phone, amount_cents: amount, updated_at: now() });
-      if (!(await setting("STRIPE_SECRET_KEY"))) return send(res, 503, { error: "stripe_not_configured", message: "El pago online todavía no está activado. Escríbenos por WhatsApp." });
+      const creds = await redsysCreds();
+      if (creds) return send(res, 200, await redsysCheckout(req, { ...r, amount_cents: amount }, creds));
+      if (!(await setting("STRIPE_SECRET_KEY"))) return send(res, 503, { error: "payments_not_configured", message: "El pago online todavía no está activado. Escríbenos por WhatsApp." });
       const session = await createCheckout(req, { ...r, amount_cents: amount });
-      return send(res, 200, { url: session.url });
+      return send(res, 200, { provider: "stripe", url: session.url });
     }
 
     // Stripe sends the customer back here after paying. Asking Stripe directly means the passes are
@@ -497,8 +538,12 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
       const id = m[1].toUpperCase();
       const r = REQ_ID_RE.test(id) ? await store.getRequest(id) : null;
       if (!r) return send(res, 404, { error: "not_found" });
-      if (r.status !== "paid") {
-        const b = await readJson(req);
+      const b = r.status === "paid" ? {} : await readJson(req);
+      if (r.status !== "paid" && b.Ds_MerchantParameters) {
+        // Redsys back on URLOK with its signed parameters: same check as the server notification.
+        const out = await applyRedsys({ Ds_MerchantParameters: clean(b.Ds_MerchantParameters, 4000), Ds_Signature: clean(b.Ds_Signature, 200) }, req);
+        if (out.status === "declined") return send(res, 402, { error: "declined" });
+      } else if (r.status !== "paid" && b.sessionId) {
         const sessionId = clean(b.sessionId, 200);
         if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) return send(res, 400, { error: "no_session" });
         const session = await stripeApi("GET", `/checkout/sessions/${encodeURIComponent(sessionId)}`);
@@ -515,6 +560,21 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
       const r = REQ_ID_RE.test(id) ? await store.getRequest(id) : null;
       if (!r) return send(res, 404, { error: "not_found" });
       return send(res, 200, await publicRequest(r));
+    }
+
+    // Redsys' server-to-server notification (form-encoded). The only message that must confirm a payment.
+    if (path === "/api/redsys/notification" && method === "POST") {
+      const raw = (await readBody(req)).toString("utf8");
+      const type = String(req.headers["content-type"] || "");
+      let msg;
+      try {
+        msg = type.includes("json") ? JSON.parse(raw) : Object.fromEntries(new URLSearchParams(raw));
+      } catch {
+        return send(res, 400, { error: "invalid body" });
+      }
+      const out = await applyRedsys(msg, req);
+      if (out.reason === "bad_signature") return send(res, 400, { error: "bad_signature" });
+      return send(res, 200, { received: true, ...out });
     }
 
     if (path === "/api/stripe/webhook" && method === "POST") {

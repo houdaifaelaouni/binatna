@@ -102,7 +102,7 @@ export default function Home() {
             <h1 className="mt-3 text-5xl font-bold uppercase sm:text-7xl">{next.title}</h1>
             <p className="mt-5 max-w-lg text-lg text-paper/85">
               Un día de Navidad en el sur de Francia: el gran pueblo navideño de Le Barcarès, junto al mar.
-              Reserva aquí, paga online con Stripe y recibe tu billete en el móvil.
+              Reserva aquí, paga online con tarjeta y recibe tu billete en el móvil.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to={`/trips/${next.id}`} className="btn btn-primary floaty">Reservar plaza · {euros(next.priceCents)}</Link>
@@ -134,7 +134,7 @@ export default function Home() {
             {[
               ["Elige", "Elige la excursión y cuántas plazas necesitas."],
               ["Tus datos", "Escribe tu nombre, email y WhatsApp para la reserva."],
-              ["Paga", "Paga online en la página segura de Stripe, con tarjeta, Apple Pay o Google Pay."],
+              ["Paga", "Paga online con tarjeta en la página segura del banco (Redsys)."],
               ["Sube", "Recibes tu billete QR al momento, también por email. Enséñaselo al conductor."],
             ].map(([t, d], i) => (
               <li key={t} className="rounded-lg border border-paper/15 p-5">

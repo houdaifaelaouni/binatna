@@ -53,9 +53,10 @@ export const api = {
   createRequest: (b: { id?: string; tripId: string; places: number; name: string; email: string; phone: string }) =>
     call<BookingRequest>("/api/requests", { method: "POST", body: JSON.stringify(b) }),
   tripSold: (tripId: string) => call<{ tripId: string; paidPlaces: number }>(`/api/trips/${encodeURIComponent(tripId)}/sold`),
-  checkout: (id: string) => call<{ url: string }>(`/api/requests/${encodeURIComponent(id)}/checkout`, { method: "POST" }),
-  confirmPayment: (id: string, sessionId: string) =>
-    call<BookingRequest & { error?: string }>(`/api/requests/${encodeURIComponent(id)}/confirm`, { method: "POST", body: JSON.stringify({ sessionId }) }),
+  checkout: (id: string) => call<{ provider: "redsys" | "stripe"; url: string; fields?: Record<string, string> }>(`/api/requests/${encodeURIComponent(id)}/checkout`, { method: "POST" }),
+  /** After paying: Stripe's session id, or the signed Ds_* parameters Redsys adds to the return URL (or nothing). */
+  confirmPayment: (id: string, proof: Record<string, string>) =>
+    call<BookingRequest & { error?: string }>(`/api/requests/${encodeURIComponent(id)}/confirm`, { method: "POST", body: JSON.stringify(proof) }),
   getRequest: (id: string) => call<BookingRequest>(`/api/requests/${encodeURIComponent(id)}`),
   lookup: (b: { email: string; reference?: string; sessionId?: string }) =>
     call<BookingRequest>("/api/requests/lookup", { method: "POST", body: JSON.stringify(b) }),

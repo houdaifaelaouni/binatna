@@ -8,6 +8,7 @@ import { postgresStore } from "../store-postgres.mjs";
 import { createApp } from "../app.mjs";
 import { signPayload } from "../stripe.mjs";
 import { TRIPS } from "../trips.mjs";
+import { signedNotification } from "../redsys.mjs";
 
 const SECRET = "whsec_test_secret";
 const PIN = "4821";
@@ -440,4 +441,34 @@ test("checkout without a Stripe key answers 503 with a message", async () => {
 test("archived trips cannot be booked", async () => {
   const { res } = await createRequest({ tripId: "andorra" });
   assert.equal(res.status, 400);
+});
+
+test("redsys: signed form for the exact total, notification issues the passes once", async (t) => {
+  const KEY = "sq7HjrUOBfKmC576ILgskD5srU870gJ7"; // Redsys public sandbox key
+  const s = createServer(createApp({ store, env: { REDSYS_MERCHANT_CODE: "999008881", REDSYS_TERMINAL: "1", REDSYS_SECRET_KEY: KEY } }));
+  await new Promise((r) => s.listen(0, r));
+  t.after(() => s.close());
+  const b2 = `http://localhost:${s.address().port}`;
+  const created = await (await fetch(b2 + "/api/requests", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ tripId: "village-de-noel", places: 2, name: "Sara Ruiz", email: "sara@example.com", phone: "+34600777666" }) })).json();
+  const co = await (await fetch(`${b2}/api/requests/${created.id}/checkout`, { method: "POST" })).json();
+  assert.equal(co.provider, "redsys");
+  assert.equal(co.url, "https://sis-t.redsys.es:25443/sis/realizarPago");
+  const params = JSON.parse(Buffer.from(co.fields.Ds_MerchantParameters, "base64").toString());
+  assert.equal(params.DS_MERCHANT_AMOUNT, "6180");
+  assert.equal(params.DS_MERCHANT_ORDER.slice(4), created.id.slice(3));
+  const order = params.DS_MERCHANT_ORDER;
+
+  const notify = (msg) => fetch(`${b2}/api/redsys/notification`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(msg).toString() });
+  assert.equal((await notify({ ...signedNotification(KEY, { order, amountCents: 6180 }), Ds_Signature: "AAAA" })).status, 400);
+  const declined = await (await notify(signedNotification(KEY, { order, amountCents: 6180, response: "0190" }))).json();
+  assert.equal(declined.status, "declined");
+  assert.equal((await (await fetch(`${b2}/api/requests/${created.id}`)).json()).status, "awaiting_payment");
+
+  assert.equal((await notify(signedNotification(KEY, { order, amountCents: 6180 }))).status, 200);
+  assert.equal((await notify(signedNotification(KEY, { order, amountCents: 6180 }))).status, 200); // retry
+  const paid = await (await fetch(`${b2}/api/requests/${created.id}/confirm`, { method: "POST", body: "{}" })).json();
+  assert.equal(paid.status, "paid");
+  assert.equal(paid.paidCents, 6180);
+  assert.equal(paid.passes.length, 2);
 });

@@ -143,7 +143,7 @@ export default function TripPage() {
             <button type="submit" className="btn btn-primary mt-6 w-full" disabled={busy || left === 0 || !!trip.archived}>
               {busy ? "Un momento…" : trip.archived ? "Ya no está a la venta" : left === 0 ? "Agotado" : "Reservar y pagar"}
             </button>
-            <p className="mt-3 text-center text-xs text-ink-soft">En el siguiente paso verás el resumen del pago antes de pagar con Stripe.</p>
+            <p className="mt-3 text-center text-xs text-ink-soft">En el siguiente paso verás el resumen del pago antes de pagar con tarjeta.</p>
           </form>
         </div>
       </Page>

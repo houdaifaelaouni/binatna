@@ -17,7 +17,7 @@ export default function PayPage() {
   const [req, setReq] = useState<BookingRequest | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [payError, setPayError] = useState("");
+  const [payError, setPayError] = useState(params.get("ko") ? "El pago no se ha completado. Puedes intentarlo de nuevo." : "");
 
   useEffect(() => {
     if (!ref) {
@@ -38,8 +38,22 @@ export default function PayPage() {
     setBusy(true);
     setPayError("");
     try {
-      const { url } = await api.checkout(req.id);
-      window.location.href = url;
+      const co = await api.checkout(req.id);
+      if (co.fields) {
+        // Redsys: the browser posts the signed fields to the bank's payment page.
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = co.url;
+        for (const [name, value] of Object.entries(co.fields)) {
+          const input = document.createElement("input");
+          input.type = "hidden";
+          input.name = name;
+          input.value = value;
+          form.appendChild(input);
+        }
+        document.body.appendChild(form);
+        form.submit();
+      } else window.location.href = co.url;
     } catch (e) {
       const body = e instanceof ApiError ? e.body : null;
       setPayError(body?.message || "No hemos podido abrir la página de pago. Inténtalo de nuevo en un momento o escríbenos por WhatsApp.");
@@ -98,10 +112,10 @@ export default function PayPage() {
           {payError && <div className="mt-4"><Notice tone="warn">{payError}</Notice></div>}
 
           <button type="button" onClick={pay} disabled={busy || !b} className="btn btn-primary mt-6 w-full">
-            {busy ? "Abriendo el pago…" : `Pagar ${b ? money(b.totalCents) : ""}`}
+            {busy ? "Abriendo el pago…" : `Pagar ${b ? money(b.totalCents) : ""} con tarjeta`}
           </button>
           {payError && <a className="btn btn-wa mt-3 w-full" href={waLink(TEAM_NUMBER, `¡Hola! Quiero pagar mi reserva ${req.id} (${req.places} plaza${req.places > 1 ? "s" : ""}).`)}>Escribir por WhatsApp</a>}
-          <p className="mt-3 text-center text-xs text-ink-soft">Irás a la página de pago segura de Stripe. Nunca vemos los datos de tu tarjeta.</p>
+          <p className="mt-3 text-center text-xs text-ink-soft">Irás a la página de pago segura del banco (Redsys). Nunca vemos los datos de tu tarjeta.</p>
           <p className="mt-6 text-center text-sm"><Link className="underline" to={`/trips/${req.tripId}`}>Cambiar plazas o datos</Link></p>
         </>
       )}

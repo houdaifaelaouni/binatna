@@ -53,7 +53,7 @@ export default function Layout() {
             <p><Link className="underline" to="/pass">Buscar un billete guardado</Link></p>
           </div>
         </div>
-        <p className="border-t border-paper/10 py-4 text-center text-xs text-paper/50">© {new Date().getFullYear()} Binatna · Pagos gestionados por Stripe</p>
+        <p className="border-t border-paper/10 py-4 text-center text-xs text-paper/50">© {new Date().getFullYear()} Binatna · Pago seguro con tarjeta (Redsys)</p>
       </footer>
     </div>
   );
