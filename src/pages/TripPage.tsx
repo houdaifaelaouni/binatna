@@ -4,7 +4,6 @@ import { getTrip, departureDate, placesLeft, MAX_PLACES, type Trip } from "../da
 import { euros, longDate } from "../lib/format";
 import { api, ApiError } from "../lib/api";
 import { setLastRequest, lastRequest } from "../lib/storage";
-import { buildTeamMessage } from "./RequestPage";
 import { TEAM_NUMBER, waLink } from "../lib/whatsapp";
 import Scene from "../components/Scene";
 import Program, { ProgramMini, RouteStrip, useReveal } from "../components/Program";
@@ -43,27 +42,18 @@ export default function TripPage() {
     setFailure("");
     setFallbackUrl("");
     setErrors({});
-    // Open the WhatsApp window synchronously so pop-up blockers allow it, then point it at the message.
-    const win = window.open("", "_blank");
     try {
       const prev = lastRequest(trip.id);
       const req = await api.createRequest({ id: prev ?? undefined, tripId: trip.id, places, ...form });
       setLastRequest(trip.id, req.id);
-      const url = waLink(TEAM_NUMBER, buildTeamMessage(req, { ...form }));
-      if (win) win.location.href = url;
-      navigate(`/request/${req.id}`, { state: { ...form, opened: !!win } });
+      navigate(`/pay?r=${req.id}`);
     } catch (err) {
       if (err instanceof ApiError && err.body?.errors) {
-        win?.close();
         setErrors(err.body.errors);
       } else {
-        // The booking system is down: don't lose the booking. Send the full request on WhatsApp instead.
-        const url = waLink(TEAM_NUMBER, fallbackMessage(trip, places, form));
-        if (win) win.location.href = url;
-        setFallbackUrl(url);
-        setFailure(win
-          ? "Nuestro sistema de reservas está ocupado, así que hemos abierto WhatsApp con tu solicitud escrita. Pulsa Enviar y te confirmaremos a mano."
-          : "Nuestro sistema de reservas está ocupado. Pulsa abajo para enviar tu solicitud por WhatsApp y te confirmaremos a mano.");
+        // The booking system is down: don't lose the booking. Offer the full request on WhatsApp instead.
+        setFallbackUrl(waLink(TEAM_NUMBER, fallbackMessage(trip, places, form)));
+        setFailure("Nuestro sistema de reservas está ocupado. Pulsa abajo para enviar tu solicitud por WhatsApp y te confirmaremos a mano.");
       }
     } finally {
       setBusy(false);
@@ -106,7 +96,7 @@ export default function TripPage() {
               <section className="mt-10">
                 <p className="kicker">Hoja de ruta</p>
                 <h2 className="mt-1 text-4xl font-bold uppercase">Programa del viaje</h2>
-                <div className="mt-5"><RouteStrip stops={["Barcelona", "Grandvalira", "Andorra la Vella", "Barcelona"]} /></div>
+                <div className="mt-5"><RouteStrip stops={trip.route ?? ["Barcelona", trip.boardName, "Barcelona"]} /></div>
                 <Program steps={trip.program} />
                 <p className="mt-4 text-xs text-ink-soft">Horarios aproximados: pueden variar según el tráfico y la meteorología.</p>
               </section>
@@ -150,10 +140,10 @@ export default function TripPage() {
               </div>
             )}
 
-            <button type="submit" className="btn btn-wa mt-6 w-full" disabled={busy || left === 0}>
-              {busy ? "Enviando…" : left === 0 ? "Agotado" : "Solicitar por WhatsApp"}
+            <button type="submit" className="btn btn-primary mt-6 w-full" disabled={busy || left === 0 || !!trip.archived}>
+              {busy ? "Un momento…" : trip.archived ? "Ya no está a la venta" : left === 0 ? "Agotado" : "Reservar y pagar"}
             </button>
-            <p className="mt-3 text-center text-xs text-ink-soft">Todavía no se cobra nada. Confirmamos la disponibilidad y te enviamos un enlace de pago de Stripe.</p>
+            <p className="mt-3 text-center text-xs text-ink-soft">En el siguiente paso verás el resumen del pago antes de pagar con Stripe.</p>
           </form>
         </div>
       </Page>

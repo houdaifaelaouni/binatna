@@ -2,19 +2,18 @@ import { Link, NavLink, Outlet } from "react-router-dom";
 import { TEAM_NUMBER, prettyNumber } from "../lib/whatsapp";
 
 export function Logo({ light = false, size = "md" }: { light?: boolean; size?: "md" | "lg" }) {
-  const mark = size === "lg" ? "h-11 w-11" : "h-9 w-9";
+  // The official Binatna logo (mark + wordmark), painted through a mask so it takes the text colour
+  // on light and dark backgrounds. The file is 972 × 251.
+  const box = size === "lg" ? "h-10 w-[9.7rem]" : "h-8 w-[7.75rem]";
   return (
-    <Link to="/" className={`group flex items-center gap-2.5 ${light ? "text-paper" : "text-ink"}`} aria-label="Inicio de Binatna">
-      {/* The mark is painted through a mask so it takes the text colour in light and dark areas. */}
+    <Link to="/" className={`group flex flex-col gap-1 ${light ? "text-paper" : "text-ink"}`} aria-label="Binatna, inicio">
       <span
-        aria-hidden
-        className={`${mark} shrink-0 bg-current`}
-        style={{ WebkitMask: "url(/binatna-mark.png) center / contain no-repeat", mask: "url(/binatna-mark.png) center / contain no-repeat" }}
+        role="img"
+        aria-label="Binatna"
+        className={`${box} block shrink-0 bg-current`}
+        style={{ WebkitMask: "url(/binatna-logo.png) left center / contain no-repeat", mask: "url(/binatna-logo.png) left center / contain no-repeat" }}
       />
-      <span className="flex flex-col leading-none">
-        <span className={`font-display font-bold uppercase tracking-[0.12em] ${size === "lg" ? "text-3xl" : "text-[1.6rem]"}`}>Binatna</span>
-        <span className={`mt-0.5 font-display text-[0.62rem] font-semibold uppercase tracking-[0.18em] whitespace-nowrap ${light ? "text-amber" : "text-pine"}`}>Excursiones · Barcelona</span>
-      </span>
+      <span className={`font-display text-[0.62rem] font-semibold uppercase tracking-[0.18em] whitespace-nowrap ${light ? "text-amber" : "text-pine"}`}>Excursiones · Barcelona</span>
     </Link>
   );
 }

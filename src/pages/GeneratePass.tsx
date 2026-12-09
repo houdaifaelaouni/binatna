@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, ApiError, type BookingRequest } from "../lib/api";
-import { TRIPS } from "../data/trips";
+import { ON_SALE as TRIPS } from "../data/trips";
 import { savePass } from "../lib/storage";
 import { TEAM_NUMBER, waLink } from "../lib/whatsapp";
 import { Notice, Page } from "../components/Layout";
@@ -135,7 +135,7 @@ export default function GeneratePass() {
         <section className="mt-12">
           <p className="kicker">Hoja de ruta</p>
           <h2 className="mt-1 text-4xl font-bold uppercase">Tu día</h2>
-          <div className="mt-5"><RouteStrip stops={["Barcelona", "Grandvalira", "Andorra la Vella", "Barcelona"]} /></div>
+          <div className="mt-5"><RouteStrip stops={trip.route ?? ["Barcelona", trip.boardName, "Barcelona"]} /></div>
           <Program steps={trip.program} />
           <p className="mt-4 text-xs text-ink-soft">Horarios aproximados: pueden variar según el tráfico y la meteorología.</p>
         </section>

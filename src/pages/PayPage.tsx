@@ -1,18 +1,23 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { api, type BookingRequest } from "../lib/api";
+import { api, ApiError, type BookingRequest } from "../lib/api";
 import { getTrip, departureDate } from "../data/trips";
 import { euros, longDate } from "../lib/format";
-import { stripeUrl } from "../lib/payments";
 import { TEAM_NUMBER, waLink } from "../lib/whatsapp";
 import { setLastRequest } from "../lib/storage";
 import { Notice, Page } from "../components/Layout";
 
+// Always two decimals in the payment summary (30,00 €, 0,90 €, 30,90 €).
+const money = (cents: number) => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(cents / 100);
+
+// The checkout step: the only place the 3% bank fee is shown. The trip page shows the normal price.
 export default function PayPage() {
   const [params] = useSearchParams();
   const ref = (params.get("r") || "").toUpperCase();
   const [req, setReq] = useState<BookingRequest | null>(null);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [payError, setPayError] = useState("");
 
   useEffect(() => {
     if (!ref) {
@@ -22,11 +27,25 @@ export default function PayPage() {
     api.getRequest(ref).then((r) => { setReq(r); setLastRequest(r.tripId, r.id); }).catch(() => setError(`No hemos encontrado la reserva ${ref}.`));
   }, [ref]);
 
-  if (error) return <Page narrow><Notice tone="error">{error}</Notice><a className="btn btn-wa mt-4" href={waLink(TEAM_NUMBER, `¡Hola! Tengo un problema con el enlace de pago ${ref}`)}>Escríbenos</a></Page>;
+  if (error) return <Page narrow><Notice tone="error">{error}</Notice><a className="btn btn-wa mt-4" href={waLink(TEAM_NUMBER, `¡Hola! Tengo un problema con el pago ${ref}`)}>Escríbenos</a></Page>;
   if (!req) return <Page narrow><p className="text-ink-soft">Cargando…</p></Page>;
 
   const trip = getTrip(req.tripId);
-  const url = stripeUrl(req.tripId, req.id);
+  const b = req.breakdown;
+
+  async function pay() {
+    if (!req) return;
+    setBusy(true);
+    setPayError("");
+    try {
+      const { url } = await api.checkout(req.id);
+      window.location.href = url;
+    } catch (e) {
+      const body = e instanceof ApiError ? e.body : null;
+      setPayError(body?.message || "No hemos podido abrir la página de pago. Inténtalo de nuevo en un momento o escríbenos por WhatsApp.");
+      setBusy(false);
+    }
+  }
 
   return (
     <Page narrow>
@@ -37,28 +56,53 @@ export default function PayPage() {
       {req.status === "paid" ? (
         <div className="mt-8 space-y-4">
           <Notice tone="ok">Esta reserva ya está pagada.</Notice>
-          <Link className="btn btn-pine" to={`/generate-pass?ref=${req.id}`}>Consigue tu billete</Link>
+          <Link className="btn btn-pine" to={req.passes[0] ? `/pass/${req.passes[0].code}` : `/generate-pass?ref=${req.id}`}>Ver mi billete</Link>
         </div>
       ) : (
         <>
-          <div className="ticket mt-8">
-            <div className="flex-1 p-5">
-              <p className="label">Estás pagando</p>
-              <p className="text-2xl font-semibold">{req.places} plaza{req.places > 1 ? "s" : ""} · {req.name}</p>
-              <p className="mt-3 text-sm text-ink-soft">En la página de Stripe, pon la <strong>cantidad en {req.places}</strong> para que el total coincida.</p>
-            </div>
-            <div className="stub perf-v">
-              <span className="text-xs uppercase tracking-widest text-paper/70">Total</span>
-              <span className="font-display text-4xl font-bold">{euros(req.amountCents)}</span>
-            </div>
-          </div>
-          {req.status === "underpaid" && <div className="mt-4"><Notice tone="error">Hemos recibido {euros(req.paidCents ?? 0)}, menos que el total. Escribe al equipo de reservas antes de volver a pagar.</Notice></div>}
-          {url ? (
-            <a href={url} className="btn btn-primary mt-6 w-full">Pagar {euros(req.amountCents)} con Stripe</a>
-          ) : (
-            <div className="mt-6"><Notice tone="warn">El pago online todavía no está disponible para esta excursión. Escribe al equipo de reservas.</Notice></div>
+          <p className="mt-6 text-ink-soft">{req.places} plaza{req.places > 1 ? "s" : ""} · a nombre de <strong className="text-ink">{req.name}</strong></p>
+
+          {b && (
+            <table className="mt-4 w-full overflow-hidden rounded-xl bg-card text-left shadow-sm" aria-label="Resumen del pago">
+              <tbody className="divide-y divide-line">
+                <tr>
+                  <th scope="row" className="p-4 font-normal">
+                    Importe
+                    {req.places > 1 && <span className="block text-sm text-ink-soft">{money(b.nowPerPlaceCents)} × {req.places} plazas</span>}
+                  </th>
+                  <td className="p-4 text-right font-semibold tabular-nums">{money(b.baseCents)}</td>
+                </tr>
+                {b.feeCents > 0 && (
+                  <tr>
+                    <th scope="row" className="p-4 font-normal">Gastos bancarios (3%)</th>
+                    <td className="p-4 text-right font-semibold tabular-nums">{money(b.feeCents)}</td>
+                  </tr>
+                )}
+                <tr className="bg-ink text-paper">
+                  <th scope="row" className="p-4 font-display text-xl font-bold uppercase">Total</th>
+                  <td className="p-4 text-right font-display text-3xl font-bold tabular-nums">{money(b.totalCents)}</td>
+                </tr>
+              </tbody>
+            </table>
           )}
+
+          {b && (
+            <p className="mt-4 rounded-lg border-2 border-amber bg-amber/10 p-4 text-ink">
+              Ahora vas a pagar <strong>{money(b.baseCents)}</strong>
+              {req.places > 1 ? ` (${money(b.nowPerPlaceCents)} por plaza)` : ""}
+              {b.feeCents > 0 ? `, más ${money(b.feeCents)} de gastos bancarios.` : "."}
+            </p>
+          )}
+
+          {req.status === "underpaid" && <div className="mt-4"><Notice tone="error">Hemos recibido {euros(req.paidCents ?? 0)}, menos que el total. Escribe al equipo de reservas antes de volver a pagar.</Notice></div>}
+          {payError && <div className="mt-4"><Notice tone="warn">{payError}</Notice></div>}
+
+          <button type="button" onClick={pay} disabled={busy || !b} className="btn btn-primary mt-6 w-full">
+            {busy ? "Abriendo el pago…" : `Pagar ${b ? money(b.totalCents) : ""}`}
+          </button>
+          {payError && <a className="btn btn-wa mt-3 w-full" href={waLink(TEAM_NUMBER, `¡Hola! Quiero pagar mi reserva ${req.id} (${req.places} plaza${req.places > 1 ? "s" : ""}).`)}>Escribir por WhatsApp</a>}
           <p className="mt-3 text-center text-xs text-ink-soft">Irás a la página de pago segura de Stripe. Nunca vemos los datos de tu tarjeta.</p>
+          <p className="mt-6 text-center text-sm"><Link className="underline" to={`/trips/${req.tripId}`}>Cambiar plazas o datos</Link></p>
         </>
       )}
     </Page>

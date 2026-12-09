@@ -9,6 +9,10 @@ export type Trip = {
   blurb: string;
   highlights: string[];
   priceCents: number;
+  /** Paid online now per place; the rest of the price is paid on the day of the trip. */
+  depositCents?: number;
+  /** Past trip: hidden from the catalogue, kept so old bookings still show its name. */
+  archived?: boolean;
   capacity: number;
   booked: number;
   meetingPoint: string;
@@ -19,11 +23,54 @@ export type Trip = {
   scene: "mountain" | "coast" | "peaks" | "town" | "valley";
   photos?: { src: string; alt: string; credit?: string }[]; // real photos in public/photos/; the illustration is used when empty
   program?: ProgramStep[]; // the day's road map, shown on the trip page and in the form
+  route?: string[]; // stops for the route strip
 };
 
 export const TRIPS: Trip[] = [
   {
+    id: "village-de-noel",
+    boardName: "LE BARCARÈS · NOËL",
+    title: "VILLAGE DE NOËL DE LE BARCARÈS 🎄 CON BINATNA",
+    region: "Le Barcarès · sur de Francia",
+    blurb: "Un día de Navidad en el sur de Francia: el gran pueblo navideño de Le Barcarès, junto al mar. Casitas de madera, luces, abetos nevados, casas de jengibre gigantes, pista de hielo y puestos de dulces y vino caliente. Autocar de ida y vuelta desde Barcelona, entrada al recinto y guía de Binatna incluidos.",
+    highlights: [
+      "Autocar de ida y vuelta desde Barcelona",
+      "Entrada al Village de Noël incluida",
+      "Guía de Binatna durante todo el día",
+      "Tarde libre de 12:30 a 19:30 para ir a tu ritmo",
+      "Trae tu DNI o pasaporte en vigor (vamos a Francia)",
+    ],
+    priceCents: 4000,
+    depositCents: 3000,
+    capacity: 50,
+    booked: 0,
+    meetingPoint: "Plaza España, Barcelona",
+    departTime: "10:00",
+    returnTime: "22:00",
+    date: "2026-12-12",
+    duration: "12 h",
+    scene: "coast",
+    route: ["Barcelona", "Le Barcarès", "Barcelona"],
+    photos: [
+      { src: "/photos/noel/01.jpg", alt: "Muñeco de jengibre gigante iluminado en el Village de Noël de Le Barcarès" },
+      { src: "/photos/noel/02.jpg", alt: "Papá Noel y abetos nevados frente al paquebote Lydia, Le Barcarès" },
+      { src: "/photos/noel/03.jpg", alt: "Tiovivo navideño de sillas voladoras" },
+      { src: "/photos/noel/04.jpg", alt: "Casa de jengibre iluminada entre abetos nevados" },
+      { src: "/photos/noel/05.jpg", alt: "Familia paseando entre los grandes árboles de Navidad iluminados" },
+      { src: "/photos/noel/06.jpg", alt: "Bola de nieve gigante con el taller de los pasteleros de Navidad" },
+      { src: "/photos/noel/07.jpg", alt: "Tobogán gigante de Navidad con el trineo de Papá Noel" },
+    ],
+    program: [
+      { time: "10:00", title: "Salida desde Barcelona", detail: "Encuentro en Plaza España 15 minutos antes. El autocar sale puntual.", icon: "bus" },
+      { time: "12:30", title: "Llegada a Le Barcarès", detail: "Entramos al Village de Noël con la entrada ya incluida.", icon: "market" },
+      { time: "12:30", title: "Tarde libre en el pueblo navideño", detail: "Casetas, luces, pista de hielo, atracciones y puestos de comida. El guía te indica la hora y el punto de reencuentro.", icon: "guide" },
+      { time: "19:30", title: "Regreso a Barcelona", detail: "Salimos del recinto a la hora indicada.", icon: "bus" },
+      { time: "22:00", title: "Llegada a Barcelona", detail: "Hora aproximada, según el tráfico.", icon: "home" },
+    ],
+  },
+  {
     id: "andorra",
+    archived: true,
     boardName: "ANDORRA · GRANDVALIRA",
     title: "VIAJE A ANDORRA 🇦🇩 Y GRANDVALIRA CON BINATNA",
     region: "Andorra · entre España y Francia",
@@ -56,6 +103,20 @@ export const TRIPS: Trip[] = [
 ];
 
 export const MAX_PLACES = 10;
+
+/** Bank fee added to online payments. Must match FEE_RATE in server/trips.mjs. */
+export const FEE_RATE = 0.03;
+
+/** Trips on sale, by date. */
+export const ON_SALE: Trip[] = TRIPS.filter((t) => !t.archived).sort((a, b) => a.date.localeCompare(b.date));
+
+/** Mirrors breakdown() in server/trips.mjs; the server's numbers are the ones charged. */
+export function breakdown(trip: Trip, places: number) {
+  const nowPerPlaceCents = trip.depositCents ?? trip.priceCents;
+  const baseCents = nowPerPlaceCents * places;
+  const feeCents = trip.depositCents ? Math.round(baseCents * FEE_RATE) : 0;
+  return { priceCents: trip.priceCents, nowPerPlaceCents, baseCents, feeCents, totalCents: baseCents + feeCents, laterCents: (trip.priceCents - nowPerPlaceCents) * places };
+}
 
 export function getTrip(id: string | undefined): Trip | undefined {
   return TRIPS.find((t) => t.id === id);

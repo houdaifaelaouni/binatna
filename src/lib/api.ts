@@ -7,6 +7,8 @@ export type BookingRequest = {
   places: number;
   name: string;
   amountCents: number;
+  /** What is charged online: the online part, the 3% bank fee and the total (null for an unknown trip). */
+  breakdown: { priceCents: number; nowPerPlaceCents: number; baseCents: number; feeCents: number; totalCents: number; laterCents: number } | null;
   paidCents: number | null;
   status: RequestStatus;
   createdAt: string;
@@ -51,6 +53,9 @@ export const api = {
   createRequest: (b: { id?: string; tripId: string; places: number; name: string; email: string; phone: string }) =>
     call<BookingRequest>("/api/requests", { method: "POST", body: JSON.stringify(b) }),
   tripSold: (tripId: string) => call<{ tripId: string; paidPlaces: number }>(`/api/trips/${encodeURIComponent(tripId)}/sold`),
+  checkout: (id: string) => call<{ url: string }>(`/api/requests/${encodeURIComponent(id)}/checkout`, { method: "POST" }),
+  confirmPayment: (id: string, sessionId: string) =>
+    call<BookingRequest & { error?: string }>(`/api/requests/${encodeURIComponent(id)}/confirm`, { method: "POST", body: JSON.stringify({ sessionId }) }),
   getRequest: (id: string) => call<BookingRequest>(`/api/requests/${encodeURIComponent(id)}`),
   lookup: (b: { email: string; reference?: string; sessionId?: string }) =>
     call<BookingRequest>("/api/requests/lookup", { method: "POST", body: JSON.stringify(b) }),

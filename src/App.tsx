@@ -7,6 +7,7 @@ import StaffPage from "./pages/StaffPage";
 import Dashboard from "./pages/Dashboard";
 import Integrations from "./pages/Integrations";
 import PayPage from "./pages/PayPage";
+import PaidPage from "./pages/PaidPage";
 import GeneratePass from "./pages/GeneratePass";
 import PaymentReturn from "./pages/PaymentReturn";
 import PassLookup from "./pages/PassLookup";
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="dashboard/integrations" element={<Integrations />} />
         <Route path="pay" element={<PayPage />} />
+        <Route path="paid" element={<PaidPage />} />
         <Route path="generate-pass" element={<GeneratePass />} />
         <Route path="payment-return" element={<PaymentReturn />} />
         <Route path="pass" element={<PassLookup />} />

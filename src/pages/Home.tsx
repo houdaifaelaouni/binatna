@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { TRIPS, departureDate, placesLeft, type Trip } from "../data/trips";
+import { ON_SALE as TRIPS, departureDate, placesLeft, type Trip } from "../data/trips";
 import { euros, shortDate, longDate } from "../lib/format";
 import Scene, { HorizonStrip } from "../components/Scene";
 import { RouteStrip, useReveal } from "../components/Program";
@@ -75,7 +75,7 @@ function Gallery() {
   if (photos.length < 2) return null;
   return (
     <section ref={ref} className="mx-auto max-w-6xl px-4 pt-12">
-      <div className="reveal"><RouteStrip stops={["Barcelona", "Grandvalira", "Andorra la Vella", "Barcelona"]} /></div>
+      <div className="reveal"><RouteStrip stops={trip.route ?? ["Barcelona", trip.boardName, "Barcelona"]} /></div>
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {photos.slice(0, 4).map((p, i) => (
           <figure key={p.src} className={`reveal ${i === 0 ? "col-span-2 row-span-2" : ""}`} style={{ transitionDelay: `${i * 100}ms` }}>
@@ -101,8 +101,8 @@ export default function Home() {
             <p className="kicker !text-amber">Excursiones desde Barcelona</p>
             <h1 className="mt-3 text-5xl font-bold uppercase sm:text-7xl">{next.title}</h1>
             <p className="mt-5 max-w-lg text-lg text-paper/85">
-              Nieve en Grandvalira por la mañana, compras y mercado de Navidad en Andorra la Vella por la tarde.
-              Reserva por WhatsApp, paga con Stripe y recibe tu billete en el móvil.
+              Un día de Navidad en el sur de Francia: el gran pueblo navideño de Le Barcarès, junto al mar.
+              Reserva aquí, paga online con Stripe y recibe tu billete en el móvil.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to={`/trips/${next.id}`} className="btn btn-primary floaty">Reservar plaza · {euros(next.priceCents)}</Link>
@@ -132,10 +132,10 @@ export default function Home() {
           <h2 className="mt-2 text-5xl font-bold uppercase">Cuatro pasos hasta tu asiento</h2>
           <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Solicita", "Elige una excursión y cuántas plazas. Nosotros calculamos el precio."],
-              ["WhatsApp", "Tu solicitud se abre en WhatsApp ya escrita. Solo tienes que pulsar Enviar."],
-              ["Paga", "Confirmamos las plazas y te enviamos un enlace de pago seguro de Stripe."],
-              ["Sube", "Después de pagar, rellenas un formulario y recibes tu billete QR. Enséñaselo al conductor."],
+              ["Elige", "Elige la excursión y cuántas plazas necesitas."],
+              ["Tus datos", "Escribe tu nombre, email y WhatsApp para la reserva."],
+              ["Paga", "Paga online en la página segura de Stripe, con tarjeta, Apple Pay o Google Pay."],
+              ["Sube", "Recibes tu billete QR al momento, también por email. Enséñaselo al conductor."],
             ].map(([t, d], i) => (
               <li key={t} className="rounded-lg border border-paper/15 p-5">
                 <span className="font-display text-5xl font-bold text-amber">{String(i + 1).padStart(2, "0")}</span>

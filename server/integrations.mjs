@@ -4,6 +4,13 @@
 // Never add a VITE_ key here: those are baked into the browser bundle at build time.
 export const INTEGRATIONS = [
   {
+    name: "STRIPE_SECRET_KEY",
+    label: "Stripe · clave secreta",
+    help: "Activa el pago online en la web (Stripe Checkout con el importe exacto y los gastos bancarios del 3%). Se crea en Stripe → Desarrolladores → Claves de API (sk_live_…).",
+    url: "https://dashboard.stripe.com/apikeys",
+    secret: true,
+  },
+  {
     name: "RESEND_API_KEY",
     label: "Resend · clave de API",
     help: "Envía el billete por email en cuanto se emite. Se crea en Resend → API Keys.",

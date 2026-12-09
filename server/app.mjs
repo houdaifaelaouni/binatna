@@ -1,7 +1,7 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { extname, join, normalize, resolve } from "node:path";
 import { randomBytes, timingSafeEqual, createHash } from "node:crypto";
-import { getTrip, quoteCents, MAX_PLACES } from "./trips.mjs";
+import { getTrip, quoteCents, breakdown, MAX_PLACES } from "./trips.mjs";
 import { verifyStripeSignature } from "./stripe.mjs";
 import { createMailer, ticketEmail } from "./email.mjs";
 import { INTEGRATIONS } from "./integrations.mjs";
@@ -48,7 +48,7 @@ function clean(s, max) {
   return typeof s === "string" ? s.trim().slice(0, max) : "";
 }
 
-export function createApp({ store, env = process.env, staticDir = null, mailer, mailFetch }) {
+export function createApp({ store, env = process.env, staticDir = null, mailer, mailFetch, stripeFetch }) {
   const staffPin = env.STAFF_PIN || "";
   const secureCookie = env.NODE_ENV === "production" || !!env.VERCEL;
   const trustProxy = !!env.VERCEL || env.TRUST_PROXY === "1";
@@ -67,6 +67,7 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
       places: r.places,
       name: r.name,
       amountCents: r.amount_cents,
+      breakdown: breakdown(r.trip_id, r.places),
       paidCents: r.paid_cents,
       status: r.status,
       createdAt: r.created_at,
@@ -115,7 +116,7 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
       return { handled: true, status: "underpaid" };
     }
     // A customer who raised the quantity on Stripe paid for extra places: honour them, capped.
-    const places = Math.min(MAX_PLACES, Math.max(booking.places, Math.floor(paid / trip.priceCents)));
+    const places = Math.min(MAX_PLACES, Math.max(booking.places, Math.floor(paid / quoteCents(booking.trip_id, 1))));
     const passes = newPasses(booking, places);
     const changed = await store.settle(booking.id, { ...base, status: "paid", places }, passes);
     if (!changed) return { handled: true, status: "paid", reason: "already_paid" };
@@ -259,6 +260,56 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
     return `bn_staff=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secureCookie ? "; Secure" : ""}`;
   }
 
+  // ---- Stripe Checkout (server-side, with the secret key) ---------------
+  // The secret key lives in /dashboard/integrations (database) or STRIPE_SECRET_KEY. It never reaches the browser.
+  async function stripeApi(method, path, params) {
+    const key = await setting("STRIPE_SECRET_KEY");
+    if (!key) throw Object.assign(new Error("stripe_not_configured"), { status: 503 });
+    const body = params ? new URLSearchParams(params).toString() : undefined;
+    const res = await (stripeFetch ?? globalThis.fetch)(`https://api.stripe.com/v1${path}`, {
+      method,
+      headers: { authorization: `Bearer ${key}`, ...(body ? { "content-type": "application/x-www-form-urlencoded" } : {}) },
+      body,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      console.error("stripe error:", res.status, data?.error?.message);
+      throw Object.assign(new Error("stripe_error"), { status: 502 });
+    }
+    return data;
+  }
+
+  async function createCheckout(req, booking) {
+    const trip = getTrip(booking.trip_id);
+    const b = breakdown(booking.trip_id, booking.places);
+    const origin = env.APP_URL || publicOrigin(req);
+    const params = {
+      mode: "payment",
+      locale: "es",
+      client_reference_id: booking.id,
+      customer_email: booking.email,
+      success_url: `${origin}/paid?r=${booking.id}&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/pay?r=${booking.id}`,
+      "metadata[request_id]": booking.id,
+      "payment_intent_data[description]": `${booking.id} · ${trip.title}`,
+      "payment_intent_data[metadata][request_id]": booking.id,
+      "line_items[0][quantity]": String(booking.places),
+      "line_items[0][price_data][currency]": "eur",
+      "line_items[0][price_data][unit_amount]": String(b.nowPerPlaceCents),
+      "line_items[0][price_data][product_data][name]": `Plaza · ${trip.title}`,
+      "line_items[0][price_data][product_data][description]": `Reserva ${booking.id}`,
+    };
+    if (b.feeCents) {
+      Object.assign(params, {
+        "line_items[1][quantity]": "1",
+        "line_items[1][price_data][currency]": "eur",
+        "line_items[1][price_data][unit_amount]": String(b.feeCents),
+        "line_items[1][price_data][product_data][name]": "Gastos bancarios (3%)",
+      });
+    }
+    return stripeApi("POST", "/checkout/sessions", params);
+  }
+
   // ---- routes ----------------------------------------------------------
   async function api(req, res, url) {
     const path = url.pathname;
@@ -295,7 +346,7 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
       const email = clean(b.email, 200).toLowerCase();
       const phone = clean(b.phone, 30).replace(/[^\d+]/g, "");
       const errors = {};
-      if (!trip) errors.tripId = "Excursión desconocida";
+      if (!trip || trip.archived) errors.tripId = "Esta excursión ya no está a la venta";
       if (!Number.isInteger(places) || places < 1 || places > MAX_PLACES) errors.places = `Elige de 1 a ${MAX_PLACES} plazas`;
       if (name.length < 2) errors.name = "Escribe tu nombre";
       if (!EMAIL_RE.test(email)) errors.email = "Escribe un email válido";
@@ -371,8 +422,8 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
         const places = 1;
         const at = now();
         for (let i = 0; i < 10; i++) {
-          const r = { id: `BN-${randomCode(6)}`, trip_id: tripId, places, name, email, phone, amount_cents: places * trip.priceCents,
-            paid_cents: places * trip.priceCents, session_id: sessionId || null, stripe_email: null, at };
+          const r = { id: `BN-${randomCode(6)}`, trip_id: tripId, places, name, email, phone, amount_cents: quoteCents(tripId, places),
+            paid_cents: quoteCents(tripId, places), session_id: sessionId || null, stripe_email: null, at };
           if (await store.getRequest(r.id)) continue;
           const passes = newPasses(r, places);
           await store.insertPaidRequest(r, passes);
@@ -395,12 +446,12 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
         return send(res, 200, await publicRequest(r));
       }
       const places = 1; // one ticket per payment
-      if (payment.amount_cents < trip.priceCents) {
+      if (payment.amount_cents < quoteCents(tripId, 1)) {
         return send(res, 400, { error: "amount_mismatch", message: `Este pago no cubre una plaza en ${trip.title}. Revisa la excursión elegida.` });
       }
       const at = now();
       for (let i = 0; i < 10; i++) {
-        const r = { id: `BN-${randomCode(6)}`, trip_id: tripId, places, name, email, phone, amount_cents: places * trip.priceCents,
+        const r = { id: `BN-${randomCode(6)}`, trip_id: tripId, places, name, email, phone, amount_cents: quoteCents(tripId, places),
           paid_cents: payment.amount_cents, stripe_email: payment.email, at };
         if (await store.getRequest(r.id)) continue;
         const passes = newPasses(r, places);
@@ -420,6 +471,42 @@ export function createApp({ store, env = process.env, staticDir = null, mailer, 
       if (!getTrip(m[1])) return send(res, 404, { error: "not_found" });
       const paid = (await store.allRequests()).filter((r) => r.trip_id === m[1] && r.status === "paid");
       return send(res, 200, { tripId: m[1], paidPlaces: paid.reduce((s, r) => s + r.places, 0) });
+    }
+
+    // Starts the online payment: a Stripe Checkout page for exactly the amount in the breakdown.
+    m = path.match(/^\/api\/requests\/([A-Za-z0-9-]+)\/checkout$/);
+    if (m && method === "POST") {
+      const id = m[1].toUpperCase();
+      const r = REQ_ID_RE.test(id) ? await store.getRequest(id) : null;
+      if (!r) return send(res, 404, { error: "not_found" });
+      if (r.status === "paid") return send(res, 409, { error: "already_paid" });
+      const trip = getTrip(r.trip_id);
+      if (!trip || trip.archived) return send(res, 410, { error: "not_on_sale", message: "Esta excursión ya no está a la venta." });
+      // A request created before a price change is re-priced before charging.
+      const amount = quoteCents(r.trip_id, r.places);
+      if (amount !== r.amount_cents) await store.refreshRequest(r.id, { trip_id: r.trip_id, places: r.places, name: r.name, email: r.email, phone: r.phone, amount_cents: amount, updated_at: now() });
+      if (!(await setting("STRIPE_SECRET_KEY"))) return send(res, 503, { error: "stripe_not_configured", message: "El pago online todavía no está activado. Escríbenos por WhatsApp." });
+      const session = await createCheckout(req, { ...r, amount_cents: amount });
+      return send(res, 200, { url: session.url });
+    }
+
+    // Stripe sends the customer back here after paying. Asking Stripe directly means the passes are
+    // issued even when the webhook is not configured or arrives late; the webhook stays idempotent.
+    m = path.match(/^\/api\/requests\/([A-Za-z0-9-]+)\/confirm$/);
+    if (m && method === "POST") {
+      const id = m[1].toUpperCase();
+      const r = REQ_ID_RE.test(id) ? await store.getRequest(id) : null;
+      if (!r) return send(res, 404, { error: "not_found" });
+      if (r.status !== "paid") {
+        const b = await readJson(req);
+        const sessionId = clean(b.sessionId, 200);
+        if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) return send(res, 400, { error: "no_session" });
+        const session = await stripeApi("GET", `/checkout/sessions/${encodeURIComponent(sessionId)}`);
+        if (String(session.client_reference_id || "").toUpperCase() !== r.id) return send(res, 400, { error: "session_mismatch" });
+        if (session.payment_status !== "paid") return send(res, 202, { error: "pending" });
+        await handleCheckoutCompleted(session, req);
+      }
+      return send(res, 200, await publicRequest(await store.getRequest(id)));
     }
 
     m = path.match(/^\/api\/requests\/([A-Za-z0-9-]+)$/);
