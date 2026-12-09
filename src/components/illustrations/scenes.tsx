@@ -18,8 +18,8 @@
  */
 import type { ReactNode, SVGProps } from "react";
 
-const L = "var(--color-navy, #111111)";
-const B = "var(--color-cyan, #2E6B52)";
+const L = "var(--color-navy, #0F172A)";
+const B = "var(--color-cyan, #3B129C)";
 const W = "#fff";
 
 const ink = {

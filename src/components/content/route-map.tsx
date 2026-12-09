@@ -13,7 +13,7 @@ import { useEffect, useRef } from "react";
 import type { MapPoint } from "@/lib/content/rich-text";
 import { useT } from "@/components/i18n/provider";
 
-const NAVY = "#1F4D3A";
+const NAVY = "#5B1FE8";
 
 export function RouteMap({ title, points }: { title?: string | null; points: MapPoint[] }) {
   const t = useT();

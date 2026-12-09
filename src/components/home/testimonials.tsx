@@ -87,7 +87,7 @@ function ReviewCard({ review, inSlider = true }: { review: Review; inSlider?: bo
                 aria-hidden
                 className={
                   i < review.rating!
-                    ? "size-4 fill-[#1F4D3A] text-[#1F4D3A]"
+                    ? "size-4 fill-[#5B1FE8] text-[#5B1FE8]"
                     : "size-4 text-quaternary"
                 }
               />
@@ -460,7 +460,7 @@ function Stars({ rating, locale }: { rating: number; locale: string }) {
           <span key={i} aria-hidden className="relative size-9 md:size-10">
             <Star className="absolute inset-0 size-full fill-[#d4d4d4] text-[#d4d4d4]" />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-              <Star className="size-9 fill-[#1F4D3A] text-[#1F4D3A] md:size-10" />
+              <Star className="size-9 fill-[#5B1FE8] text-[#5B1FE8] md:size-10" />
             </span>
           </span>
         );

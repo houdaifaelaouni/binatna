@@ -49,7 +49,7 @@ export function layout(title: string, body: string): string {
 <body style="margin:0;background:#f2f3f5;font-family:Arial,Helvetica,sans-serif;color:#0f1720">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px">
-<tr><td style="background:#1F4D3A;color:#ffffff;padding:18px 24px;font-size:20px;font-weight:bold;border-radius:12px 12px 0 0">${site.name}</td></tr>
+<tr><td style="background:#5B1FE8;color:#ffffff;padding:18px 24px;font-size:20px;font-weight:bold;border-radius:12px 12px 0 0">${site.name}</td></tr>
 <tr><td style="padding:24px;font-size:15px;line-height:1.5">${body}</td></tr>
 <tr><td style="padding:16px 24px;font-size:13px;color:#545e67;border-top:1px solid #e5eaee">
 ¿Dudas? Escríbenos por WhatsApp: <a href="${site.whatsappHref}">${esc(site.phoneDisplay)}</a><br>Atención solo por WhatsApp (mensajes). No atendemos llamadas.
@@ -103,7 +103,7 @@ ${rows([["Total pagado", formatPrice(b.cart?.totalCents ?? b.totalCents)]])}`
     : `${rows(facts)}
 <h2 style="font-size:17px;margin:20px 0 6px">Punto de encuentro</h2>
 <p style="margin:0 0 12px">${esc(meeting)}</p>
-${emailButton(mapsHref, "Abrir en Google Maps &rarr;", "#1F4D3A")}`;
+${emailButton(mapsHref, "Abrir en Google Maps &rarr;", "#5B1FE8")}`;
   const html = layout(
     `Reserva confirmada ${b.reference}`,
     `<h1 style="font-size:24px;margin:0 0 6px;letter-spacing:-.3px">¡Reserva confirmada!</h1>
@@ -118,17 +118,17 @@ ${
 }
 ${
   urls.ticketPdf
-    ? `<div style="margin:24px 0 0;padding:16px;border:2px dashed #1F4D3A;border-radius:12px;background:#FAFAF7">
+    ? `<div style="margin:24px 0 0;padding:16px;border:2px dashed #5B1FE8;border-radius:12px;background:#F8FAFC">
 <p style="margin:0 0 6px;font-weight:bold">Tu ticket va adjunto en PDF</p>
 <p style="margin:0 0 12px">Muéstralo en el móvil o impreso el día de la excursión.${
         urls.passengers
           ? ` Si quieres, <a href="${urls.passengers}">añade el nombre de cada viajero</a> y te lo reenviamos.`
           : ""
       }</p>
-<a href="${urls.ticketPdf}" style="background:#1F4D3A;color:#0f1720;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Descargar ticket (PDF)</a></div>`
+<a href="${urls.ticketPdf}" style="background:#5B1FE8;color:#0f1720;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Descargar ticket (PDF)</a></div>`
     : ""
 }
-<p style="margin:24px 0 8px"><a href="${urls.booking}" style="background:#1F4D3A;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Ver mi reserva</a></p>
+<p style="margin:24px 0 8px"><a href="${urls.booking}" style="background:#5B1FE8;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Ver mi reserva</a></p>
 <p style="margin:0"><a href="${urls.calendar}">Añadir al calendario</a></p>`,
   );
   const text = [
@@ -183,7 +183,7 @@ export function paymentFailedEmail(b: EmailBooking, retryUrl: string): EmailCont
 <p>Hola ${esc(b.customerName)}, el banco no ha autorizado el pago de tu reserva, así que todavía no está confirmada.</p>
 ${rows(facts)}
 <p>Puedes intentarlo de nuevo con otra tarjeta mientras queden plazas:</p>
-<p><a href="${retryUrl}" style="background:#1F4D3A;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Reintentar el pago</a></p>`,
+<p><a href="${retryUrl}" style="background:#5B1FE8;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Reintentar el pago</a></p>`,
     ),
     text: `Tu pago no se ha completado.\n\nHola ${b.customerName}, el banco no ha autorizado el pago de tu reserva, así que todavía no está confirmada.\n\n${textRows(facts)}\n\nReintentar el pago: ${retryUrl}`,
   };
@@ -238,7 +238,7 @@ export function paymentRequestEmail(b: EmailBooking, payUrl: string): EmailConte
       `<h1 style="font-size:22px;margin:0 0 8px">Te hemos guardado las plazas</h1>
 <p>Hola ${esc(b.customerName)}, para confirmar tu reserva solo falta el pago con tarjeta:</p>
 ${rows(facts)}
-<p><a href="${payUrl}" style="background:#1F4D3A;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Pagar la reserva</a></p>`,
+<p><a href="${payUrl}" style="background:#5B1FE8;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Pagar la reserva</a></p>`,
     ),
     text: `Te hemos guardado las plazas.\n\nHola ${b.customerName}, para confirmar tu reserva solo falta el pago con tarjeta.\n\n${textRows(facts)}\n\nPagar la reserva: ${payUrl}`,
   };
@@ -302,21 +302,21 @@ export function ticketBlock(l: TicketEmailLine, wallet?: EmailWallet): string {
       : []),
   ];
   const photo = l.coverUrl && /^https:\/\//.test(l.coverUrl) ? l.coverUrl : null;
-  const hero = `<td ${photo ? `background="${esc(photo)}" ` : ""}bgcolor="#111111" style="border-radius:20px 20px 0 0;background-color:#111111;${
+  const hero = `<td ${photo ? `background="${esc(photo)}" ` : ""}bgcolor="#0F172A" style="border-radius:20px 20px 0 0;background-color:#0F172A;${
     photo
       ? `background-image:linear-gradient(180deg,rgba(4,34,75,.15),rgba(4,34,75,.92)),url('${esc(photo)}');background-size:cover;background-position:center;`
       : ""
   }padding:0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:18px 22px 0" align="right">
-<span style="display:inline-block;background:#1F4D3A;color:#0f1720;font-size:11px;font-weight:bold;letter-spacing:1px;padding:5px 11px;border-radius:999px">E-TICKET</span>
+<span style="display:inline-block;background:#5B1FE8;color:#0f1720;font-size:11px;font-weight:bold;letter-spacing:1px;padding:5px 11px;border-radius:999px">E-TICKET</span>
 </td></tr><tr><td style="padding:${photo ? "72px" : "18px"} 22px 20px;color:#ffffff">
 <div style="font-size:23px;line-height:1.2;font-weight:bold;color:#ffffff">${esc(l.title)}</div>
-<div style="font-size:14px;margin-top:6px;color:#ffffff;opacity:.92"><span style="color:#1F4D3A">&#9679;</span>&nbsp; ${esc(cap(formatDateLong(l.startsAt)))}</div>
+<div style="font-size:14px;margin-top:6px;color:#ffffff;opacity:.92"><span style="color:#5B1FE8">&#9679;</span>&nbsp; ${esc(cap(formatDateLong(l.startsAt)))}</div>
 </td></tr></table></td>`;
   const timeCells = times
     .map(
       ([k, v, accent]) =>
-        `<td align="center" width="${Math.floor(100 / times.length)}%" style="padding:0 4px"><div style="background:${accent ? "#1F4D3A" : "#f3f6fa"};border-radius:14px;padding:10px 4px">
+        `<td align="center" width="${Math.floor(100 / times.length)}%" style="padding:0 4px"><div style="background:${accent ? "#5B1FE8" : "#f3f6fa"};border-radius:14px;padding:10px 4px">
 <div style="font-size:10px;font-weight:bold;letter-spacing:.8px;color:${accent ? "#0f1720" : "#545e67"};text-transform:uppercase">${k}</div>
 <div style="font-size:21px;font-weight:bold;color:#0f1720;margin-top:2px">${v}</div></div></td>`,
     )
@@ -342,16 +342,16 @@ export function ticketBlock(l: TicketEmailLine, wallet?: EmailWallet): string {
 <tr><td style="padding:0 22px"><div style="border-top:2px dashed #d5dbe1;height:0;line-height:0">&nbsp;</div></td></tr>
 <tr><td style="padding:16px 22px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td valign="top"><div style="font-size:11px;font-weight:bold;letter-spacing:.8px;color:#545e67;text-transform:uppercase">Referencia</div>
-<div style="font-size:24px;font-weight:bold;color:#1F4D3A;font-family:'SFMono-Regular',Menlo,Consolas,monospace">${esc(l.reference)}</div></td>
+<div style="font-size:24px;font-weight:bold;color:#5B1FE8;font-family:'SFMono-Regular',Menlo,Consolas,monospace">${esc(l.reference)}</div></td>
 <td valign="top" align="right"><div style="font-size:11px;font-weight:bold;letter-spacing:.8px;color:#545e67;text-transform:uppercase">Viajeros</div>
 <div style="font-size:24px;font-weight:bold;color:#0f1720">${l.travellers ?? l.passengers.length}</div></td></tr></table></td></tr>
 <tr><td style="padding:4px 22px 14px"><div style="font-size:11px;font-weight:bold;letter-spacing:.8px;color:#545e67;text-transform:uppercase;margin-bottom:4px">Pasajeros</div>
 <table role="presentation" cellpadding="0" cellspacing="0">${pax}</table>
 <div style="font-size:12px;color:#545e67;margin-top:8px">Tu código QR de embarque está en el PDF adjunto. Llega ${BOARDING_MINUTES} minutos antes.</div></td></tr>
 <tr><td style="padding:0 22px 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3fa;border-radius:16px"><tr><td style="padding:16px 18px">
-<div style="font-size:11px;font-weight:bold;letter-spacing:.8px;color:#1F4D3A;text-transform:uppercase">&#128205; Punto de encuentro</div>
+<div style="font-size:11px;font-weight:bold;letter-spacing:.8px;color:#5B1FE8;text-transform:uppercase">&#128205; Punto de encuentro</div>
 <div style="font-size:15px;font-weight:bold;color:#0f1720;margin:6px 0 14px;line-height:1.4">${esc(meeting)}</div>
-${emailButton(maps, "Abrir en Google Maps &rarr;", "#1F4D3A", "#ffffff", true)}
+${emailButton(maps, "Abrir en Google Maps &rarr;", "#5B1FE8", "#ffffff", true)}
 </td></tr></table></td></tr>
 ${walletButtons}
 </table>`;
@@ -370,8 +370,8 @@ export function ticketEmail(
     `<h1 style="font-size:24px;margin:0 0 6px;letter-spacing:-.3px">Aquí tienes tu ticket</h1>
 <p style="margin:0;color:#3d4650">Hola ${esc(b.customerName)}, te adjuntamos el ticket en PDF. Muéstralo en el móvil o impreso el día de la excursión.</p>
 ${blocks}
-${emailButton(urls.pdf, "Descargar ticket (PDF)", "#1F4D3A", "#0f1720", true)}
-<p style="margin:14px 0 0;text-align:center"><a href="${esc(urls.ticket)}" style="color:#1F4D3A;font-weight:bold">Ver o editar el ticket en la web</a></p>`,
+${emailButton(urls.pdf, "Descargar ticket (PDF)", "#5B1FE8", "#0f1720", true)}
+<p style="margin:14px 0 0;text-align:center"><a href="${esc(urls.ticket)}" style="color:#5B1FE8;font-weight:bold">Ver o editar el ticket en la web</a></p>`,
   );
   const text = [
     `Aquí tienes tu ticket`,
@@ -418,7 +418,7 @@ export function reviewRequestEmail(b: EmailBooking, reviewUrl: string): EmailCon
       `<h1 style="font-size:22px;margin:0 0 8px">¡Gracias por venir, ${esc(first)}!</h1>
 <p>Esperamos que disfrutaras de <strong>${esc(b.tour.title)}</strong>.</p>
 <p>Somos una agencia pequeña de Barcelona y las reseñas en Google son lo que más nos ayuda a que otros viajeros nos encuentren. Solo te llevará 30 segundos.</p>
-<p><a href="${esc(reviewUrl)}" style="background:#1F4D3A;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Dejar una reseña en Google</a></p>
+<p><a href="${esc(reviewUrl)}" style="background:#5B1FE8;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Dejar una reseña en Google</a></p>
 <p style="color:#545e67;font-size:13px">Thanks for travelling with us! If you have 30 seconds, a Google review helps us a lot. · Merci ! Un avis Google nous aide beaucoup. · Grazie! Una recensione su Google ci aiuta molto.</p>
 <p>Si algo no fue como esperabas, responde a este email y nos lo cuentas.</p>`,
     ),

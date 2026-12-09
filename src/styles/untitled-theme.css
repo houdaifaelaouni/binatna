@@ -2,7 +2,7 @@
  * Untitled UI design tokens (MIT, © 2025 Untitled UI,
  * https://github.com/untitleduico/react, see THIRD_PARTY_NOTICES.md),
  * light mode only. Changes for Binatna: the brand scale is Booking navy
- * (600 = #1F4D3A, from the Booking.com identity guidelines), the neutral
+ * (600 = #5B1FE8, from the Booking.com identity guidelines), the neutral
  * scale is the Booking grey ladder (see globals.css "Brand" notes), shadows
  * are flattened to hairlines, and the
  * display font sizes and font families are left to the Binatna tokens in
@@ -106,17 +106,17 @@
   --color-alpha-white: rgb(255 255 255);
   --color-alpha-black: rgb(0 0 0);
 
-  --color-brand-50: #eef4f0;
-  --color-brand-100: #dce8e1;
-  --color-brand-200: #b9d1c3;
-  --color-brand-300: #8fb4a0;
-  --color-brand-400: #5e8f77;
-  --color-brand-500: #3a6c55;
-  --color-brand-600: #1f4d3a;
-  --color-brand-700: #183d2e;
-  --color-brand-800: #122e23;
-  --color-brand-900: #0c1f18;
-  --color-brand-950: #07130e;
+  --color-brand-50: #f3eefe;
+  --color-brand-100: #e7ddfd;
+  --color-brand-200: #cfbbfb;
+  --color-brand-300: #ad8cf7;
+  --color-brand-400: #8b5cf2;
+  --color-brand-500: #7038ee;
+  --color-brand-600: #5b1fe8;
+  --color-brand-700: #4a16c4;
+  --color-brand-800: #3b129c;
+  --color-brand-900: #2d0f75;
+  --color-brand-950: #1c094a;
 
   /* Booking grey ladder for light mode: canvas white, surfaces #f2f3f5 /
      #e5eaee, hairlines #d7dee5 / #bec8d2, ink #0f1720. The guide's #7e90a5
@@ -347,7 +347,7 @@
   --color-fg-brand-secondary_hover: var(--color-brand-600);
 
   /* BACKGROUND COLORS */
-  --color-bg-primary: #fafaf7;
+  --color-bg-primary: #f8fafc;
   --color-bg-tertiary: var(--color-neutral-100);
   --color-bg-brand-primary: var(--color-brand-50);
   --color-bg-error-secondary: var(--color-red-100);

@@ -21,8 +21,7 @@ const base = cn(
 );
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-brand-solid text-white shadow-xs ring-1 ring-black/5 ring-inset hover:bg-brand-solid_hover",
+  primary: "bg-mint text-navy shadow-xs ring-1 ring-black/5 ring-inset hover:bg-mint-dark",
   secondary:
     "bg-primary-solid text-white shadow-xs ring-1 ring-transparent ring-inset hover:bg-neutral-800",
   outline: "bg-primary text-primary shadow-xs ring-1 ring-primary ring-inset hover:bg-secondary",

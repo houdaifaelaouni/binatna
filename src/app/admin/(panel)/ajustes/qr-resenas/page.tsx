@@ -36,7 +36,7 @@ export default async function ReviewPoster() {
         data-no-translate
         className="mx-auto flex max-w-[180mm] flex-col items-center gap-6 rounded-2xl border border-gray-200 bg-white p-10 text-center print:border-0"
       >
-        <p className="text-3xl font-bold text-[#1F4D3A]">Binatna</p>
+        <p className="text-3xl font-bold text-[#5B1FE8]">Binatna</p>
         <h1 className="text-4xl font-bold leading-tight">¿Te ha gustado la excursión?</h1>
         <p className="text-xl">Déjanos una reseña en Google. Solo 30 segundos.</p>
         <div

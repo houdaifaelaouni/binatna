@@ -31,7 +31,7 @@ export async function POST(request: Request) {
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Redirigiendo al pago seguro…</title>
 <style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#0f1720}
-button{background:#1F4D3A;color:#fff;border:0;border-radius:8px;padding:14px 22px;font-size:16px;font-weight:700;cursor:pointer}</style>
+button{background:#5B1FE8;color:#fff;border:0;border-radius:8px;padding:14px 22px;font-size:16px;font-weight:700;cursor:pointer}</style>
 </head><body><form id="redsys" method="post" action="${escapeAttr(result.action)}">${inputs}
 <p>Te llevamos a la pasarela de pago segura del banco…</p>
 <button type="submit">Ir al pago</button></form>

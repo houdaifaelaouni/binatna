@@ -79,7 +79,7 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
   return (
     <section
       aria-labelledby="tour-heading"
-      className={`${lora.variable} relative overflow-hidden bg-[#111111] text-white lg:bg-[linear-gradient(180deg,#111111_0%,#1F4D3A_100%)]`}
+      className={`${lora.variable} relative overflow-hidden bg-[#0F172A] text-white lg:bg-[linear-gradient(180deg,#0F172A_0%,#5B1FE8_100%)]`}
     >
       <div className="mx-auto grid max-w-[1120px] px-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10 lg:px-6 lg:pt-12 lg:pb-16">
         {/* Photo: full-bleed on top for phones, 4:5 frame on the right from lg. */}
@@ -100,11 +100,11 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
                 className="h-full w-full object-cover object-[center_45%] lg:aspect-[4/5] lg:max-h-[620px] lg:object-[center_40%]"
               />
             ) : (
-              <div className="h-full w-full bg-[#1F4D3A] lg:aspect-[4/5]" />
+              <div className="h-full w-full bg-[#5B1FE8] lg:aspect-[4/5]" />
             )}
             <div
               aria-hidden
-              className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.55)_0%,rgba(4,34,75,0)_16%,rgba(4,34,75,0.15)_38%,rgba(4,34,75,0.8)_68%,#111111_100%)] lg:hidden"
+              className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.55)_0%,rgba(4,34,75,0)_16%,rgba(4,34,75,0.15)_38%,rgba(4,34,75,0.8)_68%,#0F172A_100%)] lg:hidden"
             />
             {cover?.credit && (
               <PhotoCredit
@@ -115,7 +115,7 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
           </div>
           {next && (
             <figcaption
-              className={`${serif} absolute top-5 end-5 z-[3] flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#111111] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-auto lg:end-auto lg:bottom-12 lg:-start-6 lg:rounded-[20px] lg:px-[18px] lg:py-3.5`}
+              className={`${serif} absolute top-5 end-5 z-[3] flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#0F172A] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-auto lg:end-auto lg:bottom-12 lg:-start-6 lg:rounded-[20px] lg:px-[18px] lg:py-3.5`}
             >
               <span className="text-[32px] leading-none font-bold lg:text-[42px]">
                 {dateFmt({ day: "numeric" })}
@@ -205,7 +205,7 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
               href="#reservar"
               size="lg"
               shape="pill"
-              className="min-h-[52px] bg-yellow px-6 font-bold text-[#111111] shadow-[0_8px_20px_rgba(252,185,44,0.35)] hover:bg-yellow/90"
+              className="min-h-[52px] bg-yellow px-6 font-bold text-[#0F172A] shadow-[0_8px_20px_rgba(252,185,44,0.35)] hover:bg-yellow/90"
             >
               {next ? t("Reservar mi plaza") : t("Ver fechas")}
             </ButtonLink>

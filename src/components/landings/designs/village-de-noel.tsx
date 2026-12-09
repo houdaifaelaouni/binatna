@@ -194,12 +194,12 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
 
   return (
     <div
-      className={`${lora.variable} ${montserrat.variable} font-[family-name:var(--font-mont)] text-[#111111]`}
+      className={`${lora.variable} ${montserrat.variable} font-[family-name:var(--font-mont)] text-[#0F172A]`}
     >
       {/* Hero ------------------------------------------------------------------ */}
       <section
         aria-labelledby="village-heading"
-        className="relative isolate flex min-h-[560px] items-end overflow-hidden bg-[#111111] text-white lg:min-h-[720px]"
+        className="relative isolate flex min-h-[560px] items-end overflow-hidden bg-[#0F172A] text-white lg:min-h-[720px]"
       >
         <div className="mx-auto flex w-full max-w-[1120px] flex-col px-5 pt-16 pb-32 md:pb-16 lg:px-6 lg:py-24">
           <div className="relative z-[3] max-w-[720px]">
@@ -247,7 +247,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
                 href={checkoutHref}
                 size="lg"
                 shape="pill"
-                className="min-h-[52px] px-6 font-bold text-[#111111] shadow-[0_8px_20px_rgba(252,185,44,0.35)] hover:bg-yellow/90 bg-yellow"
+                className="min-h-[52px] px-6 font-bold text-[#0F172A] shadow-[0_8px_20px_rgba(252,185,44,0.35)] hover:bg-yellow/90 bg-yellow"
               >
                 Reservar mi plaza
               </ButtonLink>
@@ -281,7 +281,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
               )}
               <div
                 aria-hidden
-                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.45)_0%,rgba(4,34,75,0.72)_45%,#111111_100%)] lg:bg-[linear-gradient(90deg,rgba(4,34,75,0.86)_0%,rgba(4,34,75,0.55)_46%,rgba(4,34,75,0.15)_100%)]"
+                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.45)_0%,rgba(4,34,75,0.72)_45%,#0F172A_100%)] lg:bg-[linear-gradient(90deg,rgba(4,34,75,0.86)_0%,rgba(4,34,75,0.55)_46%,rgba(4,34,75,0.15)_100%)]"
               />
               {tour?.image && <PhotoCredit credit={tour.image.credit} />}
             </div>
@@ -289,7 +289,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
 
           {departure && (
             <div
-              className={`${serif} absolute top-24 end-4 z-[3] flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#111111] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-10 lg:end-6 lg:px-4 lg:py-3.5`}
+              className={`${serif} absolute top-24 end-4 z-[3] flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#0F172A] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-10 lg:end-6 lg:px-4 lg:py-3.5`}
             >
               <span className="text-[32px] leading-none font-bold lg:text-[42px]">
                 {new Intl.DateTimeFormat("es-ES", { day: "numeric", timeZone: TZ }).format(
@@ -364,7 +364,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.35)_0%,rgba(4,34,75,0.6)_35%,rgba(4,34,75,0.9)_68%,#111111_100%)] md:bg-[linear-gradient(90deg,rgba(4,34,75,0.92)_0%,rgba(4,34,75,0.6)_42%,rgba(4,34,75,0)_75%)]"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.35)_0%,rgba(4,34,75,0.6)_35%,rgba(4,34,75,0.9)_68%,#0F172A_100%)] md:bg-[linear-gradient(90deg,rgba(4,34,75,0.92)_0%,rgba(4,34,75,0.6)_42%,rgba(4,34,75,0)_75%)]"
           />
           <PhotoCredit credit={banner.credit} />
           <div className="relative z-[1] mx-auto w-full max-w-[1120px] px-5 pt-20 pb-14 md:px-6 md:py-20">
@@ -472,7 +472,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
                   }`}
                 />
                 <div>
-                  <h3 className="text-[17px] font-bold text-[#111111]">{p.title}</h3>
+                  <h3 className="text-[17px] font-bold text-[#0F172A]">{p.title}</h3>
                   <p className="mt-1 text-[15px] text-[#545E67]">{p.body}</p>
                 </div>
               </li>
@@ -507,7 +507,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
                 {included.map((i) => (
                   <li
                     key={i}
-                    className="flex gap-3 border-b border-[#111111]/8 py-2.5 text-[15px] last:border-b-0"
+                    className="flex gap-3 border-b border-[#0F172A]/8 py-2.5 text-[15px] last:border-b-0"
                   >
                     <Check aria-hidden className="mt-0.5 size-[22px] shrink-0 text-cyan" />
                     {i}
@@ -523,7 +523,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
                 {notIncluded.map((i) => (
                   <li
                     key={i}
-                    className="flex gap-3 border-b border-[#111111]/8 py-2.5 text-[15px] text-[#545E67] last:border-b-0"
+                    className="flex gap-3 border-b border-[#0F172A]/8 py-2.5 text-[15px] text-[#545E67] last:border-b-0"
                   >
                     <X aria-hidden className="mt-0.5 size-[22px] shrink-0 text-[#7E90A5]" />
                     {i}
@@ -542,7 +542,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
       {/* Punto de encuentro --------------------------------------------------- */}
       <section aria-labelledby="encuentro-heading" className="py-14 md:py-[72px]">
         <div className="mx-auto grid max-w-[1120px] items-center gap-7 px-5 md:px-6 lg:grid-cols-2">
-          <div className="rounded-[18px] bg-[#111111] p-7 text-white md:p-8">
+          <div className="rounded-[18px] bg-[#0F172A] p-7 text-white md:p-8">
             <h2 id="encuentro-heading" className={`${serif} text-[26px] font-bold`}>
               Punto de encuentro
             </h2>
@@ -558,7 +558,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
               href={checkoutHref}
               size="lg"
               shape="pill"
-              className="mt-5 min-h-[52px] px-6 font-bold bg-yellow text-[#111111] hover:bg-yellow/90"
+              className="mt-5 min-h-[52px] px-6 font-bold bg-yellow text-[#0F172A] hover:bg-yellow/90"
             >
               Reservar mi plaza
             </ButtonLink>
@@ -618,7 +618,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
       <section
         id="reservar"
         aria-labelledby="reservar-heading"
-        className="bg-[linear-gradient(180deg,#1F4D3A_0%,#111111_100%)] py-14 text-white md:py-[72px]"
+        className="bg-[linear-gradient(180deg,#5B1FE8_0%,#0F172A_100%)] py-14 text-white md:py-[72px]"
       >
         <div className="mx-auto grid max-w-[1120px] items-start gap-10 px-5 md:px-6 lg:grid-cols-2">
           <div>
@@ -654,7 +654,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
           {/* Payment card: a native GET form, so it works without JavaScript.
               The option labels carry the total, so the group sees the price
               before the checkout. */}
-          <div className="rounded-[18px] bg-white p-6 text-[#111111] shadow-[0_20px_50px_rgba(0,0,0,0.25)] md:p-7">
+          <div className="rounded-[18px] bg-white p-6 text-[#0F172A] shadow-[0_20px_50px_rgba(0,0,0,0.25)] md:p-7">
             <h3 className={`${serif} text-[22px] font-bold text-blue`}>Tu reserva</h3>
             <p className="mt-1 text-[14px] text-[#545E67]">
               {departure ? dayLabel : "Sábado 12 de diciembre de 2026"} ·{" "}
@@ -673,7 +673,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
                   id="personas"
                   name="personas"
                   defaultValue="2"
-                  className="mb-4 min-h-12 w-full rounded-xl border-[1.5px] border-[#BEC8D2] bg-white px-3.5 text-[#111111]"
+                  className="mb-4 min-h-12 w-full rounded-xl border-[1.5px] border-[#BEC8D2] bg-white px-3.5 text-[#0F172A]"
                 >
                   {Array.from({ length: maxTravellers }, (_, i) => i + 1).map((n) => (
                     <option key={n} value={n}>
@@ -698,7 +698,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
                 </dl>
                 <button
                   type="submit"
-                  className="mt-4 min-h-[52px] w-full rounded-full bg-yellow px-6 text-[16px] font-bold text-[#111111] shadow-[0_8px_20px_rgba(252,185,44,0.35)] transition-transform hover:-translate-y-px"
+                  className="mt-4 min-h-[52px] w-full rounded-full bg-yellow px-6 text-[16px] font-bold text-[#0F172A] shadow-[0_8px_20px_rgba(252,185,44,0.35)] transition-transform hover:-translate-y-px"
                 >
                   Pagar con tarjeta
                 </button>
@@ -750,7 +750,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
           href={checkoutHref}
           size="md"
           shape="pill"
-          className="min-h-12 px-5 font-bold bg-yellow text-[#111111] hover:bg-yellow/90"
+          className="min-h-12 px-5 font-bold bg-yellow text-[#0F172A] hover:bg-yellow/90"
         >
           Reservar plaza
         </ButtonLink>

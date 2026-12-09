@@ -20,10 +20,10 @@
 /*
  * Brand (Booking.com identity): a restrained light-mode system. White canvas,
  * a cool grey surface ladder (#f2f3f5, #e5eaee) and hairlines (#d7dee5,
- * #bec8d2) carry hierarchy instead of shadows. Booking navy #1F4D3A (hover
- * #111111) is the single action colour, used for primary buttons, links and
- * focus rings. Booking cyan #2E6B52 only washes page heroes, and Booking
- * yellow #1F4D3A is the spot-illustration accent. Display type is Inter 600
+ * #bec8d2) carry hierarchy instead of shadows. Booking navy #5B1FE8 (hover
+ * #0F172A) is the single action colour, used for primary buttons, links and
+ * focus rings. Booking cyan #3B129C only washes page heroes, and Booking
+ * yellow #5B1FE8 is the spot-illustration accent. Display type is Inter 600
  * with negative tracking.
  *
  * Legacy names (navy, yellow, blue...) are kept so older markup keeps
@@ -31,19 +31,21 @@
  * Use these through Tailwind utilities rather than raw hex values.
  */
 @theme {
-  --color-navy: #111111;
-  --color-navy-dark: #000000;
-  --color-yellow: #cfe3d8;
-  --color-blue: #1f4d3a;
-  --color-blue-dark: #163829;
-  --color-ink: #111111;
-  --color-muted: #545e67;
-  --color-border: #e5eaee;
-  --color-border-strong: #bec8d2;
-  --color-surface: #fafaf7;
-  --color-surface-alt: #f2f3f5;
-  --color-cyan: #2e6b52;
+  --color-navy: #0f172a;
+  --color-navy-dark: #020617;
+  --color-yellow: #d1fae5;
+  --color-blue: #5b1fe8;
+  --color-blue-dark: #4a16c4;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-surface: #f8fafc;
+  --color-surface-alt: #f1f5f9;
+  --color-cyan: #3b129c;
   --color-danger: #c00;
+  --color-mint: #10b981;
+  --color-mint-dark: #059669;
   --color-success: #008234;
   --color-whatsapp: #117c38; /* 5.3:1 with white text (WCAG AA) */
 

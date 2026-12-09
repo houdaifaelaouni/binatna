@@ -33,7 +33,7 @@ const idPart = (v: string) => v.replace(/[^\w.-]/g, "_");
 const hash = (v: unknown) =>
   createHash("sha256").update(JSON.stringify(v)).digest("hex").slice(0, 10);
 
-const NAVY = "#111111";
+const NAVY = "#0F172A";
 
 /** The class (one per trip and date) and the object (one per ticket) of a pass. */
 export function googleTicketPayload(issuerId: string, d: PassData) {

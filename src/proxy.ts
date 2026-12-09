@@ -20,19 +20,8 @@ export async function proxy(request: NextRequest) {
   const { locale, path } = splitLocale(rawPath);
   const localized = !UNLOCALIZED.test(rawPath);
 
-  // First visit to the home page: follow the phone's language (Arabic, French).
-  // Once a language cookie exists the visitor's own choice wins.
-  if (rawPath === "/" && !request.cookies.get(LANG_COOKIE)) {
-    const preferred = preferredLocale(request.headers.get("accept-language"));
-    if (preferred !== defaultLocale) {
-      const res = NextResponse.redirect(
-        new URL(`/${preferred}${request.nextUrl.search}`, request.url),
-        307,
-      );
-      res.cookies.set(LANG_COOKIE, preferred, LANG_COOKIE_OPTIONS);
-      return res;
-    }
-  }
+  // Spanish is always the first language (user, 2026-12-09): no redirect by the
+  // phone's language; visitors pick Arabic or French in the language switcher.
 
   if (locale === defaultLocale) {
     if (isGone(path.replace(/\/+$/, ""))) {

@@ -71,7 +71,7 @@ export function PhotoCards({
                 className="pointer-events-none top-3 end-3 bottom-auto"
               />
               {caption && (
-                <p className="px-5 pt-4 pb-5 text-[16px] leading-snug font-bold text-[#111111]">
+                <p className="px-5 pt-4 pb-5 text-[16px] leading-snug font-bold text-[#0F172A]">
                   {caption}
                 </p>
               )}

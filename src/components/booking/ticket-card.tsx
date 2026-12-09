@@ -53,7 +53,7 @@ function MiniMap({ label }: { label: string }) {
         <path
           d="M-10 112 C 70 104, 120 92, 170 74 S 250 52, 214 62"
           fill="none"
-          stroke="#1F4D3A"
+          stroke="#5B1FE8"
           strokeWidth="4"
           strokeDasharray="2 9"
           strokeLinecap="round"

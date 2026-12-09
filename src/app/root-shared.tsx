@@ -46,7 +46,7 @@ export function baseMetadata(locale: Locale): Metadata {
 }
 
 export const rootViewport: Viewport = {
-  themeColor: "#FAFAF7",
+  themeColor: "#F8FAFC",
 };
 
 /** The <html> document shared by the public site and the admin (two root layouts). */

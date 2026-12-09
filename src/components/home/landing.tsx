@@ -138,9 +138,9 @@ export function LandingHero({
           </picture>
           {/* Binatna's own clip (IMG_7394), self-hosted; see HeroVideo. */}
           <HeroVideo video={video} />
-          {/* Light Binatna navy (#1F4D3A at 20 %) over the footage so the
+          {/* Light Binatna navy (#5B1FE8 at 20 %) over the footage so the
               white copy reads, without hiding the clip. */}
-          <span className="absolute inset-0 bg-[#1F4D3A]/20" />
+          <span className="absolute inset-0 bg-[#5B1FE8]/20" />
         </div>
       ) : null}
       <div className="container-site grid min-h-[600px] items-end gap-10 pt-24 pb-14 md:min-h-[680px] md:pb-20 lg:grid-cols-[1.4fr_1fr]">
