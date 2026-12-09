@@ -5,7 +5,17 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL)
   : null;
 
+// Public Supabase project values (shipped to every browser anyway). Vercel env vars
+// win when set; these defaults let Preview/Production build before they are added.
+const PUBLIC_SUPABASE_URL = "https://npuznsfkdnlyykbyynbu.supabase.co";
+const PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_yOtvR_4S6rrWOvi6NS67Iw_h4jCsH2b";
+
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || PUBLIC_SUPABASE_URL,
+    NEXT_PUBLIC_SUPABASE_ANON_KEY:
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || PUBLIC_SUPABASE_ANON_KEY,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // src/proxy.ts removes trailing slashes and maps legacy URLs in one 301 hop.
