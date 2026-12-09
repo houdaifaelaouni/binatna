@@ -46,7 +46,7 @@ export default function PaidPage() {
       <Page narrow>
         <p className="kicker">Pagado · {req.id}</p>
         <h1 className="mt-2 text-5xl font-bold uppercase">¡Reserva confirmada!</h1>
-        <p className="mt-2 text-ink-soft">{req.tripTitle}. Un billete por pasajero: comparte cada uno con la persona que viaja. También te los hemos enviado por email.</p>
+        <p className="mt-2 text-ink-soft">{req.tripTitle}. Un billete por pasajero: guárdalo en tu móvil y enséñaselo al conductor.</p>
         <ul className="mt-6 space-y-3">
           {req.passes.map((p) => (
             <li key={p.code}>
