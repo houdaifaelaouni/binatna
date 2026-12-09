@@ -32,10 +32,10 @@ import { getPublishedTours } from "@/lib/tours/queries";
  * self-hosted in public/video. Phones get the vertical cut; desktop a
  * landscape crop of the same shot.
  */
-const HERO_VIDEO = {
-  src: library.heroVideo.src,
-  poster: library.heroVideo.poster,
-  mobile: library.heroVideo.mobile,
+/** Home hero photo. Change it here only (owner plan 2026-12-09: a photo, not a video). */
+const HERO_IMAGE = {
+  desktop: library.heroVideo.poster,
+  mobile: library.heroVideo.mobile.poster,
 };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -82,7 +82,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         fromCents={minPriceCents(tours)}
         title={home.heroTitle}
         lead={home.heroLead}
-        video={HERO_VIDEO}
+        image={HERO_IMAGE}
       />
 
       <section
@@ -95,7 +95,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           title={t("Próximas salidas")}
           eyebrow={t("Salidas en grupo")}
           from="Barcelona"
-          to={t("Tus destinos")}
+          to={[
+            ...new Set(bySoonest.map((x) => x.area).filter((a): a is string => !!a)),
+            t("Tus destinos"),
+          ]}
         />
         {bySoonest.length === 0 ? (
           <div className="rounded-xl bg-secondary px-6 py-12 text-center ring-1 ring-secondary ring-inset">

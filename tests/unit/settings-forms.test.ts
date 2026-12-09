@@ -44,6 +44,16 @@ describe("settingsFromRows", () => {
     expect(s.socials).toEqual({ instagram: "https://instagram.com/x" });
   });
 
+  it("falls back to Binatna's own accounts when no socials are saved", () => {
+    expect(settingsFromRows([{ key: "socials", value: {} }]).socials).toEqual(
+      settingsFromRows([]).socials,
+    );
+    expect(settingsFromRows([]).socials).toEqual({
+      instagram: "https://www.instagram.com/binatna_bcn",
+      tiktok: "https://www.tiktok.com/@binatna_bcn",
+    });
+  });
+
   it("shows the banner only when it is active and has text", () => {
     expect(
       settingsFromRows([{ key: "banner", value: { active: true, text: " " } }]).banner.active,

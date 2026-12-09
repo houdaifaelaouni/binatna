@@ -810,4 +810,7 @@ export const fr: Dictionary = {
   "Hablamos tu idioma": "Nous parlons votre langue",
   "Te atendemos en árabe, darija, español y francés, por WhatsApp y en el viaje.":
     "Nous vous répondons en arabe, darija, espagnol et français, sur WhatsApp et pendant le voyage.",
+  "Hola Binatna, tengo una pregunta": "Bonjour Binatna, j'ai une question",
+  "Hola Binatna, tengo una pregunta sobre el viaje: {trip}":
+    "Bonjour Binatna, j'ai une question sur le voyage : {trip}",
 };

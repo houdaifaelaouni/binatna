@@ -771,4 +771,7 @@ export const ar: Dictionary = {
   "{n} reseñas en Google": "{n} تقييمات على Google",
   "Basado en {n} reseñas": "بناءً على {n} تقييمات",
   "Lo que dicen de esta excursión en Google": "ماذا يقولون عن هذه الرحلة في Google",
+  "Hola Binatna, tengo una pregunta": "مرحبا بيناتنا، عندي سؤال",
+  "Hola Binatna, tengo una pregunta sobre el viaje: {trip}":
+    "مرحبا بيناتنا، عندي سؤال على رحلة: {trip}",
 };

@@ -66,7 +66,14 @@ export function settingsFromRows(rows: { key: string; value: unknown }[]): SiteS
   const phone = str("phone") ?? site.phoneDisplay;
   const whatsapp = str("whatsapp") ?? phone;
   const socialsRaw = v.get("socials");
-  const socials: SiteSettings["socials"] = {};
+  // Binatna's own accounts (owner plan, 2026-12-09) until Admin > Ajustes saves its own list.
+  const socials: SiteSettings["socials"] =
+    !socialsRaw || (typeof socialsRaw === "object" && Object.keys(socialsRaw).length === 0)
+      ? {
+          instagram: "https://www.instagram.com/binatna_bcn",
+          tiktok: "https://www.tiktok.com/@binatna_bcn",
+        }
+      : {};
   if (socialsRaw && typeof socialsRaw === "object") {
     for (const net of SOCIAL_NETWORKS) {
       const url = (socialsRaw as Record<string, unknown>)[net];

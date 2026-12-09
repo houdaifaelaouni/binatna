@@ -5,6 +5,7 @@ import { LocaleProvider } from "@/components/i18n/provider";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SiteBanner } from "@/components/layout/site-banner";
+import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { SiteMotion } from "@/components/motion/site-motion";
 import { TrackingLoader } from "@/components/tracking/tracking-loader";
 import { isLocale, locales } from "@/lib/i18n/config";
@@ -48,6 +49,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
           {children}
         </main>
         <Footer locale={lang} />
+        <WhatsAppFloat locale={lang} />
         <Suspense fallback={null}>
           <TrackingLoader />
         </Suspense>
