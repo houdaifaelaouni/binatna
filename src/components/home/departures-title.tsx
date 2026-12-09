@@ -1,7 +1,7 @@
 "use client";
 
 import { Montserrat } from "next/font/google";
-import { Fragment, useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 /*
  * Header of the home "Próximas salidas" section (owner design v3, 2026-12-06):
@@ -17,9 +17,10 @@ import { Fragment, useEffect, useRef } from "react";
  */
 const montserrat = Montserrat({ subsets: ["latin"], display: "swap" });
 
-const NAVY = "#0B3A82";
-const GOLD = "#F5B82E";
-const TRAIL = "#E2AE2C";
+// Binatna palette (owner, 2026-12-09): navy text, mint accents, lilac trail.
+const NAVY = "#0F172A";
+const GOLD = "#10B981";
+const TRAIL = "#5B1FE8";
 
 // Route curve in a 600 x 130 box: low on the left (Barcelona), up to the right.
 const ROUTE = "M24 100 C 130 104, 170 30, 290 58 S 470 112, 576 34";
@@ -39,8 +40,17 @@ export function DeparturesTitle({
   title: string;
   eyebrow: string;
   from: string;
-  to: string;
+  /** One label, or the destinations to cycle through (read from the trips). */
+  to: string | string[];
 }) {
+  const names = Array.isArray(to) ? to.filter(Boolean) : [to];
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (names.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setShown((i) => (i + 1) % names.length), 2600);
+    return () => window.clearInterval(id);
+  }, [names.length]);
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<SVGPathElement>(null);
   const trailRef = useRef<SVGPathElement>(null);
@@ -193,7 +203,9 @@ export function DeparturesTitle({
         </svg>
         <div className="mt-1 flex justify-between text-[0.7rem] font-semibold tracking-[0.14em] uppercase md:text-xs">
           <span>{from}</span>
-          <span>{to}</span>
+          <span key={shown} className="tc-dest">
+            {names[shown % names.length]}
+          </span>
         </div>
       </div>
 
@@ -205,6 +217,8 @@ export function DeparturesTitle({
           transform: translateY(calc((1 - var(--tc-title)) * 110%));
           will-change: transform;
         }
+        .tc-dest { animation: tc-dest-in .45s ease both; }
+        @keyframes tc-dest-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
         .tc-next-glow { opacity: .35; transition: opacity .3s ease; }
         .tc-next-end { fill: ${GOLD}; transition: fill .3s ease; }
         .tc-next[data-arrived="0"] .tc-next-glow { opacity: 0; }
@@ -212,6 +226,7 @@ export function DeparturesTitle({
         @media (prefers-reduced-motion: reduce) {
           .tc-rise { transform: none; }
           .tc-next-glow, .tc-next-end { transition: none; }
+          .tc-dest { animation: none; }
         }
       `}</style>
     </div>

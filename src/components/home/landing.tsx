@@ -24,10 +24,9 @@ import Link from "@/components/i18n/link";
 import { buttonClasses } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/motion/reveal";
-import { HeroVideo } from "@/components/home/hero-video";
 import { createT } from "@/lib/i18n/translate";
 import type { Locale } from "@/lib/i18n/config";
-import { destinations } from "@/lib/site";
+import { destinations, site } from "@/lib/site";
 import { catalogHref } from "@/lib/tours/filters";
 import { dateParts, formatDateLong, formatPrice, formatTime } from "@/lib/tours/format";
 import type { Departure, TourSummary } from "@/lib/tours/types";
@@ -100,14 +99,10 @@ const trust = [
  */
 const MOBILE_MEDIA = "(max-width: 767px)";
 
-type HeroVideoProps = {
-  src: string;
-  poster: string;
-  mobile: { mp4: string; poster: string };
-};
+export type HeroImage = { desktop: string; mobile: string };
 
 export function LandingHero({
-  video,
+  image,
   next,
   fromCents,
   title,
@@ -115,8 +110,8 @@ export function LandingHero({
   locale,
 }: {
   locale: Locale;
-  /** Self-hosted background clip: landscape for desktop, vertical cut for phones. */
-  video?: HeroVideoProps;
+  /** Static background photo (owner plan 2026-12-09: a photo, not a video). */
+  image?: HeroImage;
   next: NextTrip;
   fromCents: number | null;
   title: string;
@@ -128,19 +123,22 @@ export function LandingHero({
       aria-labelledby="home-heading"
       className="relative isolate overflow-hidden bg-ink text-white"
     >
-      {video ? (
+      {image ? (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
-          {/* First paint and reduced-motion fallback: the clip's first frame,
-              vertical on phones, landscape from md up. */}
+          {/* LCP element: loaded eagerly with high priority, vertical cut on phones. */}
           <picture>
-            <source media={MOBILE_MEDIA} srcSet={video.mobile.poster} />
-            <img src={video.poster} alt="" className="absolute inset-0 size-full object-cover" />
+            <source media={MOBILE_MEDIA} srcSet={image.mobile} />
+            <img
+              src={image.desktop}
+              alt=""
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              className="absolute inset-0 size-full object-cover"
+            />
           </picture>
-          {/* Binatna's own clip (IMG_7394), self-hosted; see HeroVideo. */}
-          <HeroVideo video={video} />
-          {/* Light Binatna navy (#5B1FE8 at 20 %) over the footage so the
-              white copy reads, without hiding the clip. */}
-          <span className="absolute inset-0 bg-[#5B1FE8]/20" />
+          {/* Soft navy gradient from the bottom so the white copy stays readable. */}
+          <span className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/75 via-[#0F172A]/25 to-transparent" />
         </div>
       ) : null}
       <div className="container-site grid min-h-[600px] items-end gap-10 pt-24 pb-14 md:min-h-[680px] md:pb-20 lg:grid-cols-[1.4fr_1fr]">
@@ -176,6 +174,18 @@ export function LandingHero({
               {t("Ver próximas salidas")}
               <ArrowRight aria-hidden className="size-4" />
             </Link>
+            <a
+              href={`${site.whatsappHref}?text=${encodeURIComponent(t("Hola Binatna, tengo una pregunta"))}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses(
+                { size: "lg" },
+                "bg-white/10 text-white ring-1 ring-white/40 backdrop-blur ring-inset hover:bg-white/20",
+              )}
+            >
+              <WhatsAppIcon aria-hidden className="size-4" />
+              {t("Escríbenos por WhatsApp")}
+            </a>
           </div>
           <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-white/20 pt-6 text-sm text-white/90 sm:max-w-xl">
             {trust.map(({ icon: Icon, label }) => (

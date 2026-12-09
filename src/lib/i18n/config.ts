@@ -12,6 +12,13 @@ export const localeNames: Record<Locale, string> = {
   fr: "Français",
 };
 
+/** Flag shown next to each language in the switcher (owner plan 2026-12-09). */
+export const localeFlags: Record<Locale, string> = {
+  es: "🇪🇸",
+  ar: "🇲🇦",
+  fr: "🇫🇷",
+};
+
 /** Right-to-left languages. */
 export const isRtl = (locale: Locale) => locale === "ar";
 export const dirOf = (locale: Locale): "rtl" | "ltr" => (isRtl(locale) ? "rtl" : "ltr");

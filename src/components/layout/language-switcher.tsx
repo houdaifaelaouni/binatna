@@ -1,12 +1,18 @@
 "use client";
 
-import { Globe } from "lucide-react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { iconButtonClasses } from "@/components/ui/icon-button";
 import { cn } from "@/lib/cn";
-import { localeNames, localizePath, locales, splitLocale, type Locale } from "@/lib/i18n/config";
+import {
+  localeFlags,
+  localeNames,
+  localizePath,
+  locales,
+  splitLocale,
+  type Locale,
+} from "@/lib/i18n/config";
 import { createT } from "@/lib/i18n/translate";
 
 function Menu({ locale }: { locale: Locale }) {
@@ -25,7 +31,9 @@ function Menu({ locale }: { locale: Locale }) {
           "h-9 cursor-pointer list-none [&::-webkit-details-marker]:hidden",
         )}
       >
-        <Globe size={16} aria-hidden />
+        <span aria-hidden className="text-base leading-none">
+          {localeFlags[locale]}
+        </span>
         <span className="sr-only">{t("Idioma")}: </span>
         {locale}
       </summary>
@@ -42,6 +50,9 @@ function Menu({ locale }: { locale: Locale }) {
                 l === locale ? "text-brand-secondary" : "text-secondary",
               )}
             >
+              <span aria-hidden className="me-2">
+                {localeFlags[l]}
+              </span>
               {localeNames[l]}
             </NextLink>
           </li>
