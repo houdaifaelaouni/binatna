@@ -92,6 +92,15 @@ function textToDoc(text: string | null | undefined) {
 }
 
 async function storeRemoteImage(db: Db, slug: string, index: number, url: string, alt: string) {
+  // Reuse the copy from an earlier import: same link, same file, no new upload.
+  const { data: existing } = await db
+    .from("media")
+    .select("id, path")
+    .eq("bucket", "media")
+    .eq("source_url", url)
+    .maybeSingle();
+  if (existing) return { mediaId: existing.id, path: existing.path };
+
   const res = await fetch(url, { headers: { "user-agent": "Binatna content import" } });
   if (!res.ok) throw new Error(`foto ${index + 1}: HTTP ${res.status}`);
   const type = (res.headers.get("content-type") ?? "").split(";")[0];
@@ -121,6 +130,7 @@ async function storeRemoteImage(db: Db, slug: string, index: number, url: string
         width: out.info.width,
         height: out.info.height,
         size_bytes: out.data.length,
+        source_url: url,
       },
       { onConflict: "bucket,path" },
     )
@@ -234,16 +244,50 @@ export async function importTours(db: Db, file: TourFile): Promise<ImportResult>
       }
 
       if (tour.images.length) {
-        await db.from("tour_images").delete().eq("tour_id", tourId);
+        const { data: current } = await db
+          .from("tour_images")
+          .select("id, storage_path, alt, sort_order, media(source_url)")
+          .eq("tour_id", tourId)
+          .order("sort_order");
+
+        // Same photos from the same links (a re-import): keep the files and
+        // only refresh the alt text. No download, no new copy.
+        // The file may drop photos from the end (e.g. a related tour's photo
+        // that the scraper caught). Keep the matching rows, remove the rest.
+        const prefix =
+          !!current &&
+          current.length >= tour.images.length &&
+          tour.images.every((img, i) => current[i]?.media?.source_url === img.url);
+        if (prefix && current) {
+          for (const [i, img] of tour.images.entries()) {
+            if (current[i].alt !== img.alt) {
+              await db
+                .from("tour_images")
+                .update({ alt: img.alt })
+                .eq("tour_id", tourId)
+                .eq("storage_path", current[i].storage_path);
+            }
+          }
+          const extra = current.slice(tour.images.length).map((row) => row.id);
+          if (extra.length) await db.from("tour_images").delete().in("id", extra);
+          result.images += tour.images.length;
+          result.tours++;
+          continue;
+        }
+
         const stored: { mediaId: string; path: string; alt: string }[] = [];
         for (const [i, image] of tour.images.entries()) {
           try {
-            stored.push({ ...(await storeRemoteImage(db, tour.slug, i, image.url, image.alt)), alt: image.alt });
+            stored.push({
+              ...(await storeRemoteImage(db, tour.slug, i, image.url, image.alt)),
+              alt: image.alt,
+            });
           } catch (error) {
             result.errors.push(`${tour.slug}: ${(error as Error).message}`);
           }
         }
         if (stored.length) {
+          await db.from("tour_images").delete().eq("tour_id", tourId);
           const { error } = await db.from("tour_images").insert(
             stored.map((img, i) => ({
               tour_id: tourId!,
@@ -254,11 +298,13 @@ export async function importTours(db: Db, file: TourFile): Promise<ImportResult>
             })),
           );
           if (error) throw new Error(error.message);
+          result.images += stored.length;
+        }
+        if (stored.length) {
           await db
             .from("tours")
             .update({ hero_image_id: stored[0].mediaId })
             .eq("id", tourId);
-          result.images += stored.length;
         }
       }
 
