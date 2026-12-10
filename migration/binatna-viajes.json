@@ -1,0 +1,672 @@
+{
+  "source": "https://www.tripcelona.com + Binatna content files",
+  "tours": [
+    {
+      "slug": "andorra-la-vella-mercado-de-navidad",
+      "title": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día",
+      "subtitle": "Excursión de un día en autocar desde Barcelona: nieve en Grandvalira y compras en Andorra la Vella. Domingo 27 de diciembre, desde 36 € por persona.",
+      "area": "Andorra",
+      "durationMinutes": null,
+      "priceFromCents": 3600,
+      "summary": "Excursión de un día en autocar desde Barcelona: nieve en Grandvalira y compras en Andorra la Vella. Domingo 27 de diciembre, desde 36 € por persona.",
+      "description": "En diciembre, Andorra la Vella se llena de luces y adornos, y su mercado de Navidad ocupa el centro con casetas de artesanía, dulces y bebidas calientes. Todo ello rodeado de montañas, a unas tres horas y media de Barcelona.\n\nAl llegar, quien quiera puede unirse a un paseo guiado corto, de 20 a 30 minutos, para situarse en la ciudad. Después tienes la tarde libre: recorre el mercado, sube al casco antiguo hasta la Casa de la Vall y la iglesia de Sant Esteve, aprovecha las tiendas o date un baño en el balneario de Caldea (entrada aparte).",
+      "highlights": [
+        "Andorra no está en la Unión Europea y hay control fronterizo: lleva tu DNI o pasaporte en vigor.",
+        "Al volver hay límites de compra en la aduana (tabaco, alcohol y otros productos).",
+        "En diciembre hace frío en el Pirineo: abrigo, guantes y calzado cómodo.",
+        "La comida, las compras y entradas como la de Caldea corren por tu cuenta."
+      ],
+      "inclusions": [
+        "Autocar privado ida y vuelta desde Barcelona",
+        "Guía acompañante de Tripcelona durante el viaje",
+        "Paseo guiado opcional de 20-30 minutos",
+        "Plano de la ciudad",
+        "Asistencia durante todo el viaje"
+      ],
+      "exclusions": [
+        "Comida y bebida",
+        "Compras y gastos personales",
+        "Entradas a Caldea u otras actividades"
+      ],
+      "packingList": [
+        "DNI o pasaporte en vigor (obligatorio)",
+        "Ropa de abrigo, guantes y gorro",
+        "Calzado cómodo"
+      ],
+      "meetingPoint": "Arc de Triomf, junto a la Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelona), fuera de la estación. Metro L1 Arc de Triomf.",
+      "priceNote": null,
+      "seoTitle": null,
+      "seoDescription": null,
+      "status": "published",
+      "departures": [
+        {
+          "startsAt": "2026-12-27T07:00:00+00:00",
+          "priceCents": 3600,
+          "capacity": 49
+        }
+      ],
+      "itinerary": [
+        {
+          "timeLabel": null,
+          "title": "Salida desde Arc de Triomf (junto a la Estació del Nord)",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Grandvalira (2 h)",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Andorra la Vella",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Vuelta desde Andorra",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Llegada aproximada a Barcelona",
+          "body": null
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Necesito documentación?",
+          "answer": "Sí. Andorra no forma parte de la Unión Europea y hay control en la frontera: lleva tu DNI o pasaporte en vigor."
+        },
+        {
+          "question": "¿Puedo hacer compras en Andorra?",
+          "answer": "Sí, tendrás tiempo libre para comprar. Ten en cuenta los límites de la aduana al volver, sobre todo en tabaco y alcohol."
+        },
+        {
+          "question": "¿A qué hora volvemos?",
+          "answer": "Salimos de Andorra a las 19:00 y llegamos a Barcelona hacia las 22:30, según el tráfico y la frontera."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/22a50f73-0eea-459f-9c5d-c9b4aebfbb16-4f19cf.webp",
+          "alt": "Esquiadores en las pistas de Grandvalira, con montañas nevadas al fondo"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/5fdb6cc8-0a7e-4e28-820b-0280437afff2-8de11f.webp",
+          "alt": "Plaza de Andorra la Vella con el monumento de la Dama de Gel"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/7d83f6dc-4051-46da-8e37-93e2a0e15e64-d3c8e1.webp",
+          "alt": "Paseo junto al río Valira y edificios del centro de Andorra la Vella"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/d7640e64-e51f-4fb9-8e9a-4c81cf62808a-4be2ee.webp",
+          "alt": "Mercado de Navidad de Andorra la Vella con casetas iluminadas"
+        }
+      ]
+    },
+    {
+      "slug": "carcassonne-ciudad-medieval",
+      "title": "Carcassonne, la ciudad medieval",
+      "subtitle": "Excursión de un día desde Barcelona a la Cité medieval de Carcassonne, con paseo guiado. Domingo 14 de febrero de 2027 (San Valentín), 35 € por persona.",
+      "area": "Carcassonne (Francia)",
+      "durationMinutes": null,
+      "priceFromCents": 3500,
+      "summary": "Excursión de un día desde Barcelona a la Cité medieval de Carcassonne, con paseo guiado. Domingo 14 de febrero de 2027 (San Valentín), 35 € por persona.",
+      "description": "Carcassonne guarda una de las ciudades medievales amuralladas más completas de Europa: la Cité, con su doble muralla, sus torres y su castillo condal sobre el río Aude.\n\nLlegamos a media mañana, la recorremos con nuestro guía y después tienes la tarde libre para comer, perderte por sus calles y tiendas o visitar el castillo por tu cuenta.",
+      "highlights": [
+        "Viajamos a Francia: lleva tu DNI, pasaporte o NIE/TIE en vigor (obligatorio).",
+        "La comida y la entrada al castillo (opcional) no están incluidas.",
+        "Lleva calzado cómodo y ropa de abrigo."
+      ],
+      "inclusions": [
+        "Autocar privado ida y vuelta desde Barcelona",
+        "Guía de Tripcelona todo el día",
+        "Asistencia durante el viaje"
+      ],
+      "exclusions": [
+        "Comida",
+        "Entrada al castillo (opcional)"
+      ],
+      "packingList": [
+        "DNI, pasaporte o NIE/TIE en vigor (obligatorio)",
+        "Calzado cómodo",
+        "Ropa de abrigo"
+      ],
+      "meetingPoint": "Arc de Triomf, junto a la Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelona), fuera de la estación. Metro L1 Arc de Triomf.",
+      "priceNote": null,
+      "seoTitle": null,
+      "seoDescription": null,
+      "status": "published",
+      "departures": [
+        {
+          "startsAt": "2027-02-14T07:00:00+00:00",
+          "priceCents": 3500,
+          "capacity": 55
+        }
+      ],
+      "itinerary": [
+        {
+          "timeLabel": null,
+          "title": "Salida desde Arc de Triomf (junto a la Estació del Nord)",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Llegada a Carcassonne",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Paseo guiado por la Cité",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Tiempo libre",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Regreso a Barcelona",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Llegada aproximada a Barcelona",
+          "body": null
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué documento necesito?",
+          "answer": "DNI, pasaporte o NIE/TIE en vigor."
+        },
+        {
+          "question": "¿La visita guiada está incluida?",
+          "answer": "Sí, el paseo por la Cité con nuestro guía."
+        },
+        {
+          "question": "¿A qué hora volvemos?",
+          "answer": "Salida a las 17:30, llegada aprox. a las 21:00."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://www.tripcelona.com/photos/la-garrotxa/89678993.jpg",
+          "alt": "Puente medieval de piedra sobre el río"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/osona/39588054.jpg",
+          "alt": "Calle empedrada de un pueblo medieval"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/osona/27337858.jpg",
+          "alt": "Casas de piedra junto al río"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/139942259.jpg",
+          "alt": "Soportales en una plaza medieval"
+        }
+      ]
+    },
+    {
+      "slug": "el-canon-del-vero-alquezar-y-la-ruta-de-las-pasarelas",
+      "title": "Alquézar + Pasarelas del río Vero",
+      "subtitle": "Excursión de un día desde Barcelona a Alquézar y la ruta de las Pasarelas del río Vero, con autocar y guía. Domingo 16 de mayo de 2027, 35 € por persona.",
+      "area": "Alquézar",
+      "durationMinutes": null,
+      "priceFromCents": 3500,
+      "summary": "Excursión de un día desde Barcelona a Alquézar y la ruta de las Pasarelas del río Vero, con autocar y guía. Domingo 16 de mayo de 2027, 35 € por persona.",
+      "description": "Alquézar, uno de los pueblos más bonitos de España, se levanta sobre una roca en la Sierra de Guara (Huesca), coronado por su Colegiata y los restos de su castillo.\n\nHacemos la ruta de las Pasarelas del río Vero: pasarelas y escaleras ancladas a las paredes del cañón, sobre aguas turquesa. Después tienes tiempo libre para comer, pasear por el pueblo o bañarte en el río.",
+      "highlights": [
+        "La entrada a las Pasarelas (5 €) se paga en efectivo el día del viaje.",
+        "La ruta es fácil: unos 3 km con escaleras.",
+        "Lleva calzado cómodo, agua, gorra, bañador y toalla."
+      ],
+      "inclusions": [
+        "Autocar privado ida y vuelta desde Barcelona",
+        "Guía de Tripcelona todo el día",
+        "Asistencia durante el viaje"
+      ],
+      "exclusions": [
+        "Entrada a las Pasarelas (5 € en efectivo el día del viaje)",
+        "Colegiata (opcional)",
+        "Comida"
+      ],
+      "packingList": [
+        "Calzado cómodo",
+        "Agua",
+        "Gorra",
+        "Bañador y toalla"
+      ],
+      "meetingPoint": "Arc de Triomf, junto a la Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelona), fuera de la estación. Metro L1 Arc de Triomf.",
+      "priceNote": null,
+      "seoTitle": null,
+      "seoDescription": null,
+      "status": "published",
+      "departures": [
+        {
+          "startsAt": "2027-05-16T06:00:00+00:00",
+          "priceCents": 3500,
+          "capacity": 55
+        }
+      ],
+      "itinerary": [
+        {
+          "timeLabel": null,
+          "title": "Salida desde Arc de Triomf (junto a la Estació del Nord)",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Llegada a Alquézar",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Ruta de las Pasarelas (unas 2 h)",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Tiempo libre",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Regreso a Barcelona",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Llegada aproximada a Barcelona",
+          "body": null
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿La ruta es difícil?",
+          "answer": "No, es fácil, unos 3 km con escaleras."
+        },
+        {
+          "question": "¿Se puede bañar?",
+          "answer": "Sí, quien quiera puede bañarse en el río."
+        },
+        {
+          "question": "¿Cuánto cuesta la entrada?",
+          "answer": "5 € en efectivo, se paga allí."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/73965482.jpg",
+          "alt": "Cañón de La Choca en la Sierra de Guara"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/7795161.jpg",
+          "alt": "Baño en las pozas de la Sierra de Guara"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/59352786.jpg",
+          "alt": "Cueva del río Vero con bañistas"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/21716469.jpg",
+          "alt": "Tejados de Alquézar y la sierra"
+        }
+      ]
+    },
+    {
+      "slug": "el-reto-del-pirineo-exploracion-de-queralbs-y-el-mitico-vall-de-nuria",
+      "title": "Queralbs + Vall de Núria",
+      "subtitle": "Excursión de un día desde Barcelona a Queralbs y la Vall de Núria con autocar y guía. Domingo 7 de marzo de 2027, 35 € por persona (Cremallera aparte).",
+      "area": "Pirineo",
+      "durationMinutes": null,
+      "priceFromCents": 3500,
+      "summary": "Excursión de un día desde Barcelona a Queralbs y la Vall de Núria con autocar y guía. Domingo 7 de marzo de 2027, 35 € por persona (Cremallera aparte).",
+      "description": "Empezamos en Queralbs, un pueblo de casas de piedra y tejados de pizarra a 1.220 metros, con la iglesia románica de Sant Jaume.\n\nDesde allí subimos todos juntos en el tren Cremallera a la Vall de Núria, a casi 2.000 metros: un valle al que no se llega en coche, con su santuario, su lago y, normalmente en marzo, nieve. Tienes tiempo libre para disfrutarlo antes de bajar.",
+      "highlights": [
+        "El tren Cremallera no está incluido: cuesta aprox. 30 € por persona, se paga allí e incluye el teleférico.",
+        "La comida no está incluida; hay zonas de picnic si quieres llevar la tuya.",
+        "Lleva ropa de abrigo, calzado de montaña, guantes y gafas de sol."
+      ],
+      "inclusions": [
+        "Autocar privado ida y vuelta desde Barcelona",
+        "Guía de Tripcelona todo el día",
+        "Asistencia durante el viaje"
+      ],
+      "exclusions": [
+        "Tren Cremallera Queralbs–Núria (aprox. 30 €, se paga allí; incluye el teleférico)",
+        "Comida"
+      ],
+      "packingList": [
+        "Ropa de abrigo",
+        "Calzado de montaña",
+        "Guantes",
+        "Gafas de sol",
+        "Comida si quieres hacer picnic"
+      ],
+      "meetingPoint": "Arc de Triomf, junto a la Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelona), fuera de la estación. Metro L1 Arc de Triomf.",
+      "priceNote": null,
+      "seoTitle": null,
+      "seoDescription": null,
+      "status": "published",
+      "departures": [
+        {
+          "startsAt": "2027-03-07T07:00:00+00:00",
+          "priceCents": 3500,
+          "capacity": 55
+        }
+      ],
+      "itinerary": [
+        {
+          "timeLabel": null,
+          "title": "Salida desde Arc de Triomf (junto a la Estació del Nord)",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Llegada a Queralbs",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Subida en Cremallera a Núria",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Tiempo libre en la Vall de Núria",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Bajada en Cremallera",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Regreso a Barcelona",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Llegada aproximada a Barcelona",
+          "body": null
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿El Cremallera está incluido?",
+          "answer": "No, cuesta aprox. 30 € y se paga allí; subimos todos juntos."
+        },
+        {
+          "question": "¿Hay nieve en marzo?",
+          "answer": "Normalmente sí, en la Vall de Núria."
+        },
+        {
+          "question": "¿Puedo llevar comida?",
+          "answer": "Sí, hay zonas de picnic."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/26966978.jpg",
+          "alt": "El tren cremallera de Núria junto al lago"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/26967006.jpg",
+          "alt": "Santuario de Núria reflejado en el lago"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/153489207.jpg",
+          "alt": "Valle verde junto al pueblo de Queralbs"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/3989190.jpg",
+          "alt": "Panorámica del Pirineo catalán nevado"
+        }
+      ]
+    },
+    {
+      "slug": "nieve-la-molina-puigcerda",
+      "title": "Nieve en La Molina + Puigcerdà",
+      "subtitle": "Excursión de un día desde Barcelona a la nieve de La Molina y al lago de Puigcerdà. Domingo 17 de enero de 2027, 35 € por persona, autocar y guía.",
+      "area": "La Molina",
+      "durationMinutes": null,
+      "priceFromCents": 3500,
+      "summary": "Excursión de un día desde Barcelona a la nieve de La Molina y al lago de Puigcerdà. Domingo 17 de enero de 2027, 35 € por persona, autocar y guía.",
+      "description": "Pasamos el día en La Molina, una de las estaciones de esquí más antiguas del Pirineo catalán. No hace falta esquiar: es un día para pasear por la nieve, hacer fotos y tirarse en trineo.\n\nPor la tarde bajamos a Puigcerdà, capital de la Cerdanya, para pasear junto a su lago y por las calles del casco antiguo antes de volver a Barcelona.",
+      "highlights": [
+        "Si no hay nieve, te avisamos con antelación y te ofrecemos cambio de fecha o devolución.",
+        "La comida, la telecabina, el alquiler de trineo o esquís y el forfait no están incluidos.",
+        "Lleva ropa de abrigo, calzado impermeable, guantes, gafas de sol y crema solar."
+      ],
+      "inclusions": [
+        "Autocar privado ida y vuelta desde Barcelona",
+        "Guía de Tripcelona todo el día",
+        "Asistencia durante el viaje"
+      ],
+      "exclusions": [
+        "Comida",
+        "Telecabina",
+        "Alquiler de trineo o esquís",
+        "Forfait"
+      ],
+      "packingList": [
+        "Ropa de abrigo",
+        "Calzado impermeable",
+        "Guantes",
+        "Gafas de sol",
+        "Crema solar"
+      ],
+      "meetingPoint": "Arc de Triomf, junto a la Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelona), fuera de la estación. Metro L1 Arc de Triomf.",
+      "priceNote": null,
+      "seoTitle": null,
+      "seoDescription": null,
+      "status": "published",
+      "departures": [
+        {
+          "startsAt": "2027-01-17T07:00:00+00:00",
+          "priceCents": 3500,
+          "capacity": 55
+        }
+      ],
+      "itinerary": [
+        {
+          "timeLabel": null,
+          "title": "Salida desde Arc de Triomf (junto a la Estació del Nord)",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Llegada a La Molina",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Salida hacia Puigcerdà",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Puigcerdà: lago y casco antiguo",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Regreso a Barcelona",
+          "body": null
+        },
+        {
+          "timeLabel": null,
+          "title": "Llegada aproximada a Barcelona",
+          "body": null
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Necesito saber esquiar?",
+          "answer": "No, es un día para disfrutar de la nieve."
+        },
+        {
+          "question": "¿Y si no hay nieve?",
+          "answer": "Te avisamos con antelación y te ofrecemos cambio de fecha o devolución."
+        },
+        {
+          "question": "¿Dónde como?",
+          "answer": "En La Molina o Puigcerdà hay restaurantes; también puedes llevar tu comida."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/e0030e7d-0311-4ed2-8b86-b2966cae565e-765aa0.webp",
+          "alt": "Telesilla y esquiadores en la pista de La Molina"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/3989190.jpg",
+          "alt": "Zona de la estación de La Molina con esquiadores y montañas al fondo"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/pallars/40337431.jpg",
+          "alt": "Picos nevados del Pirineo sobre un barranco de roca rojiza"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/pallars/59989992.jpg",
+          "alt": "Cresta de montaña nevada con pinos en el Pirineo"
+        }
+      ]
+    },
+    {
+      "slug": "village-de-noel-le-barcares",
+      "title": "Village de Noël de Le Barcarès: Navidad junto al mar",
+      "subtitle": "Excursión de un día al gran pueblo navideño del Rosellón",
+      "area": "Le Barcarès (Francia)",
+      "durationMinutes": 720,
+      "priceFromCents": 4000,
+      "summary": "Un sábado de diciembre para cruzar la frontera y pasar la tarde en uno de los pueblos navideños más grandes del sur de Francia, con la entrada y el autocar desde Barcelona incluidos.",
+      "description": "Cada invierno, Le Barcarès, en la costa del Rosellón, se convierte en un enorme pueblo de Navidad a orillas del Mediterráneo. Calles de casetas iluminadas, decorados gigantes, pista de patinaje sobre hielo, atracciones y puestos de comida llenan el recinto durante toda la temporada.\nSalimos de Barcelona por la mañana y llegamos a mediodía. A partir de ahí la tarde es tuya: pasea entre las luces, prueba los dulces y el vino caliente de los puestos, patina o sube a las atracciones. Al caer la noche, con todo encendido, volvemos en autocar a Barcelona.\nEs un plan para ir en pareja, con amigos o en familia, sin preocuparte de conducir ni de aparcar.",
+      "highlights": [
+        "Entrada al Village de Noël incluida",
+        "Autocar ida y vuelta desde Barcelona",
+        "Tarde libre entre luces, casetas y pista de hielo",
+        "Un día en Francia sin conducir ni aparcar"
+      ],
+      "inclusions": [
+        "Autocar ida y vuelta desde Barcelona",
+        "Entrada al Village de Noël",
+        "Guía acompañante"
+      ],
+      "exclusions": [
+        "Comida y bebida",
+        "Compras y atracciones de pago"
+      ],
+      "packingList": [
+        "DNI o pasaporte en vigor (vamos a Francia)",
+        "Ropa de abrigo y calzado cómodo",
+        "Algo de comer o dinero para los puestos"
+      ],
+      "meetingPoint": "Plaza España, Barcelona",
+      "priceNote": null,
+      "seoTitle": "Village de Noël de Le Barcarès desde Barcelona | Binatna",
+      "seoDescription": "Excursión de un día al pueblo navideño de Le Barcarès, en Francia, con autocar desde Barcelona y la entrada incluida. Reserva online.",
+      "status": "published",
+      "departures": [
+        {
+          "startsAt": "2026-12-12T09:00:00+00:00",
+          "endsAt": "2026-12-12T21:00:00+00:00",
+          "capacity": 50,
+          "priceCents": 4000
+        }
+      ],
+      "itinerary": [
+        {
+          "timeLabel": "10:00",
+          "title": "Salida desde Barcelona",
+          "body": "Nos vemos en el punto de encuentro 15 minutos antes. El autocar sale puntual."
+        },
+        {
+          "timeLabel": "12:30",
+          "title": "Llegada a Le Barcarès",
+          "body": "Entramos al Village de Noël con la entrada ya incluida."
+        },
+        {
+          "timeLabel": "12:30 – 19:30",
+          "title": "Tarde libre en el pueblo navideño",
+          "body": "Casetas, luces, pista de hielo, atracciones y puestos de comida. Tu guía te indica la hora y el punto de reencuentro."
+        },
+        {
+          "timeLabel": "19:30",
+          "title": "Regreso a Barcelona",
+          "body": null
+        },
+        {
+          "timeLabel": "22:00",
+          "title": "Llegada a Barcelona",
+          "body": "Hora aproximada, según el tráfico."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Necesito documentación?",
+          "answer": "Sí. Le Barcarès está en Francia, así que lleva tu DNI o pasaporte en vigor."
+        },
+        {
+          "question": "¿La entrada al recinto está incluida?",
+          "answer": "Sí, la entrada al Village de Noël está incluida en el precio de la excursión."
+        },
+        {
+          "question": "¿A qué hora volvemos?",
+          "answer": "Salimos de Le Barcarès a las 19:30 y llegamos a Barcelona hacia las 22:00, según el tráfico."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/10.jpg",
+          "alt": "Papá Noel y abetos nevados frente al paquebote Lydia, Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/11.jpg",
+          "alt": "Paseo iluminado del Village de Noël de noche, con la noria y la gran bola de luces"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/01.jpg",
+          "alt": "Decoración navideña en el Village de Noël de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/02.jpg",
+          "alt": "El paquebote Lydia en el paseo marítimo de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/03.jpg",
+          "alt": "Barcas catalanas en el puerto de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/04.jpg",
+          "alt": "Puerto deportivo de Port-Barcarès con el Canigó nevado al fondo"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/05.jpg",
+          "alt": "Casetas del mercado navideño de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/06.jpg",
+          "alt": "Luces y decoración del Village de Noël de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/07.jpg",
+          "alt": "Recinto del Village de Noël junto al mar, en Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/08.jpg",
+          "alt": "Atracciones y noria del Village de Noël de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/09.jpg",
+          "alt": "Paseo por el pueblo navideño de Le Barcarès"
+        }
+      ]
+    }
+  ]
+}
