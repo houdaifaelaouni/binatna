@@ -229,6 +229,19 @@ async function build() {
     );
   }
 
+  // The owner's Andorra gallery has 11 real photos, but the page only renders
+  // four of them. Keep the full set with the alt text written from the photos.
+  const old = JSON.parse(
+    await readFile("migration/tripcelona-viajes-2026-12-10.json", "utf8"),
+  );
+  const andorraOld = old.tours.find((t) => t.slug === "andorra-la-vella-mercado-de-navidad");
+  const andorra = tours.find((t) => t.slug === "andorra-la-vella-mercado-de-navidad");
+  if (andorraOld && andorra) {
+    andorra.images = ALT_FIX["andorra-la-vella-mercado-de-navidad"]
+      .map((alt, i) => ({ url: andorraOld.images[i]?.url, alt }))
+      .filter((img) => img.url);
+  }
+
   const barcares = JSON.parse(await readFile("migration/barcares-village-de-noel.json", "utf8"));
   const all = [...tours, ...barcares.tours];
   await writeFile(
