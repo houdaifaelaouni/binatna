@@ -1,0 +1,535 @@
+{
+  "source": "https://www.tripcelona.com",
+  "tours": [
+    {
+      "slug": "andorra-la-vella-mercado-de-navidad",
+      "title": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día",
+      "summary": "Excursión de un día en autocar desde Barcelona: nieve en Grandvalira y compras en Andorra la Vella. Domingo 27 de diciembre, desde 36 € por persona.",
+      "area": "Andorra",
+      "durationMinutes": null,
+      "priceFromCents": 3600,
+      "description": "Excursión de un día en autocar desde Barcelona: nieve en Grandvalira y compras en Andorra la Vella. Domingo 27 de diciembre, desde 36 € por persona.",
+      "highlights": [],
+      "inclusions": [],
+      "exclusions": [],
+      "packingList": [],
+      "meetingPoint": "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf",
+      "seoTitle": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día",
+      "seoDescription": "Excursión de un día en autocar desde Barcelona: nieve en Grandvalira y compras en Andorra la Vella. Domingo 27 de diciembre, desde 36 € por persona.",
+      "status": "published",
+      "sourceUrl": "https://www.tripcelona.com/excursiones/andorra-la-vella-mercado-de-navidad",
+      "durationLabel": null,
+      "departures": [
+        {
+          "startsAt": "2026-12-27T07:00:00+00:00",
+          "priceCents": 3600,
+          "capacity": 49
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Salida desde Arc de Triomf (junto a la Estació del Nord)",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Grandvalira (2 h)",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Andorra la Vella",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Vuelta desde Andorra",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Llegada aproximada a Barcelona",
+          "timeLabel": null,
+          "body": null
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Necesito documentación?",
+          "answer": "Sí. Andorra no forma parte de la Unión Europea y hay control en la frontera: lleva tu DNI o pasaporte en vigor."
+        },
+        {
+          "question": "¿Puedo hacer compras en Andorra?",
+          "answer": "Sí, tendrás tiempo libre para comprar. Ten en cuenta los límites de la aduana al volver, sobre todo en tabaco y alcohol."
+        },
+        {
+          "question": "¿A qué hora volvemos?",
+          "answer": "Salimos de Andorra a las 19:00 y llegamos a Barcelona hacia las 22:30, según el tráfico y la frontera."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/ed24eb45-2425-4da5-88ab-4f5cb5dcf932-78063c.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 1"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/22a50f73-0eea-459f-9c5d-c9b4aebfbb16-4f19cf.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 2"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/5fdb6cc8-0a7e-4e28-820b-0280437afff2-8de11f.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 3"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/7d83f6dc-4051-46da-8e37-93e2a0e15e64-d3c8e1.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 4"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/d7640e64-e51f-4fb9-8e9a-4c81cf62808a-4be2ee.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 5"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/3817c78f-add5-4dca-a5a2-6a47e7f69b9c-8f14bf.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 6"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/2b12bfdf-a252-4431-81a0-ecd47203103d-87a4e5.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 7"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/whatsapp-image-2026-12-07-at-23-42-17-e6f468.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 8"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/b5977832-e89a-465f-9ae4-d69e084c978b-84aa1c.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 9"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/f5a46257-e4c6-46ac-ac70-2364aa7a386f-d914ee.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 10"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/c324dd68-0a16-45df-9e00-b43839cfed6c-307546.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 11"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/d2a9e289-92b2-4b7e-9847-b19f87819fc7-520c92.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 12"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/5f0b95e9-de03-4f0d-8f33-44b7ea0e4cb2-c34b7f.webp",
+          "alt": "Andorra la Vella + Grandvalira: nieve y shopping en un solo día, foto 13"
+        }
+      ]
+    },
+    {
+      "slug": "carcassonne-ciudad-medieval",
+      "title": "Carcassonne, la ciudad medieval",
+      "summary": "Excursión de un día desde Barcelona a la Cité medieval de Carcassonne, con paseo guiado. Domingo 14 de febrero de 2027 (San Valentín), 35 € por persona.",
+      "area": "Carcassonne (Francia)",
+      "durationMinutes": null,
+      "priceFromCents": 3500,
+      "description": "Excursión de un día desde Barcelona a la Cité medieval de Carcassonne, con paseo guiado. Domingo 14 de febrero de 2027 (San Valentín), 35 € por persona.",
+      "highlights": [],
+      "inclusions": [],
+      "exclusions": [],
+      "packingList": [],
+      "meetingPoint": "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf",
+      "seoTitle": "Carcassonne, la ciudad medieval",
+      "seoDescription": "Excursión de un día desde Barcelona a la Cité medieval de Carcassonne, con paseo guiado. Domingo 14 de febrero de 2027 (San Valentín), 35 € por persona.",
+      "status": "published",
+      "sourceUrl": "https://www.tripcelona.com/excursiones/carcassonne-ciudad-medieval",
+      "durationLabel": null,
+      "departures": [
+        {
+          "startsAt": "2027-02-14T07:00:00+00:00",
+          "priceCents": 3500,
+          "capacity": 55
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Salida desde Arc de Triomf (junto a la Estació del Nord)",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Llegada a Carcassonne",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Paseo guiado por la Cité",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Tiempo libre",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Regreso a Barcelona",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Llegada aproximada a Barcelona",
+          "timeLabel": null,
+          "body": null
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué documento necesito?",
+          "answer": "DNI, pasaporte o NIE/TIE en vigor."
+        },
+        {
+          "question": "¿La visita guiada está incluida?",
+          "answer": "Sí, el paseo por la Cité con nuestro guía."
+        },
+        {
+          "question": "¿A qué hora volvemos?",
+          "answer": "Salida a las 17:30, llegada aprox. a las 21:00."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://www.tripcelona.com/photos/la-garrotxa/28135854.jpg",
+          "alt": "Carcassonne, la ciudad medieval, foto 1"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/la-garrotxa/89678993.jpg",
+          "alt": "Carcassonne, la ciudad medieval, foto 2"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/osona/39588054.jpg",
+          "alt": "Carcassonne, la ciudad medieval, foto 3"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/osona/27337858.jpg",
+          "alt": "Carcassonne, la ciudad medieval, foto 4"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/139942259.jpg",
+          "alt": "Carcassonne, la ciudad medieval, foto 5"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/ed24eb45-2425-4da5-88ab-4f5cb5dcf932-78063c.webp",
+          "alt": "Carcassonne, la ciudad medieval, foto 6"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/5f0b95e9-de03-4f0d-8f33-44b7ea0e4cb2-c34b7f.webp",
+          "alt": "Carcassonne, la ciudad medieval, foto 7"
+        }
+      ]
+    },
+    {
+      "slug": "el-canon-del-vero-alquezar-y-la-ruta-de-las-pasarelas",
+      "title": "Alquézar + Pasarelas del río Vero",
+      "summary": "Excursión de un día desde Barcelona a Alquézar y la ruta de las Pasarelas del río Vero, con autocar y guía. Domingo 16 de mayo de 2027, 35 € por persona.",
+      "area": "Alquézar",
+      "durationMinutes": null,
+      "priceFromCents": 3500,
+      "description": "Excursión de un día desde Barcelona a Alquézar y la ruta de las Pasarelas del río Vero, con autocar y guía. Domingo 16 de mayo de 2027, 35 € por persona.",
+      "highlights": [],
+      "inclusions": [],
+      "exclusions": [],
+      "packingList": [],
+      "meetingPoint": "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf",
+      "seoTitle": "Alquézar + Pasarelas del río Vero",
+      "seoDescription": "Excursión de un día desde Barcelona a Alquézar y la ruta de las Pasarelas del río Vero, con autocar y guía. Domingo 16 de mayo de 2027, 35 € por persona.",
+      "status": "published",
+      "sourceUrl": "https://www.tripcelona.com/excursiones/el-canon-del-vero-alquezar-y-la-ruta-de-las-pasarelas",
+      "durationLabel": null,
+      "departures": [
+        {
+          "startsAt": "2027-05-16T06:00:00+00:00",
+          "priceCents": 3500,
+          "capacity": 55
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Salida desde Arc de Triomf (junto a la Estació del Nord)",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Llegada a Alquézar",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Ruta de las Pasarelas (unas 2 h)",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Tiempo libre",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Regreso a Barcelona",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Llegada aproximada a Barcelona",
+          "timeLabel": null,
+          "body": null
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿La ruta es difícil?",
+          "answer": "No, es fácil, unos 3 km con escaleras."
+        },
+        {
+          "question": "¿Se puede bañar?",
+          "answer": "Sí, quien quiera puede bañarse en el río."
+        },
+        {
+          "question": "¿Cuánto cuesta la entrada?",
+          "answer": "5 € en efectivo, se paga allí."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/28147068.jpg",
+          "alt": "Alquézar + Pasarelas del río Vero, foto 1"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/73965482.jpg",
+          "alt": "Alquézar + Pasarelas del río Vero, foto 2"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/7795161.jpg",
+          "alt": "Alquézar + Pasarelas del río Vero, foto 3"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/59352786.jpg",
+          "alt": "Alquézar + Pasarelas del río Vero, foto 4"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/huesca/21716469.jpg",
+          "alt": "Alquézar + Pasarelas del río Vero, foto 5"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/ed24eb45-2425-4da5-88ab-4f5cb5dcf932-78063c.webp",
+          "alt": "Alquézar + Pasarelas del río Vero, foto 6"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/5f0b95e9-de03-4f0d-8f33-44b7ea0e4cb2-c34b7f.webp",
+          "alt": "Alquézar + Pasarelas del río Vero, foto 7"
+        }
+      ]
+    },
+    {
+      "slug": "el-reto-del-pirineo-exploracion-de-queralbs-y-el-mitico-vall-de-nuria",
+      "title": "Queralbs + Vall de Núria",
+      "summary": "Excursión de un día desde Barcelona a Queralbs y la Vall de Núria con autocar y guía. Domingo 7 de marzo de 2027, 35 € por persona (Cremallera aparte).",
+      "area": "Pirineo",
+      "durationMinutes": null,
+      "priceFromCents": 3500,
+      "description": "Excursión de un día desde Barcelona a Queralbs y la Vall de Núria con autocar y guía. Domingo 7 de marzo de 2027, 35 € por persona (Cremallera aparte).",
+      "highlights": [],
+      "inclusions": [],
+      "exclusions": [],
+      "packingList": [],
+      "meetingPoint": "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf",
+      "seoTitle": "Queralbs + Vall de Núria",
+      "seoDescription": "Excursión de un día desde Barcelona a Queralbs y la Vall de Núria con autocar y guía. Domingo 7 de marzo de 2027, 35 € por persona (Cremallera aparte).",
+      "status": "published",
+      "sourceUrl": "https://www.tripcelona.com/excursiones/el-reto-del-pirineo-exploracion-de-queralbs-y-el-mitico-vall-de-nuria",
+      "durationLabel": null,
+      "departures": [
+        {
+          "startsAt": "2027-03-07T07:00:00+00:00",
+          "priceCents": 3500,
+          "capacity": 55
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Salida desde Arc de Triomf (junto a la Estació del Nord)",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Llegada a Queralbs",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Subida en Cremallera a Núria",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Tiempo libre en la Vall de Núria",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Bajada en Cremallera",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Regreso a Barcelona",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Llegada aproximada a Barcelona",
+          "timeLabel": null,
+          "body": null
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿El Cremallera está incluido?",
+          "answer": "No, cuesta aprox. 30 € y se paga allí; subimos todos juntos."
+        },
+        {
+          "question": "¿Hay nieve en marzo?",
+          "answer": "Normalmente sí, en la Vall de Núria."
+        },
+        {
+          "question": "¿Puedo llevar comida?",
+          "answer": "Sí, hay zonas de picnic."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/26966914.jpg",
+          "alt": "Queralbs + Vall de Núria, foto 1"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/26966978.jpg",
+          "alt": "Queralbs + Vall de Núria, foto 2"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/26967006.jpg",
+          "alt": "Queralbs + Vall de Núria, foto 3"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/153489207.jpg",
+          "alt": "Queralbs + Vall de Núria, foto 4"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/3989190.jpg",
+          "alt": "Queralbs + Vall de Núria, foto 5"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/ed24eb45-2425-4da5-88ab-4f5cb5dcf932-78063c.webp",
+          "alt": "Queralbs + Vall de Núria, foto 6"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/5f0b95e9-de03-4f0d-8f33-44b7ea0e4cb2-c34b7f.webp",
+          "alt": "Queralbs + Vall de Núria, foto 7"
+        }
+      ]
+    },
+    {
+      "slug": "nieve-la-molina-puigcerda",
+      "title": "Nieve en La Molina + Puigcerdà",
+      "summary": "Excursión de un día desde Barcelona a la nieve de La Molina y al lago de Puigcerdà. Domingo 17 de enero de 2027, 35 € por persona, autocar y guía.",
+      "area": "La Molina",
+      "durationMinutes": null,
+      "priceFromCents": 3500,
+      "description": "Excursión de un día desde Barcelona a la nieve de La Molina y al lago de Puigcerdà. Domingo 17 de enero de 2027, 35 € por persona, autocar y guía.",
+      "highlights": [],
+      "inclusions": [],
+      "exclusions": [],
+      "packingList": [],
+      "meetingPoint": "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf",
+      "seoTitle": "Nieve en La Molina + Puigcerdà",
+      "seoDescription": "Excursión de un día desde Barcelona a la nieve de La Molina y al lago de Puigcerdà. Domingo 17 de enero de 2027, 35 € por persona, autocar y guía.",
+      "status": "published",
+      "sourceUrl": "https://www.tripcelona.com/excursiones/nieve-la-molina-puigcerda",
+      "durationLabel": null,
+      "departures": [
+        {
+          "startsAt": "2027-01-17T07:00:00+00:00",
+          "priceCents": 3500,
+          "capacity": 55
+        }
+      ],
+      "itinerary": [
+        {
+          "title": "Salida desde Arc de Triomf (junto a la Estació del Nord)",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Llegada a La Molina",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Salida hacia Puigcerdà",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Puigcerdà: lago y casco antiguo",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Regreso a Barcelona",
+          "timeLabel": null,
+          "body": null
+        },
+        {
+          "title": "Llegada aproximada a Barcelona",
+          "timeLabel": null,
+          "body": null
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Necesito saber esquiar?",
+          "answer": "No, es un día para disfrutar de la nieve."
+        },
+        {
+          "question": "¿Y si no hay nieve?",
+          "answer": "Te avisamos con antelación y te ofrecemos cambio de fecha o devolución."
+        },
+        {
+          "question": "¿Dónde como?",
+          "answer": "En La Molina o Puigcerdà hay restaurantes; también puedes llevar tu comida."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/5f0b95e9-de03-4f0d-8f33-44b7ea0e4cb2-c34b7f.webp",
+          "alt": "Nieve en La Molina + Puigcerdà, foto 1"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/e0030e7d-0311-4ed2-8b86-b2966cae565e-765aa0.webp",
+          "alt": "Nieve en La Molina + Puigcerdà, foto 2"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/ripolles/3989190.jpg",
+          "alt": "Nieve en La Molina + Puigcerdà, foto 3"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/pallars/40337431.jpg",
+          "alt": "Nieve en La Molina + Puigcerdà, foto 4"
+        },
+        {
+          "url": "https://www.tripcelona.com/photos/pallars/59989992.jpg",
+          "alt": "Nieve en La Molina + Puigcerdà, foto 5"
+        },
+        {
+          "url": "https://urfxkhyelrwpjpvpsovy.supabase.co/storage/v1/object/public/media/library/2026/12/ed24eb45-2425-4da5-88ab-4f5cb5dcf932-78063c.webp",
+          "alt": "Nieve en La Molina + Puigcerdà, foto 6"
+        }
+      ]
+    }
+  ]
+}

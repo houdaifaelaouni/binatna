@@ -12,6 +12,7 @@ import {
   td,
   th,
 } from "@/components/admin/ui";
+import { Download, Upload } from "lucide-react";
 import { createTour } from "@/lib/admin/tour-actions";
 import { requireStaff } from "@/lib/auth/staff";
 import { createClient } from "@/lib/supabase/server";
@@ -20,7 +21,7 @@ import { formatDateShort, formatPrice } from "@/lib/tours/format";
 export const metadata: Metadata = { title: "Excursiones" };
 
 export default async function ToursAdmin({ searchParams }: PageProps<"/admin/excursiones">) {
-  await requireStaff();
+  const staff = await requireStaff();
   const { error } = await searchParams;
   const db = await createClient();
   const now = new Date().toISOString();
@@ -34,9 +35,27 @@ export default async function ToursAdmin({ searchParams }: PageProps<"/admin/exc
       <PageTitle
         description="Fichas, fechas y plazas de cada excursión."
         actions={
-          <form action={createTour}>
-            <Button type="submit">Nueva excursión</Button>
-          </form>
+          <div className="flex flex-wrap items-center gap-2">
+            {staff.role === "owner" && (
+              <>
+                <Link
+                  href="/admin/importar"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-secondary px-3 py-2 text-sm font-semibold hover:bg-secondary"
+                >
+                  <Upload aria-hidden size={15} /> Importar
+                </Link>
+                <a
+                  href="/admin/exportar/viajes"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-secondary px-3 py-2 text-sm font-semibold hover:bg-secondary"
+                >
+                  <Download aria-hidden size={15} /> Exportar
+                </a>
+              </>
+            )}
+            <form action={createTour}>
+              <Button type="submit">Nueva excursión</Button>
+            </form>
+          </div>
         }
       >
         Excursiones

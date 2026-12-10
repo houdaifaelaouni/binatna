@@ -1,0 +1,124 @@
+{
+  "source": "binatna contenidos 2026-12-05 (Village de Noël)",
+  "tours": [
+    {
+      "slug": "village-de-noel-le-barcares",
+      "title": "Village de Noël de Le Barcarès: Navidad junto al mar",
+      "subtitle": "Excursión de un día al gran pueblo navideño del Rosellón",
+      "area": "Le Barcarès (Francia)",
+      "durationMinutes": 720,
+      "priceFromCents": 4000,
+      "summary": "Un sábado de diciembre para cruzar la frontera y pasar la tarde en uno de los pueblos navideños más grandes del sur de Francia, con la entrada y el autocar desde Barcelona incluidos.",
+      "description": "Cada invierno, Le Barcarès, en la costa del Rosellón, se convierte en un enorme pueblo de Navidad a orillas del Mediterráneo. Calles de casetas iluminadas, decorados gigantes, pista de patinaje sobre hielo, atracciones y puestos de comida llenan el recinto durante toda la temporada.\nSalimos de Barcelona por la mañana y llegamos a mediodía. A partir de ahí la tarde es tuya: pasea entre las luces, prueba los dulces y el vino caliente de los puestos, patina o sube a las atracciones. Al caer la noche, con todo encendido, volvemos en autocar a Barcelona.\nEs un plan para ir en pareja, con amigos o en familia, sin preocuparte de conducir ni de aparcar.",
+      "highlights": [
+        "Entrada al Village de Noël incluida",
+        "Autocar ida y vuelta desde Barcelona",
+        "Tarde libre entre luces, casetas y pista de hielo",
+        "Un día en Francia sin conducir ni aparcar"
+      ],
+      "inclusions": ["Autocar ida y vuelta desde Barcelona", "Entrada al Village de Noël", "Guía acompañante"],
+      "exclusions": ["Comida y bebida", "Compras y atracciones de pago"],
+      "packingList": [
+        "DNI o pasaporte en vigor (vamos a Francia)",
+        "Ropa de abrigo y calzado cómodo",
+        "Algo de comer o dinero para los puestos"
+      ],
+      "meetingPoint": "Plaza España, Barcelona",
+      "priceNote": null,
+      "seoTitle": "Village de Noël de Le Barcarès desde Barcelona | Binatna",
+      "seoDescription": "Excursión de un día al pueblo navideño de Le Barcarès, en Francia, con autocar desde Barcelona y la entrada incluida. Reserva online.",
+      "status": "published",
+      "departures": [
+        {
+          "startsAt": "2026-12-12T09:00:00+00:00",
+          "endsAt": "2026-12-12T21:00:00+00:00",
+          "capacity": 50,
+          "priceCents": 4000
+        }
+      ],
+      "itinerary": [
+        {
+          "timeLabel": "10:00",
+          "title": "Salida desde Barcelona",
+          "body": "Nos vemos en el punto de encuentro 15 minutos antes. El autocar sale puntual."
+        },
+        {
+          "timeLabel": "12:30",
+          "title": "Llegada a Le Barcarès",
+          "body": "Entramos al Village de Noël con la entrada ya incluida."
+        },
+        {
+          "timeLabel": "12:30 – 19:30",
+          "title": "Tarde libre en el pueblo navideño",
+          "body": "Casetas, luces, pista de hielo, atracciones y puestos de comida. Tu guía te indica la hora y el punto de reencuentro."
+        },
+        { "timeLabel": "19:30", "title": "Regreso a Barcelona", "body": null },
+        {
+          "timeLabel": "22:00",
+          "title": "Llegada a Barcelona",
+          "body": "Hora aproximada, según el tráfico."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Necesito documentación?",
+          "answer": "Sí. Le Barcarès está en Francia, así que lleva tu DNI o pasaporte en vigor."
+        },
+        {
+          "question": "¿La entrada al recinto está incluida?",
+          "answer": "Sí, la entrada al Village de Noël está incluida en el precio de la excursión."
+        },
+        {
+          "question": "¿A qué hora volvemos?",
+          "answer": "Salimos de Le Barcarès a las 19:30 y llegamos a Barcelona hacia las 22:00, según el tráfico."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/10.jpg",
+          "alt": "Papá Noel y abetos nevados frente al paquebote Lydia, Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/11.jpg",
+          "alt": "Paseo iluminado del Village de Noël de noche, con la noria y la gran bola de luces"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/01.jpg",
+          "alt": "Decoración navideña en el Village de Noël de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/02.jpg",
+          "alt": "El paquebote Lydia en el paseo marítimo de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/03.jpg",
+          "alt": "Barcas catalanas en el puerto de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/04.jpg",
+          "alt": "Puerto deportivo de Port-Barcarès con el Canigó nevado al fondo"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/05.jpg",
+          "alt": "Casetas del mercado navideño de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/06.jpg",
+          "alt": "Luces y decoración del Village de Noël de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/07.jpg",
+          "alt": "Recinto del Village de Noël junto al mar, en Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/08.jpg",
+          "alt": "Atracciones y noria del Village de Noël de Le Barcarès"
+        },
+        {
+          "url": "https://binatna-tau.vercel.app/photos/tours/village-de-noel-le-barcares/v2/09.jpg",
+          "alt": "Paseo por el pueblo navideño de Le Barcarès"
+        }
+      ]
+    }
+  ]
+}
