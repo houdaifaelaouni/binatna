@@ -14,7 +14,7 @@ export const TOURS_TAG = "tours";
 const SUMMARY_SELECT = `
   id, slug, title, area, area_slug, difficulty, duration_minutes, price_from_cents,
   summary, meeting_point,
-  tour_departures ( id, starts_at, ends_at, capacity, seats_taken, price_cents, status ),
+  tour_departures ( id, starts_at, ends_at, capacity, seats_taken, price_cents, deposit_cents, status ),
   tour_images ( storage_path, alt, sort_order, media ( bucket, path, source_url ) )
 `;
 
@@ -25,6 +25,7 @@ type DepartureRow = {
   capacity: number;
   seats_taken: number;
   price_cents: number;
+  deposit_cents?: number | null;
   status: Departure["status"];
 };
 type ImageRow = {
@@ -43,6 +44,7 @@ function toDepartures(rows: DepartureRow[], now: number): Departure[] {
       endsAt: d.ends_at,
       seatsLeft: Math.max(d.capacity - d.seats_taken, 0),
       priceCents: d.price_cents,
+      depositCents: d.deposit_cents,
       status: d.status,
     }))
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));

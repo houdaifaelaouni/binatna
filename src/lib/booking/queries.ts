@@ -12,7 +12,9 @@ export async function getLiveDepartures(tourSlug: string): Promise<Departure[]> 
   await connection();
   const { data, error } = await createPublicClient()
     .from("tour_departures")
-    .select("id, starts_at, ends_at, capacity, seats_taken, price_cents, status, tours!inner(slug)")
+    .select(
+      "id, starts_at, ends_at, capacity, seats_taken, price_cents, deposit_cents, status, tours!inner(slug)",
+    )
     .eq("tours.slug", tourSlug)
     .gt("starts_at", new Date().toISOString())
     .neq("status", "cancelled")
@@ -24,6 +26,7 @@ export async function getLiveDepartures(tourSlug: string): Promise<Departure[]> 
     endsAt: d.ends_at,
     seatsLeft: Math.max(d.capacity - d.seats_taken, 0),
     priceCents: d.price_cents,
+    depositCents: d.deposit_cents,
     status: d.status,
   }));
 }
@@ -41,7 +44,7 @@ export async function getCheckoutDeparture(id: string): Promise<CheckoutDepartur
   const { data, error } = await createPublicClient()
     .from("tour_departures")
     .select(
-      "id, starts_at, ends_at, capacity, seats_taken, price_cents, status, tours!inner(slug, title, area, meeting_point, status)",
+      "id, starts_at, ends_at, capacity, seats_taken, price_cents, deposit_cents, status, tours!inner(slug, title, area, meeting_point, status)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -54,6 +57,7 @@ export async function getCheckoutDeparture(id: string): Promise<CheckoutDepartur
     capacity: data.capacity,
     seatsTaken: data.seats_taken,
     priceCents: data.price_cents,
+    depositCents: data.deposit_cents,
     status: data.status,
     tourPublished: data.tours.status === "published",
     tour: {

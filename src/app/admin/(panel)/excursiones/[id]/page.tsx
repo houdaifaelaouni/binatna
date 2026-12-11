@@ -75,7 +75,7 @@ export default async function TourEdit({
   if (!tour) notFound();
   const { data: departures } = await db
     .from("tour_departures")
-    .select("id, starts_at, ends_at, capacity, seats_taken, price_cents, status")
+    .select("id, starts_at, ends_at, capacity, seats_taken, price_cents, deposit_cents, status")
     .eq("tour_id", id)
     .order("starts_at", { ascending: false })
     .limit(30);
@@ -718,6 +718,13 @@ export default async function TourEdit({
                               defaultValue={euros(d.price_cents)}
                               required
                             />
+                            <Input
+                              label="Señal online €"
+                              name="deposit"
+                              inputMode="decimal"
+                              defaultValue={d.deposit_cents ? euros(d.deposit_cents) : ""}
+                              hint="Por persona. El resto se paga en efectivo el día del viaje. Vacío = todo online."
+                            />
                             <Select
                               label="Venta"
                               name="status"
@@ -780,6 +787,12 @@ export default async function TourEdit({
                   inputMode="decimal"
                   defaultValue={euros(tour.price_from_cents)}
                   required
+                />
+                <Input
+                  label="Señal online €"
+                  name="deposit"
+                  inputMode="decimal"
+                  hint="Por persona. Vacío = todo online."
                 />
                 <Button type="submit" variant="secondary">
                   Añadir salida

@@ -1,5 +1,6 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { onlineCents } from "./quote";
 
 export type BookingDetails = {
   id: string;
@@ -10,9 +11,11 @@ export type BookingDetails = {
   phone: string | null;
   travellers: number;
   totalCents: number;
+  /** Charged online: the deposit, or totalCents when there is none. The rest is paid in cash. */
+  onlineCents: number;
   pickupNote: string | null;
   /** Set when the booking is part of a cart paid in one payment (all lines, anchor included). */
-  cart: { lines: CartBookingLine[]; totalCents: number } | null;
+  cart: { lines: CartBookingLine[]; totalCents: number; onlineCents: number } | null;
   departure: { id: string; startsAt: string; endsAt: string | null; status: string };
   tour: {
     slug: string;
@@ -32,6 +35,7 @@ export type CartBookingLine = {
   startsAt: string;
   travellers: number;
   totalCents: number;
+  onlineCents: number;
   endsAt: string | null;
   meetingPoint: string | null;
   mapUrl: string | null;
@@ -55,7 +59,7 @@ export async function getBookingDetails(
   const query = createAdminClient()
     .from("bookings")
     .select(
-      `id, reference, status, cart_id, customer_name, email, phone, travellers, total_cents, pickup_note,
+      `id, reference, status, cart_id, customer_name, email, phone, travellers, total_cents, deposit_cents, pickup_note,
        tour_departures!inner(id, starts_at, ends_at, status,
          tours!inner(slug, title, meeting_point, map_url, packing_list, duration_minutes))`,
     );
@@ -71,7 +75,7 @@ export async function getBookingDetails(
     const { data: rows, error: cartError } = await createAdminClient()
       .from("bookings")
       .select(
-        "id, reference, travellers, total_cents, tour_departures!inner(starts_at, ends_at, tours!inner(slug, title, meeting_point, map_url))",
+        "id, reference, travellers, total_cents, deposit_cents, tour_departures!inner(starts_at, ends_at, tours!inner(slug, title, meeting_point, map_url))",
       )
       .eq("cart_id", data.cart_id)
       .order("created_at");
@@ -85,10 +89,15 @@ export async function getBookingDetails(
       endsAt: r.tour_departures.ends_at,
       travellers: r.travellers,
       totalCents: r.total_cents,
+      onlineCents: onlineCents(r),
       meetingPoint: r.tour_departures.tours.meeting_point,
       mapUrl: r.tour_departures.tours.map_url,
     }));
-    cart = { lines, totalCents: lines.reduce((n, l) => n + l.totalCents, 0) };
+    cart = {
+      lines,
+      totalCents: lines.reduce((n, l) => n + l.totalCents, 0),
+      onlineCents: lines.reduce((n, l) => n + l.onlineCents, 0),
+    };
   }
   return {
     cart,
@@ -100,6 +109,7 @@ export async function getBookingDetails(
     phone: data.phone,
     travellers: data.travellers,
     totalCents: data.total_cents,
+    onlineCents: onlineCents(data),
     pickupNote: data.pickup_note,
     departure: { id: d.id, startsAt: d.starts_at, endsAt: d.ends_at, status: d.status },
     tour: {
