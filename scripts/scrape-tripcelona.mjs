@@ -66,9 +66,7 @@ async function main() {
   const catalog = await get(`${BASE}/ofertas-de-viajes/`);
   // Next escapes the quotes in the flight payload: match the path itself.
   const links = [
-    ...new Set(
-      [...catalog.html.matchAll(/\/excursiones\/[a-z0-9-]+/g)].map((m) => m[0]),
-    ),
+    ...new Set([...catalog.html.matchAll(/\/excursiones\/[a-z0-9-]+/g)].map((m) => m[0])),
   ].sort();
   console.log(`catalog ${catalog.html.length} bytes, ${links.length} links`);
 
@@ -108,9 +106,11 @@ async function main() {
       // whole gallery from the media library, in page order.
       const gallery = [
         ...new Set(
-          [...html.matchAll(/https:\/\/urfxkhyelrwpjpvpsovy\.supabase\.co\/storage\/v1\/object\/public\/media\/library\/[^"\\\s<]+?\.(?:jpe?g|png|webp)/g)].map(
-            (m) => m[0],
-          ),
+          [
+            ...html.matchAll(
+              /https:\/\/urfxkhyelrwpjpvpsovy\.supabase\.co\/storage\/v1\/object\/public\/media\/library\/[^"\\\s<]+?\.(?:jpe?g|png|webp)/g,
+            ),
+          ].map((m) => m[0]),
         ),
       ];
       const cover = (Array.isArray(product.image) ? product.image : [product.image])

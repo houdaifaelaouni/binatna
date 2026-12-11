@@ -1,5 +1,5 @@
 /** Languages of the public site. Spanish is the default and has no URL prefix. */
-export const locales = ["es", "ar", "fr"] as const;
+export const locales = ["es", "ar", "fr", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "es";
 
@@ -10,6 +10,7 @@ export const localeNames: Record<Locale, string> = {
   es: "Español",
   ar: "العربية",
   fr: "Français",
+  en: "English",
 };
 
 /** Flag shown next to each language in the switcher (owner plan 2026-12-09). */
@@ -17,6 +18,7 @@ export const localeFlags: Record<Locale, string> = {
   es: "🇪🇸",
   ar: "🇲🇦",
   fr: "🇫🇷",
+  en: "🇬🇧",
 };
 
 /** Right-to-left languages. */
@@ -28,6 +30,7 @@ export const ogLocales: Record<Locale, string> = {
   es: "es_ES",
   ar: "ar_MA",
   fr: "fr_FR",
+  en: "en_GB",
 };
 
 const isExternal = (href: string) =>

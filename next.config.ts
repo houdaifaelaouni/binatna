@@ -62,6 +62,12 @@ const nextConfig: NextConfig = {
             },
           ]
         : []),
+      // Trip photos imported from Tripcelona still live in its Supabase Storage.
+      {
+        protocol: "https",
+        hostname: "urfxkhyelrwpjpvpsovy.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
       // TEMPORARY: legacy WordPress images until the Sprint 7 media pipeline.
       { protocol: "https", hostname: "tripcelona.com", pathname: "/wp-content/uploads/**" },
     ],
