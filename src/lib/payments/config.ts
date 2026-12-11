@@ -1,6 +1,6 @@
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import "server-only";
-import { siteUrl } from "@/lib/seo/site-url";
+import { appUrl } from "@/lib/seo/site-url";
 import { PAYCOMET_BASE_URL, type PaycometCredentials } from "./paycomet";
 import { STRIPE_BASE_URL, type StripeCredentials } from "./stripe";
 import { paymentEnv, type PaymentEnv } from "./secrets";
@@ -128,7 +128,7 @@ export async function checkoutGateway(
 
 /** Return pages keep the customer in the language they paid in. */
 export const paymentUrls = (bookingId: string, locale: Locale = "es") => ({
-  notificationUrl: `${siteUrl()}/api/pagos/redsys/notificacion`,
-  okUrl: `${siteUrl()}${localizePath("/reservar/confirmada", locale)}?id=${bookingId}`,
-  koUrl: `${siteUrl()}${localizePath("/reservar/pendiente", locale)}?id=${bookingId}&pago=error`,
+  notificationUrl: `${appUrl()}/api/pagos/redsys/notificacion`,
+  okUrl: `${appUrl()}${localizePath("/reservar/confirmada", locale)}?id=${bookingId}`,
+  koUrl: `${appUrl()}${localizePath("/reservar/pendiente", locale)}?id=${bookingId}&pago=error`,
 });
