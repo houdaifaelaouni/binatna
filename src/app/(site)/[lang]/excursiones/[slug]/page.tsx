@@ -380,7 +380,10 @@ function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }
   const next = tour.departures.find((d) => d.status === "open") ?? null;
   const price = next?.priceCents ?? tour.priceFromCents;
   return (
-    <div data-sticky-cta="lg" className="sticky bottom-0 z-30 mt-8 bg-white shadow-[0_-6px_24px_rgba(4,34,75,0.15)] lg:hidden">
+    <div
+      data-sticky-cta="lg"
+      className="sticky bottom-0 z-30 mt-8 bg-white shadow-[0_-6px_24px_rgba(4,34,75,0.15)] lg:hidden"
+    >
       {tour.priceNote && (
         <p className="border-b border-[#F5C451] bg-[#FFF4D6] py-1.5 text-[12px] leading-snug font-medium text-[#6B4A00]">
           <span className="container-detail block">{tour.priceNote}</span>
