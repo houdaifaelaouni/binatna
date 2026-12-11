@@ -24,6 +24,7 @@ import { shownPassengers } from "./display";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/seo/site-url";
 import { checkinUrl } from "./codes";
+import { formatPrice } from "@/lib/tours/format";
 import { meetingMapHref, meetingText } from "./maps";
 import { formatTime } from "@/lib/tours/format";
 
@@ -408,7 +409,7 @@ async function drawTicket(
       color: WHITE,
     });
   }
-  const pill = `E-TICKET${bundle.lines.length > 1 ? `  ${index + 1}/${bundle.lines.length}` : ""}`;
+  const pill = `BILLETE${bundle.lines.length > 1 ? `  ${index + 1}/${bundle.lines.length}` : ""}`;
   const pw = fonts.bold.widthOfTextAtSize(pill, 9) + 20;
   page.drawSvgPath(boxPath(pw, 20, 10), { x: M + CW - PAD - pw, y: Y(c1Top + 20), color: YELLOW });
   page.drawText(pill, {
@@ -538,7 +539,7 @@ async function drawTicket(
     font: fonts.bold,
     color: INK,
   });
-  label(page, fonts, "Email", sx, Y(qrTop + 86));
+  label(page, fonts, "Correo", sx, Y(qrTop + 86));
   const em = fit(bundle.booking.email, fonts.regular, 10.5, sw);
   page.drawText(em.text, {
     x: sx,
@@ -598,6 +599,12 @@ async function drawTicket(
     "Muestra el QR al guía o al conductor al subir.",
     "Lleva tu documento de identidad (DNI, NIE o pasaporte).",
   ];
+  // Deposit bookings: the rest is paid in cash when boarding.
+  const own =
+    bundle.booking.cart?.lines.find((l) => l.id === line.bookingId) ??
+    (line.bookingId === bundle.booking.id ? bundle.booking : null);
+  const cash = own ? own.totalCents - own.onlineCents : 0;
+  if (cash > 0) tips.push(`Paga ${formatPrice(cash)} en efectivo al subir al bus.`);
   const walletRow = wallet.apple || wallet.google;
   const paxH = 30 + rowsN * rowH;
   const tipsH = 26 + tips.length * 14;
@@ -668,7 +675,7 @@ async function drawTicket(
   // Footer.
   const host = siteUrl().replace(/^https?:\/\//, "");
   const foot = pdfSafe(
-    `¿Dudas? WhatsApp ${site.phoneDisplay} (solo mensajes)  ·  ${host}  ·  Ver el ticket online`,
+    `¿Dudas? WhatsApp ${site.phoneDisplay} (solo mensajes)  ·  ${host}  ·  Ver el billete online`,
   );
   page.drawText(foot, {
     x: M + 6,
@@ -694,7 +701,7 @@ export async function buildTicketPdf(
   wallet: PdfWallet = { google: false, apple: false },
 ): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
-  doc.setTitle(`Binatna e-ticket ${bundle.booking.reference}`);
+  doc.setTitle(`Billete Binatna ${bundle.booking.reference}`);
   doc.setAuthor(site.name);
   doc.setCreator(site.name);
   const fonts = {
