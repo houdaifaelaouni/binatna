@@ -737,7 +737,10 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
       </section>
 
       {/* Barra fija en el móvil ------------------------------------------------ */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 bg-white px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(4,34,75,0.15)] md:hidden">
+      <div
+        data-sticky-cta="md"
+        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 bg-white px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(4,34,75,0.15)] md:hidden"
+      >
         <p>
           <b className={`${serif} block text-[24px] leading-none font-bold text-blue`}>
             {formatPrice(priceCents, locale)}
