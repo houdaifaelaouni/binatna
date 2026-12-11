@@ -152,12 +152,12 @@ export type Database = {
       };
       bookings: {
         Row: {
-          deposit_cents: number | null;
           attribution: Json | null;
           cart_id: string | null;
           created_at: string;
           customer_name: string;
           departure_id: string;
+          deposit_cents: number | null;
           email: string;
           id: string;
           notes: string | null;
@@ -173,12 +173,12 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
-          deposit_cents?: number | null;
           attribution?: Json | null;
           cart_id?: string | null;
           created_at?: string;
           customer_name: string;
           departure_id: string;
+          deposit_cents?: number | null;
           email: string;
           id?: string;
           notes?: string | null;
@@ -193,12 +193,12 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
-          deposit_cents?: number | null;
           attribution?: Json | null;
           cart_id?: string | null;
           created_at?: string;
           customer_name?: string;
           departure_id?: string;
+          deposit_cents?: number | null;
           email?: string;
           id?: string;
           notes?: string | null;
@@ -893,9 +893,9 @@ export type Database = {
       };
       tour_departures: {
         Row: {
-          deposit_cents: number | null;
           capacity: number;
           created_at: string;
+          deposit_cents: number | null;
           ends_at: string | null;
           id: string;
           notes: string | null;
@@ -908,9 +908,9 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
-          deposit_cents?: number | null;
           capacity: number;
           created_at?: string;
+          deposit_cents?: number | null;
           ends_at?: string | null;
           id?: string;
           notes?: string | null;
@@ -922,9 +922,9 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
-          deposit_cents?: number | null;
           capacity?: number;
           created_at?: string;
+          deposit_cents?: number | null;
           ends_at?: string | null;
           id?: string;
           notes?: string | null;
