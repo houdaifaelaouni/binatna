@@ -1,6 +1,7 @@
 "use client";
 
 import { buttonClasses } from "@/components/ui/button";
+import { cn } from "@/lib/cn";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import type { Locale } from "@/lib/i18n/config";
 import { createT } from "@/lib/i18n/translate";
@@ -35,7 +36,12 @@ export function WhatsAppFloat({ locale }: { locale: Locale }) {
         aria-label={t("Pregúntanos por WhatsApp")}
         className={buttonClasses(
           { variant: "whatsapp", size: "lg" },
-          "fixed end-4 bottom-4 z-40 shadow-lg md:end-6 md:bottom-6 print:hidden",
+          cn(
+            "fixed end-4 bottom-4 z-40 shadow-lg md:end-6 md:bottom-6 print:hidden",
+            // Sit above a page's sticky "Reservar" bar instead of covering it.
+            "max-md:[body:has([data-sticky-cta=md])_&]:bottom-24",
+            "max-lg:[body:has([data-sticky-cta=lg])_&]:bottom-24",
+          ),
         )}
       >
         <WhatsAppIcon aria-hidden className="size-5" />
