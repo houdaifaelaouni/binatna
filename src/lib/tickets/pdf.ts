@@ -37,14 +37,15 @@ import { formatTime } from "@/lib/tours/format";
  * exist, the Apple / Google Wallet buttons. One A4 page per trip, pure pdf-lib.
  */
 
-const NAVY = rgb(0x04 / 255, 0x22 / 255, 0x4b / 255);
-const BLUE = rgb(0, 0x38 / 255, 0x82 / 255);
-const YELLOW = rgb(0xfc / 255, 0xb9 / 255, 0x2c / 255);
+// Binatna palette: navy #0F172A, lilac #5B1FE8 (brand), mint #10B981 (accent).
+const NAVY = rgb(0x0f / 255, 0x17 / 255, 0x2a / 255);
+const BLUE = rgb(0x5b / 255, 0x1f / 255, 0xe8 / 255);
+const YELLOW = rgb(0x10 / 255, 0xb9 / 255, 0x81 / 255);
 const INK = rgb(0x0f / 255, 0x17 / 255, 0x20 / 255);
 const MUTED = rgb(0x54 / 255, 0x5e / 255, 0x67 / 255);
 const LINE = rgb(0xd5 / 255, 0xdb / 255, 0xe1 / 255);
-const PAGE_BG = rgb(0xec / 255, 0xf0 / 255, 0xf6 / 255);
-const SOFT = rgb(0xf3 / 255, 0xf6 / 255, 0xfa / 255);
+const PAGE_BG = rgb(0xf1 / 255, 0xf5 / 255, 0xf9 / 255);
+const SOFT = rgb(0xf8 / 255, 0xfa / 255, 0xfc / 255);
 const MAP_BG = rgb(0xe7 / 255, 0xed / 255, 0xf5 / 255);
 const PARK = rgb(0xcf / 255, 0xe6 / 255, 0xcf / 255);
 const WHITE = rgb(1, 1, 1);
@@ -559,15 +560,16 @@ async function drawTicket(
   // ===== Card 2: meeting point + Google Maps =====
   const GAP = 12;
   const c2Top = c1Top + c1H + GAP;
-  const c2H = 122;
-  page.drawSvgPath(boxPath(CW, c2H), { x: M, y: Y(c2Top), color: WHITE });
   const mapW = 196;
-  miniMap(page, fonts, M, Y(c2Top + c2H), mapW, c2H, meeting.split(/[,.(]/)[0]);
-  link(doc, page, mapsHref, M, Y(c2Top + c2H), mapW, c2H);
   const mx = M + mapW + 20;
   const mw = M + CW - PAD - mx;
-  label(page, fonts, "Punto de encuentro", mx, Y(c2Top + 24));
   const mLines = wrap(meeting, fonts.bold, 11.5, mw).slice(0, 3);
+  // Tall enough that the address never touches the Maps button below it.
+  const c2H = Math.max(122, 42 + (mLines.length - 1) * 15 + 14 + 32 + 18);
+  page.drawSvgPath(boxPath(CW, c2H), { x: M, y: Y(c2Top), color: WHITE });
+  miniMap(page, fonts, M, Y(c2Top + c2H), mapW, c2H, meeting.split(/[,.(]/)[0]);
+  link(doc, page, mapsHref, M, Y(c2Top + c2H), mapW, c2H);
+  label(page, fonts, "Punto de encuentro", mx, Y(c2Top + 24));
   mLines.forEach((t, i) =>
     page.drawText(t, {
       x: mx,
