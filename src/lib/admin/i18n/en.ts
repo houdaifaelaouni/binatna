@@ -1370,4 +1370,12 @@ export const adminEn: Record<string, string> = {
   "Con estas claves, cada ticket muestra «Añadir a Google Wallet» y «Añadir a Apple Wallet». Sin ellas, los botones no salen. Se guardan cifradas y no se vuelven a mostrar.":
     "With these keys, every ticket shows “Add to Google Wallet” and “Add to Apple Wallet”. Without them, the buttons don't show. They are stored encrypted and never shown again.",
   "Guardar Wallet": "Save Wallet",
+  Importar: "Import",
+  Exportar: "Export",
+  "Importar y exportar": "Import and export",
+  "Archivo JSON": "JSON file",
+  "Las fotos se descargan de sus enlaces y se guardan en Medios. Puede tardar un poco si hay muchas.":
+    "Photos are downloaded from their links and saved in Media. It can take a while if there are many.",
+  "Importar archivo": "Import file",
+  "Descargar JSON": "Download JSON",
 };
