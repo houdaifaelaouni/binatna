@@ -165,7 +165,7 @@ export async function TicketCard({
                 <span className="flex h-9 items-center rounded-lg bg-white px-2 shadow-sm">
                   <Logo className="h-7 w-auto" />
                 </span>
-                <span className="rounded-full bg-yellow px-2.5 py-1 text-xs font-bold tracking-wider text-ink">
+                <span className="rounded-full bg-mint px-2.5 py-1 text-xs font-bold tracking-wider text-navy">
                   E-TICKET
                 </span>
               </span>
@@ -180,7 +180,7 @@ export async function TicketCard({
                 {line.title}
               </h2>
               <p className="mt-1.5 flex items-center gap-1.5 text-sm text-white/90 first-letter:uppercase">
-                <CalendarDays aria-hidden className="size-4 shrink-0 text-yellow" />
+                <CalendarDays aria-hidden className="size-4 shrink-0 text-mint" />
                 <span className="first-letter:uppercase">
                   {formatDateLong(line.startsAt, locale)}
                 </span>
@@ -202,7 +202,7 @@ export async function TicketCard({
                 className={`relative flex flex-col ${i === 0 ? "items-start" : i === times.length - 1 ? "items-end" : "items-center"}`}
               >
                 <span
-                  className={`rounded-2xl px-3 py-2 text-center ${accent ? "bg-yellow text-ink" : "bg-secondary text-primary"}`}
+                  className={`rounded-2xl px-3 py-2 text-center ${accent ? "bg-mint text-navy" : "bg-secondary text-primary"}`}
                 >
                   <span className="block text-[0.6875rem] font-bold tracking-wider uppercase opacity-70">
                     {label}

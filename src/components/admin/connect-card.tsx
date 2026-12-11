@@ -1,6 +1,6 @@
 import { ArrowLeftRight, Lock } from "lucide-react";
 import type { ReactNode } from "react";
-import { Logo } from "@/components/brand/logo";
+import { LogoMark } from "@/components/brand/logo";
 import { StatusBadge } from "@/components/admin/ui";
 
 /**
@@ -33,7 +33,7 @@ export function ConnectCard({
       <div className="flex flex-col items-center gap-3 border-b border-secondary px-5 py-5">
         <div className="flex items-center gap-2">
           <span className="flex size-12 items-center justify-center rounded-xl bg-primary ring-1 ring-secondary ring-inset">
-            <Logo className="h-auto w-9" />
+            <LogoMark className="size-9" />
           </span>
           <span className="flex size-6 items-center justify-center rounded-full bg-secondary text-fg-quaternary ring-1 ring-secondary ring-inset">
             <ArrowLeftRight aria-hidden className="size-3" />

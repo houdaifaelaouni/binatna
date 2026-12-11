@@ -25,7 +25,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTransition, type ReactNode } from "react";
 import { RouterProvider } from "react-aria-components";
-import { Logo } from "@/components/brand/logo";
+import { Logo, LogoMark } from "@/components/brand/logo";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import {
@@ -172,7 +172,7 @@ function BrandMenu() {
         <DropdownMenu>
           <SidebarMenuButton size="lg">
             <span className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-primary ring-1 ring-secondary ring-inset">
-              <Logo className="h-auto w-7" />
+              <LogoMark className="size-7" />
             </span>
             <span className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-semibold text-primary">Binatna</span>

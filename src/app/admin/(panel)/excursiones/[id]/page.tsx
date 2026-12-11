@@ -81,7 +81,7 @@ export default async function TourEdit({
     .limit(30);
   const { data: images } = await db
     .from("tour_images")
-    .select("id, alt, sort_order, media_id, media ( bucket, path, source_url )")
+    .select("id, alt, sort_order, media_id, media ( bucket, path, source_url, width )")
     .eq("tour_id", id)
     .order("sort_order")
     .limit(40);
