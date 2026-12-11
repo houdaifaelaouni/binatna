@@ -2,6 +2,7 @@ import "server-only";
 import { sendBookingEmail } from "@/lib/email/booking-emails";
 import { sendServerPurchase } from "@/lib/tracking/conversions";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { onlineCents } from "@/lib/booking/quote";
 import type { Locale } from "@/lib/i18n/config";
 import {
   availableProviders,
@@ -57,7 +58,7 @@ export async function startPayment(
   const { data: booking } = await db
     .from("bookings")
     .select(
-      "id, reference, status, departure_id, travellers, total_cents, customer_name, email, cart_id, tour_departures(tours(title))",
+      "id, reference, status, departure_id, travellers, total_cents, deposit_cents, customer_name, email, cart_id, tour_departures(tours(title))",
     )
     .eq("id", bookingId)
     .maybeSingle();
@@ -70,7 +71,7 @@ export async function startPayment(
     const { data: cart } = await db
       .from("bookings")
       .select(
-        "id, reference, status, departure_id, travellers, total_cents, customer_name, email, cart_id, tour_departures(tours(title))",
+        "id, reference, status, departure_id, travellers, total_cents, deposit_cents, customer_name, email, cart_id, tour_departures(tours(title))",
       )
       .eq("cart_id", booking.cart_id)
       .order("created_at");
@@ -81,7 +82,8 @@ export async function startPayment(
     if (!(await ensureHold(line.id, line.departure_id, line.travellers)))
       return { ok: false, reason: "no_seats" };
   }
-  const totalCents = lines.reduce((n, l) => n + l.total_cents, 0);
+  // With a deposit only that part is charged online; the rest is paid in cash on the day.
+  const totalCents = lines.reduce((n, l) => n + onlineCents(l), 0);
 
   const order = provider === "paycomet" ? newPaycometOrder() : newOrderId(); // Stripe reuses the same shape
   const { error } = await db.from("payments").insert({
@@ -597,7 +599,7 @@ export async function refundBooking(
   const db = createAdminClient();
   const { data: booking } = await db
     .from("bookings")
-    .select("status, total_cents, cart_id")
+    .select("status, total_cents, deposit_cents, cart_id")
     .eq("id", bookingId)
     .single();
   if (!booking) return { ok: false, error: "Booking not found" };
@@ -615,7 +617,8 @@ export async function refundBooking(
     if (p.cart_id) {
       // Only this booking's share goes back, and only once.
       if (booking.status === "refunded") continue;
-      const r = await refundPayment(p.id, booking.total_cents);
+      // Only what was charged online (the deposit, if any) can go back to the card.
+      const r = await refundPayment(p.id, onlineCents(booking));
       if (!r.ok) return r;
     } else {
       const r = await refundPayment(p.id);

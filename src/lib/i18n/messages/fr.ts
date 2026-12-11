@@ -835,4 +835,7 @@ export const fr: Dictionary = {
   "Nuestra comunidad en cifras": "Notre communauté en chiffres",
   "Seguidores en Instagram": "Abonnés Instagram",
   "Viajes realizados": "Voyages réalisés",
+  "A pagar ahora (señal)": "À payer maintenant (acompte)",
+  "Pagado online (señal)": "Payé en ligne (acompte)",
+  "En efectivo el día del viaje": "En espèces le jour du voyage",
 };

@@ -812,4 +812,7 @@ export const en: Dictionary = {
   "Nuestra comunidad en cifras": "Our community in numbers",
   "Seguidores en Instagram": "Instagram followers",
   "Viajes realizados": "Trips run",
+  "A pagar ahora (señal)": "To pay now (deposit)",
+  "Pagado online (señal)": "Paid online (deposit)",
+  "En efectivo el día del viaje": "In cash on the day of the trip",
 };

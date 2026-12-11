@@ -152,6 +152,7 @@ export type Database = {
       };
       bookings: {
         Row: {
+          deposit_cents: number | null;
           attribution: Json | null;
           cart_id: string | null;
           created_at: string;
@@ -172,6 +173,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          deposit_cents?: number | null;
           attribution?: Json | null;
           cart_id?: string | null;
           created_at?: string;
@@ -191,6 +193,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          deposit_cents?: number | null;
           attribution?: Json | null;
           cart_id?: string | null;
           created_at?: string;
@@ -890,6 +893,7 @@ export type Database = {
       };
       tour_departures: {
         Row: {
+          deposit_cents: number | null;
           capacity: number;
           created_at: string;
           ends_at: string | null;
@@ -904,6 +908,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          deposit_cents?: number | null;
           capacity: number;
           created_at?: string;
           ends_at?: string | null;
@@ -917,6 +922,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          deposit_cents?: number | null;
           capacity?: number;
           created_at?: string;
           ends_at?: string | null;

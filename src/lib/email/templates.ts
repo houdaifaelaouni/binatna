@@ -14,6 +14,8 @@ export type EmailBooking = {
   phone: string | null;
   travellers: number;
   totalCents: number;
+  /** Charged online; less than totalCents when the rest is paid in cash. */
+  onlineCents?: number;
   pickupNote: string | null;
   departure: { startsAt: string; endsAt: string | null };
   tour: {
@@ -23,8 +25,22 @@ export type EmailBooking = {
     mapUrl?: string | null;
     packingList: string[];
   };
-  cart?: { totalCents: number } | null;
+  cart?: { totalCents: number; onlineCents?: number } | null;
 };
+
+/** "Pagado online" + "En efectivo el día" rows when only a deposit is paid online. */
+export function paidRows(
+  b: { totalCents: number; onlineCents?: number },
+  paidLabel = "Total pagado",
+): [string, string][] {
+  const online = b.onlineCents ?? b.totalCents;
+  if (online >= b.totalCents) return [[paidLabel, formatPrice(b.totalCents)]];
+  return [
+    ["Total", formatPrice(b.totalCents)],
+    ["Pagado online (señal)", formatPrice(online)],
+    ["En efectivo el día del viaje", formatPrice(b.totalCents - online)],
+  ];
+}
 
 export type EmailContent = { subject: string; html: string; text: string };
 export type EmailKind =
@@ -81,7 +97,7 @@ function tripFacts(b: EmailBooking): [string, string][] {
         (b.departure.endsAt ? ` · regreso aprox. ${formatTime(b.departure.endsAt)}` : ""),
     ],
     ["Viajeros", String(b.travellers)],
-    ["Total pagado", formatPrice(b.totalCents)],
+    ...paidRows(b),
   ];
   return facts;
 }
@@ -99,7 +115,7 @@ export function confirmationEmail(
   // reference, passengers, meeting point + Maps, wallet); else the old facts table.
   const details = ticket?.lines.length
     ? `${ticket.lines.map((l) => ticketBlock(l, ticket.wallet)).join("")}
-${rows([["Total pagado", formatPrice(b.cart?.totalCents ?? b.totalCents)]])}`
+${rows(paidRows(b.cart ?? b))}`
     : `${rows(facts)}
 <h2 style="font-size:17px;margin:20px 0 6px">Punto de encuentro</h2>
 <p style="margin:0 0 12px">${esc(meeting)}</p>
@@ -198,7 +214,9 @@ export function cancellationEmail(
     ["Referencia", b.reference],
     ["Excursión", b.tour.title],
     ["Fecha", formatDateLong(b.departure.startsAt)],
-    ...(refunded ? ([["Importe devuelto", formatPrice(b.totalCents)]] as [string, string][]) : []),
+    ...(refunded
+      ? ([["Importe devuelto", formatPrice(b.onlineCents ?? b.totalCents)]] as [string, string][])
+      : []),
   ];
   const refundLine = refunded
     ? "Te hemos devuelto el importe íntegro a la tarjeta con la que pagaste. El banco puede tardar unos días en mostrarlo."
@@ -229,7 +247,7 @@ export function paymentRequestEmail(b: EmailBooking, payUrl: string): EmailConte
     ["Excursión", b.tour.title],
     ["Fecha", date.charAt(0).toUpperCase() + date.slice(1)],
     ["Viajeros", String(b.travellers)],
-    ["Total", formatPrice(b.totalCents)],
+    ...paidRows(b, "Total"),
   ];
   return {
     subject: `Completa el pago de tu reserva ${b.reference}`,

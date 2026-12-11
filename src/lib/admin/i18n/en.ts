@@ -1389,4 +1389,12 @@ export const adminEn: Record<string, string> = {
   Destinos: "Destinations",
   "Seguidores en Instagram": "Instagram followers",
   "Las cifras deben ser números enteros.": "Figures must be whole numbers.",
+  "Señal online €": "Online deposit €",
+  "Por persona. El resto se paga en efectivo el día del viaje. Vacío = todo online.":
+    "Per person. The rest is paid in cash on the day. Empty = all online.",
+  "Por persona. Vacío = todo online.": "Per person. Empty = all online.",
+  "Señal no válida.": "Invalid deposit.",
+  "La señal debe ser menor que el precio.": "The deposit must be lower than the price.",
+  "Efectivo el día": "Cash on the day",
+  "Efectivo el día (EUR)": "Cash on the day (EUR)",
 };

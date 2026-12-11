@@ -796,4 +796,7 @@ export const ar: Dictionary = {
   "Nuestra comunidad en cifras": "جاليتنا بالأرقام",
   "Seguidores en Instagram": "متابع على إنستغرام",
   "Viajes realizados": "رحلة نظّمناها",
+  "A pagar ahora (señal)": "تُدفع الآن (عربون)",
+  "Pagado online (señal)": "مدفوع أونلاين (عربون)",
+  "En efectivo el día del viaje": "نقدًا يوم الرحلة",
 };

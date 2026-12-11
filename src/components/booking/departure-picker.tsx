@@ -10,6 +10,8 @@ import { localizePath } from "@/lib/i18n/config";
 import { MAX_TRAVELLERS } from "@/lib/booking/schema";
 import { dateParts, formatDateLong, formatPrice, formatTime } from "@/lib/tours/format";
 import type { Departure } from "@/lib/tours/types";
+import { depositDue } from "@/lib/booking/quote";
+import { DepositLines } from "./deposit-lines";
 
 /**
  * Departure picker (FR-23/FR-24). A GET form to /reservar, so the choice is
@@ -130,6 +132,17 @@ export function DeparturePicker({
             {formatPrice(current.priceCents * travellers, locale)}
           </span>
         </p>
+      )}
+      {current && (
+        <DepositLines
+          className="mt-2"
+          totalCents={current.priceCents * travellers}
+          onlineCents={
+            depositDue(current.depositCents, current.priceCents, travellers) ??
+            current.priceCents * travellers
+          }
+          locale={locale}
+        />
       )}
 
       <button type="submit" className={buttonClasses({ size: "lg" }, "mt-4 w-full")}>

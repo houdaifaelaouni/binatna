@@ -12,10 +12,13 @@ import { MAX_TRAVELLERS, type CheckoutState } from "@/lib/booking/schema";
 import { formatPrice } from "@/lib/tours/format";
 import type { PaymentProvider } from "@/lib/payments/config";
 import { FormCard, PaymentMethodCard } from "./checkout-ui";
+import { DepositLines } from "./deposit-lines";
+import { depositDue } from "@/lib/booking/quote";
 
 export function CheckoutForm({
   departureId,
   unitCents,
+  depositCents = null,
   seatsLeft,
   initialTravellers,
   summary,
@@ -23,6 +26,8 @@ export function CheckoutForm({
 }: {
   departureId: string;
   unitCents: number;
+  /** Deposit per person paid online; the rest in cash on the day. */
+  depositCents?: number | null;
   seatsLeft: number;
   initialTravellers: number;
   summary: ReactNode;
@@ -136,6 +141,16 @@ export function CheckoutForm({
                 : "–"}
             </span>
           </p>
+          {travellers > 0 && travellers <= max && (
+            <DepositLines
+              className="mt-3"
+              totalCents={unitCents * travellers}
+              onlineCents={
+                depositDue(depositCents, unitCents, travellers) ?? unitCents * travellers
+              }
+              locale={locale}
+            />
+          )}
 
           <PaymentMethodCard provider={provider} />
 

@@ -31,6 +31,7 @@ describe("quoteDeparture", () => {
       travellers: 3,
       totalCents: 13500,
       seatsLeft: 4,
+      depositTotalCents: null,
     });
   });
 
