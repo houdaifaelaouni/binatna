@@ -46,7 +46,21 @@ export type SiteSettings = {
   verification: { google: string | null; bing: string | null };
   /** "Leave a review" link from Google Business Profile; the review email and QR point here. */
   reviewUrl: string | null;
+  /** Real community numbers typed by the owner (owner plan, stage 4). Null hides a figure. */
+  stats: CommunityStats;
+  /** Home hero photo chosen in Admin > Ajustes (https URL), or null for the built-in one. */
+  heroImage: string | null;
 };
+
+export type CommunityStats = {
+  travellers: number | null;
+  trips: number | null;
+  destinations: number | null;
+  followers: number | null;
+};
+
+const count = (x: unknown): number | null =>
+  typeof x === "number" && Number.isInteger(x) && x > 0 ? x : null;
 
 /** Accepts the bare code or the whole `<meta … content="…">` tag Google/Bing hand out. */
 export function verificationCode(raw: unknown): string | null {
@@ -83,6 +97,7 @@ export function settingsFromRows(rows: { key: string; value: unknown }[]): SiteS
   const bannerRaw = (v.get("banner") ?? {}) as Record<string, unknown>;
   const extras = v.get("quote_extras");
   const legalRaw = (v.get("legal_identity") ?? {}) as Record<string, unknown>;
+  const statsRaw = (v.get("community_stats") ?? {}) as Record<string, unknown>;
   const legalStr = (k: string) =>
     typeof legalRaw[k] === "string" && (legalRaw[k] as string).trim()
       ? (legalRaw[k] as string).trim()
@@ -113,6 +128,13 @@ export function settingsFromRows(rows: { key: string; value: unknown }[]): SiteS
       bing: verificationCode((v.get("search_verification") as Record<string, unknown>)?.bing),
     },
     reviewUrl: /^https:\/\/\S+$/.test(str("review_url") ?? "") ? str("review_url") : null,
+    stats: {
+      travellers: count(statsRaw.travellers),
+      trips: count(statsRaw.trips),
+      destinations: count(statsRaw.destinations),
+      followers: count(statsRaw.followers),
+    },
+    heroImage: /^https:\/\/\S+$/.test(str("hero_image") ?? "") ? str("hero_image") : null,
   };
 }
 

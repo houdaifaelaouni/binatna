@@ -789,4 +789,27 @@ export const en: Dictionary = {
   "Hola Binatna, tengo una pregunta": "Hi Binatna, I have a question",
   "Hola Binatna, tengo una pregunta sobre el viaje: {trip}":
     "Hi Binatna, I have a question about the trip: {trip}",
+  "Viajes en grupo desde Barcelona": "Group trips from Barcelona",
+  "Viajes de un día en grupo desde Barcelona con nuestra comunidad. Filtra por destino, mes, duración y precio.":
+    "Group day trips from Barcelona with our community. Filter by destination, month, length and price.",
+  "Viajes de un día en grupo desde Barcelona, con nuestra comunidad.":
+    "Group day trips from Barcelona, with our community.",
+  "Binatna: viajes de un día desde Barcelona para nuestra comunidad. Hablamos tu idioma, viajamos juntos y cuidamos cada detalle.":
+    "Binatna: day trips from Barcelona for our community. We speak your language, travel together and take care of every detail.",
+  "Binatna es una familia que viaja junta. Organizamos viajes de un día desde Barcelona para nuestra comunidad, que comparte idioma, cultura y ganas de descubrir. Salimos por la mañana, pasamos el día juntos y volvemos por la noche. Tú solo tienes que disfrutar.":
+    "Binatna is a family that travels together. We organise day trips from Barcelona for our community, who share a language, a culture and a love of discovery. We leave in the morning, spend the day together and come back at night. All you have to do is enjoy it.",
+  "Expertos en viajes en grupo": "Group travel experts",
+  "Somos familia": "We're family",
+  "Para nosotros no eres un cliente: eres parte de la familia Binatna.":
+    "To us you're not a customer: you're part of the Binatna family.",
+  "Nos vemos en el punto de encuentro, ¡y a disfrutar!": "See you at the meeting point, and enjoy!",
+  "Nuestra familia": "Our family",
+  "Más que un viaje, una familia": "More than a trip, a family",
+  "Binatna nació para nuestra comunidad: gente que comparte idioma, cultura y ganas de descubrir. Viajamos juntos, hablamos tu idioma y cuidamos de cada uno como si fuera de casa. Aquí no eres un cliente: eres parte de la familia.":
+    "Binatna was born for our community: people who share a language, a culture and a love of discovery. We travel together, speak your language and look after everyone as if they were at home. Here you're not a customer: you're part of the family.",
+  "Únete a nosotros": "Join us",
+  "Síguenos en Instagram": "Follow us on Instagram",
+  "Nuestra comunidad en cifras": "Our community in numbers",
+  "Seguidores en Instagram": "Instagram followers",
+  "Viajes realizados": "Trips run",
 };

@@ -1,18 +1,16 @@
 import type { NextConfig } from "next";
 import { securityHeaders } from "./src/lib/seo/security-headers";
 
-const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
-  ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL)
-  : null;
-
 // Public Supabase project values (shipped to every browser anyway). Vercel env vars
 // win when set; these defaults let Preview/Production build before they are added.
 const PUBLIC_SUPABASE_URL = "https://npuznsfkdnlyykbyynbu.supabase.co";
 const PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_yOtvR_4S6rrWOvi6NS67Iw_h4jCsH2b";
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || PUBLIC_SUPABASE_URL;
+const supabaseHost = new URL(supabaseUrl);
 
 const nextConfig: NextConfig = {
   env: {
-    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || PUBLIC_SUPABASE_URL,
+    NEXT_PUBLIC_SUPABASE_URL: supabaseUrl,
     NEXT_PUBLIC_SUPABASE_ANON_KEY:
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || PUBLIC_SUPABASE_ANON_KEY,
   },
@@ -30,7 +28,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders({
-          supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+          supabaseUrl,
           production: process.env.VERCEL_ENV === "production",
           preview: process.env.VERCEL_ENV === "preview",
         }),

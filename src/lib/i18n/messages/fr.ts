@@ -606,7 +606,6 @@ export const fr: Dictionary = {
   "Las fotos de la web vienen de Wikimedia Commons y el vídeo de portada de Mixkit, todos con licencia libre. Gracias a sus autores.":
     "Les photos du site proviennent de Wikimedia Commons et la vidéo d'accueil de Mixkit, toutes sous licence libre. Merci à leurs auteurs.",
   "Vídeo de portada": "Vidéo d'accueil",
-  // Passenger details and e-ticket
   "Tu ticket está listo": "Votre billet est prêt",
   "Te lo hemos enviado por email. También puedes verlo y descargarlo aquí.":
     "Nous vous l'avons envoyé par e-mail. Vous pouvez aussi le voir et le télécharger ici.",
@@ -777,7 +776,6 @@ export const fr: Dictionary = {
     "Découvrez nos excursions et réservez votre place.",
   "Excursiones de un día en grupo desde Barcelona por los rincones más bonitos de Cataluña. Guía, transporte y el mejor precio.":
     "Excursions d'une journée en groupe depuis Barcelone vers les plus beaux coins de Catalogne. Guide, transport et le meilleur prix.",
-  // 2026-12-07 e-ticket redesign
   "Quedamos en Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf.":
     "Rendez-vous à l'Arc de Triomf, à côté de l'Estació del Nord (à l'extérieur de la gare), métro L1 Arc de Triomf.",
   "No hemos podido preparar el pase para el móvil. Usa el PDF o este ticket, valen igual.":
@@ -813,4 +811,28 @@ export const fr: Dictionary = {
   "Hola Binatna, tengo una pregunta": "Bonjour Binatna, j'ai une question",
   "Hola Binatna, tengo una pregunta sobre el viaje: {trip}":
     "Bonjour Binatna, j'ai une question sur le voyage : {trip}",
+  "Viajes en grupo desde Barcelona": "Voyages en groupe depuis Barcelone",
+  "Viajes de un día en grupo desde Barcelona con nuestra comunidad. Filtra por destino, mes, duración y precio.":
+    "Voyages d'une journée en groupe depuis Barcelone avec notre communauté. Filtrez par destination, mois, durée et prix.",
+  "Viajes de un día en grupo desde Barcelona, con nuestra comunidad.":
+    "Voyages d'une journée en groupe depuis Barcelone, avec notre communauté.",
+  "Binatna: viajes de un día desde Barcelona para nuestra comunidad. Hablamos tu idioma, viajamos juntos y cuidamos cada detalle.":
+    "Binatna : voyages d'une journée depuis Barcelone pour notre communauté. Nous parlons votre langue, voyageons ensemble et soignons chaque détail.",
+  "Binatna es una familia que viaja junta. Organizamos viajes de un día desde Barcelona para nuestra comunidad, que comparte idioma, cultura y ganas de descubrir. Salimos por la mañana, pasamos el día juntos y volvemos por la noche. Tú solo tienes que disfrutar.":
+    "Binatna est une famille qui voyage ensemble. Nous organisons des voyages d'une journée depuis Barcelone pour notre communauté, qui partage une langue, une culture et l'envie de découvrir. Nous partons le matin, passons la journée ensemble et rentrons le soir. Vous n'avez qu'à profiter.",
+  "Expertos en viajes en grupo": "Experts des voyages en groupe",
+  "Somos familia": "On est une famille",
+  "Para nosotros no eres un cliente: eres parte de la familia Binatna.":
+    "Pour nous, vous n'êtes pas un client : vous faites partie de la famille Binatna.",
+  "Nos vemos en el punto de encuentro, ¡y a disfrutar!":
+    "On se retrouve au point de rendez-vous, et profitez !",
+  "Nuestra familia": "Notre famille",
+  "Más que un viaje, una familia": "Plus qu'un voyage, une famille",
+  "Binatna nació para nuestra comunidad: gente que comparte idioma, cultura y ganas de descubrir. Viajamos juntos, hablamos tu idioma y cuidamos de cada uno como si fuera de casa. Aquí no eres un cliente: eres parte de la familia.":
+    "Binatna est née pour notre communauté : des gens qui partagent une langue, une culture et l'envie de découvrir. Nous voyageons ensemble, parlons votre langue et prenons soin de chacun comme à la maison. Ici, vous n'êtes pas un client : vous faites partie de la famille.",
+  "Únete a nosotros": "Rejoignez-nous",
+  "Síguenos en Instagram": "Suivez-nous sur Instagram",
+  "Nuestra comunidad en cifras": "Notre communauté en chiffres",
+  "Seguidores en Instagram": "Abonnés Instagram",
+  "Viajes realizados": "Voyages réalisés",
 };

@@ -1,6 +1,5 @@
 import type { Dictionary } from "../translate";
 
-/** Arabic (Modern Standard Arabic with a few Darija touches), keyed by the Spanish source text. */
 export const ar: Dictionary = {
   Inicio: "الرئيسية",
   "Información legal": "معلومات قانونية",
@@ -774,4 +773,27 @@ export const ar: Dictionary = {
   "Hola Binatna, tengo una pregunta": "مرحبا بيناتنا، عندي سؤال",
   "Hola Binatna, tengo una pregunta sobre el viaje: {trip}":
     "مرحبا بيناتنا، عندي سؤال على رحلة: {trip}",
+  "Viajes en grupo desde Barcelona": "رحلات جماعية من برشلونة",
+  "Viajes de un día en grupo desde Barcelona con nuestra comunidad. Filtra por destino, mes, duración y precio.":
+    "رحلات جماعية ليوم واحد من برشلونة مع جاليتنا. اختر حسب الوجهة والشهر والمدة والثمن.",
+  "Viajes de un día en grupo desde Barcelona, con nuestra comunidad.":
+    "رحلات جماعية ليوم واحد من برشلونة، مع جاليتنا.",
+  "Binatna: viajes de un día desde Barcelona para nuestra comunidad. Hablamos tu idioma, viajamos juntos y cuidamos cada detalle.":
+    "بيناتنا: رحلات ليوم واحد من برشلونة لجاليتنا. نتكلم لغتك، نسافر معًا ونهتم بكل التفاصيل.",
+  "Binatna es una familia que viaja junta. Organizamos viajes de un día desde Barcelona para nuestra comunidad, que comparte idioma, cultura y ganas de descubrir. Salimos por la mañana, pasamos el día juntos y volvemos por la noche. Tú solo tienes que disfrutar.":
+    "بيناتنا عائلة تسافر معًا. ننظّم رحلات ليوم واحد من برشلونة لجاليتنا التي تجمعها لغة واحدة وثقافة واحدة وحبّ الاكتشاف. ننطلق صباحًا، نقضي اليوم معًا ونعود مساءً. عليك فقط أن تستمتع.",
+  "Expertos en viajes en grupo": "خبراء في الرحلات الجماعية",
+  "Somos familia": "نحن عائلة",
+  "Para nosotros no eres un cliente: eres parte de la familia Binatna.":
+    "بالنسبة لنا لست زبونًا: أنت من عائلة بيناتنا.",
+  "Nos vemos en el punto de encuentro, ¡y a disfrutar!": "نلتقي في نقطة الانطلاق، ونستمتع معًا!",
+  "Nuestra familia": "عائلتنا",
+  "Más que un viaje, una familia": "أكثر من رحلة، عائلة",
+  "Binatna nació para nuestra comunidad: gente que comparte idioma, cultura y ganas de descubrir. Viajamos juntos, hablamos tu idioma y cuidamos de cada uno como si fuera de casa. Aquí no eres un cliente: eres parte de la familia.":
+    "وُلدت بيناتنا من أجل جاليتنا: ناس تجمعهم لغة واحدة وثقافة واحدة وحبّ الاكتشاف. نسافر معًا، نتكلم لغتك، ونهتم بكل واحد كأنه من الدار. هنا لست زبونًا: أنت من العائلة.",
+  "Únete a nosotros": "انضم إلينا",
+  "Síguenos en Instagram": "تابعنا على إنستغرام",
+  "Nuestra comunidad en cifras": "جاليتنا بالأرقام",
+  "Seguidores en Instagram": "متابع على إنستغرام",
+  "Viajes realizados": "رحلة نظّمناها",
 };
