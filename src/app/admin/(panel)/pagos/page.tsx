@@ -31,7 +31,7 @@ import {
   stripeConfig,
   stripeKeyProblem,
 } from "@/lib/payments/config";
-import { siteUrl } from "@/lib/seo/site-url";
+import { appUrl } from "@/lib/seo/site-url";
 import { createClient } from "@/lib/supabase/server";
 import { formatPrice } from "@/lib/tours/format";
 
@@ -178,7 +178,7 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
                     </td>
                     <td className={td}>{active === k ? "Sí" : "No"}</td>
                     <td className={td}>{last ? when(last) : "Nunca"}</td>
-                    <td className={`${td} font-mono text-xs`}>{siteUrl() + p.hook}</td>
+                    <td className={`${td} font-mono text-xs`}>{appUrl() + p.hook}</td>
                   </tr>
                 );
               })}
@@ -228,7 +228,7 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
               />
               <p className="text-sm text-tertiary">
                 URL del webhook en Stripe:{" "}
-                <span className="font-mono text-xs">{siteUrl() + PROVIDERS.stripe.hook}</span>
+                <span className="font-mono text-xs">{appUrl() + PROVIDERS.stripe.hook}</span>
               </p>
               <Checkbox label="Quitar las claves de Stripe guardadas aquí" name="clear_stripe" />
             </SettingsRow>
