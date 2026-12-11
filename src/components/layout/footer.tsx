@@ -49,7 +49,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               <span className="sr-only"> - {t("inicio")}</span>
             </Link>
             <p className="mt-6 text-md font-semibold text-primary">
-              {t("Excursiones de un día desde Barcelona, cada domingo.")}
+              {t("Viaja tranquilo, vive intensamente")}
             </p>
             <p className="mt-2 max-w-md text-md text-tertiary">
               {t("Autocar, guía local y logística incluidos. Salimos desde {place}.", {

@@ -12,6 +12,7 @@ import {
 } from "@/components/home/landing";
 import { ContactSection } from "@/components/home/sections";
 import { Testimonials } from "@/components/home/testimonials";
+import { FamilySection } from "@/components/home/family";
 import { isGoogleReview, ratingSummary, uniqueReviews } from "@/lib/content/reviews";
 import { getApprovedReviews, getPublishedFaqs } from "@/lib/content/queries";
 import { createT } from "@/lib/i18n/translate";
@@ -37,6 +38,12 @@ const HERO_IMAGE = {
   desktop: library.heroVideo.poster,
   mobile: library.heroVideo.mobile.poster,
 };
+
+/** Owner's hero photo from Admin > Ajustes, served through the image optimizer (sized per screen). */
+const optimized = (url: string) => ({
+  desktop: `/_next/image?url=${encodeURIComponent(url)}&w=1920&q=75`,
+  mobile: `/_next/image?url=${encodeURIComponent(url)}&w=828&q=75`,
+});
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -82,7 +89,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         fromCents={minPriceCents(tours)}
         title={home.heroTitle}
         lead={home.heroLead}
-        image={HERO_IMAGE}
+        image={site.heroImage ? optimized(site.heroImage) : HERO_IMAGE}
       />
 
       <section
@@ -120,6 +127,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         )}
       </section>
 
+      <FamilySection
+        stats={site.stats}
+        whatsappHref={site.whatsappHref}
+        instagramHref={site.socials.instagram}
+        locale={locale}
+      />
       <WhyBinatna
         photo={slotPhoto("home-why")}
         title={home.whyTitle}

@@ -1378,4 +1378,15 @@ export const adminEn: Record<string, string> = {
     "Photos are downloaded from their links and saved in Media. It can take a while if there are many.",
   "Importar archivo": "Import file",
   "Descargar JSON": "Download JSON",
+  "Foto de portada": "Cover photo",
+  "La foto grande de la página de inicio. Sube la foto en Medios, copia su enlace y pégalo aquí. Vacío = la foto actual.":
+    "The big photo on the home page. Upload it in Media, copy its link and paste it here. Empty = the current photo.",
+  "Enlace de la foto de portada": "Cover photo link",
+  "Nuestra comunidad en cifras": "Our community in numbers",
+  "Solo cifras reales: se muestran en la página de inicio. Deja vacío lo que no quieras mostrar.":
+    "Real figures only: they show on the home page. Leave empty what you don't want to show.",
+  "Viajes realizados": "Trips run",
+  Destinos: "Destinations",
+  "Seguidores en Instagram": "Instagram followers",
+  "Las cifras deben ser números enteros.": "Figures must be whole numbers.",
 };

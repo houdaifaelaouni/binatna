@@ -37,7 +37,7 @@ export async function Header({ locale }: { locale: Locale }) {
           <Logo className="h-12" priority />
           <span className="sr-only">
             {" "}
-            - {t("Excursiones en grupo por Cataluña")}, {t("inicio")}
+            - {t("Viajes en grupo desde Barcelona")}, {t("inicio")}
           </span>
         </Link>
 

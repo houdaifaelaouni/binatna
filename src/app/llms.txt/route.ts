@@ -16,17 +16,17 @@ export async function GET() {
   const lines = [
     `# ${site.name}`,
     "",
-    "> Binatna es una agencia de Barcelona que organiza excursiones de un día en grupo, en autocar, por Cataluña, el Pirineo y Aragón. Salidas los domingos desde Barcelona; también tours a medida para empresas y grupos.",
+    "> Binatna (marca de Tripcelona S.L.) organiza viajes de un día en grupo, en autocar, desde Barcelona para la comunidad árabe en España: Andorra, el Pirineo, Francia y más. También tours a medida para grupos.",
     "",
     `- Punto de salida: ${s.meetingPoint}`,
     `- WhatsApp (solo mensajes, no atendemos llamadas): ${s.phoneDisplay} (https://wa.me/${s.phoneDisplay.replace(/\D/g, "")})`,
     ...(s.email ? [`- Email: ${s.email}`] : []),
-    "- Idiomas de la web: español, inglés, francés, catalán e italiano",
+    "- Idiomas de la web: español, árabe, francés e inglés",
     "",
     "## Excursiones",
     ...tours.map(
       (t) =>
-        `- [${t.title}](${base}/excursiones/${t.slug}): ${t.area ?? "Cataluña"}.${euros(t.priceFromCents)}${t.summary ? ` ${t.summary}` : ""}`,
+        `- [${t.title}](${base}/excursiones/${t.slug}): ${t.area ?? "Barcelona"}.${euros(t.priceFromCents)}${t.summary ? ` ${t.summary}` : ""}`,
     ),
     "",
     "## Páginas",

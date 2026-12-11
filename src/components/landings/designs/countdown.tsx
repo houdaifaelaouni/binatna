@@ -40,9 +40,12 @@ export function Countdown({
   }, [target]);
 
   return (
-    <div className="mt-6 flex gap-2.5" aria-label={label}>
+    <div className="mt-6 flex gap-1.5 sm:gap-2.5" aria-label={label}>
       {units.map((unit, i) => (
-        <div key={unit} className="flex-1 rounded-xl bg-white/8 px-3 py-2 text-center">
+        <div
+          key={unit}
+          className="min-w-0 flex-1 rounded-xl bg-white/8 px-1.5 py-2 text-center sm:px-3"
+        >
           <b className="block text-[22px] font-bold text-white tabular-nums">
             {left ? String(left[i]).padStart(2, "0") : "00"}
           </b>
