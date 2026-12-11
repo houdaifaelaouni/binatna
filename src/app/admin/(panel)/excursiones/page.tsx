@@ -44,12 +44,13 @@ export default async function ToursAdmin({ searchParams }: PageProps<"/admin/exc
                 >
                   <Upload aria-hidden size={15} /> Importar
                 </Link>
-                <a
+                <Link
+                  prefetch={false}
                   href="/admin/exportar/viajes"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-secondary px-3 py-2 text-sm font-semibold hover:bg-secondary"
                 >
                   <Download aria-hidden size={15} /> Exportar
-                </a>
+                </Link>
               </>
             )}
             <form action={createTour}>
