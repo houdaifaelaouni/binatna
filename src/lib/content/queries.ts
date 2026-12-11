@@ -73,7 +73,7 @@ function cover(media: MediaJoin, title: string, slug?: string): Cover {
 }
 
 const POST_SUMMARY = `id, slug, title, excerpt, published_at, reading_minutes, tags,
-  media:cover_id ( bucket, path, source_url, alt )`;
+  media:cover_id ( bucket, path, source_url, alt, width )`;
 
 export async function getPublishedPosts(locale: Locale = defaultLocale): Promise<PostSummary[]> {
   "use cache";

@@ -9,7 +9,7 @@ export async function mediaOptions(limit = 300): Promise<MediaOption[]> {
   const db = await createClient();
   const { data } = await db
     .from("media")
-    .select("id, bucket, path, source_url, alt")
+    .select("id, bucket, path, source_url, alt, width")
     .order("created_at", { ascending: false })
     .limit(limit);
   return (data ?? []).flatMap((m) => {
