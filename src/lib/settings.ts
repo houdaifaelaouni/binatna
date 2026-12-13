@@ -179,9 +179,11 @@ export function legalTokens(s: SiteSettings): Record<string, string> {
     web: "binatnaa.com",
     telefono: s.whatsappDisplay,
   };
-  if (s.email) t.email = s.email;
-  if (s.legal.titular) t.titular = s.legal.titular;
-  if (s.legal.nif) t.nif = s.legal.nif;
+  // Until the owner sets an email in Admin → Ajustes, point to WhatsApp, not "(pendiente)".
+  t.email = s.email ?? `WhatsApp ${s.whatsappDisplay}`;
+  // Same company identity as the footer (Binatna is a brand of Tripcelona S.L.).
+  t.titular = s.legal.titular ?? "Tripcelona S.L.";
+  t.nif = s.legal.nif ?? "B05917125";
   t.domicilio = "Barcelona"; // pages write "[domicilio], España"
   return t;
 }
