@@ -71,6 +71,16 @@ export const ar: Dictionary = {
   "Qué llevar": "ماذا تأخذ معك",
   "Otras excursiones": "رحلات أخرى",
   "por persona": "للشخص",
+  "Viaje ya realizado": "رحلة قمنا بها سابقاً",
+  "Ya realizado": "تمت",
+  "Ver programa": "شاهد البرنامج",
+  "Ver próximos viajes": "شاهد الرحلات القادمة",
+  "Este viaje ya lo hicimos con nuestra comunidad. Aquí tienes el programa y el precio.":
+    "قمنا بهذه الرحلة مع مجتمعنا. إليك البرنامج والسعر.",
+  "Nuestra historia": "قصتنا",
+  "Viajes que ya hicimos": "رحلات قمنا بها",
+  "Algunos de los viajes que hemos hecho con nuestra comunidad. Mira el programa y el precio de cada uno.":
+    "بعض الرحلات التي قمنا بها مع مجتمعنا. شاهد برنامج وسعر كل رحلة.",
   "Nuevas fechas próximamente": "مواعيد جديدة قريباً",
   "Reservar plaza": "احجز مقعدك",
   "Ver fechas": "عرض المواعيد",

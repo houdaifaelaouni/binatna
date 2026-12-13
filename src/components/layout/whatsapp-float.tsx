@@ -38,6 +38,8 @@ export function WhatsAppFloat({ locale }: { locale: Locale }) {
           { variant: "whatsapp", size: "lg" },
           cn(
             "fixed end-4 bottom-4 z-40 shadow-lg md:end-6 md:bottom-6 print:hidden",
+            // Past trips show the programme only, with no contact button.
+            "[body:has([data-past-trip])_&]:hidden",
             // Sit above a page's sticky "Reservar" bar instead of covering it.
             "max-md:[body:has([data-sticky-cta=md])_&]:bottom-24",
             "max-lg:[body:has([data-sticky-cta=lg])_&]:bottom-24",

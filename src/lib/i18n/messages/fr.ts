@@ -194,6 +194,16 @@ export const fr: Dictionary = {
   "Últimas plazas": "Dernières places",
   "Ver viaje": "Voir le voyage",
   "Próxima salida: {date} a las {time}": "Prochain départ : {date} à {time}",
+  "Viaje ya realizado": "Voyage déjà réalisé",
+  "Ya realizado": "Déjà réalisé",
+  "Ver programa": "Voir le programme",
+  "Ver próximos viajes": "Voir les prochains voyages",
+  "Este viaje ya lo hicimos con nuestra comunidad. Aquí tienes el programa y el precio.":
+    "Nous avons déjà fait ce voyage avec notre communauté. Voici le programme et le prix.",
+  "Nuestra historia": "Notre histoire",
+  "Viajes que ya hicimos": "Voyages déjà réalisés",
+  "Algunos de los viajes que hemos hecho con nuestra comunidad. Mira el programa y el precio de cada uno.":
+    "Quelques voyages que nous avons faits avec notre communauté. Découvrez le programme et le prix de chacun.",
   "Nuevas fechas próximamente": "Nouvelles dates prochainement",
   Desde: "À partir de",
   persona: "personne",

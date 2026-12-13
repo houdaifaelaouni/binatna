@@ -78,6 +78,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       (a.departures[0] ? Date.parse(a.departures[0].startsAt) : Infinity) -
       (b.departures[0] ? Date.parse(b.departures[0].startsAt) : Infinity),
   );
+  // Upcoming trips (with a departure) on top; trips we already did below,
+  // programme + price only (owner, 2026-12-13).
+  const upcoming = bySoonest.filter((x) => x.departures.length > 0);
+  const pastTrips = bySoonest.filter((x) => x.departures.length === 0);
 
   return (
     <>
@@ -103,11 +107,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           eyebrow={t("Salidas en grupo")}
           from="Barcelona"
           to={[
-            ...new Set(bySoonest.map((x) => x.area).filter((a): a is string => !!a)),
+            ...new Set(upcoming.map((x) => x.area).filter((a): a is string => !!a)),
             t("Tus destinos"),
           ]}
         />
-        {bySoonest.length === 0 ? (
+        {upcoming.length === 0 ? (
           <div className="rounded-xl bg-secondary px-6 py-12 text-center ring-1 ring-secondary ring-inset">
             <h3 className="text-lg font-semibold text-primary">
               {t("Estamos preparando nuevas salidas")}
@@ -118,7 +122,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         ) : (
           <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
-            {bySoonest.map((tour, index) => (
+            {upcoming.map((tour, index) => (
               <li key={tour.slug} className="flex">
                 <TourCard tour={tour} priority={index < 2} locale={locale} />
               </li>
@@ -126,6 +130,40 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </ul>
         )}
       </section>
+
+      {pastTrips.length > 0 && (
+        <section
+          id="viajes-realizados"
+          aria-labelledby="past-heading"
+          className="scroll-mt-20 bg-secondary py-16 md:py-24"
+        >
+          <div className="container-site">
+            <div className="mb-10 max-w-2xl">
+              <p className="text-sm font-semibold tracking-[0.14em] text-brand-secondary uppercase">
+                {t("Nuestra historia")}
+              </p>
+              <h2
+                id="past-heading"
+                className="mt-2 text-display-sm font-semibold tracking-tight text-primary md:text-display-md"
+              >
+                {t("Viajes que ya hicimos")}
+              </h2>
+              <p className="mt-3 text-lg text-tertiary">
+                {t(
+                  "Algunos de los viajes que hemos hecho con nuestra comunidad. Mira el programa y el precio de cada uno.",
+                )}
+              </p>
+            </div>
+            <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
+              {pastTrips.map((tour) => (
+                <li key={tour.slug} className="flex">
+                  <TourCard tour={tour} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <FamilySection
         stats={site.stats}
