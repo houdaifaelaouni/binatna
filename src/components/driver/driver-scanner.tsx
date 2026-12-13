@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import type { BoardResult, DepartureBoard } from "@/lib/tickets/boarding";
 import { driverBoard, driverScan } from "@/lib/tickets/driver-actions";
 import { cn } from "@/lib/cn";
+import { formatPrice } from "@/lib/tours/format";
 
 type Props = {
   departureId: string;
@@ -190,6 +191,11 @@ export function DriverScanner({ departureId, driverKey, initial, heading }: Prop
           ) : (
             result.reference && <p className="mt-1">{result.reference}</p>
           )}
+          {"cashCents" in result && result.cashCents > 0 && result.status !== "undone" ? (
+            <p className="mt-2 rounded-xl bg-white/80 px-3 py-2 text-xl font-bold text-black">
+              Cobrar en efectivo: {formatPrice(result.cashCents)}
+            </p>
+          ) : null}
           {result.status === "boarded" && (
             <button
               type="button"
@@ -245,6 +251,12 @@ export function DriverScanner({ departureId, driverKey, initial, heading }: Prop
                   <span className="block truncate font-medium">{b.customerName}</span>
                   <span className="block text-xs text-tertiary">
                     {b.reference} · {b.boarded}/{b.travellers} a bordo
+                    {b.cashCents > 0 && (
+                      <strong className="text-warning-primary">
+                        {" "}
+                        · cobrar {formatPrice(b.cashCents)}
+                      </strong>
+                    )}
                   </span>
                 </span>
                 <button

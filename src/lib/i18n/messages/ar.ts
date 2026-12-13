@@ -799,4 +799,10 @@ export const ar: Dictionary = {
   "A pagar ahora (señal)": "تُدفع الآن (عربون)",
   "Pagado online (señal)": "مدفوع أونلاين (عربون)",
   "En efectivo el día del viaje": "نقدًا يوم الرحلة",
+  "Recuerda llevar {cash} en efectivo: los pagas al subir al autocar.":
+    "لا تنسَ إحضار {cash} نقدًا: تدفعها عند الصعود إلى الحافلة.",
+  "Hoy pagas solo la señal con tarjeta. Los {cash} restantes los pagas en efectivo al subir al autocar.":
+    "اليوم تدفع العربون فقط بالبطاقة. والمبلغ المتبقي {cash} تدفعه نقدًا عند الصعود إلى الحافلة.",
+  "Confirmar y pagar {amount}": "تأكيد ودفع {amount}",
+  "Pagar {amount} con tarjeta": "ادفع {amount} بالبطاقة",
 };

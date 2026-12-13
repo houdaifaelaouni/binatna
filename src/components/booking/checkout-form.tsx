@@ -188,7 +188,16 @@ export function CheckoutForm({
             disabled={pending}
             className={buttonClasses({ size: "lg", shape: "pill" }, "mt-5 w-full")}
           >
-            {pending ? t("Reservando plazas…") : t("Confirmar y pagar")}
+            {pending
+              ? t("Reservando plazas…")
+              : travellers > 0 && travellers <= max
+                ? t("Confirmar y pagar {amount}", {
+                    amount: formatPrice(
+                      depositDue(depositCents, unitCents, travellers) ?? unitCents * travellers,
+                      locale,
+                    ),
+                  })
+                : t("Confirmar y pagar")}
           </button>
           <p className="mt-3 text-center text-sm text-tertiary">
             {t("Guardamos tus plazas 15 minutos mientras completas el pago.")}

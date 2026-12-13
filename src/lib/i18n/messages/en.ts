@@ -815,4 +815,10 @@ export const en: Dictionary = {
   "A pagar ahora (señal)": "To pay now (deposit)",
   "Pagado online (señal)": "Paid online (deposit)",
   "En efectivo el día del viaje": "In cash on the day of the trip",
+  "Recuerda llevar {cash} en efectivo: los pagas al subir al autocar.":
+    "Remember to bring {cash} in cash: you pay it when you board the coach.",
+  "Hoy pagas solo la señal con tarjeta. Los {cash} restantes los pagas en efectivo al subir al autocar.":
+    "Today you only pay the deposit by card. The remaining {cash} is paid in cash when you board the coach.",
+  "Confirmar y pagar {amount}": "Confirm and pay {amount}",
+  "Pagar {amount} con tarjeta": "Pay {amount} by card",
 };
