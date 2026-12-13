@@ -1,6 +1,5 @@
 "use client";
 
-import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import type { Locale } from "@/lib/i18n/config";
@@ -34,20 +33,23 @@ export function WhatsAppFloat({ locale }: { locale: Locale }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t("Pregúntanos por WhatsApp")}
-        className={buttonClasses(
-          { variant: "whatsapp", size: "lg" },
-          cn(
-            "fixed end-4 bottom-4 z-40 shadow-lg md:end-6 md:bottom-6 print:hidden",
-            // Past trips show the programme only, with no contact button.
-            "[body:has([data-past-trip])_&]:hidden",
-            // Sit above a page's sticky "Reservar" bar instead of covering it.
-            "max-md:[body:has([data-sticky-cta=md])_&]:bottom-24",
-            "max-lg:[body:has([data-sticky-cta=lg])_&]:bottom-24",
-          ),
+        className={cn(
+          "group fixed end-4 bottom-4 z-40 flex items-center gap-2 md:end-6 md:bottom-6 print:hidden",
+          // Past trips show the programme only, with no contact button.
+          "[body:has([data-past-trip])_&]:hidden",
+          // Sit above a page's sticky "Reservar" bar instead of covering it.
+          "max-md:[body:has([data-sticky-cta=md])_&]:bottom-24",
+          "max-lg:[body:has([data-sticky-cta=lg])_&]:bottom-24",
         )}
       >
-        <WhatsAppIcon aria-hidden className="size-5" />
-        {t("Pregúntanos")}
+        <span className="hidden rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-navy shadow-lg ring-1 ring-black/5 sm:inline">
+          {t("Pregúntanos")}
+        </span>
+        {/* The owner's WhatsApp app logo (green squircle), shown as is. */}
+        <WhatsAppIcon
+          aria-hidden
+          className="size-14 drop-shadow-lg transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none"
+        />
       </a>
     </aside>
   );
