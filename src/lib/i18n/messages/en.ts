@@ -188,6 +188,16 @@ export const en: Dictionary = {
   "Últimas plazas": "Last seats",
   "Ver viaje": "See trip",
   "Próxima salida: {date} a las {time}": "Next departure: {date} at {time}",
+  "Viaje ya realizado": "Trip already done",
+  "Ya realizado": "Already done",
+  "Ver programa": "See programme",
+  "Ver próximos viajes": "See upcoming trips",
+  "Este viaje ya lo hicimos con nuestra comunidad. Aquí tienes el programa y el precio.":
+    "We already did this trip with our community. Here are the programme and the price.",
+  "Nuestra historia": "Our story",
+  "Viajes que ya hicimos": "Trips we have done",
+  "Algunos de los viajes que hemos hecho con nuestra comunidad. Mira el programa y el precio de cada uno.":
+    "Some of the trips we have done with our community. See the programme and price of each one.",
   "Nuevas fechas próximamente": "New dates coming soon",
   Desde: "From",
   persona: "person",

@@ -36,6 +36,8 @@ export function TourCard({
 }) {
   const t = createT(locale);
   const next = departure ?? tour.departures.find((d) => d.status === "open") ?? null;
+  // No upcoming departure: a trip we already did (programme + price only).
+  const past = !departure && tour.departures.length === 0;
   const price = next?.priceCents ?? tour.priceFromCents;
   const href = `/excursiones/${tour.slug}`;
   const fewSeats = next !== null && next.seatsLeft > 0 && next.seatsLeft <= 10;
@@ -71,6 +73,13 @@ export function TourCard({
             </span>
             <span className="text-lg leading-6 font-semibold tracking-tight text-primary">
               {date.day}
+            </span>
+          </div>
+        )}
+        {past && (
+          <div className="absolute top-3 start-3">
+            <span className="inline-flex items-center rounded-full bg-navy/90 px-2.5 py-1 text-xs font-semibold text-white shadow-sm backdrop-blur">
+              {t("Ya realizado")}
             </span>
           </div>
         )}
@@ -118,7 +127,7 @@ export function TourCard({
                 )}
               </span>
             ) : (
-              <span>{t("Nuevas fechas próximamente")}</span>
+              <span>{past ? t("Viaje ya realizado") : t("Nuevas fechas próximamente")}</span>
             )}
           </li>
           {minutes !== null && minutes > 0 && (
@@ -143,16 +152,29 @@ export function TourCard({
         </ul>
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t-4 border-yellow bg-brand-solid px-5 py-4 text-white transition-colors duration-200 group-hover:bg-brand-solid_hover motion-reduce:transition-none">
+      <div
+        className={
+          past
+            ? "flex items-center justify-between gap-4 border-t border-secondary bg-secondary px-5 py-4 text-primary transition-colors duration-200 group-hover:bg-brand-primary motion-reduce:transition-none"
+            : "flex items-center justify-between gap-4 border-t-4 border-yellow bg-brand-solid px-5 py-4 text-white transition-colors duration-200 group-hover:bg-brand-solid_hover motion-reduce:transition-none"
+        }
+      >
         <span aria-hidden className="inline-flex items-center gap-2 text-base font-semibold">
-          {t("Ver viaje")}
-          <ArrowRight className="size-5 text-yellow transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
+          {past ? t("Ver programa") : t("Ver viaje")}
+          <ArrowRight
+            className={`size-5 ${past ? "text-brand-secondary" : "text-yellow"} transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none`}
+          />
         </span>
         {price !== null && (
           <span className="flex flex-col items-end leading-none">
-            <span className="text-xl font-semibold tracking-tight text-yellow">
+            <span
+              className={`text-xl font-semibold tracking-tight ${past ? "text-brand-secondary" : "text-yellow"}`}
+            >
               {formatPrice(price, locale)}
-              <span className="text-sm font-medium text-white"> / {t("persona")}</span>
+              <span className={`text-sm font-medium ${past ? "text-tertiary" : "text-white"}`}>
+                {" "}
+                / {t("persona")}
+              </span>
             </span>
           </span>
         )}
