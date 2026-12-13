@@ -80,7 +80,7 @@ describe("settingsFromRows", () => {
 });
 
 describe("legalTokens", () => {
-  it("only fills the legal data the owner has entered", () => {
+  it("uses the legal data the owner has entered, else the company defaults", () => {
     const s = settingsFromRows([
       { key: "email", value: "hola@example.com" },
       { key: "legal_identity", value: { titular: "Empresa SL", nif: "", domicilio: null } },
@@ -91,7 +91,10 @@ describe("legalTokens", () => {
       email: "hola@example.com",
       titular: "Empresa SL",
     });
-    expect(t.nif).toBeUndefined();
+    expect(t.nif).toBe("B05917125");
+    const empty = legalTokens(settingsFromRows([]));
+    expect(empty.titular).toBe("Tripcelona S.L.");
+    expect(empty.email).toMatch(/^WhatsApp /);
   });
 
   it("never shows the street address, only the city", () => {

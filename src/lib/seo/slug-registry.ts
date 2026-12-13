@@ -1,3 +1,4 @@
+import { LEGAL_DEFAULTS } from "@/lib/content/legal-defaults";
 import type { SlugKind } from "./legacy";
 
 /**
@@ -44,6 +45,8 @@ async function refresh(kind: SlugKind) {
 
 /** false only when we know the slug is not published. */
 export async function slugExists(kind: SlugKind, slug: string): Promise<boolean> {
+  // Legal pages always exist: a default text is shown until the owner publishes one.
+  if (kind === "page" && Object.hasOwn(LEGAL_DEFAULTS, slug)) return true;
   let entry = cache.get(kind);
   if (!entry || entry.pending || Date.now() - entry.at > TTL_MS) {
     await refresh(kind);
