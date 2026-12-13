@@ -24,17 +24,34 @@ export function DepositLines({
   const cash = totalCents - onlineCents;
   if (onlineCents <= 0 || cash <= 0) return null;
   return (
-    <dl className={`grid gap-1.5 text-sm ${className}`}>
-      <div className="flex items-baseline justify-between gap-4">
-        <dt className="text-tertiary">
-          {paid ? t("Pagado online (señal)") : t("A pagar ahora (señal)")}
-        </dt>
-        <dd className="font-semibold text-primary">{formatPrice(onlineCents, locale)}</dd>
-      </div>
-      <div className="flex items-baseline justify-between gap-4">
-        <dt className="text-tertiary">{t("En efectivo el día del viaje")}</dt>
-        <dd className="font-semibold text-primary">{formatPrice(cash, locale)}</dd>
-      </div>
-    </dl>
+    <div
+      className={`rounded-2xl bg-mint/10 p-4 ring-1 ring-mint/40 ring-inset ${className}`}
+      data-testid="deposit-lines"
+    >
+      <dl className="grid gap-1.5 text-sm">
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-secondary">
+            {paid ? t("Pagado online (señal)") : t("A pagar ahora (señal)")}
+          </dt>
+          <dd className="text-base font-semibold text-primary">
+            {formatPrice(onlineCents, locale)}
+          </dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-secondary">{t("En efectivo el día del viaje")}</dt>
+          <dd className="text-base font-semibold text-primary">{formatPrice(cash, locale)}</dd>
+        </div>
+      </dl>
+      <p className="mt-2 text-xs text-secondary">
+        {paid
+          ? t("Recuerda llevar {cash} en efectivo: los pagas al subir al autocar.", {
+              cash: formatPrice(cash, locale),
+            })
+          : t(
+              "Hoy pagas solo la señal con tarjeta. Los {cash} restantes los pagas en efectivo al subir al autocar.",
+              { cash: formatPrice(cash, locale) },
+            )}
+      </p>
+    </div>
   );
 }

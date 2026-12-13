@@ -1,3 +1,4 @@
+import { cashCents } from "@/lib/booking/quote";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,7 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import { CopyButton } from "@/components/admin/copy-button";
 import { TicketRefLink, WhatsappTicketLink } from "@/components/admin/ticket-links";
 import { driverUrl } from "@/lib/tickets/driver";
-import { formatDateShort } from "@/lib/tours/format";
+import { formatDateShort, formatPrice } from "@/lib/tours/format";
 
 export const metadata: Metadata = { title: "Lista de pasajeros" };
 
@@ -29,7 +30,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
   const { data: bookings } = await db
     .from("bookings")
     .select(
-      "id, reference, status, customer_name, email, phone, travellers, pickup_note, notes, booking_travellers(name, document_id, position, checked_in_at)",
+      "id, reference, status, customer_name, email, phone, travellers, total_cents, deposit_cents, pickup_note, notes, booking_travellers(name, document_id, position, checked_in_at)",
     )
     .eq("departure_id", id)
     .in("status", ["paid", "pending"])
@@ -43,6 +44,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
       n + Math.min(b.travellers, b.booking_travellers.filter((t) => t.checked_in_at).length),
     0,
   );
+  const cashToCollect = paid.reduce((n, b) => n + cashCents(b), 0);
   const driver = driverUrl(id);
 
   return (
@@ -53,7 +55,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
           { label: departure.tours.title, href: `/admin/excursiones/${departure.tour_id}` },
           { label: "Pasajeros" },
         ]}
-        description={`${formatDateShort(departure.starts_at)} · ${pax} pasajeros confirmados de ${departure.capacity} plazas`}
+        description={`${formatDateShort(departure.starts_at)} · ${pax} pasajeros confirmados de ${departure.capacity} plazas${cashToCollect > 0 ? ` · ${formatPrice(cashToCollect)} a cobrar en efectivo` : ""}`}
         actions={
           <div className="flex gap-2 print:hidden">
             <PrintButton />
@@ -119,6 +121,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
                 <th className={th}>Cliente</th>
                 <th className={th}>Teléfono</th>
                 <th className={th}>Pasajeros</th>
+                <th className={th}>Cobrar en efectivo</th>
                 <th className={th}>Recogida y notas</th>
                 <th className={th}>Ref.</th>
               </tr>
@@ -171,6 +174,15 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
                       <p className="mt-1 text-xs text-warning-primary print:hidden">
                         Sin nombres todavía
                       </p>
+                    )}
+                  </td>
+                  <td className={`${td} whitespace-nowrap`}>
+                    {cashCents(b) > 0 ? (
+                      <span className="font-semibold text-warning-primary">
+                        {formatPrice(cashCents(b))}
+                      </span>
+                    ) : (
+                      <span className="text-tertiary">Pagado</span>
                     )}
                   </td>
                   <td className={td}>

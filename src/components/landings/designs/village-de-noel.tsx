@@ -38,8 +38,8 @@ import type { Departure, TourSummary } from "@/lib/tours/types";
 import type { LandingProps } from "../default-landing";
 import { Countdown } from "./countdown";
 
-/** The departure this page advertises (Sáb 12 dic 2026). */
-const TARGET_DAY = "2026-12-12";
+/** The departure this page advertises (Dom 27 dic 2026). */
+const TARGET_DAY = "2026-12-27";
 const TZ = "Europe/Madrid";
 
 /** Mock typography: serif display over sans copy, scoped to this page. */
@@ -190,7 +190,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
   const maxTravellers = Math.min(departure?.seatsLeft ?? 1, MAX_TRAVELLERS);
   const dayLabel = departure
     ? formatDateLong(departure.startsAt, locale)
-    : "Sábado 12 de diciembre";
+    : "Domingo 27 de diciembre";
 
   return (
     <div
@@ -260,7 +260,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
                 · Pago seguro con tarjeta
               </p>
             )}
-            <Countdown target={departure?.startsAt ?? "2026-12-12T10:00:00+01:00"} />
+            <Countdown target={departure?.startsAt ?? "2026-12-27T10:00:00+01:00"} />
           </div>
 
           <figure className="pointer-events-none absolute inset-0 -z-10 m-0">
@@ -646,7 +646,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
               </li>
               <li className="flex items-center gap-2.5">
                 <CalendarDays aria-hidden className="size-4 shrink-0 text-yellow" />
-                {departure ? dayLabel : "Sábado 12 de diciembre de 2026"}
+                {departure ? dayLabel : "Domingo 27 de diciembre de 2026"}
               </li>
             </ul>
           </div>
@@ -657,7 +657,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
           <div className="rounded-[18px] bg-white p-6 text-[#0F172A] shadow-[0_20px_50px_rgba(0,0,0,0.25)] md:p-7">
             <h3 className={`${serif} text-[22px] font-bold text-blue`}>Tu reserva</h3>
             <p className="mt-1 text-[14px] text-[#545E67]">
-              {departure ? dayLabel : "Sábado 12 de diciembre de 2026"} ·{" "}
+              {departure ? dayLabel : "Domingo 27 de diciembre de 2026"} ·{" "}
               {departure ? formatTime(departure.startsAt, locale) : "10:00"}
             </p>
             {departure ? (

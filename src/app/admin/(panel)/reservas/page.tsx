@@ -1,3 +1,4 @@
+import { cashCents } from "@/lib/booking/quote";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TicketRefLink } from "@/components/admin/ticket-links";
@@ -33,7 +34,7 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
   let query = db
     .from("bookings")
     .select(
-      "id, reference, customer_name, email, travellers, total_cents, status, created_at, tour_departures(starts_at, tours(title))",
+      "id, reference, customer_name, email, travellers, total_cents, deposit_cents, status, created_at, tour_departures(starts_at, tours(title))",
     )
     .order("created_at", { ascending: false })
     .limit(100);
@@ -105,6 +106,7 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
                 <th className={th}>Fecha</th>
                 <th className={th}>Pax</th>
                 <th className={th}>Total</th>
+                <th className={th}>Efectivo el día</th>
                 <th className={th}>Estado</th>
               </tr>
             </thead>
@@ -130,6 +132,15 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
                   </td>
                   <td className={td}>{b.travellers}</td>
                   <td className={td}>{formatPrice(b.total_cents)}</td>
+                  <td className={td}>
+                    {cashCents(b) > 0 ? (
+                      <span className="font-semibold text-warning-primary">
+                        {formatPrice(cashCents(b))}
+                      </span>
+                    ) : (
+                      <span className="text-tertiary">-</span>
+                    )}
+                  </td>
                   <td className={td}>
                     <BookingStatus status={b.status} />
                   </td>

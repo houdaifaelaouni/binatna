@@ -540,15 +540,43 @@ async function drawTicket(
     font: fonts.bold,
     color: INK,
   });
-  label(page, fonts, "Correo", sx, Y(qrTop + 86));
-  const em = fit(bundle.booking.email, fonts.regular, 10.5, sw);
-  page.drawText(em.text, {
-    x: sx,
-    y: Y(qrTop + 101),
-    size: em.size,
-    font: fonts.regular,
-    color: INK,
-  });
+  // Payment: what was paid online and, for deposit bookings, the cash left
+  // to pay when boarding (the customer and the driver both see it here).
+  const own =
+    bundle.booking.cart?.lines.find((l) => l.id === line.bookingId) ??
+    (line.bookingId === bundle.booking.id ? bundle.booking : null);
+  const cash = own ? own.totalCents - own.onlineCents : 0;
+  label(page, fonts, "Pago", sx, Y(qrTop + 86));
+  if (own && cash > 0) {
+    const paidTxt = pdfSafe(`Pagado ${formatPrice(own.onlineCents)} · `);
+    page.drawText(paidTxt, {
+      x: sx,
+      y: Y(qrTop + 101),
+      size: 10.5,
+      font: fonts.regular,
+      color: INK,
+    });
+    const pillTxt = pdfSafe(`Efectivo al subir: ${formatPrice(cash)}`);
+    const px = sx + fonts.regular.widthOfTextAtSize(paidTxt, 10.5) + 2;
+    const pw = fonts.bold.widthOfTextAtSize(pillTxt, 10.5) + 14;
+    page.drawSvgPath(boxPath(pw, 17, 8.5), { x: px, y: Y(qrTop + 89.5), color: YELLOW });
+    page.drawText(pillTxt, {
+      x: px + 7,
+      y: Y(qrTop + 101),
+      size: 10.5,
+      font: fonts.bold,
+      color: NAVY,
+    });
+  } else {
+    const paid = own ? `Pagado: ${formatPrice(own.totalCents)}` : "Pagado";
+    page.drawText(pdfSafe(paid), {
+      x: sx,
+      y: Y(qrTop + 101),
+      size: 10.5,
+      font: fonts.bold,
+      color: INK,
+    });
+  }
   page.drawText(pdfSafe(`Muestra este QR al subir al bus · llega ${BOARDING_MINUTES} min antes`), {
     x: sx,
     y: Y(qrTop + qrSize + 2),
@@ -602,10 +630,6 @@ async function drawTicket(
     "Lleva tu documento de identidad (DNI, NIE o pasaporte).",
   ];
   // Deposit bookings: the rest is paid in cash when boarding.
-  const own =
-    bundle.booking.cart?.lines.find((l) => l.id === line.bookingId) ??
-    (line.bookingId === bundle.booking.id ? bundle.booking : null);
-  const cash = own ? own.totalCents - own.onlineCents : 0;
   if (cash > 0) tips.push(`Paga ${formatPrice(cash)} en efectivo al subir al bus.`);
   const walletRow = wallet.apple || wallet.google;
   const paxH = 30 + rowsN * rowH;

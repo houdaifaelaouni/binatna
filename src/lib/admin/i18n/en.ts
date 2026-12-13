@@ -1390,6 +1390,8 @@ export const adminEn: Record<string, string> = {
   "Seguidores en Instagram": "Instagram followers",
   "Las cifras deben ser números enteros.": "Figures must be whole numbers.",
   "Señal online €": "Online deposit €",
+  "Cobrar en efectivo": "Collect in cash",
+  Pagado: "Paid",
   "Por persona. El resto se paga en efectivo el día del viaje. Vacío = todo online.":
     "Per person. The rest is paid in cash on the day. Empty = all online.",
   "Por persona. Vacío = todo online.": "Per person. Empty = all online.",
