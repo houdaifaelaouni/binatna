@@ -815,4 +815,6 @@ export const ar: Dictionary = {
     "اليوم تدفع العربون فقط بالبطاقة. والمبلغ المتبقي {cash} تدفعه نقدًا عند الصعود إلى الحافلة.",
   "Confirmar y pagar {amount}": "تأكيد ودفع {amount}",
   "Pagar {amount} con tarjeta": "ادفع {amount} بالبطاقة",
+  "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf":
+    "Arc de Triomf، بجانب Estació del Nord (خارج المحطة)، مترو L1 Arc de Triomf",
 };

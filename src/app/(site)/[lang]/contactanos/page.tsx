@@ -95,7 +95,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               rel="noopener noreferrer"
               className="mt-1 block text-blue underline"
             >
-              {s.meetingPoint}
+              {t(s.meetingPoint)}
             </a>
           </div>
           <p>

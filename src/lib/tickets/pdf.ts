@@ -546,7 +546,7 @@ async function drawTicket(
     bundle.booking.cart?.lines.find((l) => l.id === line.bookingId) ??
     (line.bookingId === bundle.booking.id ? bundle.booking : null);
   const cash = own ? own.totalCents - own.onlineCents : 0;
-  label(page, fonts, "Pago", sx, Y(qrTop + 86));
+  label(page, fonts, "Pago (IVA incluida)", sx, Y(qrTop + 86));
   if (own && cash > 0) {
     const paidTxt = pdfSafe(`Pagado ${formatPrice(own.onlineCents)} · `);
     page.drawText(paidTxt, {

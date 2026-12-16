@@ -70,7 +70,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   // Every home photo comes from the curated library and is used only here,
   // so none repeats a tour card or another page.
   const areaPhotos = Object.fromEntries(
-    destinations.map((d) => [d.area, slotPhoto(`strip-${d.area}`)]),
+    destinations.map((d) => [d.area, slotPhoto(`strip-${d.area}`, locale)]),
   );
   const next = findNextTrip(tours);
   const bySoonest = [...tours].sort(
@@ -172,7 +172,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         locale={locale}
       />
       <WhyBinatna
-        photo={slotPhoto("home-why")}
+        photo={slotPhoto("home-why", locale)}
         title={home.whyTitle}
         reasons={home.reasons}
         locale={locale}

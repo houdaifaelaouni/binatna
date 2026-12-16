@@ -854,4 +854,6 @@ export const fr: Dictionary = {
     "Aujourd'hui, vous ne payez que l'acompte par carte. Les {cash} restants se paient en espèces en montant dans l'autocar.",
   "Confirmar y pagar {amount}": "Confirmer et payer {amount}",
   "Pagar {amount} con tarjeta": "Payer {amount} par carte",
+  "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf":
+    "Arc de Triomf, à côté de l'Estació del Nord (à l'extérieur de la gare), métro L1 Arc de Triomf",
 };

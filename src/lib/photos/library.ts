@@ -11,6 +11,20 @@
  * by replacing its file and its entry here.
  */
 import data from "./library.json";
+import type { Locale } from "@/lib/i18n/config";
+import arAlts from "./alts/ar.json";
+import frAlts from "./alts/fr.json";
+import enAlts from "./alts/en.json";
+
+const ALT_PACKS: Partial<Record<Locale, Record<string, string>>> = { ar: arAlts, fr: frAlts, en: enAlts };
+
+/** Translated caption of a library photo (Spanish is the original in library.json). */
+export function localizePhotoAlt(alt: string, locale: Locale): string {
+  return ALT_PACKS[locale]?.[alt] ?? alt;
+}
+
+const localizePhoto = (photo: LibraryPhoto, locale: Locale): LibraryPhoto =>
+  locale === "es" ? photo : { ...photo, alt: localizePhotoAlt(photo.alt, locale) };
 
 export type PhotoCredit = {
   author: string;
@@ -65,19 +79,23 @@ const SLUG_HINTS: [RegExp, string][] = [
 export function destinationPhotos(
   areaSlug: string | null | undefined,
   tourSlug?: string,
+  locale: Locale = "es",
 ): LibraryPhoto[] | null {
   const area =
     (areaSlug && library.destinations[areaSlug] ? areaSlug : null) ??
     SLUG_HINTS.find(([re]) => tourSlug && re.test(tourSlug))?.[1];
   if (!area) return null;
   const list = library.destinations[area];
-  return list && list.length > 0 ? list : null;
+  if (!list || list.length === 0) return null;
+  return locale === "es" ? list : list.map((photo) => localizePhoto(photo, locale));
 }
 
-export function slotPhoto(name: string): LibraryPhoto | null {
-  return library.slots[name] ?? null;
+export function slotPhoto(name: string, locale: Locale = "es"): LibraryPhoto | null {
+  const photo = library.slots[name];
+  return photo ? localizePhoto(photo, locale) : null;
 }
 
-export function blogCover(slug: string): LibraryPhoto | null {
-  return library.blog[slug] ?? null;
+export function blogCover(slug: string, locale: Locale = "es"): LibraryPhoto | null {
+  const photo = library.blog[slug];
+  return photo ? localizePhoto(photo, locale) : null;
 }

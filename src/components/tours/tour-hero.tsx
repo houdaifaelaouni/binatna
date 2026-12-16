@@ -55,7 +55,7 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
   const cover = tour.image ?? tour.images[0] ?? null;
   const price = next?.priceCents ?? tour.priceFromCents;
   const minutes = tour.durationMinutes ?? (next ? departureMinutes(next) : null);
-  const meeting = tour.meetingPoint ?? site.meetingPoint;
+  const meeting = t(tour.meetingPoint ?? site.meetingPoint);
   const meetingShort = meeting.split(/[,(]/)[0]?.trim() || meeting;
   const dateFmt = (opts: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale, { ...opts, timeZone: TZ }).format(new Date(next!.startsAt));
@@ -205,14 +205,16 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
                 <span className="text-sm text-[#B5C3D7]">{t("por persona")}</span>
               </p>
             )}
-            <ButtonLink
-              href="#reservar"
-              size="lg"
-              shape="pill"
-              className="min-h-[52px] bg-yellow px-6 font-bold text-[#0F172A] shadow-[0_8px_20px_rgba(252,185,44,0.35)] hover:bg-yellow/90"
-            >
-              {next ? t("Reservar mi plaza") : t("Ver fechas")}
-            </ButtonLink>
+            {next && (
+              <ButtonLink
+                href="#reservar"
+                size="lg"
+                shape="pill"
+                className="min-h-[52px] bg-yellow px-6 font-bold text-[#0F172A] shadow-[0_8px_20px_rgba(252,185,44,0.35)] hover:bg-yellow/90"
+              >
+                {t("Reservar mi plaza")}
+              </ButtonLink>
+            )}
           </div>
           {tour.priceNote && (
             <p className="mt-4 flex max-w-[540px] gap-2 rounded-xl bg-yellow/15 px-3.5 py-2.5 text-sm font-semibold text-yellow ring-1 ring-yellow/40 ring-inset">

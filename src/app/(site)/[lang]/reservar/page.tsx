@@ -122,7 +122,7 @@ async function Checkout({
               <div className="flex justify-between gap-4 py-2.5">
                 <dt className="text-tertiary">{t("Punto de encuentro")}</dt>
                 <dd className="max-w-[60%] text-end">
-                  {departure.tour.meetingPoint ?? site.meetingPoint}
+                  {t(departure.tour.meetingPoint ?? site.meetingPoint)}
                 </dd>
               </div>
               <div className="flex justify-between gap-4 py-2.5">

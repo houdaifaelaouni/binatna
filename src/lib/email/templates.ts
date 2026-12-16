@@ -34,11 +34,13 @@ export function paidRows(
   paidLabel = "Total pagado",
 ): [string, string][] {
   const online = b.onlineCents ?? b.totalCents;
-  if (online >= b.totalCents) return [[paidLabel, formatPrice(b.totalCents)]];
+  // Prices to the public in Spain always show that VAT (IVA) is included.
+  const money = (cents: number) => `${formatPrice(cents)} (IVA incluida)`;
+  if (online >= b.totalCents) return [[paidLabel, money(b.totalCents)]];
   return [
-    ["Total", formatPrice(b.totalCents)],
-    ["Pagado online (señal)", formatPrice(online)],
-    ["En efectivo el día del viaje", formatPrice(b.totalCents - online)],
+    ["Total", money(b.totalCents)],
+    ["Pagado online (señal)", money(online)],
+    ["En efectivo el día del viaje", money(b.totalCents - online)],
   ];
 }
 
@@ -189,7 +191,7 @@ export function paymentFailedEmail(b: EmailBooking, retryUrl: string): EmailCont
     ["Referencia", b.reference],
     ["Excursión", b.tour.title],
     ["Viajeros", String(b.travellers)],
-    ["Total", formatPrice(b.totalCents)],
+    ["Total", `${formatPrice(b.totalCents)} (IVA incluida)`],
   ];
   return {
     subject: `No hemos podido cobrar tu reserva ${b.reference}`,
@@ -383,11 +385,13 @@ export function ticketEmail(
   wallet?: EmailWallet,
 ): EmailContent {
   const blocks = lines.map((l) => ticketBlock(l, wallet)).join("");
+  const paid = paidRows(b.cart ?? b);
   const html = layout(
     `Tu ticket ${b.reference}`,
     `<h1 style="font-size:24px;margin:0 0 6px;letter-spacing:-.3px">Aquí tienes tu ticket</h1>
 <p style="margin:0;color:#3d4650">Hola ${esc(b.customerName)}, te adjuntamos el ticket en PDF. Muéstralo en el móvil o impreso el día de la excursión.</p>
 ${blocks}
+${rows(paid)}
 ${emailButton(urls.pdf, "Descargar ticket (PDF)", "#10B981", "#0f1720", true)}
 <p style="margin:14px 0 0;text-align:center"><a href="${esc(urls.ticket)}" style="color:#5B1FE8;font-weight:bold">Ver o editar el ticket en la web</a></p>`,
   );
@@ -397,6 +401,8 @@ ${emailButton(urls.pdf, "Descargar ticket (PDF)", "#10B981", "#0f1720", true)}
     `Hola ${b.customerName}, te adjuntamos el ticket en PDF. Muéstralo en el móvil o impreso el día de la excursión.`,
     ``,
     ...lines.flatMap((l) => ticketText(l, wallet)),
+    textRows(paid),
+    ``,
     `Descargar ticket (PDF): ${urls.pdf}`,
     `Ver o editar el ticket: ${urls.ticket}`,
     ``,

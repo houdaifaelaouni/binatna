@@ -7,6 +7,7 @@ import { mediaUrl } from "@/lib/tours/media";
 import { blogCover, type PhotoCredit } from "@/lib/photos/library";
 import { sanitizeDoc, type RichDoc } from "./rich-text";
 import { LEGAL_DEFAULTS } from "./legal-defaults";
+import { localizeLegalDefault } from "./legal-i18n";
 
 /** Cache tag for posts, pages and FAQs; editor publishes call updateTag(CONTENT_TAG). */
 export const CONTENT_TAG = "content";
@@ -66,8 +67,13 @@ type MediaJoin = {
 } | null;
 
 /** Post cover: the curated, credited library photo for the post when there is one. */
-function cover(media: MediaJoin, title: string, slug?: string): Cover {
-  const curated = slug ? blogCover(slug) : null;
+function cover(
+  media: MediaJoin,
+  title: string,
+  slug?: string,
+  locale: Locale = defaultLocale,
+): Cover {
+  const curated = slug ? blogCover(slug, locale) : null;
   if (curated) return { url: curated.url, alt: curated.alt, credit: curated.credit };
   const url = mediaUrl(media);
   return url ? { url, alt: media?.alt ?? title } : null;
@@ -102,7 +108,7 @@ export async function getPublishedPosts(locale: Locale = defaultLocale): Promise
       publishedAt: p.published_at,
       readingMinutes: p.reading_minutes,
       tags: p.tags,
-      cover: cover(p.media as MediaJoin, title, p.slug),
+      cover: cover(p.media as MediaJoin, title, p.slug, locale),
     };
   });
 }
@@ -131,7 +137,7 @@ export async function getPostBySlug(
     publishedAt: data.published_at,
     readingMinutes: data.reading_minutes,
     tags: data.tags,
-    cover: cover(data.media as MediaJoin, title, data.slug),
+    cover: cover(data.media as MediaJoin, title, data.slug, locale),
     content: sanitizeDoc(tr.content ?? data.content),
     seoTitle: str(tr.seo_title, data.seo_title),
     seoDescription: str(tr.seo_description, data.seo_description),
@@ -158,11 +164,12 @@ export async function getPageBySlug(
     // publishes their own version, show the default text from docs/legal/drafts.
     const fallback = Object.hasOwn(LEGAL_DEFAULTS, slug) ? LEGAL_DEFAULTS[slug] : null;
     if (!fallback) return null;
+    const localized = localizeLegalDefault(slug, locale, fallback);
     return {
       slug,
-      title: fallback.title,
+      title: localized.title,
       kind: "legal",
-      content: sanitizeDoc(fallback.content),
+      content: sanitizeDoc(localized.content),
       seoTitle: null,
       seoDescription: null,
       updatedAt: "2026-12-13T00:00:00Z",

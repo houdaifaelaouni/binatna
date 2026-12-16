@@ -5,7 +5,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { createT } from "@/lib/i18n/translate";
 import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale } from "@/lib/i18n/config";
-import { library, type LibraryPhoto } from "@/lib/photos/library";
+import { library, localizePhotoAlt, type LibraryPhoto } from "@/lib/photos/library";
 import { destinations } from "@/lib/site";
 
 export async function generateMetadata({
@@ -26,24 +26,26 @@ export default async function CreditsPage({ params }: PageProps<"/[lang]/credito
   if (!isLocale(lang)) notFound();
   const t = createT(lang);
   const areaLabel = (area: string) => t(destinations.find((d) => d.area === area)?.label ?? area);
+  const localize = (list: LibraryPhoto[]) =>
+    list.map((p) => ({ ...p, alt: localizePhotoAlt(p.alt, lang) }));
 
   const groups: { title: string; photos: LibraryPhoto[] }[] = [
     ...Object.entries(library.destinations).map(([area, list]) => ({
       title: areaLabel(area),
-      photos: [
+      photos: localize([
         ...list,
         ...[library.slots[`strip-${area}`]].filter(Boolean),
         ...library.aboutGallery.filter((p) => p.area === area),
-      ],
+      ]),
     })),
     {
       title: t("Inicio, Sobre nosotros y blog"),
-      photos: [
+      photos: localize([
         ...Object.entries(library.slots)
           .filter(([k]) => !(k.startsWith("strip-") && k.slice(6) in library.destinations))
           .map(([, p]) => p),
         ...Object.values(library.blog),
-      ],
+      ]),
     },
   ];
 

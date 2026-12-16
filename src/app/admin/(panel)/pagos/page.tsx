@@ -31,6 +31,7 @@ import {
   stripeConfig,
   stripeKeyProblem,
 } from "@/lib/payments/config";
+import { cashCents } from "@/lib/booking/quote";
 import { appUrl } from "@/lib/seo/site-url";
 import { createClient } from "@/lib/supabase/server";
 import { formatPrice } from "@/lib/tours/format";
@@ -87,11 +88,11 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
     saved[f] ? "Guardada en el admin" : process.env[f] ? "En Vercel" : "Falta";
   const db = await createClient();
 
-  const [{ data: recent }, { data: events }] = await Promise.all([
+  const [{ data: recent }, { data: events }, { data: payers }] = await Promise.all([
     db
       .from("payments")
       .select(
-        "id, provider, provider_ref, amount_cents, status, created_at, bookings(id, reference)",
+        "id, provider, provider_ref, amount_cents, status, created_at, bookings(id, reference, customer_name, email)",
       )
       .order("created_at", { ascending: false })
       .limit(50),
@@ -100,9 +101,19 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
       .select("provider, received_at")
       .order("received_at", { ascending: false })
       .limit(200),
+    // Who paid: paid bookings with the customer's name, email and trip.
+    db
+      .from("bookings")
+      .select(
+        "id, reference, customer_name, email, phone, travellers, total_cents, deposit_cents, status, created_at, tour_departures(starts_at, tours(title))",
+      )
+      .eq("status", "paid")
+      .order("created_at", { ascending: false })
+      .limit(100),
   ]);
 
   const rows = recent ?? [];
+  const paidBookings = payers ?? [];
   const sum = (status: string) =>
     rows.filter((p) => p.status === status).reduce((n, p) => n + p.amount_cents, 0);
   const count = (status: string) => rows.filter((p) => p.status === status).length;
@@ -302,12 +313,86 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
       </div>
 
       <div className="mt-6">
+        <Panel
+          title="Clientes que han pagado"
+          description="Personas que han pagado su reserva en Binatna: nombre, email, excursión e importe (con IVA incluida)."
+        >
+          {paidBookings.length ? (
+            <Table>
+              <thead>
+                <tr>
+                  <th className={th}>Cliente</th>
+                  <th className={th}>Excursión</th>
+                  <th className={th}>Reserva</th>
+                  <th className={th}>Pagado</th>
+                  <th className={th}>En efectivo el día</th>
+                  <th className={th}>Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                {paidBookings.map((b) => {
+                  const cash = cashCents(b);
+                  const paidOnline = b.total_cents - cash;
+                  return (
+                    <tr key={b.id}>
+                      <td className={td}>
+                        <Link
+                          className="font-medium text-primary hover:text-brand-secondary hover:underline"
+                          href={`/admin/reservas/${b.id}`}
+                        >
+                          {b.customer_name}
+                        </Link>
+                        <br />
+                        <span className="text-tertiary">{b.email}</span>
+                        {b.phone && <span className="block text-tertiary">{b.phone}</span>}
+                      </td>
+                      <td className={td}>
+                        {b.tour_departures?.tours?.title ?? "-"}
+                        <br />
+                        <span className="text-tertiary">
+                          {b.travellers} {b.travellers === 1 ? "viajero" : "viajeros"}
+                        </span>
+                      </td>
+                      <td className={td}>
+                        <Link
+                          href={`/admin/reservas/${b.id}`}
+                          className="font-medium text-primary hover:text-brand-secondary"
+                        >
+                          {b.reference}
+                        </Link>
+                      </td>
+                      <td className={td}>{formatPrice(paidOnline)}</td>
+                      <td className={td}>
+                        {cash > 0 ? (
+                          <span className="font-semibold text-warning-primary">
+                            {formatPrice(cash)}
+                          </span>
+                        ) : (
+                          <span className="text-tertiary">-</span>
+                        )}
+                      </td>
+                      <td className={`${td} whitespace-nowrap`}>{when(b.created_at)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </Table>
+          ) : (
+            <EmptyState illustration="tickets" title="Aún no hay clientes que hayan pagado">
+              Aparecerán aquí en cuanto alguien pague una reserva.
+            </EmptyState>
+          )}
+        </Panel>
+      </div>
+
+      <div className="mt-6">
         <Panel title="Últimos pagos">
           {rows.length ? (
             <Table>
               <thead>
                 <tr>
                   <th className={th}>Fecha</th>
+                  <th className={th}>Cliente</th>
                   <th className={th}>Reserva</th>
                   <th className={th}>Pasarela</th>
                   <th className={th}>Importe</th>
@@ -318,6 +403,11 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
                 {rows.map((p) => (
                   <tr key={p.id}>
                     <td className={`${td} whitespace-nowrap`}>{when(p.created_at)}</td>
+                    <td className={td}>
+                      {p.bookings.customer_name}
+                      <br />
+                      <span className="text-tertiary">{p.bookings.email}</span>
+                    </td>
                     <td className={td}>
                       <Link
                         href={`/admin/reservas/${p.bookings.id}`}

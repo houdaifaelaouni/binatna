@@ -53,7 +53,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             </p>
             <p className="mt-2 max-w-md text-md text-tertiary">
               {t("Autocar, guía local y logística incluidos. Salimos desde {place}.", {
-                place: siteDefaults.meetingPoint,
+                place: t(siteDefaults.meetingPoint),
               })}
             </p>
             {openDepartures > 0 && (

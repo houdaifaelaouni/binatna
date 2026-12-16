@@ -23,6 +23,11 @@ export const TRANSLATABLE: Record<Entity, FieldDef[]> = {
     { field: "price_note", label: "Aviso junto al precio", kind: "text" },
     { field: "seo_title", label: "Título SEO", kind: "text" },
     { field: "seo_description", label: "Descripción SEO", kind: "long" },
+    {
+      field: "image_alt",
+      label: "Texto alternativo de las fotos (uno por línea, en el mismo orden)",
+      kind: "list",
+    },
   ],
   tour_itinerary: [
     { field: "time_label", label: "Hora", kind: "text" },

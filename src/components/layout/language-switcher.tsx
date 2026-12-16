@@ -5,15 +5,9 @@ import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { iconButtonClasses } from "@/components/ui/icon-button";
 import { cn } from "@/lib/cn";
-import {
-  localeFlags,
-  localeNames,
-  localizePath,
-  locales,
-  splitLocale,
-  type Locale,
-} from "@/lib/i18n/config";
+import { localeNames, localizePath, locales, splitLocale, type Locale } from "@/lib/i18n/config";
 import { createT } from "@/lib/i18n/translate";
+import { Flag } from "./flag";
 
 /**
  * The page path without a locale prefix. Spanish pages are served from an
@@ -42,9 +36,7 @@ function Menu({ locale }: { locale: Locale }) {
           "h-9 cursor-pointer list-none [&::-webkit-details-marker]:hidden",
         )}
       >
-        <span aria-hidden className="text-base leading-none">
-          {localeFlags[locale]}
-        </span>
+        <Flag locale={locale} />
         <span className="sr-only">{t("Idioma")}: </span>
         {locale}
       </summary>
@@ -57,13 +49,11 @@ function Menu({ locale }: { locale: Locale }) {
               lang={l}
               aria-current={l === locale ? "true" : undefined}
               className={cn(
-                "block rounded-md px-3 py-2 text-sm font-medium hover:bg-secondary",
+                "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-secondary",
                 l === locale ? "text-brand-secondary" : "text-secondary",
               )}
             >
-              <span aria-hidden className="me-2">
-                {localeFlags[l]}
-              </span>
+              <Flag locale={l} />
               {localeNames[l]}
             </NextLink>
           </li>

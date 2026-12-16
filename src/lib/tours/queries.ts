@@ -60,15 +60,19 @@ function toImages(
   title: string,
   areaSlug?: string | null,
   slug?: string,
+  alts: string[] = [],
+  locale: Locale = defaultLocale,
 ): TourImage[] {
-  const curated = destinationPhotos(areaSlug, slug);
+  const curated = destinationPhotos(areaSlug, slug, locale);
   if (curated) return curated.map(({ url, alt, credit }) => ({ url, alt, credit }));
   return [...rows]
     .sort((a, b) => a.sort_order - b.sort_order)
     .flatMap((img, i) => {
       const url = mediaUrl(img.media);
-      // TODO(US-27): real alt text per image; this fallback is descriptive only.
-      return url ? [{ url, alt: img.alt ?? `${title}, foto ${i + 1}` }] : [];
+      if (!url) return [];
+      // Translated alt text (tour overlay field image_alt, one per photo in
+      // order) wins; else the Spanish alt stored on the photo.
+      return [{ url, alt: alts[i] ?? img.alt ?? `${title}, foto ${i + 1}` }];
     });
 }
 
@@ -88,9 +92,17 @@ function toSummary(
   },
   now: number,
   tr: Record<string, unknown> = {},
+  locale: Locale = defaultLocale,
 ): TourSummary {
   const title = str(tr.title, row.title);
-  const images = toImages(row.tour_images, title, row.area_slug, row.slug);
+  const images = toImages(
+    row.tour_images,
+    title,
+    row.area_slug,
+    row.slug,
+    strList(tr.image_alt, []),
+    locale,
+  );
   return {
     slug: row.slug,
     title,
@@ -130,7 +142,7 @@ export async function getPublishedTours(locale: Locale = defaultLocale): Promise
     rows.map((r) => r.id),
     locale,
   );
-  return rows.map((row) => toSummary(row, now, overlay.get(row.id)));
+  return rows.map((row) => toSummary(row, now, overlay.get(row.id), locale));
 }
 
 export async function getTourSlugs(): Promise<string[]> {
@@ -183,7 +195,12 @@ export async function getTourBySlug(
     ),
   ]);
   const tr = tourTr.get(data.id) ?? {};
-  const summary = toSummary(data as unknown as Parameters<typeof toSummary>[0], Date.now(), tr);
+  const summary = toSummary(
+    data as unknown as Parameters<typeof toSummary>[0],
+    Date.now(),
+    tr,
+    locale,
+  );
   return {
     ...summary,
     id: data.id,
@@ -202,7 +219,14 @@ export async function getTourBySlug(
     seoTitle: str(tr.seo_title, data.seo_title),
     seoDescription: str(tr.seo_description, data.seo_description),
     priceNote: str(tr.price_note, data.price_note),
-    images: toImages(data.tour_images as ImageRow[], summary.title, data.area_slug, data.slug),
+    images: toImages(
+      data.tour_images as ImageRow[],
+      summary.title,
+      data.area_slug,
+      data.slug,
+      strList(tr.image_alt, []),
+      locale,
+    ),
     itinerary: [...data.tour_itinerary]
       .sort((a, b) => a.sort_order - b.sort_order)
       .map((s) => {

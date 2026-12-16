@@ -91,7 +91,7 @@ export async function Header({ locale }: { locale: Locale }) {
           </a>
           <a
             href={site.whatsappHref}
-            className={cn(action, "2xl:hidden")}
+            className={cn(action, "hidden sm:inline-flex 2xl:hidden")}
             aria-label={t("Escríbenos por WhatsApp")}
             target="_blank"
             rel="noopener noreferrer"
@@ -99,9 +99,8 @@ export async function Header({ locale }: { locale: Locale }) {
             <WhatsAppIcon />
           </a>
           <CartLink />
-          <div className="hidden md:block">
-            <LanguageSwitcher locale={locale} />
-          </div>
+          {/* Language button at the top on every screen, with SVG flags (Morocco for Arabic). */}
+          <LanguageSwitcher locale={locale} />
           <Link
             href="/ofertas-de-viajes"
             className={buttonClasses({ size: "sm" }, "hidden whitespace-nowrap md:inline-flex")}

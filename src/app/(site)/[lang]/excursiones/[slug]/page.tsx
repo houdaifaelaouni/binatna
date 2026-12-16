@@ -202,7 +202,7 @@ async function TourPageBody({
                   </InfoCard>
                   <InfoCard title={t("Punto de encuentro")} tinted>
                     <p className="text-sm text-secondary">
-                      {tour.meetingPoint ?? site.meetingPoint}
+                      {t(tour.meetingPoint ?? site.meetingPoint)}
                     </p>
                     {next && (
                       <p className="mt-2 text-sm text-tertiary">
@@ -410,14 +410,16 @@ function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }
         ) : (
           <p className="text-sm text-tertiary">{t("Nuevas fechas próximamente")}</p>
         )}
-        <ButtonLink
-          href="#reservar"
-          size="md"
-          shape="pill"
-          className="min-h-12 shrink-0 bg-yellow px-5 font-bold text-[#0F172A] hover:bg-yellow/90"
-        >
-          {next ? t("Reservar plaza") : t("Ver fechas")}
-        </ButtonLink>
+        {next && (
+          <ButtonLink
+            href="#reservar"
+            size="md"
+            shape="pill"
+            className="min-h-12 shrink-0 bg-yellow px-5 font-bold text-[#0F172A] hover:bg-yellow/90"
+          >
+            {t("Reservar plaza")}
+          </ButtonLink>
+        )}
       </div>
     </div>
   );

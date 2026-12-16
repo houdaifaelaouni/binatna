@@ -1,0 +1,330 @@
+{
+  "andorra-la-vella-mercado-de-navidad": {
+    "title": "Andorra la Vella + Grandvalira: snow and shopping in one day",
+    "area": "Andorra",
+    "summary": "Day trip by coach from Barcelona: snow in Grandvalira and shopping in Andorra la Vella. Sunday 27 December, from €36 per person.",
+    "description": [
+      "In December, Andorra la Vella fills up with lights and decorations, and its Christmas market takes over the centre with craft stalls, sweets and hot drinks. All of it surrounded by mountains, about three and a half hours from Barcelona.",
+      "On arrival, anyone who wants can join a short guided walk of 20 to 30 minutes to get their bearings. After that, the afternoon is yours: walk around the market, head up to the old town to Casa de la Vall and the church of Sant Esteve, hit the shops or take a dip at the Caldea spa (ticket separate)."
+    ],
+    "highlights": [
+      "Andorra is not in the European Union and there are border checks: bring a valid ID card or passport.",
+      "On the way back there are customs limits on purchases (tobacco, alcohol and other goods).",
+      "In December it is cold in the Pyrenees: bring a coat, gloves and comfortable shoes.",
+      "Food, shopping and tickets such as Caldea are at your own expense."
+    ],
+    "inclusions": [
+      "Private return coach from Barcelona",
+      "Tripcelona escort guide throughout the trip",
+      "Optional guided walk of 20-30 minutes",
+      "City map",
+      "Assistance throughout the trip"
+    ],
+    "exclusions": ["Food and drinks", "Shopping and personal expenses", "Tickets to Caldea or other activities"],
+    "packing_list": [
+      "Valid ID card or passport (mandatory)",
+      "Warm clothes, gloves and a hat",
+      "Comfortable shoes"
+    ],
+    "meeting_point": "Arc de Triomf, next to the Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelona), outside the station. Metro L1 Arc de Triomf.",
+    "image_alt": [
+      "Skiers on the Grandvalira slopes, with snow-capped mountains in the background",
+      "Plaça d'Andorra la Vella with the Dama de Gel monument",
+      "Walk along the Valira river and buildings in the centre of Andorra la Vella",
+      "Andorra la Vella Christmas market with lit stalls",
+      "Sant Esteve church and stone houses in the old town of Andorra la Vella",
+      "Travellers near the slopes, with mountain buildings in the background",
+      "Skiers in the snow next to a station fence",
+      "Grandvalira slopes under a blue sky and sunshine",
+      "Valira river between rocks, with the bridge and houses in the background",
+      "Skiers and walkers in the snow in Grandvalira",
+      "Pine trees and the entrance to the Grandvalira ski resort"
+    ],
+    "itinerary": [
+      { "title": "Departure from Arc de Triomf (next to the Estació del Nord)", "body": null },
+      { "title": "Grandvalira (2 h)", "body": null },
+      { "title": "Andorra la Vella", "body": null },
+      { "title": "Return from Andorra", "body": null },
+      { "title": "Approximate arrival in Barcelona", "body": null }
+    ],
+    "faqs": [
+      {
+        "question": "Do I need any documents?",
+        "answer": "Yes. Andorra is not part of the European Union and there are border checks: bring a valid ID card or passport."
+      },
+      {
+        "question": "Can I go shopping in Andorra?",
+        "answer": "Yes, you will have free time to shop. Keep in mind the customs limits on the way back, especially for tobacco and alcohol."
+      },
+      {
+        "question": "What time do we get back?",
+        "answer": "We leave Andorra at 19:00 and arrive in Barcelona around 22:30, depending on traffic and the border."
+      }
+    ]
+  },
+  "carcassonne-ciudad-medieval": {
+    "title": "Carcassonne, the medieval city",
+    "area": "Carcassonne (France)",
+    "summary": "Day trip from Barcelona to the medieval Cité of Carcassonne, with a guided walk. Sunday 14 February 2027 (Valentine's Day), €35 per person.",
+    "description": [
+      "Carcassonne is home to one of Europe's most complete walled medieval cities: the Cité, with its double walls, towers and count's castle above the River Aude.",
+      "We arrive mid-morning and explore it with our guide; then you have the afternoon free to eat, wander its streets and shops or visit the castle on your own."
+    ],
+    "highlights": [
+      "We travel to France: bring a valid ID card, passport or NIE/TIE (mandatory).",
+      "Food and castle entry (optional) are not included.",
+      "Bring comfortable shoes and warm clothes."
+    ],
+    "inclusions": [
+      "Private return coach from Barcelona",
+      "Tripcelona guide all day",
+      "Assistance during the trip"
+    ],
+    "exclusions": ["Food", "Castle entry (optional)"],
+    "packing_list": [
+      "Valid ID card, passport or NIE/TIE (mandatory)",
+      "Comfortable shoes",
+      "Warm clothes"
+    ],
+    "meeting_point": "Arc de Triomf, next to the Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelona), outside the station. Metro L1 Arc de Triomf.",
+    "image_alt": [
+      "Medieval stone bridge over the river",
+      "Cobbled street in a medieval village",
+      "Stone houses by the river",
+      "Arcades on a medieval square"
+    ],
+    "itinerary": [
+      { "title": "Departure from Arc de Triomf (next to the Estació del Nord)", "body": null },
+      { "title": "Arrival in Carcassonne", "body": null },
+      { "title": "Guided walk around the Cité", "body": null },
+      { "title": "Free time", "body": null },
+      { "title": "Return to Barcelona", "body": null },
+      { "title": "Approximate arrival in Barcelona", "body": null }
+    ],
+    "faqs": [
+      { "question": "What document do I need?", "answer": "A valid ID card, passport or NIE/TIE." },
+      { "question": "Is the guided tour included?", "answer": "Yes, the walk around the Cité with our guide." },
+      { "question": "What time do we get back?", "answer": "Departure at 17:30, arrival around 21:00." }
+    ]
+  },
+  "el-canon-del-vero-alquezar-y-la-ruta-de-las-pasarelas": {
+    "title": "Alquézar + the Vero river walkways",
+    "area": "Alquézar",
+    "summary": "Day trip from Barcelona to Alquézar and the Pasarelas del río Vero route, by coach with a guide. Sunday 16 May 2027, €35 per person.",
+    "description": [
+      "Alquézar, one of the most beautiful villages in Spain, stands on a rock in the Sierra de Guara (Huesca), crowned by its collegiate church and the remains of its castle.",
+      "We walk the Pasarelas del río Vero route: walkways and stairways fixed to the canyon walls above turquoise water. Then you have free time to eat, stroll around the village or swim in the river."
+    ],
+    "highlights": [
+      "Entry to the Pasarelas (€5) is paid in cash on the day of the trip.",
+      "The route is easy: about 3 km with steps.",
+      "Bring comfortable shoes, water, a cap, swimwear and a towel."
+    ],
+    "inclusions": [
+      "Private return coach from Barcelona",
+      "Tripcelona guide all day",
+      "Assistance during the trip"
+    ],
+    "exclusions": ["Pasarelas entry (€5 in cash on the day of the trip)", "Collegiate church (optional)", "Food"],
+    "packing_list": ["Comfortable shoes", "Water", "Cap", "Swimwear and towel"],
+    "meeting_point": "Arc de Triomf, next to the Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelona), outside the station. Metro L1 Arc de Triomf.",
+    "image_alt": [
+      "La Choca canyon in the Sierra de Guara",
+      "Swimming in the pools of the Sierra de Guara",
+      "Cave on the Vero river with bathers",
+      "Rooftops of Alquézar and the sierra"
+    ],
+    "itinerary": [
+      { "title": "Departure from Arc de Triomf (next to the Estació del Nord)", "body": null },
+      { "title": "Arrival in Alquézar", "body": null },
+      { "title": "Pasarelas route (about 2 h)", "body": null },
+      { "title": "Free time", "body": null },
+      { "title": "Return to Barcelona", "body": null },
+      { "title": "Approximate arrival in Barcelona", "body": null }
+    ],
+    "faqs": [
+      { "question": "Is the route difficult?", "answer": "No, it is easy, about 3 km with steps." },
+      { "question": "Can you swim?", "answer": "Yes, anyone who wants can swim in the river." },
+      { "question": "How much is the entry?", "answer": "€5 in cash, paid there." }
+    ]
+  },
+  "el-reto-del-pirineo-exploracion-de-queralbs-y-el-mitico-vall-de-nuria": {
+    "title": "Queralbs + Vall de Núria",
+    "area": "Pyrenees",
+    "summary": "Day trip from Barcelona to Queralbs and the Vall de Núria by coach with a guide. Sunday 7 March 2027, €35 per person (Cremallera train extra).",
+    "description": [
+      "We start in Queralbs, a village of stone houses and slate roofs at 1,220 metres, with its Romanesque church of Sant Jaume.",
+      "From there we all go up together on the Cremallera rack train to the Vall de Núria, at almost 2,000 metres: a valley you cannot reach by car, with its sanctuary, its lake and, usually in March, snow. You have free time to enjoy it before heading back down."
+    ],
+    "highlights": [
+      "The Cremallera train is not included: it costs about €30 per person, paid there, and includes the cable car.",
+      "Food is not included; there are picnic areas if you want to bring your own.",
+      "Bring warm clothes, mountain shoes, gloves and sunglasses."
+    ],
+    "inclusions": [
+      "Private return coach from Barcelona",
+      "Tripcelona guide all day",
+      "Assistance during the trip"
+    ],
+    "exclusions": [
+      "Cremallera train Queralbs–Núria (about €30, paid there; includes the cable car)",
+      "Food"
+    ],
+    "packing_list": [
+      "Warm clothes",
+      "Mountain shoes",
+      "Gloves",
+      "Sunglasses",
+      "Food if you want a picnic"
+    ],
+    "meeting_point": "Arc de Triomf, next to the Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelona), outside the station. Metro L1 Arc de Triomf.",
+    "image_alt": [
+      "Queralbs + Vall de Núria, photo 1",
+      "Queralbs + Vall de Núria, photo 2",
+      "Queralbs + Vall de Núria, photo 3",
+      "Queralbs + Vall de Núria, photo 4",
+      "Queralbs + Vall de Núria, photo 5",
+      "Queralbs + Vall de Núria, photo 6",
+      "Queralbs + Vall de Núria, photo 7"
+    ],
+    "itinerary": [
+      { "title": "Departure from Arc de Triomf (next to the Estació del Nord)", "body": null },
+      { "title": "Arrival in Queralbs", "body": null },
+      { "title": "Cremallera ride up to Núria", "body": null },
+      { "title": "Free time in the Vall de Núria", "body": null },
+      { "title": "Cremallera ride down", "body": null },
+      { "title": "Return to Barcelona", "body": null },
+      { "title": "Approximate arrival in Barcelona", "body": null }
+    ],
+    "faqs": [
+      {
+        "question": "Is the Cremallera included?",
+        "answer": "No, it costs about €30 and is paid there; we go up all together."
+      },
+      { "question": "Is there snow in March?", "answer": "Usually yes, in the Vall de Núria." },
+      { "question": "Can I bring food?", "answer": "Yes, there are picnic areas." }
+    ]
+  },
+  "nieve-la-molina-puigcerda": {
+    "title": "Snow in La Molina + Puigcerdà",
+    "area": "La Molina",
+    "summary": "Day trip from Barcelona to the snow in La Molina and the lake in Puigcerdà. Sunday 17 January 2027, €35 per person, coach and guide.",
+    "description": [
+      "We spend the day in La Molina, one of the oldest ski resorts in the Catalan Pyrenees. No skiing needed: it is a day for walking in the snow, taking photos and sledging.",
+      "In the afternoon we go down to Puigcerdà, the capital of Cerdanya, to walk by its lake and through the streets of the old town before heading back to Barcelona."
+    ],
+    "highlights": [
+      "If there is no snow, we tell you in advance and offer a date change or a refund.",
+      "Food, the cable car, sledge or ski hire and the ski pass are not included.",
+      "Bring warm clothes, waterproof shoes, gloves, sunglasses and sunscreen."
+    ],
+    "inclusions": [
+      "Private return coach from Barcelona",
+      "Tripcelona guide all day",
+      "Assistance during the trip"
+    ],
+    "exclusions": ["Food", "Cable car", "Sledge or ski hire", "Ski pass"],
+    "packing_list": [
+      "Warm clothes",
+      "Waterproof shoes",
+      "Gloves",
+      "Sunglasses",
+      "Sunscreen"
+    ],
+    "meeting_point": "Arc de Triomf, next to the Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelona), outside the station. Metro L1 Arc de Triomf.",
+    "image_alt": [
+      "Chairlift and skiers on the La Molina slope",
+      "La Molina resort area with skiers and mountains in the background",
+      "Snowy Pyrenees peaks above a reddish rock gorge",
+      "Snowy mountain ridge with pine trees in the Pyrenees"
+    ],
+    "itinerary": [
+      { "title": "Departure from Arc de Triomf (next to the Estació del Nord)", "body": null },
+      { "title": "Arrival in La Molina", "body": null },
+      { "title": "Leave for Puigcerdà", "body": null },
+      { "title": "Puigcerdà: lake and old town", "body": null },
+      { "title": "Return to Barcelona", "body": null },
+      { "title": "Approximate arrival in Barcelona", "body": null }
+    ],
+    "faqs": [
+      { "question": "Do I need to know how to ski?", "answer": "No, it is a day to enjoy the snow." },
+      {
+        "question": "What if there is no snow?",
+        "answer": "We tell you in advance and offer a date change or a refund."
+      },
+      {
+        "question": "Where can I eat?",
+        "answer": "There are restaurants in La Molina and Puigcerdà; you can also bring your own food."
+      }
+    ]
+  },
+  "village-de-noel-le-barcares": {
+    "title": "Village de Noël in Le Barcarès: Christmas by the sea",
+    "area": "Le Barcarès (France)",
+    "summary": "A December Saturday to cross the border and spend the afternoon at one of the biggest Christmas villages in southern France, with entry and the coach from Barcelona included.",
+    "description": [
+      "Every winter, Le Barcarès, on the Roussillon coast, turns into a huge Christmas village on the shores of the Mediterranean. Streets of lit stalls, giant decorations, an ice rink, rides and food stalls fill the site all season long.",
+      "We leave Barcelona in the morning and arrive at midday. From then on, the afternoon is yours: stroll among the lights, try the sweets and mulled wine at the stalls, ice skate or go on the rides. As night falls, with everything lit up, we head back to Barcelona by coach.",
+      "It is a plan for couples, friends or families, with no worries about driving or parking."
+    ],
+    "highlights": [
+      "Entry to the Village de Noël included",
+      "Return coach from Barcelona",
+      "Free afternoon among lights, stalls and ice rink",
+      "A day in France without driving or parking"
+    ],
+    "inclusions": ["Return coach from Barcelona", "Entry to the Village de Noël", "Escort guide"],
+    "exclusions": ["Food and drinks", "Shopping and paid rides"],
+    "packing_list": [
+      "Valid ID card or passport (we are going to France)",
+      "Warm clothes and comfortable shoes",
+      "Something to eat or money for the stalls"
+    ],
+    "meeting_point": "Plaza España, Barcelona",
+    "seo_title": "Village de Noël in Le Barcarès from Barcelona | Binatna",
+    "seo_description": "Day trip to the Christmas village of Le Barcarès in France, with coach from Barcelona and entry included. Book online.",
+    "image_alt": [
+      "Lit walkway at the Village de Noël at night, with the Ferris wheel and the big ball of lights",
+      "Christmas decorations at the Village de Noël in Le Barcarès",
+      "Santa Claus and snowy fir trees in front of the liner Lydia, Le Barcarès",
+      "The liner Lydia on the seafront promenade of Le Barcarès",
+      "Catalan boats in the port of Le Barcarès",
+      "Port-Barcarès marina with the snow-capped Canigó in the background",
+      "Stalls at the Le Barcarès Christmas market",
+      "Lights and decorations at the Village de Noël in Le Barcarès",
+      "The Village de Noël site by the sea in Le Barcarès",
+      "Rides and Ferris wheel at the Village de Noël in Le Barcarès",
+      "Stroll through the Christmas village of Le Barcarès"
+    ],
+    "itinerary": [
+      {
+        "title": "Departure from Barcelona",
+        "body": "We meet at the meeting point 15 minutes before. The coach leaves on time."
+      },
+      {
+        "title": "Arrival in Le Barcarès",
+        "body": "We go into the Village de Noël with the entry already included."
+      },
+      {
+        "title": "Free afternoon in the Christmas village",
+        "body": "Stalls, lights, ice rink, rides and food stalls. Your guide tells you the time and place to meet again."
+      },
+      { "title": "Return to Barcelona", "body": null },
+      { "title": "Arrival in Barcelona", "body": "Approximate time, depending on traffic." }
+    ],
+    "faqs": [
+      {
+        "question": "Do I need any documents?",
+        "answer": "Yes. Le Barcarès is in France, so bring a valid ID card or passport."
+      },
+      {
+        "question": "Is entry to the site included?",
+        "answer": "Yes, entry to the Village de Noël is included in the price of the trip."
+      },
+      {
+        "question": "What time do we get back?",
+        "answer": "We leave Le Barcarès at 19:30 and arrive in Barcelona around 22:00, depending on traffic."
+      }
+    ]
+  }
+}

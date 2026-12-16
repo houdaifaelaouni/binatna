@@ -108,9 +108,9 @@ async function Confirmed({
     ? booking.cart.lines.map((l) => ({
         key: l.id,
         label: l.title,
-        point: l.meetingPoint ?? site.meetingPoint,
+        point: t(l.meetingPoint ?? site.meetingPoint),
       }))
-    : [{ key: booking.id, label: null, point: tour.meetingPoint ?? site.meetingPoint }];
+    : [{ key: booking.id, label: null, point: t(tour.meetingPoint ?? site.meetingPoint) }];
   const purchaseItems = booking.cart
     ? booking.cart.lines.map((l) => ({
         id: l.slug,

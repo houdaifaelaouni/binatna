@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BadgeEuro, Clock, Compass, HeartHandshake, MapPinned, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { PhotoCredit } from "@/components/ui/photo-credit";
-import { destinationPhotos, library, slotPhoto } from "@/lib/photos/library";
+import { destinationPhotos, library, localizePhotoAlt, slotPhoto } from "@/lib/photos/library";
 import { destinations } from "@/lib/site";
 import { catalogHref } from "@/lib/tours/filters";
 import { Suspense } from "react";
@@ -51,7 +51,7 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
   const t = createT(locale);
   const tours = await getPublishedTours(locale);
   // Library photo used only on this page (none repeats the home or a tour).
-  const hero = slotPhoto("about-1");
+  const hero = slotPhoto("about-1", locale);
   const gallery: GalleryPhoto[] = library.aboutGallery.flatMap((p) => {
     const tour = tours.find(
       (x) => destinationPhotos(x.areaSlug, x.slug) === destinationPhotos(p.area),
@@ -60,7 +60,7 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
     return [
       {
         url: p.url,
-        alt: p.alt,
+        alt: localizePhotoAlt(p.alt, locale),
         title: tour?.title ?? (label ? t(label) : p.alt),
         area: tour?.area ?? null,
         href: tour ? `/excursiones/${tour.slug}` : catalogHref({ zona: p.area }),

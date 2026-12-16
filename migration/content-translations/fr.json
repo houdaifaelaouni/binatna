@@ -1,0 +1,334 @@
+{
+  "andorra-la-vella-mercado-de-navidad": {
+    "title": "Andorra la Vella + Grandvalira : neige et shopping en une journée",
+    "area": "Andorre",
+    "summary": "Excursion d'une journée en autocar depuis Barcelone : neige à Grandvalira et shopping à Andorra la Vella. Dimanche 27 décembre, à partir de 36 € par personne.",
+    "description": [
+      "En décembre, Andorra la Vella se pare de lumières et de décorations, et son marché de Noël occupe le centre avec des stands d'artisanat, de douceurs et de boissons chaudes. Le tout entouré de montagnes, à environ trois heures et demie de Barcelone.",
+      "À l'arrivée, ceux qui le souhaitent peuvent rejoindre une courte visite guidée de 20 à 30 minutes pour se repérer dans la ville. Ensuite, l'après-midi est libre : parcourez le marché, montez dans la vieille ville jusqu'à la Casa de la Vall et l'église Sant Esteve, profitez des boutiques ou offrez-vous un bain aux thermes de Caldea (entrée séparée)."
+    ],
+    "highlights": [
+      "Andorre ne fait pas partie de l'Union européenne et un contrôle existe à la frontière : emportez votre carte d'identité ou passeport en cours de validité.",
+      "Au retour, des limites d'achat existent à la douane (tabac, alcool et autres produits).",
+      "En décembre, il fait froid dans les Pyrénées : manteau, gants et chaussures confortables.",
+      "Les repas, les achats et les entrées comme celle de Caldea sont à votre charge."
+    ],
+    "inclusions": [
+      "Autocar privé aller-retour depuis Barcelone",
+      "Guide accompagnateur de Tripcelona pendant le voyage",
+      "Visite guidée facultative de 20 à 30 minutes",
+      "Plan de la ville",
+      "Assistance pendant tout le voyage"
+    ],
+    "exclusions": ["Repas et boissons", "Achats et dépenses personnelles", "Entrées à Caldea ou autres activités"],
+    "packing_list": [
+      "Carte d'identité ou passeport en cours de validité (obligatoire)",
+      "Vêtements chauds, gants et bonnet",
+      "Chaussures confortables"
+    ],
+    "meeting_point": "Arc de Triomf, à côté de l'Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelone), à l'extérieur de la gare. Métro L1 Arc de Triomf.",
+    "image_alt": [
+      "Skieurs sur les pistes de Grandvalira, avec des montagnes enneigées en arrière-plan",
+      "Place d'Andorra la Vella avec le monument de la Dama de Gel",
+      "Promenade le long de la rivière Valira et bâtiments du centre d'Andorra la Vella",
+      "Marché de Noël d'Andorra la Vella avec ses stands illuminés",
+      "Église Sant Esteve et maisons en pierre de la vieille ville d'Andorra la Vella",
+      "Voyageurs près des pistes, avec des bâtiments de montagne en arrière-plan",
+      "Skieurs dans la neige près d'une clôture de la station",
+      "Pistes de Grandvalira sous un ciel bleu et un soleil éclatant",
+      "Rivière Valira entre les rochers, avec le pont et les maisons en arrière-plan",
+      "Skieurs et promeneurs dans la neige de Grandvalira",
+      "Pins et accès à la station de ski de Grandvalira"
+    ],
+    "itinerary": [
+      { "title": "Départ d'Arc de Triomf (à côté de l'Estació del Nord)", "body": null },
+      { "title": "Grandvalira (2 h)", "body": null },
+      { "title": "Andorra la Vella", "body": null },
+      { "title": "Retour d'Andorre", "body": null },
+      { "title": "Arrivée approximative à Barcelone", "body": null }
+    ],
+    "faqs": [
+      {
+        "question": "Ai-je besoin de documents ?",
+        "answer": "Oui. Andorre ne fait pas partie de l'Union européenne et un contrôle existe à la frontière : emportez votre carte d'identité ou passeport en cours de validité."
+      },
+      {
+        "question": "Puis-je faire des achats à Andorre ?",
+        "answer": "Oui, vous aurez du temps libre pour faire du shopping. Respectez les limites de la douane au retour, surtout pour le tabac et l'alcool."
+      },
+      {
+        "question": "À quelle heure rentrons-nous ?",
+        "answer": "Nous quittons Andorre à 19 h et arrivons à Barcelone vers 22 h 30, selon la circulation et la frontière."
+      }
+    ]
+  },
+  "carcassonne-ciudad-medieval": {
+    "title": "Carcassonne, la cité médiévale",
+    "area": "Carcassonne (France)",
+    "summary": "Excursion d'une journée depuis Barcelone vers la Cité médiévale de Carcassonne, avec visite guidée. Dimanche 14 février 2027 (Saint-Valentin), 35 € par personne.",
+    "description": [
+      "Carcassonne abrite l'une des cités médiévales fortifiées les plus complètes d'Europe : la Cité, avec sa double enceinte, ses tours et son château comtal surplombant l'Aude.",
+      "Nous arrivons en milieu de matinée, la visitons avec notre guide, puis vous avez l'après-midi libre pour déjeuner, vous perdre dans ses ruelles et ses boutiques ou visiter le château à votre rythme."
+    ],
+    "highlights": [
+      "Nous voyageons en France : emportez votre carte d'identité, passeport ou NIE/TIE en cours de validité (obligatoire).",
+      "Le repas et l'entrée au château (facultative) ne sont pas inclus.",
+      "Prévoyez des chaussures confortables et des vêtements chauds."
+    ],
+    "inclusions": [
+      "Autocar privé aller-retour depuis Barcelone",
+      "Guide de Tripcelona toute la journée",
+      "Assistance pendant le voyage"
+    ],
+    "exclusions": ["Repas", "Entrée au château (facultative)"],
+    "packing_list": [
+      "Carte d'identité, passeport ou NIE/TIE en cours de validité (obligatoire)",
+      "Chaussures confortables",
+      "Vêtements chauds"
+    ],
+    "meeting_point": "Arc de Triomf, à côté de l'Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelone), à l'extérieur de la gare. Métro L1 Arc de Triomf.",
+    "image_alt": [
+      "Pont médiéval en pierre sur la rivière",
+      "Rue pavée d'un village médiéval",
+      "Maisons en pierre au bord de la rivière",
+      "Arcades sur une place médiévale"
+    ],
+    "itinerary": [
+      { "title": "Départ d'Arc de Triomf (à côté de l'Estació del Nord)", "body": null },
+      { "title": "Arrivée à Carcassonne", "body": null },
+      { "title": "Visite guidée de la Cité", "body": null },
+      { "title": "Temps libre", "body": null },
+      { "title": "Retour à Barcelone", "body": null },
+      { "title": "Arrivée approximative à Barcelone", "body": null }
+    ],
+    "faqs": [
+      { "question": "Quel document me faut-il ?", "answer": "Carte d'identité, passeport ou NIE/TIE en cours de validité." },
+      { "question": "La visite guidée est-elle incluse ?", "answer": "Oui, la promenade dans la Cité avec notre guide." },
+      { "question": "À quelle heure rentrons-nous ?", "answer": "Départ à 17 h 30, arrivée vers 21 h." }
+    ]
+  },
+  "el-canon-del-vero-alquezar-y-la-ruta-de-las-pasarelas": {
+    "title": "Alquézar + Passerelles de la rivière Vero",
+    "area": "Alquézar",
+    "summary": "Excursion d'une journée depuis Barcelone à Alquézar et sur le sentier des Passerelles de la rivière Vero, en autocar avec guide. Dimanche 16 mai 2027, 35 € par personne.",
+    "description": [
+      "Alquézar, l'un des plus beaux villages d'Espagne, se dresse sur un rocher dans la Sierra de Guara (Huesca), couronné par sa collégiale et les vestiges de son château.",
+      "Nous parcourons le sentier des Passerelles de la rivière Vero : passerelles et escaliers accrochés aux parois du canyon, au-dessus d'eaux turquoise. Ensuite, vous avez du temps libre pour déjeuner, vous promener dans le village ou vous baigner dans la rivière."
+    ],
+    "highlights": [
+      "L'entrée des Passerelles (5 €) se paie en espèces le jour du voyage.",
+      "Le sentier est facile : environ 3 km avec des escaliers.",
+      "Emportez des chaussures confortables, de l'eau, une casquette, un maillot de bain et une serviette."
+    ],
+    "inclusions": [
+      "Autocar privé aller-retour depuis Barcelone",
+      "Guide de Tripcelona toute la journée",
+      "Assistance pendant le voyage"
+    ],
+    "exclusions": [
+      "Entrée des Passerelles (5 € en espèces le jour du voyage)",
+      "Collégiale (facultative)",
+      "Repas"
+    ],
+    "packing_list": ["Chaussures confortables", "Eau", "Casquette", "Maillot de bain et serviette"],
+    "meeting_point": "Arc de Triomf, à côté de l'Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelone), à l'extérieur de la gare. Métro L1 Arc de Triomf.",
+    "image_alt": [
+      "Canyon de La Choca dans la Sierra de Guara",
+      "Baignade dans les vasques de la Sierra de Guara",
+      "Grotte de la rivière Vero avec des baigneurs",
+      "Toits d'Alquézar et la sierra"
+    ],
+    "itinerary": [
+      { "title": "Départ d'Arc de Triomf (à côté de l'Estació del Nord)", "body": null },
+      { "title": "Arrivée à Alquézar", "body": null },
+      { "title": "Sentier des Passerelles (environ 2 h)", "body": null },
+      { "title": "Temps libre", "body": null },
+      { "title": "Retour à Barcelone", "body": null },
+      { "title": "Arrivée approximative à Barcelone", "body": null }
+    ],
+    "faqs": [
+      { "question": "Le sentier est-il difficile ?", "answer": "Non, il est facile, environ 3 km avec des escaliers." },
+      { "question": "Peut-on se baigner ?", "answer": "Oui, ceux qui le souhaitent peuvent se baigner dans la rivière." },
+      { "question": "Combien coûte l'entrée ?", "answer": "5 € en espèces, à payer sur place." }
+    ]
+  },
+  "el-reto-del-pirineo-exploracion-de-queralbs-y-el-mitico-vall-de-nuria": {
+    "title": "Queralbs + Vall de Núria",
+    "area": "Pyrénées",
+    "summary": "Excursion d'une journée depuis Barcelone à Queralbs et dans la Vall de Núria, en autocar avec guide. Dimanche 7 mars 2027, 35 € par personne (Cremallera en supplément).",
+    "description": [
+      "Nous commençons à Queralbs, un village de maisons en pierre et de toits en ardoise à 1 220 mètres, avec son église romane Sant Jaume.",
+      "De là, nous montons tous ensemble à bord du train Cremallera jusqu'à la Vall de Núria, à près de 2 000 mètres : une vallée inaccessible en voiture, avec son sanctuaire, son lac et, généralement en mars, de la neige. Vous avez du temps libre pour en profiter avant de redescendre."
+    ],
+    "highlights": [
+      "Le train Cremallera n'est pas inclus : il coûte environ 30 € par personne, se paie sur place et comprend le téléphérique.",
+      "Le repas n'est pas inclus ; des espaces de pique-nique sont disponibles si vous apportez le vôtre.",
+      "Emportez des vêtements chauds, des chaussures de montagne, des gants et des lunettes de soleil."
+    ],
+    "inclusions": [
+      "Autocar privé aller-retour depuis Barcelone",
+      "Guide de Tripcelona toute la journée",
+      "Assistance pendant le voyage"
+    ],
+    "exclusions": [
+      "Train Cremallera Queralbs–Núria (environ 30 €, à payer sur place ; comprend le téléphérique)",
+      "Repas"
+    ],
+    "packing_list": [
+      "Vêtements chauds",
+      "Chaussures de montagne",
+      "Gants",
+      "Lunettes de soleil",
+      "Repas si vous souhaitez pique-niquer"
+    ],
+    "meeting_point": "Arc de Triomf, à côté de l'Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelone), à l'extérieur de la gare. Métro L1 Arc de Triomf.",
+    "image_alt": [
+      "Queralbs + Vall de Núria, photo 1",
+      "Queralbs + Vall de Núria, photo 2",
+      "Queralbs + Vall de Núria, photo 3",
+      "Queralbs + Vall de Núria, photo 4",
+      "Queralbs + Vall de Núria, photo 5",
+      "Queralbs + Vall de Núria, photo 6",
+      "Queralbs + Vall de Núria, photo 7"
+    ],
+    "itinerary": [
+      { "title": "Départ d'Arc de Triomf (à côté de l'Estació del Nord)", "body": null },
+      { "title": "Arrivée à Queralbs", "body": null },
+      { "title": "Montée en Cremallera à Núria", "body": null },
+      { "title": "Temps libre dans la Vall de Núria", "body": null },
+      { "title": "Descente en Cremallera", "body": null },
+      { "title": "Retour à Barcelone", "body": null },
+      { "title": "Arrivée approximative à Barcelone", "body": null }
+    ],
+    "faqs": [
+      {
+        "question": "Le Cremallera est-il inclus ?",
+        "answer": "Non, il coûte environ 30 € et se paie sur place ; nous montons tous ensemble."
+      },
+      { "question": "Y a-t-il de la neige en mars ?", "answer": "Généralement oui, dans la Vall de Núria." },
+      { "question": "Puis-je apporter mon repas ?", "answer": "Oui, il y a des espaces de pique-nique." }
+    ]
+  },
+  "nieve-la-molina-puigcerda": {
+    "title": "Neige à La Molina + Puigcerdà",
+    "area": "La Molina",
+    "summary": "Excursion d'une journée depuis Barcelone vers la neige de La Molina et le lac de Puigcerdà. Dimanche 17 janvier 2027, 35 € par personne, autocar et guide.",
+    "description": [
+      "Nous passons la journée à La Molina, l'une des plus anciennes stations de ski des Pyrénées catalanes. Pas besoin de savoir skier : c'est une journée pour se promener dans la neige, faire des photos et descendre en luge.",
+      "L'après-midi, nous descendons à Puigcerdà, capitale de la Cerdanya, pour nous promener au bord de son lac et dans les rues de la vieille ville avant de rentrer à Barcelone."
+    ],
+    "highlights": [
+      "S'il n'y a pas de neige, nous vous prévenons à l'avance et vous proposons un changement de date ou un remboursement.",
+      "Le repas, la télécabine, la location de luge ou de skis et le forfait ne sont pas inclus.",
+      "Emportez des vêtements chauds, des chaussures imperméables, des gants, des lunettes de soleil et de la crème solaire."
+    ],
+    "inclusions": [
+      "Autocar privé aller-retour depuis Barcelone",
+      "Guide de Tripcelona toute la journée",
+      "Assistance pendant le voyage"
+    ],
+    "exclusions": ["Repas", "Télécabine", "Location de luge ou de skis", "Forfait"],
+    "packing_list": [
+      "Vêtements chauds",
+      "Chaussures imperméables",
+      "Gants",
+      "Lunettes de soleil",
+      "Crème solaire"
+    ],
+    "meeting_point": "Arc de Triomf, à côté de l'Estació del Nord (C/ d'Alí Bei 80, 08013 Barcelone), à l'extérieur de la gare. Métro L1 Arc de Triomf.",
+    "image_alt": [
+      "Télésiège et skieurs sur la piste de La Molina",
+      "Secteur de la station de La Molina avec skieurs et montagnes en arrière-plan",
+      "Pics enneigés des Pyrénées au-dessus d'un ravin de roche rougeâtre",
+      "Crête enneigée avec des pins dans les Pyrénées"
+    ],
+    "itinerary": [
+      { "title": "Départ d'Arc de Triomf (à côté de l'Estació del Nord)", "body": null },
+      { "title": "Arrivée à La Molina", "body": null },
+      { "title": "Départ vers Puigcerdà", "body": null },
+      { "title": "Puigcerdà : lac et vieille ville", "body": null },
+      { "title": "Retour à Barcelone", "body": null },
+      { "title": "Arrivée approximative à Barcelone", "body": null }
+    ],
+    "faqs": [
+      { "question": "Faut-il savoir skier ?", "answer": "Non, c'est une journée pour profiter de la neige." },
+      {
+        "question": "Et s'il n'y a pas de neige ?",
+        "answer": "Nous vous prévenons à l'avance et vous proposons un changement de date ou un remboursement."
+      },
+      {
+        "question": "Où manger ?",
+        "answer": "À La Molina ou à Puigcerdà, il y a des restaurants ; vous pouvez aussi apporter votre repas."
+      }
+    ]
+  },
+  "village-de-noel-le-barcares": {
+    "title": "Village de Noël de Le Barcarès : Noël au bord de la mer",
+    "area": "Le Barcarès (France)",
+    "summary": "Un samedi de décembre pour passer la frontière et profiter de l'un des plus grands villages de Noël du sud de la France, avec l'entrée et l'autocar depuis Barcelone inclus.",
+    "description": [
+      "Chaque hiver, Le Barcarès, sur la côte du Roussillon, se transforme en un immense village de Noël au bord de la Méditerranée. Des rues de stands illuminés, des décorations géantes, une patinoire, des attractions et des stands de restauration remplissent le site pendant toute la saison.",
+      "Nous partons de Barcelone le matin et arrivons à midi. Ensuite, l'après-midi est à vous : promenez-vous parmi les lumières, goûtez les douceurs et le vin chaud des stands, patinez ou profitez des attractions. À la tombée de la nuit, quand tout s'illumine, nous rentrons en autocar à Barcelone.",
+      "Une sortie à faire en couple, entre amis ou en famille, sans se soucier de conduire ni de se garer."
+    ],
+    "highlights": [
+      "Entrée au Village de Noël incluse",
+      "Autocar aller-retour depuis Barcelone",
+      "Après-midi libre entre lumières, stands et patinoire",
+      "Une journée en France sans conduire ni se garer"
+    ],
+    "inclusions": ["Autocar aller-retour depuis Barcelone", "Entrée au Village de Noël", "Guide accompagnateur"],
+    "exclusions": ["Repas et boissons", "Achats et attractions payantes"],
+    "packing_list": [
+      "Carte d'identité ou passeport en cours de validité (nous allons en France)",
+      "Vêtements chauds et chaussures confortables",
+      "De quoi manger ou de l'argent pour les stands"
+    ],
+    "meeting_point": "Plaza España, Barcelone",
+    "seo_title": "Village de Noël de Le Barcarès depuis Barcelone | Binatna",
+    "seo_description": "Excursion d'une journée au village de Noël de Le Barcarès, en France, avec autocar depuis Barcelone et entrée incluse. Réservez en ligne.",
+    "image_alt": [
+      "Allée illuminée du Village de Noël la nuit, avec la grande roue et la grosse boule de lumières",
+      "Décorations de Noël au Village de Noël de Le Barcarès",
+      "Père Noël et sapins enneigés devant le paquebot Lydia, Le Barcarès",
+      "Le paquebot Lydia sur la promenade maritime de Le Barcarès",
+      "Barques catalanes dans le port de Le Barcarès",
+      "Port de plaisance de Port-Barcarès avec le Canigou enneigé en arrière-plan",
+      "Stands du marché de Noël de Le Barcarès",
+      "Lumières et décorations du Village de Noël de Le Barcarès",
+      "Enceinte du Village de Noël au bord de la mer, à Le Barcarès",
+      "Attractions et grande roue du Village de Noël de Le Barcarès",
+      "Promenade dans le village de Noël de Le Barcarès"
+    ],
+    "itinerary": [
+      {
+        "title": "Départ de Barcelone",
+        "body": "Nous nous retrouvons au point de rendez-vous 15 minutes avant. L'autocar part à l'heure."
+      },
+      {
+        "title": "Arrivée à Le Barcarès",
+        "body": "Nous entrons au Village de Noël avec l'entrée déjà incluse."
+      },
+      {
+        "title": "Après-midi libre dans le village de Noël",
+        "body": "Stands, lumières, patinoire, attractions et stands de restauration. Votre guide vous indique l'heure et le point de rassemblement."
+      },
+      { "title": "Retour à Barcelone", "body": null },
+      { "title": "Arrivée à Barcelone", "body": "Heure approximative, selon la circulation." }
+    ],
+    "faqs": [
+      {
+        "question": "Ai-je besoin de documents ?",
+        "answer": "Oui. Le Barcarès se trouve en France, alors emportez votre carte d'identité ou passeport en cours de validité."
+      },
+      {
+        "question": "L'entrée du site est-elle incluse ?",
+        "answer": "Oui, l'entrée au Village de Noël est incluse dans le prix de l'excursion."
+      },
+      {
+        "question": "À quelle heure rentrons-nous ?",
+        "answer": "Nous quittons Le Barcarès à 19 h 30 et arrivons à Barcelone vers 22 h, selon la circulation."
+      }
+    ]
+  }
+}
