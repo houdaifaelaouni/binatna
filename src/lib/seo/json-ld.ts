@@ -22,7 +22,7 @@ export function organizationJsonLd(s: SiteSettings): Json {
     description: site.tagline,
     telephone: s.phoneDisplay.replace(/\s/g, ""),
     ...(s.email ? { email: s.email } : {}),
-    areaServed: { "@type": "AdministrativeArea", name: "Cataluña" },
+    areaServed: { "@type": "AdministrativeArea", name: "España" },
     ...(sameAs.length ? { sameAs } : {}),
   };
 }

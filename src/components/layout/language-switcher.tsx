@@ -15,10 +15,21 @@ import {
 } from "@/lib/i18n/config";
 import { createT } from "@/lib/i18n/translate";
 
+/**
+ * The page path without a locale prefix. Spanish pages are served from an
+ * internal /es rewrite, so usePathname() can return "/es/..." there: strip it
+ * too, or the links become "/ar/es/..." (404).
+ */
+function barePath(pathname: string): string {
+  const { path } = splitLocale(pathname);
+  const m = path.match(/^\/es(\/.*)?$/);
+  return m ? m[1] || "/" : path;
+}
+
 function Menu({ locale }: { locale: Locale }) {
   const t = createT(locale);
   const pathname = usePathname() ?? "/";
-  const { path } = splitLocale(pathname);
+  const path = barePath(pathname);
   return (
     <details className="group relative">
       <summary
@@ -73,7 +84,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
 
 function Links({ locale }: { locale: Locale }) {
   const pathname = usePathname() ?? "/";
-  const { path } = splitLocale(pathname);
+  const path = barePath(pathname);
   return (
     <ul className="flex flex-wrap gap-2">
       {locales.map((l) => (

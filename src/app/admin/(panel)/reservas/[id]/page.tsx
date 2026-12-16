@@ -1,3 +1,4 @@
+import { cashCents, onlineCents } from "@/lib/booking/quote";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -145,6 +146,14 @@ export default async function BookingDetail({
             <dd>{b.travellers}</dd>
             <dt className="text-tertiary">Total</dt>
             <dd className="font-semibold">{formatPrice(b.total_cents)}</dd>
+            {cashCents(b) > 0 && (
+              <>
+                <dt className="text-tertiary">Señal online €</dt>
+                <dd>{formatPrice(onlineCents(b))}</dd>
+                <dt className="text-tertiary">Efectivo el día</dt>
+                <dd className="font-semibold">{formatPrice(cashCents(b))}</dd>
+              </>
+            )}
             <dt className="text-tertiary">Creada</dt>
             <dd>{dateTime(b.created_at)}</dd>
           </dl>
@@ -238,7 +247,7 @@ export default async function BookingDetail({
               <Checkbox
                 name="confirm"
                 required
-                label={`Reembolsar ${formatPrice(b.total_cents)}, liberar las plazas y avisar al cliente. No se puede deshacer.`}
+                label={`Reembolsar ${formatPrice(onlineCents(b))}, liberar las plazas y avisar al cliente. No se puede deshacer.`}
               />
               <Button type="submit" variant="outline" className="self-start text-error-primary">
                 Reembolsar reserva

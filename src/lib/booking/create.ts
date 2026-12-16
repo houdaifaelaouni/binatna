@@ -39,7 +39,9 @@ export async function createPendingBooking(input: NewBooking): Promise<CreateBoo
   const db = createAdminClient();
   const { data: d, error } = await db
     .from("tour_departures")
-    .select("id, starts_at, capacity, seats_taken, price_cents, status, tours!inner(status)")
+    .select(
+      "id, starts_at, capacity, seats_taken, price_cents, deposit_cents, status, tours!inner(status)",
+    )
     .eq("id", input.departureId)
     .maybeSingle();
   if (error) throw new Error(`Failed to load departure: ${error.message}`);
@@ -53,6 +55,7 @@ export async function createPendingBooking(input: NewBooking): Promise<CreateBoo
       status: d.status,
       startsAt: d.starts_at,
       tourPublished: d.tours.status === "published",
+      depositCents: d.deposit_cents,
     },
     input.travellers,
   );
@@ -82,6 +85,7 @@ export async function createPendingBooking(input: NewBooking): Promise<CreateBoo
       phone: input.phone || null,
       travellers: input.travellers,
       total_cents: quote.totalCents, // server-computed, never from the client
+      deposit_cents: quote.depositTotalCents,
       pickup_note: input.pickupNote || null,
       terms_accepted_at: new Date().toISOString(),
       cart_id: input.cartId ?? null,

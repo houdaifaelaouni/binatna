@@ -63,7 +63,11 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
   const facts = [
     {
       icon: CalendarDays,
-      label: next ? formatDateLong(next.startsAt, locale) : t("Nuevas fechas próximamente"),
+      label: next
+        ? formatDateLong(next.startsAt, locale)
+        : tour.departures.length === 0
+          ? t("Viaje ya realizado")
+          : t("Nuevas fechas próximamente"),
     },
     next && {
       icon: Clock,

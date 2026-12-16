@@ -165,7 +165,12 @@ async function build() {
       return text
         .slice(i, j)
         .split("\n")
-        .map((l) => l.replace(/^- /, "").trim().replace(/\s*·\s*©.*$/, ""))
+        .map((l) =>
+          l
+            .replace(/^- /, "")
+            .trim()
+            .replace(/\s*·\s*©.*$/, ""),
+        )
         .filter(
           (l) =>
             l &&
@@ -184,9 +189,7 @@ async function build() {
     const intro = section(text, "Qué vas a vivir").filter((l) => l.length > 25);
     const description = (descSection.length ? descSection : intro).join("\n\n");
     // "Bueno saber": the useful facts the owner writes for each trip.
-    const highlights = section(text, "Bueno saber").filter(
-      (l) => l.length > 10 && l.length < 200,
-    );
+    const highlights = section(text, "Bueno saber").filter((l) => l.length > 10 && l.length < 200);
 
     tours.push({
       slug,
@@ -194,9 +197,7 @@ async function build() {
       subtitle: product.description ?? null,
       area,
       durationMinutes: null,
-      priceFromCents: departures.length
-        ? Math.min(...departures.map((d) => d.priceCents))
-        : null,
+      priceFromCents: departures.length ? Math.min(...departures.map((d) => d.priceCents)) : null,
       summary: product.description ?? null,
       description:
         description ||
@@ -231,9 +232,7 @@ async function build() {
 
   // The owner's Andorra gallery has 11 real photos, but the page only renders
   // four of them. Keep the full set with the alt text written from the photos.
-  const old = JSON.parse(
-    await readFile("migration/tripcelona-viajes-2026-12-10.json", "utf8"),
-  );
+  const old = JSON.parse(await readFile("migration/tripcelona-viajes-2026-12-10.json", "utf8"));
   const andorraOld = old.tours.find((t) => t.slug === "andorra-la-vella-mercado-de-navidad");
   const andorra = tours.find((t) => t.slug === "andorra-la-vella-mercado-de-navidad");
   if (andorraOld && andorra) {

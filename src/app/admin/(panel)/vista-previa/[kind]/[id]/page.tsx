@@ -26,7 +26,7 @@ export default async function Preview({ params }: PageProps<"/admin/vista-previa
   if (kind === "blog") {
     const { data } = await db
       .from("posts")
-      .select("title, status, content, media:cover_id ( bucket, path, source_url, alt )")
+      .select("title, status, content, media:cover_id ( bucket, path, source_url, alt, width )")
       .eq("id", id)
       .maybeSingle();
     if (!data) notFound();

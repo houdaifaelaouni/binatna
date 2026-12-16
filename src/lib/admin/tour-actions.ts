@@ -157,6 +157,7 @@ const departureSchema = z
     end: z.string().regex(/^(\d{2}:\d{2})?$/, "Hora de regreso no válida."),
     capacity: z.coerce.number().int("Plazas: número entero.").min(1, "Mínimo 1 plaza.").max(500),
     price: z.string(),
+    deposit: z.string().optional(),
     status: z.enum(["open", "sold_out"]).optional(),
   })
   .transform((v, ctx) => {
@@ -165,13 +166,22 @@ const departureSchema = z
       ctx.addIssue({ code: "custom", message: "Precio no válido." });
       return z.NEVER;
     }
+    const depositCents = v.deposit?.trim() ? eurosToCents(v.deposit) : null;
+    if (v.deposit?.trim() && (depositCents === null || depositCents === 0)) {
+      ctx.addIssue({ code: "custom", message: "Señal no válida." });
+      return z.NEVER;
+    }
+    if (depositCents !== null && depositCents >= priceCents) {
+      ctx.addIssue({ code: "custom", message: "La señal debe ser menor que el precio." });
+      return z.NEVER;
+    }
     const startsAt = madridToIso(v.date, v.start);
     const endsAt = v.end ? madridToIso(v.date, v.end) : null;
     if (endsAt && endsAt <= startsAt) {
       ctx.addIssue({ code: "custom", message: "El regreso debe ser posterior a la salida." });
       return z.NEVER;
     }
-    return { startsAt, endsAt, capacity: v.capacity, priceCents, status: v.status };
+    return { startsAt, endsAt, capacity: v.capacity, priceCents, depositCents, status: v.status };
   });
 
 /** Owner only: departures carry capacity and prices (RLS enforces it too). */
@@ -192,6 +202,7 @@ export async function createDeparture(tourId: string, form: FormData) {
       ends_at: d.endsAt,
       capacity: d.capacity,
       price_cents: d.priceCents,
+      deposit_cents: d.depositCents,
     })
     .select("id")
     .single();
@@ -237,6 +248,7 @@ export async function updateDeparture(tourId: string, departureId: string, form:
       ends_at: d.endsAt,
       capacity: d.capacity,
       price_cents: d.priceCents,
+      deposit_cents: d.depositCents,
       status,
     })
     .eq("id", departureId);

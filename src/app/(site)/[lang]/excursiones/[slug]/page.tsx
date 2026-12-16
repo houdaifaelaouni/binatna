@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Check, CreditCard, Info, Mail, X } from "lucide-react";
+import { ArrowRight, Check, CreditCard, History, Info, Mail, X } from "lucide-react";
 import Image from "next/image";
 import Link from "@/components/i18n/link";
 import { notFound } from "next/navigation";
@@ -10,7 +10,6 @@ import { TrackOnMount } from "@/components/tracking/tracking";
 import { RichText } from "@/components/content/rich-text";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbJsonLd, faqJsonLd, tourJsonLd } from "@/lib/seo/json-ld";
-import { WhatsAppCta } from "@/components/tours/empty-state";
 import { PhotoCards } from "@/components/tours/photo-cards";
 import { TourHero, loraVariable, serif } from "@/components/tours/tour-hero";
 import { TripRoute } from "@/components/tours/trip-route";
@@ -94,12 +93,15 @@ async function TourPageBody({
   const googleReviews = reviews.filter(isGoogleReview);
   const related = relatedTours(published, tour);
   const next = tour.departures.find((d) => d.status === "open") ?? null;
+  // A trip with no upcoming departure is shown as a past trip: programme and
+  // price only, no booking or contact buttons (owner, 2026-12-13).
+  const past = tour.departures.length === 0;
   // The cover is the hero photo; the rest become the "Qué vas a vivir" cards.
   const cover = tour.image ?? tour.images[0];
   const photos = tour.images.filter((img) => img.url !== cover?.url);
 
   return (
-    <article>
+    <article data-past-trip={past ? "" : undefined}>
       <TrackOnMount
         name="ViewContent"
         items={[
@@ -151,7 +153,11 @@ async function TourPageBody({
             aria-label={t("Reserva")}
             className="mt-10 scroll-mt-24 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[72px] lg:self-start"
           >
-            <BookingPanel tour={tour} locale={locale} />
+            {past ? (
+              <PastTripPanel tour={tour} locale={locale} />
+            ) : (
+              <BookingPanel tour={tour} locale={locale} />
+            )}
           </aside>
 
           <div className="min-w-0 divide-y divide-secondary pt-4 lg:col-start-1 lg:row-start-2">
@@ -176,7 +182,7 @@ async function TourPageBody({
               className="py-8"
             >
               <Reveal>
-                <div className="grid gap-4 md:grid-cols-3">
+                <div className={`grid gap-4 ${past ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
                   <InfoCard title={t("Qué incluye")}>
                     {tour.inclusions.length > 0 ? (
                       <ul className="space-y-2 text-sm text-tertiary">
@@ -212,36 +218,38 @@ async function TourPageBody({
                       {t("Ver en Google Maps")}
                     </a>
                   </InfoCard>
-                  <InfoCard title={t("Antes de reservar")}>
-                    <p className="mb-3 text-sm text-secondary">
-                      <strong className="font-semibold text-primary">
-                        {t(
-                          "Cancelación gratuita hasta 14 días antes del viaje (reembolso del 100 %).",
-                        )}
-                      </strong>{" "}
-                      {t("A partir de entonces, no hay reembolso.")}
-                    </p>
-                    <ul className="space-y-2 text-sm font-medium text-primary">
-                      {[
-                        [t("Política de cancelación"), "/politica-de-devoluciones"],
-                        [t("Preguntas frecuentes"), "/preguntas-frecuentes"],
-                        [t("¿Dudas? Escríbenos"), "/contactanos"],
-                      ].map(([label, href]) => (
-                        <li key={href}>
-                          <Link
-                            href={href}
-                            className="group flex items-center justify-between rounded-lg px-2 py-1.5 ring-1 ring-secondary ring-inset transition hover:bg-secondary"
-                          >
-                            {label}
-                            <ArrowRight
-                              aria-hidden
-                              className="size-4 text-brand-secondary transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none"
-                            />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </InfoCard>
+                  {!past && (
+                    <InfoCard title={t("Antes de reservar")}>
+                      <p className="mb-3 text-sm text-secondary">
+                        <strong className="font-semibold text-primary">
+                          {t(
+                            "Cancelación gratuita hasta 14 días antes del viaje (reembolso del 100 %).",
+                          )}
+                        </strong>{" "}
+                        {t("A partir de entonces, no hay reembolso.")}
+                      </p>
+                      <ul className="space-y-2 text-sm font-medium text-primary">
+                        {[
+                          [t("Política de cancelación"), "/politica-de-devoluciones"],
+                          [t("Preguntas frecuentes"), "/preguntas-frecuentes"],
+                          [t("¿Dudas? Escríbenos"), "/contactanos"],
+                        ].map(([label, href]) => (
+                          <li key={href}>
+                            <Link
+                              href={href}
+                              className="group flex items-center justify-between rounded-lg px-2 py-1.5 ring-1 ring-secondary ring-inset transition hover:bg-secondary"
+                            >
+                              {label}
+                              <ArrowRight
+                                aria-hidden
+                                className="size-4 text-brand-secondary transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none"
+                              />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </InfoCard>
+                  )}
                 </div>
               </Reveal>
             </section>
@@ -301,7 +309,7 @@ async function TourPageBody({
         </section>
       )}
 
-      <MobileBookingBar tour={tour} locale={locale} />
+      {!past && <MobileBookingBar tour={tour} locale={locale} />}
     </article>
   );
 }
@@ -380,7 +388,10 @@ function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }
   const next = tour.departures.find((d) => d.status === "open") ?? null;
   const price = next?.priceCents ?? tour.priceFromCents;
   return (
-    <div className="sticky bottom-0 z-30 mt-8 bg-white shadow-[0_-6px_24px_rgba(4,34,75,0.15)] lg:hidden">
+    <div
+      data-sticky-cta="lg"
+      className="sticky bottom-0 z-30 mt-8 bg-white shadow-[0_-6px_24px_rgba(4,34,75,0.15)] lg:hidden"
+    >
       {tour.priceNote && (
         <p className="border-b border-[#F5C451] bg-[#FFF4D6] py-1.5 text-[12px] leading-snug font-medium text-[#6B4A00]">
           <span className="container-detail block">{tour.priceNote}</span>
@@ -424,6 +435,42 @@ function PriceNote({ text, className = "" }: { text: string; className?: string 
       <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
       <span>{text}</span>
     </p>
+  );
+}
+
+/** Past trip (no upcoming departure): price and a note, no booking or contact. */
+function PastTripPanel({ tour, locale }: { tour: TourDetail; locale: Locale }) {
+  const t = createT(locale);
+  return (
+    <div className="overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-secondary ring-inset">
+      <p className="flex items-center gap-2 bg-navy px-6 py-3 text-sm font-semibold text-white">
+        <History aria-hidden className="size-4 text-mint" />
+        {t("Viaje ya realizado")}
+      </p>
+      <div className="p-6">
+        {tour.priceFromCents !== null && (
+          <p>
+            <span className="text-display-xs font-semibold text-primary">
+              {formatPrice(tour.priceFromCents, locale)}
+            </span>
+            <span className="text-sm text-tertiary"> / {t("persona")}</span>
+          </p>
+        )}
+        {tour.priceNote && <PriceNote text={tour.priceNote} className="mt-3" />}
+        <p className="mt-4 text-sm leading-relaxed text-tertiary">
+          {t(
+            "Este viaje ya lo hicimos con nuestra comunidad. Aquí tienes el programa y el precio.",
+          )}
+        </p>
+        <Link
+          href="/#excursiones"
+          className="mt-5 flex items-center justify-between rounded-xl bg-brand-solid px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-solid_hover"
+        >
+          {t("Ver próximos viajes")}
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -477,12 +524,12 @@ function BookingPanel({ tour, locale }: { tour: TourDetail; locale: Locale }) {
 async function LiveAvailability({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   const departures = (await getLiveDepartures(tour.slug)).slice(0, 8);
   const bookable = departures.some((d) => d.status === "open" && d.seatsLeft > 0);
-  if (!bookable) return <NoDates tour={tour} soldOut={departures.length > 0} locale={locale} />;
+  if (!bookable) return <NoDates soldOut={departures.length > 0} locale={locale} />;
   return <DeparturePicker departures={departures} tour={{ slug: tour.slug, title: tour.title }} />;
 }
 
 function CachedDates({ tour, locale }: { tour: TourDetail; locale: Locale }) {
-  if (tour.departures.length === 0) return <NoDates tour={tour} soldOut={false} locale={locale} />;
+  if (tour.departures.length === 0) return <NoDates soldOut={false} locale={locale} />;
   return (
     <ul className="mt-4 divide-y divide-secondary text-sm" aria-busy="true">
       {tour.departures.slice(0, 8).map((d) => (
@@ -494,32 +541,16 @@ function CachedDates({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   );
 }
 
-function NoDates({
-  tour,
-  soldOut,
-  locale,
-}: {
-  tour: TourDetail;
-  soldOut: boolean;
-  locale: Locale;
-}) {
+function NoDates({ soldOut, locale }: { soldOut: boolean; locale: Locale }) {
   const t = createT(locale);
   return (
     <div className="mt-4">
       <p className="text-tertiary">
         {soldOut
           ? t("Todas las fechas publicadas están completas.")
-          : t("Estamos preparando nuevas fechas para esta excursión.")}{" "}
-        {t("Escríbenos y te avisamos de la próxima salida.")}
+          : t("Estamos preparando nuevas fechas para esta excursión.")}
       </p>
       <div className="mt-3 flex flex-col gap-2">
-        <WhatsAppCta
-          label="Avísame por WhatsApp"
-          locale={locale}
-          message={t("Hola, me interesa la excursión «{title}». ¿Cuándo es la próxima salida?", {
-            title: tour.title,
-          })}
-        />
         <Link
           href="/ofertas-de-viajes"
           className="text-center font-semibold underline underline-offset-2"

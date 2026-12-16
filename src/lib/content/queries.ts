@@ -6,6 +6,7 @@ import { loadOverlay, str } from "@/lib/i18n/overlay";
 import { mediaUrl } from "@/lib/tours/media";
 import { blogCover, type PhotoCredit } from "@/lib/photos/library";
 import { sanitizeDoc, type RichDoc } from "./rich-text";
+import { LEGAL_DEFAULTS } from "./legal-defaults";
 
 /** Cache tag for posts, pages and FAQs; editor publishes call updateTag(CONTENT_TAG). */
 export const CONTENT_TAG = "content";
@@ -73,7 +74,7 @@ function cover(media: MediaJoin, title: string, slug?: string): Cover {
 }
 
 const POST_SUMMARY = `id, slug, title, excerpt, published_at, reading_minutes, tags,
-  media:cover_id ( bucket, path, source_url, alt )`;
+  media:cover_id ( bucket, path, source_url, alt, width )`;
 
 export async function getPublishedPosts(locale: Locale = defaultLocale): Promise<PostSummary[]> {
   "use cache";
@@ -152,7 +153,21 @@ export async function getPageBySlug(
     .eq("slug", slug)
     .maybeSingle();
   if (error) throw new Error(`Failed to load page ${slug}: ${error.message}`);
-  if (!data) return null;
+  if (!data) {
+    // Legal pages must never 404 (the checkout links to them): until the owner
+    // publishes their own version, show the default text from docs/legal/drafts.
+    const fallback = Object.hasOwn(LEGAL_DEFAULTS, slug) ? LEGAL_DEFAULTS[slug] : null;
+    if (!fallback) return null;
+    return {
+      slug,
+      title: fallback.title,
+      kind: "legal",
+      content: sanitizeDoc(fallback.content),
+      seoTitle: null,
+      seoDescription: null,
+      updatedAt: "2026-12-13T00:00:00Z",
+    };
+  }
   const tr = (await loadOverlay("page", [data.id], locale)).get(data.id) ?? {};
   return {
     slug: data.slug,

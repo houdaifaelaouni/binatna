@@ -1,6 +1,12 @@
 import { supabaseUrl } from "@/lib/supabase/env";
 
-type MediaRow = { bucket: string; path: string; source_url: string | null } | null;
+type MediaRow = {
+  bucket: string;
+  path: string;
+  source_url: string | null;
+  /** Set once the file is in Storage (pipeline / media:sync), like the wp-content route. */
+  width?: number | null;
+} | null;
 
 /**
  * Public URL for a media row.
@@ -14,6 +20,9 @@ export function mediaUrl(media: MediaRow): string | null {
   if (!media) return null;
   // Photos shipped with the site itself (public/photos/...) are always served locally.
   if (media.source_url?.startsWith("/")) return media.source_url;
-  if (process.env.MEDIA_FROM_STORAGE !== "true" && media.source_url) return media.source_url;
+  // A row with a width has its file in Binatna's own Storage (all 132 live rows,
+  // checked 2026-12-11), so Storage wins even without MEDIA_FROM_STORAGE=true.
+  const copied = (media.width ?? null) !== null || process.env.MEDIA_FROM_STORAGE === "true";
+  if (!copied && media.source_url) return media.source_url;
   return `${supabaseUrl()}/storage/v1/object/public/${media.bucket}/${media.path}`;
 }

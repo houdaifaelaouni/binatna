@@ -9,7 +9,10 @@ import type { Database } from "@/lib/supabase/database.types";
 
 type Db = SupabaseClient<Database>;
 
-const URL_SCHEMA = z.string().url().refine((u) => /^https:\/\//.test(u), "Solo enlaces https.");
+const URL_SCHEMA = z
+  .string()
+  .url()
+  .refine((u) => /^https:\/\//.test(u), "Solo enlaces https.");
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
@@ -301,10 +304,7 @@ export async function importTours(db: Db, file: TourFile): Promise<ImportResult>
           result.images += stored.length;
         }
         if (stored.length) {
-          await db
-            .from("tours")
-            .update({ hero_image_id: stored[0].mediaId })
-            .eq("id", tourId);
+          await db.from("tours").update({ hero_image_id: stored[0].mediaId }).eq("id", tourId);
         }
       }
 
@@ -320,7 +320,9 @@ export async function importTours(db: Db, file: TourFile): Promise<ImportResult>
 export async function exportTours(db: Db): Promise<TourFile> {
   const { data: tours, error } = await db
     .from("tours")
-    .select("*, tour_departures(*), tour_itinerary(*), tour_faqs(*), tour_images(*, media(bucket, path, source_url)), media(bucket, path, source_url)")
+    .select(
+      "*, tour_departures(*), tour_itinerary(*), tour_faqs(*), tour_images(*, media(bucket, path, source_url)), media(bucket, path, source_url)",
+    )
     .order("title");
   if (error) throw new Error(error.message);
 
@@ -351,9 +353,19 @@ export async function exportTours(db: Db): Promise<TourFile> {
           capacity: number;
           price_cents: number;
         }[];
-        tour_itinerary: { time_label: string | null; title: string; body: string | null; sort_order: number }[];
+        tour_itinerary: {
+          time_label: string | null;
+          title: string;
+          body: string | null;
+          sort_order: number;
+        }[];
         tour_faqs: { question: string; answer: string; sort_order: number }[];
-        tour_images: { alt: string | null; sort_order: number; storage_path: string; media: { bucket: string; path: string; source_url: string | null } | null }[];
+        tour_images: {
+          alt: string | null;
+          sort_order: number;
+          storage_path: string;
+          media: { bucket: string; path: string; source_url: string | null } | null;
+        }[];
         media: { bucket: string; path: string; source_url: string | null } | null;
       };
       const text = (row.description?.content ?? [])
@@ -365,7 +377,9 @@ export async function exportTours(db: Db): Promise<TourFile> {
         )
         .filter(Boolean)
         .join("\n");
-      const imageUrl = (media: { bucket: string; path: string; source_url: string | null } | null) => {
+      const imageUrl = (
+        media: { bucket: string; path: string; source_url: string | null } | null,
+      ) => {
         if (!media) return null;
         if (media.source_url?.startsWith("https://")) return media.source_url;
         return `${process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""}/storage/v1/object/public/${media.bucket}/${media.path}`;

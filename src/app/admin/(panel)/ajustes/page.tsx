@@ -55,6 +55,48 @@ export default async function SettingsAdmin({ searchParams }: PageProps<"/admin/
             hint="Se publica en la web. Usa una dirección de la empresa, no personal."
           />
         </SettingsRow>
+        <SettingsRow
+          label="Foto de portada"
+          description="La foto grande de la página de inicio. Sube la foto en Medios, copia su enlace y pégalo aquí. Vacío = la foto actual."
+        >
+          <Input
+            label="Enlace de la foto de portada"
+            hideLabel
+            name="hero_image"
+            type="url"
+            placeholder="https://"
+            defaultValue={s.heroImage ?? ""}
+          />
+        </SettingsRow>
+        <SettingsRow
+          label="Nuestra comunidad en cifras"
+          description="Solo cifras reales: se muestran en la página de inicio. Deja vacío lo que no quieras mostrar."
+        >
+          <Input
+            label="Viajeros"
+            name="stat_travellers"
+            inputMode="numeric"
+            defaultValue={s.stats.travellers ?? ""}
+          />
+          <Input
+            label="Viajes realizados"
+            name="stat_trips"
+            inputMode="numeric"
+            defaultValue={s.stats.trips ?? ""}
+          />
+          <Input
+            label="Destinos"
+            name="stat_destinations"
+            inputMode="numeric"
+            defaultValue={s.stats.destinations ?? ""}
+          />
+          <Input
+            label="Seguidores en Instagram"
+            name="stat_followers"
+            inputMode="numeric"
+            defaultValue={s.stats.followers ?? ""}
+          />
+        </SettingsRow>
         <SettingsRow label="Punto de salida" description="Dónde se reúnen los grupos.">
           <Input
             label="Punto de salida"

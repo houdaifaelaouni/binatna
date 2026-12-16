@@ -14,6 +14,8 @@ export type EmailBooking = {
   phone: string | null;
   travellers: number;
   totalCents: number;
+  /** Charged online; less than totalCents when the rest is paid in cash. */
+  onlineCents?: number;
   pickupNote: string | null;
   departure: { startsAt: string; endsAt: string | null };
   tour: {
@@ -23,8 +25,22 @@ export type EmailBooking = {
     mapUrl?: string | null;
     packingList: string[];
   };
-  cart?: { totalCents: number } | null;
+  cart?: { totalCents: number; onlineCents?: number } | null;
 };
+
+/** "Pagado online" + "En efectivo el día" rows when only a deposit is paid online. */
+export function paidRows(
+  b: { totalCents: number; onlineCents?: number },
+  paidLabel = "Total pagado",
+): [string, string][] {
+  const online = b.onlineCents ?? b.totalCents;
+  if (online >= b.totalCents) return [[paidLabel, formatPrice(b.totalCents)]];
+  return [
+    ["Total", formatPrice(b.totalCents)],
+    ["Pagado online (señal)", formatPrice(online)],
+    ["En efectivo el día del viaje", formatPrice(b.totalCents - online)],
+  ];
+}
 
 export type EmailContent = { subject: string; html: string; text: string };
 export type EmailKind =
@@ -81,7 +97,7 @@ function tripFacts(b: EmailBooking): [string, string][] {
         (b.departure.endsAt ? ` · regreso aprox. ${formatTime(b.departure.endsAt)}` : ""),
     ],
     ["Viajeros", String(b.travellers)],
-    ["Total pagado", formatPrice(b.totalCents)],
+    ...paidRows(b),
   ];
   return facts;
 }
@@ -99,7 +115,7 @@ export function confirmationEmail(
   // reference, passengers, meeting point + Maps, wallet); else the old facts table.
   const details = ticket?.lines.length
     ? `${ticket.lines.map((l) => ticketBlock(l, ticket.wallet)).join("")}
-${rows([["Total pagado", formatPrice(b.cart?.totalCents ?? b.totalCents)]])}`
+${rows(paidRows(b.cart ?? b))}`
     : `${rows(facts)}
 <h2 style="font-size:17px;margin:20px 0 6px">Punto de encuentro</h2>
 <p style="margin:0 0 12px">${esc(meeting)}</p>
@@ -125,7 +141,7 @@ ${
           ? ` Si quieres, <a href="${urls.passengers}">añade el nombre de cada viajero</a> y te lo reenviamos.`
           : ""
       }</p>
-<a href="${urls.ticketPdf}" style="background:#5B1FE8;color:#0f1720;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Descargar ticket (PDF)</a></div>`
+<a href="${urls.ticketPdf}" style="background:#10B981;color:#0f1720;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Descargar ticket (PDF)</a></div>`
     : ""
 }
 <p style="margin:24px 0 8px"><a href="${urls.booking}" style="background:#5B1FE8;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Ver mi reserva</a></p>
@@ -198,7 +214,9 @@ export function cancellationEmail(
     ["Referencia", b.reference],
     ["Excursión", b.tour.title],
     ["Fecha", formatDateLong(b.departure.startsAt)],
-    ...(refunded ? ([["Importe devuelto", formatPrice(b.totalCents)]] as [string, string][]) : []),
+    ...(refunded
+      ? ([["Importe devuelto", formatPrice(b.onlineCents ?? b.totalCents)]] as [string, string][])
+      : []),
   ];
   const refundLine = refunded
     ? "Te hemos devuelto el importe íntegro a la tarjeta con la que pagaste. El banco puede tardar unos días en mostrarlo."
@@ -229,7 +247,7 @@ export function paymentRequestEmail(b: EmailBooking, payUrl: string): EmailConte
     ["Excursión", b.tour.title],
     ["Fecha", date.charAt(0).toUpperCase() + date.slice(1)],
     ["Viajeros", String(b.travellers)],
-    ["Total", formatPrice(b.totalCents)],
+    ...paidRows(b, "Total"),
   ];
   return {
     subject: `Completa el pago de tu reserva ${b.reference}`,
@@ -308,15 +326,15 @@ export function ticketBlock(l: TicketEmailLine, wallet?: EmailWallet): string {
       : ""
   }padding:0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:18px 22px 0" align="right">
-<span style="display:inline-block;background:#5B1FE8;color:#0f1720;font-size:11px;font-weight:bold;letter-spacing:1px;padding:5px 11px;border-radius:999px">E-TICKET</span>
+<span style="display:inline-block;background:#10B981;color:#0f1720;font-size:11px;font-weight:bold;letter-spacing:1px;padding:5px 11px;border-radius:999px">E-TICKET</span>
 </td></tr><tr><td style="padding:${photo ? "72px" : "18px"} 22px 20px;color:#ffffff">
 <div style="font-size:23px;line-height:1.2;font-weight:bold;color:#ffffff">${esc(l.title)}</div>
-<div style="font-size:14px;margin-top:6px;color:#ffffff;opacity:.92"><span style="color:#5B1FE8">&#9679;</span>&nbsp; ${esc(cap(formatDateLong(l.startsAt)))}</div>
+<div style="font-size:14px;margin-top:6px;color:#ffffff;opacity:.92"><span style="color:#10B981">&#9679;</span>&nbsp; ${esc(cap(formatDateLong(l.startsAt)))}</div>
 </td></tr></table></td>`;
   const timeCells = times
     .map(
       ([k, v, accent]) =>
-        `<td align="center" width="${Math.floor(100 / times.length)}%" style="padding:0 4px"><div style="background:${accent ? "#5B1FE8" : "#f3f6fa"};border-radius:14px;padding:10px 4px">
+        `<td align="center" width="${Math.floor(100 / times.length)}%" style="padding:0 4px"><div style="background:${accent ? "#10B981" : "#f3f6fa"};border-radius:14px;padding:10px 4px">
 <div style="font-size:10px;font-weight:bold;letter-spacing:.8px;color:${accent ? "#0f1720" : "#545e67"};text-transform:uppercase">${k}</div>
 <div style="font-size:21px;font-weight:bold;color:#0f1720;margin-top:2px">${v}</div></div></td>`,
     )
@@ -370,7 +388,7 @@ export function ticketEmail(
     `<h1 style="font-size:24px;margin:0 0 6px;letter-spacing:-.3px">Aquí tienes tu ticket</h1>
 <p style="margin:0;color:#3d4650">Hola ${esc(b.customerName)}, te adjuntamos el ticket en PDF. Muéstralo en el móvil o impreso el día de la excursión.</p>
 ${blocks}
-${emailButton(urls.pdf, "Descargar ticket (PDF)", "#5B1FE8", "#0f1720", true)}
+${emailButton(urls.pdf, "Descargar ticket (PDF)", "#10B981", "#0f1720", true)}
 <p style="margin:14px 0 0;text-align:center"><a href="${esc(urls.ticket)}" style="color:#5B1FE8;font-weight:bold">Ver o editar el ticket en la web</a></p>`,
   );
   const text = [

@@ -19,6 +19,7 @@ const bundle: TicketBundle = {
     phone: null,
     travellers: 2,
     totalCents: 7200,
+    onlineCents: 7200,
     pickupNote: null,
     cart: null,
     departure: {

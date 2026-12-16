@@ -6,6 +6,21 @@ const { contactSchema, quoteSchema, formObject, fieldErrors } = await import("@/
 const { site } = await import("@/lib/site");
 
 describe("settingsFromRows", () => {
+  it("keeps only real, positive whole community numbers and an https hero photo", () => {
+    const s = settingsFromRows([
+      {
+        key: "community_stats",
+        value: { travellers: 1200, trips: 0, destinations: 2.5, followers: "9" },
+      },
+      { key: "hero_image", value: "https://example.com/hero.jpg" },
+    ]);
+    expect(s.stats).toEqual({ travellers: 1200, trips: null, destinations: null, followers: null });
+    expect(s.heroImage).toBe("https://example.com/hero.jpg");
+    expect(
+      settingsFromRows([{ key: "hero_image", value: "javascript:alert(1)" }]).heroImage,
+    ).toBeNull();
+  });
+
   it("falls back to the site defaults when nothing is set", () => {
     const s = settingsFromRows([]);
     expect(s.phoneDisplay).toBe(site.phoneDisplay);
@@ -65,7 +80,7 @@ describe("settingsFromRows", () => {
 });
 
 describe("legalTokens", () => {
-  it("only fills the legal data the owner has entered", () => {
+  it("uses the legal data the owner has entered, else the company defaults", () => {
     const s = settingsFromRows([
       { key: "email", value: "hola@example.com" },
       { key: "legal_identity", value: { titular: "Empresa SL", nif: "", domicilio: null } },
@@ -76,7 +91,10 @@ describe("legalTokens", () => {
       email: "hola@example.com",
       titular: "Empresa SL",
     });
-    expect(t.nif).toBeUndefined();
+    expect(t.nif).toBe("B05917125");
+    const empty = legalTokens(settingsFromRows([]));
+    expect(empty.titular).toBe("Tripcelona S.L.");
+    expect(empty.email).toMatch(/^WhatsApp /);
   });
 
   it("never shows the street address, only the city", () => {

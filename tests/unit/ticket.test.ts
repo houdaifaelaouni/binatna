@@ -14,6 +14,7 @@ const booking: BookingDetails = {
   phone: null,
   travellers: 2,
   totalCents: 9800,
+  onlineCents: 9800,
   pickupNote: null,
   cart: null,
   departure: { id: "d1", startsAt: "2026-12-20T07:00:00Z", endsAt: null, status: "open" },

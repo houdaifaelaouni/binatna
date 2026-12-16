@@ -14,8 +14,8 @@ export const TOURS_TAG = "tours";
 const SUMMARY_SELECT = `
   id, slug, title, area, area_slug, difficulty, duration_minutes, price_from_cents,
   summary, meeting_point,
-  tour_departures ( id, starts_at, ends_at, capacity, seats_taken, price_cents, status ),
-  tour_images ( storage_path, alt, sort_order, media ( bucket, path, source_url ) )
+  tour_departures ( id, starts_at, ends_at, capacity, seats_taken, price_cents, deposit_cents, status ),
+  tour_images ( storage_path, alt, sort_order, media ( bucket, path, source_url, width ) )
 `;
 
 type DepartureRow = {
@@ -25,13 +25,14 @@ type DepartureRow = {
   capacity: number;
   seats_taken: number;
   price_cents: number;
+  deposit_cents?: number | null;
   status: Departure["status"];
 };
 type ImageRow = {
   storage_path: string;
   alt: string | null;
   sort_order: number;
-  media: { bucket: string; path: string; source_url: string | null } | null;
+  media: { bucket: string; path: string; source_url: string | null; width?: number | null } | null;
 };
 
 function toDepartures(rows: DepartureRow[], now: number): Departure[] {
@@ -43,6 +44,7 @@ function toDepartures(rows: DepartureRow[], now: number): Departure[] {
       endsAt: d.ends_at,
       seatsLeft: Math.max(d.capacity - d.seats_taken, 0),
       priceCents: d.price_cents,
+      depositCents: d.deposit_cents,
       status: d.status,
     }))
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
@@ -248,7 +250,7 @@ export async function getTourCovers(slugs: string[]): Promise<Record<string, str
   const { data, error } = await createPublicClient()
     .from("tours")
     .select(
-      "slug, title, area_slug, tour_images ( storage_path, alt, sort_order, media ( bucket, path, source_url ) )",
+      "slug, title, area_slug, tour_images ( storage_path, alt, sort_order, media ( bucket, path, source_url, width ) )",
     )
     .in("slug", slugs);
   if (error) return {};

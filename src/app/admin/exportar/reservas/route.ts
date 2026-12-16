@@ -1,3 +1,4 @@
+import { cashCents } from "@/lib/booking/quote";
 import { csvResponse, ownerOnly, stamp, toCsv } from "@/lib/admin/csv";
 import { createClient } from "@/lib/supabase/server";
 
@@ -13,7 +14,7 @@ export async function GET(request: Request) {
   let query = db
     .from("bookings")
     .select(
-      "reference, status, created_at, customer_name, email, phone, travellers, total_cents, pickup_note, notes, tour_departures(starts_at, tours(title))",
+      "reference, status, created_at, customer_name, email, phone, travellers, total_cents, deposit_cents, pickup_note, notes, tour_departures(starts_at, tours(title))",
     )
     .order("created_at", { ascending: false })
     .limit(5000);
@@ -34,6 +35,7 @@ export async function GET(request: Request) {
       "Teléfono",
       "Personas",
       "Total (EUR)",
+      "Efectivo el día (EUR)",
       "Punto de recogida",
       "Notas",
     ],
@@ -48,6 +50,7 @@ export async function GET(request: Request) {
       b.phone,
       b.travellers,
       (b.total_cents / 100).toFixed(2),
+      (cashCents(b) / 100).toFixed(2),
       b.pickup_note,
       b.notes,
     ]),

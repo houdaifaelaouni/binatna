@@ -26,6 +26,14 @@ const https = text(300).refine(
   "Los enlaces deben empezar por https://",
 );
 
+const stat = z
+  .string()
+  .trim()
+  .optional()
+  .transform((v) => (v ? v.replace(/[.\s]/g, "") : ""))
+  .refine((v) => v === "" || /^\d{1,9}$/.test(v), "Las cifras deben ser números enteros.")
+  .transform((v) => (v ? Number(v) : null));
+
 const schema = z.object({
   phone,
   whatsapp: phone,
@@ -58,6 +66,11 @@ const schema = z.object({
   verify_google: text(300),
   verify_bing: text(300),
   review_url: https,
+  hero_image: https,
+  stat_travellers: stat,
+  stat_trips: stat,
+  stat_destinations: stat,
+  stat_followers: stat,
   allow_indexing: z
     .string()
     .optional()
@@ -99,6 +112,16 @@ export async function saveSettings(form: FormData) {
       value: { google: verificationCode(d.verify_google), bing: verificationCode(d.verify_bing) },
     },
     { key: "review_url", value: d.review_url ?? "" },
+    { key: "hero_image", value: d.hero_image ?? "" },
+    {
+      key: "community_stats",
+      value: {
+        travellers: d.stat_travellers,
+        trips: d.stat_trips,
+        destinations: d.stat_destinations,
+        followers: d.stat_followers,
+      },
+    },
   ];
   const db = await createClient();
   const { error } = await db.from("settings").upsert(rows as never, { onConflict: "key" });

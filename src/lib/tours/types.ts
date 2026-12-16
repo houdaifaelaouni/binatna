@@ -4,6 +4,8 @@ export type Departure = {
   endsAt: string | null;
   seatsLeft: number;
   priceCents: number;
+  /** Deposit per person paid online; the rest in cash on the day. Null = full price online. */
+  depositCents?: number | null;
   status: "open" | "sold_out" | "cancelled";
 };
 

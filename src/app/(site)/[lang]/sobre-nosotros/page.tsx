@@ -32,7 +32,7 @@ export async function generateMetadata({
     description:
       page?.seoDescription ??
       t(
-        "Excursiones de un día en grupo desde Barcelona por los rincones más bonitos de Cataluña. Guía, transporte y el mejor precio.",
+        "Binatna: viajes de un día desde Barcelona para nuestra comunidad. Hablamos tu idioma, viajamos juntos y cuidamos cada detalle.",
       ),
   });
 }
@@ -72,7 +72,7 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
   const strengths = [
     {
       icon: MapPinned,
-      title: t("Expertos en Cataluña"),
+      title: t("Expertos en viajes en grupo"),
       body: t(
         "Llevamos años organizando excursiones en grupo y conocemos cada destino: los mejores rincones, los tiempos y los detalles que marcan la diferencia.",
       ),
@@ -107,15 +107,15 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
     },
     {
       icon: HeartHandshake,
-      title: t("Trato cercano"),
-      body: t("Para nosotros no eres un número: eres parte del grupo."),
+      title: t("Somos familia"),
+      body: t("Para nosotros no eres un cliente: eres parte de la familia Binatna."),
     },
   ];
   const steps = [
     t("Eliges tu excursión y reservas online."),
     t("Recibes tu billete por email al momento."),
     t("El día antes te enviamos el horario, el programa y el punto de encuentro."),
-    t("Nos vemos junto a la Estació del Nord, ¡y a disfrutar!"),
+    t("Nos vemos en el punto de encuentro, ¡y a disfrutar!"),
   ];
 
   return (
@@ -145,7 +145,7 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
             <span data-intro aria-hidden className="mt-5 block h-1 w-14 rounded-full bg-yellow" />
             <p data-intro className="mt-5 max-w-xl text-lg leading-relaxed text-tertiary">
               {t(
-                "En Binatna organizamos excursiones de un día en grupo por los rincones más bonitos de Cataluña. Salimos por la mañana desde Barcelona, pasamos el día descubriendo pueblos, montañas y paisajes nuevos, y volvemos por la noche. Tú solo tienes que disfrutar.",
+                "Binatna es una familia que viaja junta. Organizamos viajes de un día desde Barcelona para nuestra comunidad, que comparte idioma, cultura y ganas de descubrir. Salimos por la mañana, pasamos el día juntos y volvemos por la noche. Tú solo tienes que disfrutar.",
               )}
             </p>
           </HeroIntro>

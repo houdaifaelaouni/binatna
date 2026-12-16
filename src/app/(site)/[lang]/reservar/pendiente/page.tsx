@@ -11,6 +11,7 @@ import { getBookingDetails } from "@/lib/booking/details";
 import { availableProviders } from "@/lib/payments/config";
 import { createT } from "@/lib/i18n/translate";
 import { isLocale, type Locale } from "@/lib/i18n/config";
+import { formatPrice } from "@/lib/tours/format";
 import { notFound } from "next/navigation";
 import { Illustration } from "@/components/illustrations/illustration";
 
@@ -155,7 +156,9 @@ async function Pending({
             </fieldset>
           )}
           <Button type="submit" size="lg" className="w-full sm:w-auto">
-            {t("Pagar con tarjeta")}
+            {t("Pagar {amount} con tarjeta", {
+              amount: formatPrice(booking.cart?.onlineCents ?? booking.onlineCents, locale),
+            })}
           </Button>
           <p className="mt-2 text-sm text-tertiary">
             {providers.length > 1

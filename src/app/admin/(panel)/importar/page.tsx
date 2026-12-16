@@ -1,5 +1,6 @@
 import { Download, Upload } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "@/components/admin/button";
 import { Flash } from "@/components/admin/flash";
 import { PageTitle, Panel } from "@/components/admin/ui";
@@ -57,13 +58,14 @@ export default async function ImportToursPage({
         title="Exportar excursiones"
         description="Descarga todas las excursiones con sus fechas, ruta del día, preguntas y fotos en un solo archivo JSON. Sirve como copia de seguridad o para pasarlas a otro sitio."
       >
-        <a
+        <Link
+          prefetch={false}
           href="/admin/exportar/viajes"
           className="inline-flex items-center gap-2 rounded-lg bg-secondary px-4 py-2 text-sm font-semibold text-primary hover:bg-tertiary"
         >
           <Download aria-hidden size={16} />
           Descargar JSON
-        </a>
+        </Link>
       </Panel>
     </>
   );

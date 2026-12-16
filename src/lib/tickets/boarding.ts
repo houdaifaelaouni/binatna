@@ -1,5 +1,6 @@
 import "server-only";
 import { ensureTravellerRows } from "@/lib/booking/passengers";
+import { cashCents } from "@/lib/booking/quote";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export type BoardingBooking = {
@@ -8,6 +9,8 @@ export type BoardingBooking = {
   customerName: string;
   travellers: number;
   boarded: number;
+  /** Cents to collect in cash when the booking only paid a deposit online. */
+  cashCents: number;
 };
 
 export type DepartureBoard = {
@@ -30,7 +33,9 @@ export async function getDepartureBoard(departureId: string): Promise<DepartureB
   if (!dep) return null;
   const { data, error } = await db
     .from("bookings")
-    .select("id, reference, customer_name, travellers, booking_travellers(checked_in_at)")
+    .select(
+      "id, reference, customer_name, travellers, total_cents, deposit_cents, booking_travellers(checked_in_at)",
+    )
     .eq("departure_id", departureId)
     .eq("status", "paid")
     .order("customer_name");
@@ -41,6 +46,7 @@ export async function getDepartureBoard(departureId: string): Promise<DepartureB
     customerName: b.customer_name,
     travellers: b.travellers,
     boarded: Math.min(b.travellers, b.booking_travellers.filter((t) => t.checked_in_at).length),
+    cashCents: cashCents(b),
   }));
   const tickets = bookings.reduce((n, b) => n + b.travellers, 0);
   const boarded = bookings.reduce((n, b) => n + b.boarded, 0);
@@ -59,6 +65,7 @@ export type BoardResult =
       reference: string;
       name: string;
       travellers: number;
+      cashCents: number;
     }
   | {
       status: "not_found" | "not_paid" | "other_departure";
@@ -79,7 +86,7 @@ export async function boardBooking(
   const { data: b } = await db
     .from("bookings")
     .select(
-      "id, reference, status, customer_name, travellers, departure_id, tour_departures!inner(starts_at, tours!inner(title)), booking_travellers(checked_in_at)",
+      "id, reference, status, customer_name, travellers, total_cents, deposit_cents, departure_id, tour_departures!inner(starts_at, tours!inner(title)), booking_travellers(checked_in_at)",
     )
     .eq("reference", reference)
     .maybeSingle();
@@ -91,7 +98,12 @@ export async function boardBooking(
       reference,
       detail: `${b.tour_departures.tours.title} · ${b.tour_departures.starts_at}`,
     };
-  const base = { reference: b.reference, name: b.customer_name, travellers: b.travellers };
+  const base = {
+    reference: b.reference,
+    name: b.customer_name,
+    travellers: b.travellers,
+    cashCents: cashCents(b),
+  };
   if (
     !options.undo &&
     b.booking_travellers.length >= b.travellers &&

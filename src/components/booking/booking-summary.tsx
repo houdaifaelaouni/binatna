@@ -1,4 +1,5 @@
 import type { BookingDetails } from "@/lib/booking/details";
+import { DepositLines } from "./deposit-lines";
 import { formatDateLong, formatPrice, formatTime } from "@/lib/tours/format";
 import { createT } from "@/lib/i18n/translate";
 import type { Locale } from "@/lib/i18n/config";
@@ -41,6 +42,13 @@ export function BookingSummary({
             {formatPrice(cart.totalCents, locale)}
           </span>
         </div>
+        <DepositLines
+          className="mt-3"
+          totalCents={cart.totalCents}
+          onlineCents={cart.onlineCents}
+          paid={booking.status === "paid"}
+          locale={locale}
+        />
       </div>
     );
   }
@@ -65,6 +73,13 @@ export function BookingSummary({
           <dd className="text-display-lg font-semibold">
             {formatPrice(booking.totalCents, locale)}
           </dd>
+          <DepositLines
+            className="mt-2"
+            totalCents={booking.totalCents}
+            onlineCents={booking.onlineCents}
+            paid={booking.status === "paid"}
+            locale={locale}
+          />
         </div>
       </dl>
     </div>

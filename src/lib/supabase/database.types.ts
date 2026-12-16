@@ -157,6 +157,7 @@ export type Database = {
           created_at: string;
           customer_name: string;
           departure_id: string;
+          deposit_cents: number | null;
           email: string;
           id: string;
           notes: string | null;
@@ -177,6 +178,7 @@ export type Database = {
           created_at?: string;
           customer_name: string;
           departure_id: string;
+          deposit_cents?: number | null;
           email: string;
           id?: string;
           notes?: string | null;
@@ -196,6 +198,7 @@ export type Database = {
           created_at?: string;
           customer_name?: string;
           departure_id?: string;
+          deposit_cents?: number | null;
           email?: string;
           id?: string;
           notes?: string | null;
@@ -892,6 +895,7 @@ export type Database = {
         Row: {
           capacity: number;
           created_at: string;
+          deposit_cents: number | null;
           ends_at: string | null;
           id: string;
           notes: string | null;
@@ -906,6 +910,7 @@ export type Database = {
         Insert: {
           capacity: number;
           created_at?: string;
+          deposit_cents?: number | null;
           ends_at?: string | null;
           id?: string;
           notes?: string | null;
@@ -919,6 +924,7 @@ export type Database = {
         Update: {
           capacity?: number;
           created_at?: string;
+          deposit_cents?: number | null;
           ends_at?: string | null;
           id?: string;
           notes?: string | null;
