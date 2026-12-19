@@ -1398,5 +1398,8 @@ export const adminEn: Record<string, string> = {
   "Señal no válida.": "Invalid deposit.",
   "La señal debe ser menor que el precio.": "The deposit must be lower than the price.",
   "Efectivo el día": "Cash on the day",
+  "En efectivo el día": "In cash on the day",
+  "Aparecerán aquí en cuanto alguien pague una reserva.":
+    "They will appear here as soon as someone pays for a booking.",
   "Efectivo el día (EUR)": "Cash on the day (EUR)",
 };
