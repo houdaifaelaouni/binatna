@@ -7,7 +7,6 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { iconButtonClasses } from "@/components/ui/icon-button";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
-import { CartLink } from "@/components/cart/cart-link";
 import { createT } from "@/lib/i18n/translate";
 import type { Locale } from "@/lib/i18n/config";
 import { LanguageSwitcher } from "./language-switcher";
@@ -98,7 +97,6 @@ export async function Header({ locale }: { locale: Locale }) {
           >
             <WhatsAppIcon />
           </a>
-          <CartLink />
           {/* Language button at the top on every screen, with SVG flags (Morocco for Arabic). */}
           <LanguageSwitcher locale={locale} />
           <Link
