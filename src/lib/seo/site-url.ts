@@ -1,5 +1,5 @@
-/** The public address. Production falls back to it when NEXT_PUBLIC_SITE_URL is a vercel.app URL. */
-const PRODUCTION_ORIGIN = "https://binatnaa.com";
+/** The public address (the apex redirects here). Production uses it when NEXT_PUBLIC_SITE_URL is missing, localhost or a vercel.app URL. */
+const PRODUCTION_ORIGIN = "https://www.binatnaa.com";
 
 /**
  * Where the app really answers: payment returns, webhooks and links inside
@@ -20,9 +20,13 @@ export function appUrl(): string {
 
 /** Canonical origin, without trailing slash. */
 export function siteUrl(): string {
-  const url = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-  // *.vercel.app sits behind Vercel's login, so Google can't crawl it: never canonicalise there.
-  if (process.env.VERCEL_ENV === "production" && /\.vercel\.app$/.test(new URL(url).host))
+  const url = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  // Emails, tickets, QR codes, canonicals and the sitemap all use this address, so
+  // production must never answer with localhost or a *.vercel.app deployment.
+  if (
+    process.env.VERCEL_ENV === "production" &&
+    /(^localhost|^127\.0\.0\.1|\.vercel\.app)$/.test(new URL(url).hostname)
+  )
     return PRODUCTION_ORIGIN;
   return url;
 }
