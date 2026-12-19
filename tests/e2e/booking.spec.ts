@@ -62,11 +62,12 @@ test.describe("booking", () => {
     await expect(page.getByRole("link", { name: "Ver carrito" })).toBeVisible();
     await open.last().click();
     await page.getByRole("button", { name: "Añadir al carrito" }).click();
-    await expect(page.getByRole("link", { name: /Carrito, 2 excursiones/ })).toBeVisible();
 
     await page.getByRole("link", { name: "Ver carrito" }).click();
     await page.waitForURL("**/carrito");
     await expect(page.getByRole("heading", { name: "Tu carrito" })).toBeVisible();
+    // The header has no cart icon any more: count the two dates on the cart page.
+    await expect(page.getByRole("button", { name: /^Quitar .+ del carrito$/ })).toHaveCount(2);
     await expect(page.getByRole("link", { name: "Continuar al pago" })).toBeVisible();
     await page.getByRole("link", { name: "Continuar al pago" }).click();
     await page.waitForURL(/\/reservar\?carrito=1/);

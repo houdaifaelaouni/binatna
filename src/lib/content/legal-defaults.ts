@@ -941,7 +941,7 @@ export const LEGAL_DEFAULTS: Record<string, { title: string; content: unknown }>
           content: [
             {
               type: "text",
-              text: "Todos los precios se muestran en euros (€) por persona e incluyen el IVA y las tasas aplicables. El precio total se muestra antes de confirmar el pago y no se añaden cargos posteriores.",
+              text: "Todos los precios se muestran en euros (€) por persona e incluyen el IVA y las tasas aplicables. El precio total se muestra antes de confirmar el pago y no se añaden cargos posteriores. En algunas salidas se paga una señal online al reservar y el resto en efectivo el día de la excursión: la ficha y la página de pago indican los dos importes antes de confirmar.",
             },
           ],
         },
@@ -955,7 +955,7 @@ export const LEGAL_DEFAULTS: Record<string, { title: string; content: unknown }>
           content: [
             {
               type: "text",
-              text: "El pago se hace en el momento de la reserva con tarjeta de crédito o débito (Visa y Mastercard) a través de Redsys (Banco Sabadell). El pago va cifrado y puede requerir la autenticación de tu banco (3D Secure). Binatna no recibe ni guarda los datos de tu tarjeta.",
+              text: "El pago online (el precio completo o, si la salida lo indica, la señal) se hace en el momento de la reserva con tarjeta de crédito o débito (Visa y Mastercard) a través de Redsys (Banco Sabadell). El pago va cifrado y puede requerir la autenticación de tu banco (3D Secure). Binatna no recibe ni guarda los datos de tu tarjeta. Si la salida tiene señal, el resto se paga en efectivo al subir al autocar el día de la excursión.",
             },
           ],
         },
