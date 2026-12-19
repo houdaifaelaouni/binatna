@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { canonicalRedirect, isGone, slugLookup } from "@/lib/seo/legacy";
 import { lookupRedirect } from "@/lib/seo/redirect-registry";
 import { slugExists } from "@/lib/seo/slug-registry";
-import { defaultLocale, locales, splitLocale, type Locale } from "@/lib/i18n/config";
+import { LANG_COOKIE } from "@/lib/i18n/choice";
+import { defaultLocale, isLocale, locales, splitLocale, type Locale } from "@/lib/i18n/config";
 
 /** Routes that live outside the [lang] tree and are never language-prefixed. */
 const UNLOCALIZED = /^\/(robots\.txt|sitemap\.xml|llms\.txt|wp-content\/|conductor\/)/;
@@ -20,8 +21,23 @@ export async function proxy(request: NextRequest) {
   const { locale, path } = splitLocale(rawPath);
   const localized = !UNLOCALIZED.test(rawPath);
 
-  // Spanish is always the first language (user, 2026-12-09): no redirect by the
-  // phone's language; visitors pick Arabic or French in the language switcher.
+  // Language on arrival (owner, 2026-12-19): a visitor's own choice from the
+  // language picker (cookie) wins; otherwise the phone/browser language
+  // (ar, fr, en, es; anything else = Spanish). Only unprefixed (Spanish) URLs
+  // redirect: /ar, /fr and /en links are always honoured as they are.
+  if (locale === defaultLocale && localized && wantsRedirect(request)) {
+    const chosen = request.cookies.get(LANG_COOKIE)?.value;
+    const target = isLocale(chosen)
+      ? chosen
+      : preferredLocale(request.headers.get("accept-language"));
+    if (target !== defaultLocale) {
+      const to = `/${target}${path === "/" ? "" : path}${request.nextUrl.search}`;
+      const res = NextResponse.redirect(new URL(to, request.url), 307);
+      res.headers.set("Vary", "Accept-Language, Cookie");
+      res.headers.set("Cache-Control", "private, no-store");
+      return res;
+    }
+  }
 
   if (locale === defaultLocale) {
     if (isGone(path.replace(/\/+$/, ""))) {
@@ -61,18 +77,25 @@ export async function proxy(request: NextRequest) {
   }
   if (!localized) return NextResponse.next();
   // Every public page lives under /[lang]; Spanish is served from /es without showing it.
-  const res = NextResponse.rewrite(
+  return NextResponse.rewrite(
     new URL(`/${locale}${path === "/" ? "" : path}${request.nextUrl.search}`, request.url),
   );
-  if (request.cookies.get(LANG_COOKIE)?.value !== locale)
-    res.cookies.set(LANG_COOKIE, locale, LANG_COOKIE_OPTIONS);
-  return res;
 }
 
-const LANG_COOKIE = "bn_lang";
-const LANG_COOKIE_OPTIONS = { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" as const };
+/** Search engines and link previews always get the URL they asked for. */
+const BOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|lighthouse/i;
 
-/** Best supported language from an Accept-Language header (q-values respected). */
+/** Only real page views by people are sent to their language. */
+function wantsRedirect(request: NextRequest): boolean {
+  if (request.method !== "GET" && request.method !== "HEAD") return false;
+  if (BOT.test(request.headers.get("user-agent") ?? "")) return false;
+  return true;
+}
+
+/**
+ * The phone's main language if the site has it, else Spanish (owner,
+ * 2026-12-19: German, Catalan... open in Spanish, not in a 2nd choice).
+ */
 export function preferredLocale(header: string | null): Locale {
   if (!header) return defaultLocale;
   const ranked = header
@@ -86,10 +109,10 @@ export function preferredLocale(header: string | null): Locale {
       };
     })
     .sort((a, b) => b.q - a.q);
-  for (const { lang } of ranked) {
-    if ((locales as readonly string[]).includes(lang)) return lang as Locale;
-  }
-  return defaultLocale;
+  const first = ranked.find(({ lang }) => lang && lang !== "*")?.lang;
+  return first && (locales as readonly string[]).includes(first)
+    ? (first as Locale)
+    : defaultLocale;
 }
 
 /**

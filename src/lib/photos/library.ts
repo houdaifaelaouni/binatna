@@ -16,7 +16,11 @@ import arAlts from "./alts/ar.json";
 import frAlts from "./alts/fr.json";
 import enAlts from "./alts/en.json";
 
-const ALT_PACKS: Partial<Record<Locale, Record<string, string>>> = { ar: arAlts, fr: frAlts, en: enAlts };
+const ALT_PACKS: Partial<Record<Locale, Record<string, string>>> = {
+  ar: arAlts,
+  fr: frAlts,
+  en: enAlts,
+};
 
 /** Translated caption of a library photo (Spanish is the original in library.json). */
 export function localizePhotoAlt(alt: string, locale: Locale): string {

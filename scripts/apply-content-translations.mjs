@@ -49,15 +49,25 @@ for (const locale of locales) {
   for (const tour of tours) {
     const t = tr[tour.slug];
     if (!t) throw new Error(`${locale}: missing tour ${tour.slug}`);
-    const stops = itinerary.filter((r) => r.tour_id === tour.id).sort((a, b) => a.sort_order - b.sort_order);
-    const questions = faqs.filter((r) => r.tour_id === tour.id).sort((a, b) => a.sort_order - b.sort_order);
+    const stops = itinerary
+      .filter((r) => r.tour_id === tour.id)
+      .sort((a, b) => a.sort_order - b.sort_order);
+    const questions = faqs
+      .filter((r) => r.tour_id === tour.id)
+      .sort((a, b) => a.sort_order - b.sort_order);
     const alts = images.filter((r) => r.tour_id === tour.id);
     if (t.image_alt?.length !== alts.length)
-      throw new Error(`${locale}/${tour.slug}: ${t.image_alt?.length} image alts, expected ${alts.length}`);
+      throw new Error(
+        `${locale}/${tour.slug}: ${t.image_alt?.length} image alts, expected ${alts.length}`,
+      );
     if (t.itinerary?.length !== stops.length)
-      throw new Error(`${locale}/${tour.slug}: ${t.itinerary?.length} stops, expected ${stops.length}`);
+      throw new Error(
+        `${locale}/${tour.slug}: ${t.itinerary?.length} stops, expected ${stops.length}`,
+      );
     if (t.faqs?.length !== questions.length)
-      throw new Error(`${locale}/${tour.slug}: ${t.faqs?.length} faqs, expected ${questions.length}`);
+      throw new Error(
+        `${locale}/${tour.slug}: ${t.faqs?.length} faqs, expected ${questions.length}`,
+      );
 
     const push = (entity, entity_id, field, value) =>
       rows.push({ entity, entity_id, locale, field, value });
@@ -84,7 +94,8 @@ for (const locale of locales) {
       const s = t.itinerary[i];
       if (s.title) push("tour_itinerary", stop.id, "title", s.title);
       if (stop.body && s.body) push("tour_itinerary", stop.id, "body", s.body);
-      if (stop.time_label && s.time_label) push("tour_itinerary", stop.id, "time_label", s.time_label);
+      if (stop.time_label && s.time_label)
+        push("tour_itinerary", stop.id, "time_label", s.time_label);
     });
     questions.forEach((faq, i) => {
       const q = t.faqs[i];
