@@ -1,4 +1,5 @@
 import { csvResponse, ownerOnly, stamp, toCsv } from "@/lib/admin/csv";
+import { pickupLabel } from "@/lib/booking/pickup";
 import { createClient } from "@/lib/supabase/server";
 
 /** Passenger list of one departure: paid bookings only, one row per traveller once named. */
@@ -44,7 +45,9 @@ export async function GET(_request: Request, ctx: RouteContext<"/admin/exportar/
           b.email,
           b.phone,
           b.travellers,
-          [b.pickup_point, b.pickup_note].filter(Boolean).join(" · "),
+          [b.pickup_point && pickupLabel(b.pickup_point), b.pickup_note]
+            .filter(Boolean)
+            .join(" · "),
           b.notes,
         ]);
       }),

@@ -1,4 +1,5 @@
 import { cashCents, onlineCents } from "@/lib/booking/quote";
+import { pickupLabel } from "@/lib/booking/pickup";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -120,7 +121,7 @@ export default async function BookingDetail({
             {b.pickup_point && (
               <>
                 <dt className="text-tertiary">Punto de subida</dt>
-                <dd className="font-semibold">{b.pickup_point}</dd>
+                <dd className="font-semibold">{pickupLabel(b.pickup_point)}</dd>
               </>
             )}
             <dt className="text-tertiary">Comentarios</dt>

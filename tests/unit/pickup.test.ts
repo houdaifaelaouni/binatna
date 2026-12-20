@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickupMapUrl, pickupMinutes, pickupStartsAt } from "@/lib/booking/pickup";
+import { pickupLabel, pickupMapUrl, pickupMinutes, pickupStartsAt } from "@/lib/booking/pickup";
 import { ownerAlertEmail, ticketEmail } from "@/lib/email/templates";
 
 describe("pickup points", () => {
@@ -23,6 +23,13 @@ describe("pickup points", () => {
     expect(pickupMapUrl("Mataró · 08:30 · Estación de Renfe")).toBe(
       `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Mataró · Estación de Renfe")}`,
     );
+  });
+
+  it("uses a link in the line as the map button and hides it from the text", () => {
+    const line = "Barcelona · 08:00 · Plaça de Catalunya · https://maps.app.goo.gl/abc123";
+    expect(pickupLabel(line)).toBe("Barcelona · 08:00 · Plaça de Catalunya");
+    expect(pickupMapUrl(line)).toBe("https://maps.app.goo.gl/abc123");
+    expect(pickupMinutes(line)).toBe(480);
   });
 
   it("lists every point in the ticket email and marks the customer's", () => {

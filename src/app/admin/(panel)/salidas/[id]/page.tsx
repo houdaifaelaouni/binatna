@@ -1,4 +1,5 @@
 import { cashCents } from "@/lib/booking/quote";
+import { pickupLabel } from "@/lib/booking/pickup";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -186,7 +187,9 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
                     )}
                   </td>
                   <td className={td}>
-                    {[b.pickup_point, b.pickup_note, b.notes].filter(Boolean).join(" · ") || "-"}
+                    {[b.pickup_point && pickupLabel(b.pickup_point), b.pickup_note, b.notes]
+                      .filter(Boolean)
+                      .join(" · ") || "-"}
                   </td>
                   <td className={`${td} whitespace-nowrap`}>
                     <TicketRefLink id={b.id} reference={b.reference} />
