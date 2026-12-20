@@ -1,6 +1,7 @@
 import "server-only";
 import type { Json } from "@/lib/supabase/database.types";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { pickupList } from "./pickup";
 import { QUOTE_ERRORS, quoteDeparture, type Quote } from "./quote";
 
 const HOLD_TTL = "15 minutes";
@@ -12,6 +13,8 @@ export type NewBooking = {
   email: string;
   phone: string;
   pickupNote?: string;
+  /** Must be one of the tour's pickup_points when it has any. */
+  pickupPoint?: string;
   /** Set when the booking belongs to a cart that is paid in one go. */
   cartId?: string;
   /** Ad campaign the visitor came from (lib/tracking/attribution-server). */
@@ -22,11 +25,13 @@ export type CreateBookingResult =
   | { ok: true; bookingId: string; reference: string; holdId: string; totalCents: number }
   | {
       ok: false;
-      reason: Exclude<Quote, { ok: true }>["reason"] | "not_found" | "race_lost";
+      reason:
+        Exclude<Quote, { ok: true }>["reason"] | "not_found" | "race_lost" | "pickup_required";
       message: string;
       seatsLeft?: number;
     };
 
+export const PICKUP_REQUIRED_MESSAGE = "Elige desde dónde subes al autocar.";
 export const RACE_LOST_MESSAGE = "Alguien acaba de reservar las últimas plazas. Elige otra fecha.";
 
 /**
@@ -40,7 +45,7 @@ export async function createPendingBooking(input: NewBooking): Promise<CreateBoo
   const { data: d, error } = await db
     .from("tour_departures")
     .select(
-      "id, starts_at, capacity, seats_taken, price_cents, deposit_cents, status, tours!inner(status)",
+      "id, starts_at, capacity, seats_taken, price_cents, deposit_cents, status, tours!inner(status, pickup_points)",
     )
     .eq("id", input.departureId)
     .maybeSingle();
@@ -68,6 +73,14 @@ export async function createPendingBooking(input: NewBooking): Promise<CreateBoo
     };
   }
 
+  // Trips with several boarding points: the customer must pick one of them.
+  const points = pickupList(d.tours.pickup_points);
+  const chosen = input.pickupPoint?.trim() ?? "";
+  if (points.length > 0 && !points.includes(chosen)) {
+    if (points.length === 1) input = { ...input, pickupPoint: points[0] };
+    else return { ok: false, reason: "pickup_required", message: PICKUP_REQUIRED_MESSAGE };
+  }
+
   const { data: holdId, error: holdError } = await db.rpc("hold_seats", {
     p_departure_id: d.id,
     p_qty: input.travellers,
@@ -87,6 +100,7 @@ export async function createPendingBooking(input: NewBooking): Promise<CreateBoo
       total_cents: quote.totalCents, // server-computed, never from the client
       deposit_cents: quote.depositTotalCents,
       pickup_note: input.pickupNote || null,
+      pickup_point: (points.length > 0 && input.pickupPoint) || null,
       terms_accepted_at: new Date().toISOString(),
       cart_id: input.cartId ?? null,
       attribution: input.attribution ?? null,

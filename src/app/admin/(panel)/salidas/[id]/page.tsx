@@ -30,7 +30,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
   const { data: bookings } = await db
     .from("bookings")
     .select(
-      "id, reference, status, customer_name, email, phone, travellers, total_cents, deposit_cents, pickup_note, notes, booking_travellers(name, document_id, position, checked_in_at)",
+      "id, reference, status, customer_name, email, phone, travellers, total_cents, deposit_cents, pickup_point, pickup_note, notes, booking_travellers(name, document_id, position, checked_in_at)",
     )
     .eq("departure_id", id)
     .in("status", ["paid", "pending"])
@@ -186,7 +186,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
                     )}
                   </td>
                   <td className={td}>
-                    {[b.pickup_note, b.notes].filter(Boolean).join(" · ") || "-"}
+                    {[b.pickup_point, b.pickup_note, b.notes].filter(Boolean).join(" · ") || "-"}
                   </td>
                   <td className={`${td} whitespace-nowrap`}>
                     <TicketRefLink id={b.id} reference={b.reference} />

@@ -24,9 +24,37 @@ export type EmailBooking = {
     meetingPoint: string | null;
     mapUrl?: string | null;
     packingList: string[];
+    /** Every boarding point of the trip; listed in the email when there are several. */
+    pickupPoints?: string[];
   };
+  /** Boarding point the customer chose. */
+  pickupPoint?: string | null;
   cart?: { totalCents: number; onlineCents?: number } | null;
 };
+
+/** All boarding points of the trip, the customer's own marked (only for trips with several). */
+function pickupPointsHtml(b: EmailBooking): string {
+  const points = b.tour.pickupPoints ?? [];
+  if (points.length < 2) return "";
+  return `<h2 style="font-size:17px;margin:20px 0 6px">Puntos de encuentro</h2>
+<ul style="margin:0;padding-left:20px">${points
+    .map((p) =>
+      p === b.pickupPoint
+        ? `<li style="margin:0 0 4px"><strong>${esc(p)}</strong> (tu punto de subida)</li>`
+        : `<li style="margin:0 0 4px">${esc(p)}</li>`,
+    )
+    .join("")}</ul>`;
+}
+
+function pickupPointsText(b: EmailBooking): string[] {
+  const points = b.tour.pickupPoints ?? [];
+  if (points.length < 2) return [];
+  return [
+    `Puntos de encuentro:`,
+    ...points.map((p) => `- ${p}${p === b.pickupPoint ? " (tu punto de subida)" : ""}`),
+    ``,
+  ];
+}
 
 /** "Pagado online" + "En efectivo el día" rows when only a deposit is paid online. */
 export function paidRows(
@@ -127,6 +155,7 @@ ${emailButton(mapsHref, "Abrir en Google Maps &rarr;", "#5B1FE8")}`;
     `<h1 style="font-size:24px;margin:0 0 6px;letter-spacing:-.3px">¡Reserva confirmada!</h1>
 <p style="margin:0">Hola ${esc(b.customerName)}, hemos recibido tu pago. ${ticket?.lines.length ? "Este es tu ticket:" : "Estos son los datos de tu excursión:"}</p>
 ${details}
+${pickupPointsHtml(b)}
 ${
   packing.length
     ? `<h2 style="font-size:17px;margin:20px 0 6px">Qué llevar</h2><ul style="margin:0;padding-left:20px">${packing
@@ -158,6 +187,7 @@ ${
     ``,
     `Punto de encuentro: ${meeting}`,
     `Cómo llegar (Google Maps): ${mapsHref}`,
+    ...(pickupPointsHtml(b) ? [``, ...pickupPointsText(b)] : []),
     ...(packing.length ? [``, `Qué llevar:`, ...packing.map((p) => `- ${p}`)] : []),
     ``,
     ...(urls.ticketPdf ? [`Tu ticket (PDF, también adjunto): ${urls.ticketPdf}`] : []),
@@ -176,6 +206,7 @@ export function ownerAlertEmail(b: EmailBooking, note?: string): EmailContent {
     ["Cliente", b.customerName],
     ["Email", b.email],
     ["Teléfono", b.phone ?? "—"],
+    ...(b.pickupPoint ? [["Punto de subida", b.pickupPoint] as [string, string]] : []),
     ["Comentarios", b.pickupNote || "—"],
   ];
   const heading = note ?? "Nueva reserva pagada";
@@ -391,6 +422,7 @@ export function ticketEmail(
     `<h1 style="font-size:24px;margin:0 0 6px;letter-spacing:-.3px">Aquí tienes tu ticket</h1>
 <p style="margin:0;color:#3d4650">Hola ${esc(b.customerName)}, te adjuntamos el ticket en PDF. Muéstralo en el móvil o impreso el día de la excursión.</p>
 ${blocks}
+${pickupPointsHtml(b)}
 ${rows(paid)}
 ${emailButton(urls.pdf, "Descargar ticket (PDF)", "#10B981", "#0f1720", true)}
 <p style="margin:14px 0 0;text-align:center"><a href="${esc(urls.ticket)}" style="color:#5B1FE8;font-weight:bold">Ver o editar el ticket en la web</a></p>`,
@@ -401,6 +433,7 @@ ${emailButton(urls.pdf, "Descargar ticket (PDF)", "#10B981", "#0f1720", true)}
     `Hola ${b.customerName}, te adjuntamos el ticket en PDF. Muéstralo en el móvil o impreso el día de la excursión.`,
     ``,
     ...lines.flatMap((l) => ticketText(l, wallet)),
+    ...pickupPointsText(b),
     textRows(paid),
     ``,
     `Descargar ticket (PDF): ${urls.pdf}`,

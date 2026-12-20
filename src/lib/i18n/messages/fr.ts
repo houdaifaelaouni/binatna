@@ -365,6 +365,9 @@ export const fr: Dictionary = {
   "Reservando plazas…": "Réservation des places…",
   "Confirmar y pagar": "Confirmer et payer",
   NIF: "NIF",
+  "¿Desde dónde subes?": "D'où montes-tu ?",
+  "Elige desde dónde subes al autocar.": "Choisis d'où tu montes dans l'autocar.",
+  "Tu punto de subida": "Ton point de montée",
   "Guardamos tus plazas 15 minutos mientras completas el pago.":
     "Nous gardons vos places 15 minutes pendant que vous finalisez le paiement.",
   "Tu carrito está vacío.": "Votre panier est vide.",

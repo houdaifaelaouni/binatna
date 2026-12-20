@@ -164,6 +164,7 @@ export type Database = {
           passengers_completed_at: string | null;
           phone: string | null;
           pickup_note: string | null;
+          pickup_point: string | null;
           reference: string;
           status: Database["public"]["Enums"]["booking_status"];
           terms_accepted_at: string | null;
@@ -185,6 +186,7 @@ export type Database = {
           passengers_completed_at?: string | null;
           phone?: string | null;
           pickup_note?: string | null;
+          pickup_point?: string | null;
           reference?: string;
           status?: Database["public"]["Enums"]["booking_status"];
           terms_accepted_at?: string | null;
@@ -205,6 +207,7 @@ export type Database = {
           passengers_completed_at?: string | null;
           phone?: string | null;
           pickup_note?: string | null;
+          pickup_point?: string | null;
           reference?: string;
           status?: Database["public"]["Enums"]["booking_status"];
           terms_accepted_at?: string | null;
@@ -1163,6 +1166,7 @@ export type Database = {
           map_url: string | null;
           meeting_point: string | null;
           packing_list: NonNullable<Json>;
+          pickup_points: NonNullable<Json>;
           price_from_cents: number | null;
           price_note: string | null;
           published_at: string | null;
@@ -1192,6 +1196,7 @@ export type Database = {
           map_url?: string | null;
           meeting_point?: string | null;
           packing_list?: NonNullable<Json>;
+          pickup_points?: NonNullable<Json>;
           price_from_cents?: number | null;
           price_note?: string | null;
           published_at?: string | null;
@@ -1220,6 +1225,7 @@ export type Database = {
           map_url?: string | null;
           meeting_point?: string | null;
           packing_list?: NonNullable<Json>;
+          pickup_points?: NonNullable<Json>;
           price_from_cents?: number | null;
           price_note?: string | null;
           published_at?: string | null;

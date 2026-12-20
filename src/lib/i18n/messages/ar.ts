@@ -254,6 +254,9 @@ export const ar: Dictionary = {
   "política de privacidad": "سياسة الخصوصية",
   "Reservando plazas…": "نحجز المقاعد…",
   "Confirmar y pagar": "تأكيد والدفع",
+  "¿Desde dónde subes?": "من أين ستركب الحافلة؟",
+  "Elige desde dónde subes al autocar.": "اختر من أين ستركب الحافلة.",
+  "Tu punto de subida": "نقطة الركوب الخاصة بك",
   "Guardamos tus plazas 15 minutos mientras completas el pago.":
     "نحتفظ بمقاعدك 15 دقيقة أثناء إتمام الدفع.",
   "Finalizar compra": "إتمام الشراء",

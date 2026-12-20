@@ -1,4 +1,5 @@
 import "server-only";
+import { pickupList } from "./pickup";
 import { connection } from "next/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Departure } from "@/lib/tours/types";
@@ -34,7 +35,13 @@ export async function getLiveDepartures(tourSlug: string): Promise<Departure[]> 
 export type CheckoutDeparture = QuotableDeparture & {
   id: string;
   endsAt: string | null;
-  tour: { slug: string; title: string; area: string | null; meetingPoint: string | null };
+  tour: {
+    slug: string;
+    title: string;
+    area: string | null;
+    meetingPoint: string | null;
+    pickupPoints: string[];
+  };
 };
 
 /** One departure with its tour, for the checkout page and action. */
@@ -44,7 +51,7 @@ export async function getCheckoutDeparture(id: string): Promise<CheckoutDepartur
   const { data, error } = await createPublicClient()
     .from("tour_departures")
     .select(
-      "id, starts_at, ends_at, capacity, seats_taken, price_cents, deposit_cents, status, tours!inner(slug, title, area, meeting_point, status)",
+      "id, starts_at, ends_at, capacity, seats_taken, price_cents, deposit_cents, status, tours!inner(slug, title, area, meeting_point, pickup_points, status)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -65,6 +72,7 @@ export async function getCheckoutDeparture(id: string): Promise<CheckoutDepartur
       title: data.tours.title,
       area: data.tours.area,
       meetingPoint: data.tours.meeting_point,
+      pickupPoints: pickupList(data.tours.pickup_points),
     },
   };
 }

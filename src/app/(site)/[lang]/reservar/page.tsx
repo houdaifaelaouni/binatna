@@ -95,6 +95,7 @@ async function Checkout({
         departureId={departure.id}
         unitCents={quote.unitCents}
         depositCents={departure.depositCents ?? null}
+        pickupPoints={departure.tour.pickupPoints}
         seatsLeft={quote.seatsLeft}
         initialTravellers={travellers}
         provider={await checkoutGateway()}

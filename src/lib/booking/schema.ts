@@ -21,6 +21,8 @@ export const checkoutSchema = z.object({
     .trim()
     .regex(/^\+?[0-9 ()-]{9,20}$/, "Escribe un teléfono válido, con prefijo si no es español."),
   pickupNote: z.string().trim().max(500, "Máximo 500 caracteres.").optional().default(""),
+  /** Boarding point, one of the tour's pickup_points (required when it has any). */
+  pickupPoint: z.string().trim().max(300).optional().default(""),
   terms: z.literal("on", { error: "Debes aceptar las condiciones de contratación." }),
   // Honeypot: real people never fill this hidden field.
   company: z.string().max(0).optional().default(""),

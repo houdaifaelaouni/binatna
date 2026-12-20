@@ -23,7 +23,7 @@ export async function GET(
     db
       .from("bookings")
       .select(
-        "reference, customer_name, phone, travellers, pickup_note, booking_travellers(name, document_id, position, checked_in_at)",
+        "reference, customer_name, phone, travellers, pickup_point, pickup_note, booking_travellers(name, document_id, position, checked_in_at)",
       )
       .eq("departure_id", id)
       .eq("status", "paid")
@@ -40,7 +40,7 @@ export async function GET(
       phone: b.phone,
       reference: b.reference,
       customer: b.customer_name,
-      pickup: b.pickup_note,
+      pickup: [b.pickup_point, b.pickup_note].filter(Boolean).join(" · ") || null,
     };
     return [
       ...named.map((p) => ({
