@@ -2,14 +2,26 @@
  * Boarding points (tours.pickup_points): one line per point, e.g.
  * "Mataró · 08:30 · Estació de Mataró (Renfe)". The first HH:MM in the line is
  * that point's departure time; the customer's ticket uses it instead of the
- * departure's own time (which is the first point's).
+ * departure's own time (which is the first point's). An https link in the
+ * line (e.g. a Google Maps link to the exact spot) is the point's map button
+ * and is not shown as text.
  */
+
+const LINK = /https:\/\/\S+/;
+
+/** The line as customers read it: without the map link. */
+export function pickupLabel(point: string): string {
+  return point
+    .replace(LINK, "")
+    .replace(/(\s*·\s*)+$/, "")
+    .trim();
+}
 
 const TIME = /\b([01]?\d|2[0-3])[:.h]([0-5]\d)\b/;
 
 /** Minutes after midnight of the line's time, or null when it has none. */
 export function pickupMinutes(point: string): number | null {
-  const m = point.match(TIME);
+  const m = pickupLabel(point).match(TIME);
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }
 
@@ -34,9 +46,11 @@ export function pickupStartsAt(startsAt: string, point: string | null | undefine
   return new Date(Date.parse(startsAt) + diff * 60_000).toISOString();
 }
 
-/** Google Maps search for the point, without the time. */
+/** The point's own map link, else a Google Maps search for it without the time. */
 export function pickupMapUrl(point: string): string {
-  const place = point
+  const link = point.match(LINK)?.[0];
+  if (link) return link;
+  const place = pickupLabel(point)
     .replace(TIME, "")
     .replace(/(\s*·\s*)+/g, " · ")
     .replace(/^\s*·\s*|\s*·\s*$/g, "")

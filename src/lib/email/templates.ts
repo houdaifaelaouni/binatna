@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
 import { formatDateLong, formatPrice, formatTime } from "@/lib/tours/format";
+import { pickupLabel, pickupMapUrl } from "@/lib/booking/pickup";
 
 /**
  * Transactional email content (US-21). Pure functions so they can be tested.
@@ -40,8 +41,8 @@ function pickupPointsHtml(b: EmailBooking): string {
 <ul style="margin:0;padding-left:20px">${points
     .map((p) =>
       p === b.pickupPoint
-        ? `<li style="margin:0 0 4px"><strong>${esc(p)}</strong> (tu punto de subida)</li>`
-        : `<li style="margin:0 0 4px">${esc(p)}</li>`,
+        ? `<li style="margin:0 0 4px"><strong>${esc(pickupLabel(p))}</strong> (tu punto de subida) · <a href="${esc(pickupMapUrl(p))}">Mapa</a></li>`
+        : `<li style="margin:0 0 4px">${esc(pickupLabel(p))} · <a href="${esc(pickupMapUrl(p))}">Mapa</a></li>`,
     )
     .join("")}</ul>`;
 }
@@ -51,7 +52,10 @@ function pickupPointsText(b: EmailBooking): string[] {
   if (points.length < 2) return [];
   return [
     `Puntos de encuentro:`,
-    ...points.map((p) => `- ${p}${p === b.pickupPoint ? " (tu punto de subida)" : ""}`),
+    ...points.map(
+      (p) =>
+        `- ${pickupLabel(p)}${p === b.pickupPoint ? " (tu punto de subida)" : ""}: ${pickupMapUrl(p)}`,
+    ),
     ``,
   ];
 }
@@ -206,7 +210,7 @@ export function ownerAlertEmail(b: EmailBooking, note?: string): EmailContent {
     ["Cliente", b.customerName],
     ["Email", b.email],
     ["Teléfono", b.phone ?? "—"],
-    ...(b.pickupPoint ? [["Punto de subida", b.pickupPoint] as [string, string]] : []),
+    ...(b.pickupPoint ? [["Punto de subida", pickupLabel(b.pickupPoint)] as [string, string]] : []),
     ["Comentarios", b.pickupNote || "—"],
   ];
   const heading = note ?? "Nueva reserva pagada";

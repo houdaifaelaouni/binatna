@@ -1,7 +1,7 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { onlineCents } from "./quote";
-import { pickupList, pickupMapUrl, pickupStartsAt } from "./pickup";
+import { pickupLabel, pickupList, pickupMapUrl, pickupStartsAt } from "./pickup";
 
 export type BookingDetails = {
   id: string;
@@ -95,7 +95,9 @@ export async function getBookingDetails(
       travellers: r.travellers,
       totalCents: r.total_cents,
       onlineCents: onlineCents(r),
-      meetingPoint: r.pickup_point ?? r.tour_departures.tours.meeting_point,
+      meetingPoint: r.pickup_point
+        ? pickupLabel(r.pickup_point)
+        : r.tour_departures.tours.meeting_point,
       mapUrl: r.pickup_point ? pickupMapUrl(r.pickup_point) : r.tour_departures.tours.map_url,
     }));
     cart = {
@@ -128,7 +130,7 @@ export async function getBookingDetails(
     tour: {
       slug: t.slug,
       title: t.title,
-      meetingPoint: data.pickup_point ?? t.meeting_point,
+      meetingPoint: data.pickup_point ? pickupLabel(data.pickup_point) : t.meeting_point,
       mapUrl: data.pickup_point ? pickupMapUrl(data.pickup_point) : t.map_url,
       pickupPoints: pickupList(t.pickup_points),
       packingList: strings(t.packing_list),

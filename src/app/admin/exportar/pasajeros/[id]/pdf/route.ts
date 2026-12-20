@@ -1,4 +1,5 @@
 import { ownerOnly, stamp } from "@/lib/admin/csv";
+import { pickupLabel } from "@/lib/booking/pickup";
 import { passengerListPdf, type PassengerRow } from "@/lib/admin/passenger-list-pdf";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateLong, formatTime } from "@/lib/tours/format";
@@ -40,7 +41,10 @@ export async function GET(
       phone: b.phone,
       reference: b.reference,
       customer: b.customer_name,
-      pickup: [b.pickup_point, b.pickup_note].filter(Boolean).join(" · ") || null,
+      pickup:
+        [b.pickup_point && pickupLabel(b.pickup_point), b.pickup_note]
+          .filter(Boolean)
+          .join(" · ") || null,
     };
     return [
       ...named.map((p) => ({
