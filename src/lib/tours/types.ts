@@ -42,6 +42,8 @@ export type TourDetail = TourSummary & {
   inclusions: string[];
   exclusions: string[];
   packingList: string[];
+  /** Boarding points the customer picks from at checkout (empty = just meetingPoint). */
+  pickupPoints: string[];
   meetingPoint: string | null;
   mapUrl: string | null;
   seoTitle: string | null;

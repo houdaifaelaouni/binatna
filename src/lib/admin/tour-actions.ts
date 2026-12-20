@@ -57,6 +57,7 @@ const tourSchema = z.object({
   inclusions: lines,
   exclusions: lines,
   packing_list: lines,
+  pickup_points: lines,
   seo_title: optionalText,
   seo_description: optionalText,
   // Tiptap JSON from the rich-text editor; absent when the form has no editor.

@@ -19,6 +19,7 @@ export function CheckoutForm({
   departureId,
   unitCents,
   depositCents = null,
+  pickupPoints = [],
   seatsLeft,
   initialTravellers,
   summary,
@@ -28,6 +29,8 @@ export function CheckoutForm({
   unitCents: number;
   /** Deposit per person paid online; the rest in cash on the day. */
   depositCents?: number | null;
+  /** Boarding points to choose from (Barcelona, Mataró…); none = no choice. */
+  pickupPoints?: string[];
   seatsLeft: number;
   initialTravellers: number;
   summary: ReactNode;
@@ -111,6 +114,41 @@ export function CheckoutForm({
             )}
           />
         </FormCard>
+
+        {pickupPoints.length > 0 && (
+          <FormCard title="¿Desde dónde subes?">
+            <fieldset>
+              <legend className="sr-only">{t("¿Desde dónde subes?")}</legend>
+              <div className="grid gap-3">
+                {pickupPoints.map((point, i) => (
+                  <label
+                    key={point}
+                    className="flex cursor-pointer items-start gap-3 rounded-xl p-4 ring-1 ring-secondary ring-inset has-[:checked]:bg-brand-primary_alt has-[:checked]:ring-2 has-[:checked]:ring-brand"
+                  >
+                    <input
+                      type="radio"
+                      name="pickupPoint"
+                      value={point}
+                      required
+                      defaultChecked={
+                        values.pickupPoint
+                          ? values.pickupPoint === point
+                          : pickupPoints.length === 1 && i === 0
+                      }
+                      className="mt-1 size-4 accent-brand-600"
+                    />
+                    <span className="text-sm text-primary">{point}</span>
+                  </label>
+                ))}
+              </div>
+              {errors.pickupPoint && (
+                <p className="mt-2 text-sm text-error-primary" role="alert">
+                  {t(errors.pickupPoint)}
+                </p>
+              )}
+            </fieldset>
+          </FormCard>
+        )}
 
         <FormCard title="Información adicional">
           <Textarea

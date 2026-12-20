@@ -24,10 +24,13 @@ import { DepositLines } from "./deposit-lines";
 export function DeparturePicker({
   departures,
   tour,
+  allowCart = true,
 }: {
   departures: Departure[];
   /** For the AddToCart ad event. */
   tour?: { slug: string; title: string };
+  /** False for trips where the customer picks a boarding point at checkout. */
+  allowCart?: boolean;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -148,7 +151,7 @@ export function DeparturePicker({
       <button type="submit" className={buttonClasses({ size: "lg" }, "mt-4 w-full")}>
         {t("Reservar plaza")}
       </button>
-      {current && (
+      {current && allowCart && (
         <AddToCartButton
           departureId={current.id}
           travellers={travellers}

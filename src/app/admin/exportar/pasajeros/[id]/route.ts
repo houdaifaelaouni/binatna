@@ -12,7 +12,7 @@ export async function GET(_request: Request, ctx: RouteContext<"/admin/exportar/
   const { data, error } = await db
     .from("bookings")
     .select(
-      "reference, customer_name, email, phone, travellers, pickup_note, notes, booking_travellers(name, document_id, position)",
+      "reference, customer_name, email, phone, travellers, pickup_point, pickup_note, notes, booking_travellers(name, document_id, position)",
     )
     .eq("departure_id", id)
     .eq("status", "paid")
@@ -44,7 +44,7 @@ export async function GET(_request: Request, ctx: RouteContext<"/admin/exportar/
           b.email,
           b.phone,
           b.travellers,
-          b.pickup_note,
+          [b.pickup_point, b.pickup_note].filter(Boolean).join(" · "),
           b.notes,
         ]);
       }),

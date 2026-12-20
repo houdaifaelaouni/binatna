@@ -5,6 +5,7 @@ import { sanitizeDoc } from "@/lib/content/rich-text";
 import { defaultLocale, type Locale } from "@/lib/i18n/config";
 import { loadOverlay, str, strList } from "@/lib/i18n/overlay";
 import { mediaUrl } from "./media";
+import { pickupList } from "@/lib/booking/pickup";
 import { destinationPhotos } from "@/lib/photos/library";
 import type { Departure, TourDetail, TourImage, TourSummary } from "./types";
 
@@ -170,7 +171,7 @@ export async function getTourBySlug(
     .from("tours")
     .select(
       `${SUMMARY_SELECT},
-       description, highlights, inclusions, exclusions, packing_list, map_url,
+       description, highlights, inclusions, exclusions, packing_list, pickup_points, map_url,
        seo_title, seo_description, price_note,
        tour_itinerary ( id, sort_order, time_label, title, body ),
        tour_faqs ( id, sort_order, question, answer )`,
@@ -214,6 +215,7 @@ export async function getTourBySlug(
     inclusions: strList(tr.inclusions, strings(data.inclusions)),
     exclusions: strList(tr.exclusions, strings(data.exclusions)),
     packingList: strList(tr.packing_list, strings(data.packing_list)),
+    pickupPoints: pickupList(data.pickup_points),
     meetingPoint: str(tr.meeting_point, data.meeting_point),
     mapUrl: data.map_url,
     seoTitle: str(tr.seo_title, data.seo_title),

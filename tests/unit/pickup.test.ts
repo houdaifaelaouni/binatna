@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import { pickupMapUrl, pickupMinutes, pickupStartsAt } from "@/lib/booking/pickup";
+import { ownerAlertEmail, ticketEmail } from "@/lib/email/templates";
+
+describe("pickup points", () => {
+  it("reads the time of a line", () => {
+    expect(pickupMinutes("Mataró · 08:30 · Estación de Renfe")).toBe(510);
+    expect(pickupMinutes("Barcelona")).toBeNull();
+  });
+
+  it("moves the departure to the chosen point's time (Madrid, winter)", () => {
+    // 07:00Z = 08:00 in Barcelona on 2 Jan.
+    expect(pickupStartsAt("2027-01-02T07:00:00Z", "Mataró · 08:30 · Renfe")).toBe(
+      "2027-01-02T07:30:00.000Z",
+    );
+    expect(pickupStartsAt("2027-01-02T07:00:00Z", "Barcelona · 08:00 · Arc de Triomf")).toBe(
+      "2027-01-02T07:00:00.000Z",
+    );
+    expect(pickupStartsAt("2027-01-02T07:00:00Z", null)).toBe("2027-01-02T07:00:00Z");
+  });
+
+  it("searches Maps without the time", () => {
+    expect(pickupMapUrl("Mataró · 08:30 · Estación de Renfe")).toBe(
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Mataró · Estación de Renfe")}`,
+    );
+  });
+
+  it("lists every point in the ticket email and marks the customer's", () => {
+    const points = ["Barcelona · 08:00 · Arc de Triomf", "Mataró · 08:30 · Renfe"];
+    const b = {
+      id: "b1",
+      reference: "BN-2026-0100",
+      customerName: "Ana",
+      email: "ana@example.com",
+      phone: null,
+      travellers: 1,
+      totalCents: 3600,
+      onlineCents: 2600,
+      pickupNote: null,
+      pickupPoint: points[1],
+      departure: { startsAt: "2027-01-02T07:30:00Z", endsAt: null },
+      tour: {
+        slug: "pas-de-la-casa",
+        title: "Pas de la Casa",
+        meetingPoint: points[1],
+        packingList: [],
+        pickupPoints: points,
+      },
+    };
+    const mail = ticketEmail(b, [], { ticket: "https://x/t", pdf: "https://x/p" });
+    expect(mail.html).toContain("Arc de Triomf");
+    expect(mail.html).toContain("(tu punto de subida)");
+    expect(mail.text).toContain("- Mataró · 08:30 · Renfe (tu punto de subida)");
+    expect(ownerAlertEmail(b).text).toContain("Punto de subida");
+  });
+});

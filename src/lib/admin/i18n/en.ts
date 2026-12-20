@@ -192,6 +192,10 @@ export const adminEn: Record<string, string> = {
   Cobrado: "Charged",
   "Columnas del pie": "Footer columns",
   Comentarios: "Comments",
+  "Punto de subida": "Boarding point",
+  "Puntos de subida (uno por línea, opcional)": "Boarding points (one per line, optional)",
+  "Con dos o más, el cliente elige al reservar y su billete muestra su punto y su hora.":
+    "With two or more, the customer picks one when booking and their ticket shows their point and time.",
   Compartir: "Share",
   Completa: "Full",
   Completas: "Full",

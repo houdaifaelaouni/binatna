@@ -527,7 +527,13 @@ async function LiveAvailability({ tour, locale }: { tour: TourDetail; locale: Lo
   const departures = (await getLiveDepartures(tour.slug)).slice(0, 8);
   const bookable = departures.some((d) => d.status === "open" && d.seatsLeft > 0);
   if (!bookable) return <NoDates soldOut={departures.length > 0} locale={locale} />;
-  return <DeparturePicker departures={departures} tour={{ slug: tour.slug, title: tour.title }} />;
+  return (
+    <DeparturePicker
+      departures={departures}
+      tour={{ slug: tour.slug, title: tour.title }}
+      allowCart={tour.pickupPoints.length < 2}
+    />
+  );
 }
 
 function CachedDates({ tour, locale }: { tour: TourDetail; locale: Locale }) {

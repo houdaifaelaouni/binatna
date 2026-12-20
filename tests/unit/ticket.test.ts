@@ -16,6 +16,7 @@ const booking: BookingDetails = {
   totalCents: 9800,
   onlineCents: 9800,
   pickupNote: null,
+  pickupPoint: null,
   cart: null,
   departure: { id: "d1", startsAt: "2026-12-20T07:00:00Z", endsAt: null, status: "open" },
   tour: {
@@ -23,6 +24,7 @@ const booking: BookingDetails = {
     title: "Fageda d’en Jordà y Castellfollit — día completo",
     meetingPoint: "Estació del Nord, C/ d'Alí Bei 80, Barcelona",
     mapUrl: null,
+    pickupPoints: [],
     packingList: [],
     durationMinutes: null,
   },

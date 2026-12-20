@@ -358,6 +358,9 @@ export const en: Dictionary = {
   "Reservando plazas…": "Reserving seats…",
   "Confirmar y pagar": "Confirm and pay",
   NIF: "Tax ID (NIF)",
+  "¿Desde dónde subes?": "Where will you board?",
+  "Elige desde dónde subes al autocar.": "Choose where you will board the coach.",
+  "Tu punto de subida": "Your boarding point",
   "Guardamos tus plazas 15 minutos mientras completas el pago.":
     "We hold your seats for 15 minutes while you complete the payment.",
   "Tu carrito está vacío.": "Your cart is empty.",

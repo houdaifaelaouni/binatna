@@ -26,6 +26,7 @@ function echo(form: FormData): Partial<Record<CheckoutField, string>> {
     "email",
     "phone",
     "pickupNote",
+    "pickupPoint",
   ];
   return Object.fromEntries(keys.map((k) => [k, String(form.get(k) ?? "")]));
 }
@@ -54,6 +55,7 @@ export async function startCheckout(_prev: CheckoutState, form: FormData): Promi
     email: input.email,
     phone: input.phone,
     pickupNote: input.pickupNote,
+    pickupPoint: input.pickupPoint,
     attribution: await readAttribution(),
   });
   if (!result.ok) {
@@ -63,7 +65,9 @@ export async function startCheckout(_prev: CheckoutState, form: FormData): Promi
       fieldErrors:
         result.reason === "not_enough_seats"
           ? { travellers: `Quedan ${result.seatsLeft} plazas.` }
-          : {},
+          : result.reason === "pickup_required"
+            ? { pickupPoint: result.message }
+            : {},
       values: echo(form),
     };
   }

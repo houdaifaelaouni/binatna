@@ -117,6 +117,12 @@ export default async function BookingDetail({
                 }}
               />
             </dd>
+            {b.pickup_point && (
+              <>
+                <dt className="text-tertiary">Punto de subida</dt>
+                <dd className="font-semibold">{b.pickup_point}</dd>
+              </>
+            )}
             <dt className="text-tertiary">Comentarios</dt>
             <dd className="whitespace-pre-line">{b.pickup_note || "—"}</dd>
             {b.notes && (

@@ -21,6 +21,7 @@ const bundle: TicketBundle = {
     totalCents: 7200,
     onlineCents: 7200,
     pickupNote: null,
+    pickupPoint: null,
     cart: null,
     departure: {
       id: "d1",
@@ -33,6 +34,7 @@ const bundle: TicketBundle = {
       title: "Andorra la Vella + Grandvalira",
       meetingPoint: null,
       mapUrl: null,
+      pickupPoints: [],
       packingList: [],
       durationMinutes: null,
     },
