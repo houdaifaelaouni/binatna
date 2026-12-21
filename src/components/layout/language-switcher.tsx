@@ -2,8 +2,8 @@
 
 import { Globe } from "lucide-react";
 import NextLink from "next/link";
-import { usePathname } from "next/navigation";
-import { Suspense } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { Suspense, useCallback, useEffect, useRef, useTransition } from "react";
 import { cn } from "@/lib/cn";
 import { localeNames, localizePath, locales, splitLocale, type Locale } from "@/lib/i18n/config";
 import { createT } from "@/lib/i18n/translate";
@@ -23,13 +23,47 @@ function barePath(pathname: string): string {
 
 /** Arabic has its own shortcut alongside the dropdown. */
 const MENU_LOCALES: Locale[] = ["es", "fr", "en"];
+const SWITCHING_LANGUAGE: Record<Locale, string> = {
+  ar: "جارٍ تغيير اللغة…",
+  en: "Switching language…",
+  es: "Cambiando de idioma…",
+  fr: "Changement de langue…",
+};
 
 function Menu({ locale }: { locale: Locale }) {
   const t = createT(locale);
   const pathname = usePathname() ?? "/";
   const path = barePath(pathname);
+  const router = useRouter();
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+  const summaryRef = useRef<HTMLElement>(null);
+  const [isSwitching, startSwitching] = useTransition();
+
+  const closeMenu = useCallback(() => {
+    const details = detailsRef.current;
+    if (!details?.open) return;
+    // Don't leave keyboard focus on a link that we're about to hide.
+    if (details.contains(document.activeElement)) {
+      summaryRef.current?.focus({ preventScroll: true });
+    }
+    details.open = false;
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("scroll", closeMenu, { passive: true });
+    return () => window.removeEventListener("scroll", closeMenu);
+  }, [closeMenu]);
+
+  function chooseLanguage(event: { preventDefault(): void }, nextLocale: Locale) {
+    closeMenu();
+    event.preventDefault();
+    if (nextLocale !== locale) {
+      startSwitching(() => router.push(localizePath(path, nextLocale)));
+    }
+  }
+
   return (
-    <div className="flex items-center gap-1">
+    <div className="relative flex items-center gap-1">
       {/* Morocco flag: straight to Arabic, no menu (owner, 2026-12-19). */}
       <NextLink
         href={localizePath(path, "ar")}
@@ -37,6 +71,7 @@ function Menu({ locale }: { locale: Locale }) {
         lang="ar"
         prefetch={false}
         onClick={() => rememberLocale("ar")}
+        onNavigate={(event) => chooseLanguage(event, "ar")}
         aria-label={localeNames.ar}
         aria-current={locale === "ar" ? "true" : undefined}
         className={cn(
@@ -46,8 +81,11 @@ function Menu({ locale }: { locale: Locale }) {
       >
         <Flag locale="ar" />
       </NextLink>
-      <details className="relative">
-        <summary className="flex h-10 cursor-pointer list-none items-center rounded-xl border border-secondary bg-primary px-2.5 text-fg-tertiary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary sm:px-3 [&::-webkit-details-marker]:hidden">
+      <details ref={detailsRef} className="peer relative"> 
+        <summary
+          ref={summaryRef}
+          className="flex h-10 cursor-pointer list-none items-center rounded-xl border border-secondary bg-primary px-2.5 text-fg-tertiary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary sm:px-3 [&::-webkit-details-marker]:hidden"
+        >
           <span aria-hidden="true" dir="ltr" className="inline-flex items-center gap-1.5">
             <Globe className="size-5" strokeWidth={2} />
             <span className="text-sm leading-none font-semibold">{locale.toUpperCase()}</span>
@@ -65,6 +103,7 @@ function Menu({ locale }: { locale: Locale }) {
                 lang={l}
                 prefetch={false}
                 onClick={() => rememberLocale(l)}
+                onNavigate={(event) => chooseLanguage(event, l)}
                 aria-current={l === locale ? "true" : undefined}
                 className={cn(
                   "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-secondary",
@@ -78,6 +117,16 @@ function Menu({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </details>
+      <span
+        role="status"
+        className={cn(
+          isSwitching
+            ? "pointer-events-none absolute end-0 top-full z-50 mt-2 rounded-md bg-primary px-3 py-2 text-sm text-primary whitespace-nowrap shadow-lg ring-1 ring-secondary peer-open:sr-only"
+            : "sr-only",
+        )}
+      >
+        {isSwitching ? SWITCHING_LANGUAGE[locale] : ""}
+      </span>
     </div>
   );
 }
