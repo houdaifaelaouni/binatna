@@ -22,10 +22,9 @@ export const site = {
   // TODO(PO): branded contact email. The live site shows a personal Gmail,
   // which PRD §5.5 says must be replaced, so no email is published here.
   email: null as string | null,
-  // Owner 2026-12-07: outside the station, at Arc de Triomf (their own Maps pin).
-  meetingPoint:
-    "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf",
-  meetingPointMapHref: "https://maps.app.goo.gl/V7QCXqumeqdD4YBFA",
+  // Owner 2026-12-21: every Barcelona departure leaves from here (their own Maps pin).
+  meetingPoint: "Parada al lado de Plaça de Catalunya, Barcelona",
+  meetingPointMapHref: "https://maps.app.goo.gl/nRZgBygdwfnp9C188",
 } as const;
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };

@@ -263,7 +263,7 @@ export default async function TourEdit({
                   rows={3}
                   defaultValue={asLines(tour.pickup_points)}
                   placeholder={
-                    "Barcelona · 08:00 · Arc de Triomf\nMataró · 08:30 · Estación de Renfe"
+                    "Barcelona · 08:00 · Parada al lado de Plaça de Catalunya\nMataró · 08:30 · Estación de Renfe"
                   }
                   hint="Con dos o más, el cliente elige al reservar y su billete muestra su punto y su hora."
                   className="md:col-span-2"

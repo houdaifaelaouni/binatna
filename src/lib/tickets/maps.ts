@@ -31,5 +31,5 @@ export function mapCoordinates(url: string | null): { latitude: number; longitud
   return { latitude, longitude };
 }
 
-/** The owner's pin for the Arc de Triomf meeting point (outside Estació del Nord). */
-export const DEFAULT_MEETING_COORDS = { latitude: 41.3953346, longitude: 2.1839347 };
+/** Plaça de Catalunya, Barcelona: the default meeting point (owner 2026-12-21). */
+export const DEFAULT_MEETING_COORDS = { latitude: 41.387, longitude: 2.1701 };

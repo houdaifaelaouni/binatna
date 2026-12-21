@@ -39,7 +39,10 @@ export const HOME_DEFAULTS: HomeContent = {
       title: "Hablamos tu idioma",
       body: "Te atendemos en árabe, darija, español y francés, por WhatsApp y en el viaje.",
     },
-    { title: "Salida céntrica", body: `Quedamos en ${site.meetingPoint}.` },
+    {
+      title: "Salida céntrica",
+      body: "Quedamos en la parada al lado de Plaça de Catalunya, en pleno centro de Barcelona.",
+    },
     {
       title: "Vuelves el mismo día",
       body: "Salidas en fin de semana, con regreso a Barcelona al final del día.",
