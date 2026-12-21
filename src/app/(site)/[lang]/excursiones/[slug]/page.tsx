@@ -202,7 +202,15 @@ async function TourPageBody({
                   </InfoCard>
                   <InfoCard title={t("Punto de encuentro")} tinted>
                     <p className="text-sm text-secondary">
-                      {t(tour.meetingPoint ?? site.meetingPoint)}
+                      {/* The place itself opens the trip's Maps pin (owner 2026-12-21). */}
+                      <a
+                        href={tour.mapUrl ?? site.meetingPointMapHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-dotted underline-offset-2 hover:text-brand-secondary"
+                      >
+                        {t(tour.meetingPoint ?? site.meetingPoint)}
+                      </a>
                     </p>
                     {next && (
                       <p className="mt-2 text-sm text-tertiary">
