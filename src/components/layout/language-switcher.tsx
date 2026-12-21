@@ -1,5 +1,6 @@
 "use client";
 
+import { Globe } from "lucide-react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
@@ -20,7 +21,7 @@ function barePath(pathname: string): string {
   return m ? m[1] || "/" : path;
 }
 
-/** The languages behind the Spain flag's ▾ menu (Arabic has its own flag). */
+/** Arabic has its own shortcut alongside the dropdown. */
 const MENU_LOCALES: Locale[] = ["es", "fr", "en"];
 
 function Menu({ locale }: { locale: Locale }) {
@@ -45,19 +46,14 @@ function Menu({ locale }: { locale: Locale }) {
       >
         <Flag locale="ar" />
       </NextLink>
-      <details className="group relative">
-        <summary
-          className={cn(
-            "flex h-9 cursor-pointer list-none items-center gap-0.5 rounded-md px-1 text-fg-tertiary transition hover:opacity-80 [&::-webkit-details-marker]:hidden",
-            locale !== "ar" && "ring-2 ring-brand-secondary ring-offset-1",
-          )}
-        >
-          <Flag locale="es" />
+      <details className="relative">
+        <summary className="flex h-10 cursor-pointer list-none items-center rounded-xl border border-secondary bg-primary px-2.5 text-fg-tertiary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary sm:px-3 [&::-webkit-details-marker]:hidden">
+          <span aria-hidden="true" dir="ltr" className="inline-flex items-center gap-1.5">
+            <Globe className="size-5" strokeWidth={2} />
+            <span className="text-sm leading-none font-semibold">{locale.toUpperCase()}</span>
+          </span>
           <span className="sr-only">
             {t("Idioma")}: {localeNames[locale]}
-          </span>
-          <span aria-hidden className="text-[10px] leading-none">
-            ▾
           </span>
         </summary>
         <ul className="absolute end-0 z-50 mt-2 min-w-40 rounded-xl bg-primary p-1 shadow-lg ring-1 ring-secondary">
