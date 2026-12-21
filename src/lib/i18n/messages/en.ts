@@ -836,4 +836,8 @@ export const en: Dictionary = {
   "Pagar {amount} con tarjeta": "Pay {amount} by card",
   "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf":
     "Arc de Triomf, next to the Estació del Nord (outside the station), metro L1 Arc de Triomf",
+  "Salidas desde Plaça de Catalunya": "Departures from Plaça de Catalunya",
+  "Quedamos en la parada al lado de Plaça de Catalunya, en pleno centro de Barcelona.":
+    "We meet at the stop next to Plaça de Catalunya, right in the centre of Barcelona.",
+  "Parada al lado de Plaça de Catalunya, Barcelona": "Stop next to Plaça de Catalunya, Barcelona",
 };
