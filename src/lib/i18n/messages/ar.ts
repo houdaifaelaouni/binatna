@@ -350,7 +350,8 @@ export const ar: Dictionary = {
   "Cuatro pasos y tu plaza está asegurada.": "ربعة ديال الخطوات، وبلاصتك مضمونة.",
   Calendario: "التقويم",
   "Calendario de salidas": "شنو كاين ف الأيام الجاية",
-  "Fechas, plazas y precios de las próximas excursiones.": "التواريخ، البلايص الباقيين والأثمنة ديال الرحلات الجايين.",
+  "Fechas, plazas y precios de las próximas excursiones.":
+    "التواريخ، البلايص الباقيين والأثمنة ديال الرحلات الجايين.",
   "Quedan {n}": "بقي {n}",
   "{n} libres": "{n} باقيين",
   "Próxima salida:": "الخرجة الجاية:",
