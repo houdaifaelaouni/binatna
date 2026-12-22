@@ -3,13 +3,14 @@ import { expect, test } from "@playwright/test";
 import { E2E } from "./constants";
 
 test.describe("languages", () => {
-  for (const [lang, trips, button] of [
-    ["ar", "الرحلات", "بحث"],
-    ["fr", "Voyages", "Rechercher"],
+  for (const [lang, htmlLang, trips] of [
+    ["ar", "ar-MA", "الرحلات"],
+    ["arb", "ar", "الرحلات"],
+    ["fr", "fr", "Voyages"],
   ] as const) {
     test(`/${lang} renders in ${lang} with hreflang and no a11y violations`, async ({ page }) => {
       await page.goto(`/${lang}`);
-      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator("html")).toHaveAttribute("lang", htmlLang);
       await expect(page.getByRole("link", { name: trips, exact: true }).first()).toBeVisible();
       const alternates = await page.locator('link[rel="alternate"][hreflang]').count();
       expect(alternates).toBeGreaterThanOrEqual(4);
@@ -21,7 +22,6 @@ test.describe("languages", () => {
       await page.waitForTimeout(500);
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations).toEqual([]);
-      void button;
     });
   }
 

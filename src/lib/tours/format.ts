@@ -6,6 +6,7 @@ const TZ = "Europe/Madrid";
 export const INTL: Record<Locale, string> = {
   es: "es-ES",
   ar: "ar-MA-u-nu-latn",
+  arb: "ar-u-nu-latn",
   fr: "fr-FR",
   en: "en-GB",
 };

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { SkipLink } from "@/components/layout/skip-link";
-import { dirOf, ogLocales, type Locale } from "@/lib/i18n/config";
+import { dirOf, htmlLang, ogLocales, type Locale } from "@/lib/i18n/config";
 import { createT } from "@/lib/i18n/translate";
 import { siteUrl } from "@/lib/seo/site-url";
 import "./globals.css";
@@ -62,7 +62,7 @@ export function RootDocument({
 }) {
   return (
     <html
-      lang={locale}
+      lang={htmlLang[locale]}
       dir={dirOf(locale)}
       className={`${inter.variable} ${arabic.variable} ${mono.variable} h-full antialiased`}
       // The admin language script may set lang/data attributes before hydration.

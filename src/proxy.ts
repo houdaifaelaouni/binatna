@@ -104,15 +104,18 @@ export function preferredLocale(header: string | null): Locale {
       const [tag, ...params] = part.trim().split(";");
       const q = params.find((p) => p.trim().startsWith("q="));
       return {
-        lang: tag.trim().slice(0, 2).toLowerCase(),
+        tag: tag.trim().toLowerCase(),
         q: q ? Number(q.split("=")[1]) || 0 : 1,
       };
     })
     .sort((a, b) => b.q - a.q);
-  const first = ranked.find(({ lang }) => lang && lang !== "*")?.lang;
-  return first && (locales as readonly string[]).includes(first)
-    ? (first as Locale)
-    : defaultLocale;
+  const top = ranked.find(({ tag }) => tag && tag !== "*")?.tag;
+  if (!top) return defaultLocale;
+  const lang = top.slice(0, 2);
+  // Arabic phones: Moroccan (or plain "ar") get Darija, other Arabic countries
+  // get standard Arabic (owner, 2026-12-22: two separate languages).
+  if (lang === "ar") return top === "ar" || top.startsWith("ar-ma") ? "ar" : "arb";
+  return (locales as readonly string[]).includes(lang) ? (lang as Locale) : defaultLocale;
 }
 
 /**

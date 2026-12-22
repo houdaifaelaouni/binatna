@@ -1,5 +1,6 @@
 import { defaultLocale, type Locale } from "./config";
 import { ar } from "./messages/ar";
+import { arb } from "./messages/arb";
 import { en } from "./messages/en";
 import { fr } from "./messages/fr";
 
@@ -13,7 +14,7 @@ import { fr } from "./messages/fr";
 export type Dictionary = Record<string, string>;
 export type TFunction = (text: string, vars?: Record<string, string | number>) => string;
 
-const dictionaries: Record<Locale, Dictionary> = { es: {}, ar, fr, en };
+const dictionaries: Record<Locale, Dictionary> = { es: {}, ar, arb, fr, en };
 
 /**
  * Messages built on the server carry their numbers ("Solo quedan 3 plazas."),

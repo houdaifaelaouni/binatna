@@ -36,6 +36,21 @@ export function Flag({ locale, className }: { locale: Locale; className?: string
           />
         </>
       ) : null}
+      {locale === "arb" ? (
+        <>
+          {/* Saudi flag, simplified: green field, white script line and sword. */}
+          <rect width="24" height="16" fill="#006C35" />
+          <path
+            d="M6.5 6.2c1 .8 2 .1 3-.5s2 .3 3 .1 2-.9 3-.3 1.5.4 2 .1"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="0.9"
+            strokeLinecap="round"
+          />
+          <path d="M6.5 10.6H17" stroke="#FFFFFF" strokeWidth="0.8" strokeLinecap="round" />
+          <path d="M16.6 9.9v1.4" stroke="#FFFFFF" strokeWidth="0.8" strokeLinecap="round" />
+        </>
+      ) : null}
       {locale === "fr" ? (
         <>
           <rect width="8" height="16" fill="#0055A4" />

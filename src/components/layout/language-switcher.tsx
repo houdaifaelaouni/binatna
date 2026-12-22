@@ -21,10 +21,17 @@ function barePath(pathname: string): string {
   return m ? m[1] || "/" : path;
 }
 
-/** Arabic has its own shortcut alongside the dropdown. */
-const MENU_LOCALES: Locale[] = ["es", "fr", "en"];
+/**
+ * Menu order set by the owner (2026-12-22): Español, Darija (Morocco flag),
+ * Arabic (Saudi flag), English, Français. The Morocco flag beside the menu is
+ * a one-tap shortcut to Darija.
+ */
+const MENU_LOCALES: Locale[] = ["es", "ar", "arb", "en", "fr"];
+/** Short code on the menu button (Darija = MA, standard Arabic = AR). */
+const BUTTON_CODE: Record<Locale, string> = { es: "ES", ar: "MA", arb: "AR", en: "EN", fr: "FR" };
 const SWITCHING_LANGUAGE: Record<Locale, string> = {
-  ar: "جارٍ تغيير اللغة…",
+  ar: "كنبدلو اللغة…",
+  arb: "جارٍ تغيير اللغة…",
   en: "Switching language…",
   es: "Cambiando de idioma…",
   fr: "Changement de langue…",
@@ -64,7 +71,7 @@ function Menu({ locale }: { locale: Locale }) {
 
   return (
     <div className="relative flex items-center gap-1">
-      {/* Morocco flag: straight to Arabic, no menu (owner, 2026-12-19). */}
+      {/* Morocco flag: straight to Darija, no menu (owner, 2026-12-19 / 12-22). */}
       <NextLink
         href={localizePath(path, "ar")}
         hrefLang="ar"
@@ -81,14 +88,14 @@ function Menu({ locale }: { locale: Locale }) {
       >
         <Flag locale="ar" />
       </NextLink>
-      <details ref={detailsRef} className="peer relative"> 
+      <details ref={detailsRef} className="peer relative">
         <summary
           ref={summaryRef}
           className="flex h-10 cursor-pointer list-none items-center rounded-xl border border-secondary bg-primary px-2.5 text-fg-tertiary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary sm:px-3 [&::-webkit-details-marker]:hidden"
         >
           <span aria-hidden="true" dir="ltr" className="inline-flex items-center gap-1.5">
             <Globe className="size-5" strokeWidth={2} />
-            <span className="text-sm leading-none font-semibold">{locale.toUpperCase()}</span>
+            <span className="text-sm leading-none font-semibold">{BUTTON_CODE[locale]}</span>
           </span>
           <span className="sr-only">
             {t("Idioma")}: {localeNames[locale]}
