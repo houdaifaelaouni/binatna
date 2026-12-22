@@ -58,7 +58,7 @@ export const TRANSLATABLE: Record<Entity, FieldDef[]> = {
   ],
 };
 
-export const TRANSLATION_LOCALES = ["ar", "fr", "en"] as const;
+export const TRANSLATION_LOCALES = ["ar", "arb", "fr", "en"] as const;
 export type TranslationLocale = (typeof TRANSLATION_LOCALES)[number];
 
 /** Form field name for one translated value: t|<entity>|<id>|<field>. */
