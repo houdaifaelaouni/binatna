@@ -368,6 +368,8 @@ export const adminEn: Record<string, string> = {
   "Elige una página": "Choose a page",
   "Elige una salida": "Choose a departure",
   "Elige una salida.": "Choose a departure.",
+  "Elige desde dónde sube": "Choose where they board",
+  "Elige desde dónde subes al autocar.": "Choose where the customer boards the coach.",
   "Eliminado.": "Deleted.",
   Eliminar: "Delete",
   "Eliminar entrada": "Delete post",
