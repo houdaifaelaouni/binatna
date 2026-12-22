@@ -49,8 +49,12 @@ export const htmlLang: Record<Locale, string> = {
   en: "en",
 };
 
-/** Trip and page texts stored per language: both Arabic sites share "ar". */
-export const contentLocale = (locale: Locale): Locale => (locale === "arb" ? "ar" : locale);
+/**
+ * Trip and page texts stored per language. Standard Arabic has its own rows
+ * ("arb") and falls back to the Darija rows ("ar") for anything missing.
+ */
+export const contentLocales = (locale: Locale): Locale[] =>
+  locale === "arb" ? ["arb", "ar"] : [locale];
 
 const isExternal = (href: string) =>
   /^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href) || href === "" || !href.startsWith("/");

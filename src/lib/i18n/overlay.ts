@@ -1,6 +1,6 @@
 import "server-only";
 import { createPublicClient } from "@/lib/supabase/public";
-import { contentLocale, defaultLocale, type Locale } from "./config";
+import { contentLocales, defaultLocale, type Locale } from "./config";
 
 export type Entity = "tour" | "tour_itinerary" | "tour_faq" | "faq" | "post" | "page";
 export type Overlay = Map<string, Record<string, unknown>>;
@@ -15,13 +15,17 @@ export async function loadOverlay(entity: Entity, ids: string[], locale: Locale)
   if (locale === defaultLocale || ids.length === 0) return out;
   const { data, error } = await createPublicClient()
     .from("content_translations")
-    .select("entity_id, field, value")
+    .select("entity_id, field, value, locale")
     .eq("entity", entity)
-    .eq("locale", contentLocale(locale))
+    .in("locale", contentLocales(locale))
     .in("entity_id", ids);
   // Translations are an enhancement: if they cannot be read, show Spanish.
   if (error || !data) return out;
-  for (const r of data) {
+  // Standard Arabic rows win over the Darija ("ar") rows they fall back to.
+  const ordered = [...data].sort(
+    (a, b) => (a.locale === locale ? 1 : 0) - (b.locale === locale ? 1 : 0),
+  );
+  for (const r of ordered) {
     const row = out.get(r.entity_id) ?? {};
     row[r.field] = r.value;
     out.set(r.entity_id, row);
