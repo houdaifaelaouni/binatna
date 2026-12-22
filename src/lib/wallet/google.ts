@@ -83,7 +83,7 @@ export function googleTicketPayload(issuerId: string, d: PassData) {
       },
       {
         id: "passengers",
-        header: `Pasajeros (${d.travellers})`,
+        header: d.seat ? `Billete ${d.seat.n} de ${d.seat.of}` : `Pasajeros (${d.travellers})`,
         body: d.passengers.map((p, i) => `${i + 1}. ${p}`).join("\n"),
       },
       { id: "contact", header: "¿Dudas?", body: d.contact },

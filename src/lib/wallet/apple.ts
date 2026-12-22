@@ -90,7 +90,11 @@ export function applePassJson(signer: Pick<AppleSigner, "passTypeId" | "teamId">
       secondaryFields: [
         field("boarding", "EMBARQUE", d.boardingTime),
         field("departure", "SALIDA", d.departureTime),
-        field("pax", "VIAJEROS", d.travellers, { textAlignment: "PKTextAlignmentRight" }),
+        d.seat
+          ? field("pax", "BILLETE", `${d.seat.n}/${d.seat.of}`, {
+              textAlignment: "PKTextAlignmentRight",
+            })
+          : field("pax", "VIAJEROS", d.travellers, { textAlignment: "PKTextAlignmentRight" }),
       ],
       auxiliaryFields: [
         field("holder", "PASAJERO", d.holder),

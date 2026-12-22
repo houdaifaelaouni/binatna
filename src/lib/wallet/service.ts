@@ -49,7 +49,11 @@ const lineOf = (bundle: TicketBundle, reference: string) =>
   bundle.lines.find((l) => l.reference === reference) ?? bundle.lines[0];
 
 /** The Google Wallet save link of one ticket, or null while the keys are missing. */
-export async function googleWalletLink(bundle: TicketBundle, reference: string) {
+export async function googleWalletLink(
+  bundle: TicketBundle,
+  reference: string,
+  seat?: number | null,
+) {
   const env = await walletEnv();
   if (!googleWalletReady(env)) return null;
   const account = parseServiceAccount(env.GOOGLE_WALLET_SERVICE_ACCOUNT ?? "");
@@ -57,12 +61,16 @@ export async function googleWalletLink(bundle: TicketBundle, reference: string) 
   return googleSaveUrl(
     env.GOOGLE_WALLET_ISSUER_ID!.trim(),
     account,
-    passData(bundle, lineOf(bundle, reference)),
+    passData(bundle, lineOf(bundle, reference), seat),
   );
 }
 
 /** The .pkpass of one ticket, or null while the keys are missing. */
-export async function appleWalletPass(bundle: TicketBundle, reference: string) {
+export async function appleWalletPass(
+  bundle: TicketBundle,
+  reference: string,
+  seat?: number | null,
+) {
   const env = await walletEnv();
   if (!appleWalletReady(env)) return null;
   const signer = signerFromP12(
@@ -76,7 +84,7 @@ export async function appleWalletPass(bundle: TicketBundle, reference: string) {
   );
   const line = lineOf(bundle, reference);
   return {
-    bytes: buildPkpass(signer, passData(bundle, line), await appleImages()),
-    filename: `binatna-${line.reference}.pkpass`,
+    bytes: buildPkpass(signer, passData(bundle, line, seat), await appleImages()),
+    filename: `binatna-${line.reference}${seat ? `-${seat}` : ""}.pkpass`,
   };
 }

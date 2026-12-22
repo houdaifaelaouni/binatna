@@ -829,4 +829,11 @@ export const arb: Dictionary = {
   "Pagar {amount} con tarjeta": "ادفع {amount} بالبطاقة",
   "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf":
     "Arc de Triomf، بجانب Estació del Nord (خارج المحطة)، مترو L1 Arc de Triomf",
+  // One ticket per passenger (2026-12-22).
+  "Billete {n} de {total}": "التذكرة {n} من {total}",
+  "Pagado {paid} · efectivo al subir {cash}": "مدفوع {paid} · نقدًا عند الصعود {cash}",
+  "Descargar billete {n} (PDF)": "تحميل التذكرة {n} (PDF)",
+  "Descargar todos los billetes (PDF)": "تحميل جميع التذاكر (PDF)",
+  "Una tarjeta por pasajero: cada uno tiene su propio QR.":
+    "تذكرة لكل مسافر: لكل واحد رمز QR خاص به.",
 };

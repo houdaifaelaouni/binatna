@@ -1,6 +1,6 @@
 import type { TicketBundle, TicketLine } from "@/lib/booking/passengers";
 import { checkinUrl } from "@/lib/tickets/codes";
-import { shownPassengers } from "@/lib/tickets/display";
+import { passengerTickets, shownPassengers } from "@/lib/tickets/display";
 import { meetingMapHref, meetingText } from "@/lib/tickets/maps";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/seo/site-url";
@@ -24,6 +24,8 @@ export type PassData = {
   holder: string;
   passengers: string[];
   travellers: number;
+  /** Per-passenger pass: seat X of N (its QR boards only that seat). Null = whole booking. */
+  seat: { n: number; of: number } | null;
   meetingPoint: string;
   mapsUrl: string;
   mapUrlRaw: string | null;
@@ -36,8 +38,13 @@ export type PassData = {
 const absolute = (url: string | null) =>
   !url ? null : url.startsWith("/") ? `${siteUrl()}${url}` : url;
 
-export function passData(bundle: TicketBundle, line: TicketLine): PassData {
-  const passengers = shownPassengers(line, bundle.booking.customerName).map((p) => p.name);
+export function passData(bundle: TicketBundle, line: TicketLine, seat?: number | null): PassData {
+  const one = seat
+    ? passengerTickets(line, bundle.booking.customerName).find((t) => t.seat === seat)
+    : undefined;
+  const passengers = one
+    ? [one.passenger.name]
+    : shownPassengers(line, bundle.booking.customerName).map((p) => p.name);
   const boardingAt = new Date(Date.parse(line.startsAt) - BOARDING_MINUTES * 60_000).toISOString();
   const dateLabel = new Intl.DateTimeFormat("es-ES", {
     weekday: "short",
@@ -48,7 +55,7 @@ export function passData(bundle: TicketBundle, line: TicketLine): PassData {
     .format(new Date(line.startsAt))
     .replace(/\./g, "");
   return {
-    serial: `${line.reference}-${line.bookingId.slice(0, 8)}`,
+    serial: `${line.reference}-${line.bookingId.slice(0, 8)}${one ? `-p${one.seat}` : ""}`,
     reference: line.reference,
     title: line.title,
     startsAt: line.startsAt,
@@ -60,11 +67,12 @@ export function passData(bundle: TicketBundle, line: TicketLine): PassData {
     returnTime: line.endsAt ? formatTime(line.endsAt) : null,
     holder: passengers[0] ?? bundle.booking.customerName,
     passengers,
-    travellers: line.travellers,
+    travellers: one ? 1 : line.travellers,
+    seat: one ? { n: one.seat, of: one.of } : null,
     meetingPoint: meetingText(line),
     mapsUrl: meetingMapHref(line),
     mapUrlRaw: line.mapUrl,
-    qr: checkinUrl(line.reference),
+    qr: checkinUrl(line.reference, one?.seat),
     ticketUrl: `${siteUrl()}/reservar/ticket?id=${bundle.booking.id}`,
     coverUrl: absolute(line.coverUrl),
     contact: `WhatsApp ${site.phoneDisplay} (solo mensajes)`,

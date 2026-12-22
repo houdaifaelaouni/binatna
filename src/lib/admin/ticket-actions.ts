@@ -3,7 +3,7 @@
 import { audit } from "@/lib/auth/audit";
 import { assertStaff } from "@/lib/auth/staff";
 import { ensureTravellerRows } from "@/lib/booking/passengers";
-import { isReference } from "@/lib/tickets/codes";
+import { isReference, parseSeat } from "@/lib/tickets/codes";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { backWith } from "./redirect";
 
@@ -17,11 +17,15 @@ export async function setCheckin(form: FormData) {
   const staff = await assertStaff("any");
   const ref = String(form.get("ref") ?? "");
   if (!isReference(ref)) backWith("/admin", { error: "Referencia no válida." });
-  const back = `/admin/billetes/${ref}`;
+  // Keep the scanned seat (per-passenger QR) highlighted after the action.
+  const seat = parseSeat(String(form.get("p") ?? ""));
+  const back = `/admin/billetes/${ref}${seat ? `?p=${seat}` : ""}`;
   const undo = form.get("undo") === "1";
   const all = form.get("all") === "1";
+  // A seat with no passenger rows yet (nobody named): board it by position.
+  const bySeat = parseSeat(String(form.get("seat") ?? ""));
   const travellerId = String(form.get("traveller") ?? "");
-  if (!all && !UUID.test(travellerId)) backWith(back, { error: "Pasajero no válido." });
+  if (!all && !bySeat && !UUID.test(travellerId)) backWith(back, { error: "Pasajero no válido." });
 
   const db = createAdminClient();
   const { data: booking } = await db
@@ -31,7 +35,7 @@ export async function setCheckin(form: FormData) {
     .maybeSingle();
   if (!booking) backWith(back, { error: "Reserva no encontrada." });
   // Tickets work before the customer names anyone: board the default seats.
-  if (all && !undo)
+  if ((all || bySeat) && !undo)
     await ensureTravellerRows({
       id: booking.id,
       travellers: booking.travellers,
@@ -45,11 +49,16 @@ export async function setCheckin(form: FormData) {
         : { checked_in_at: new Date().toISOString(), checked_in_by: staff.id },
     )
     .eq("booking_id", booking.id);
-  q = all ? q.is("checked_in_at", null) : q.eq("id", travellerId);
+  q = all
+    ? q.is("checked_in_at", null)
+    : bySeat
+      ? q.eq("position", bySeat - 1)
+      : q.eq("id", travellerId);
   const { error } = await q;
   if (error) backWith(back, { error: "No se pudo actualizar el embarque." });
   await audit(staff.id, undo ? "ticket.checkin_undo" : "ticket.checkin", "bookings", booking.id, {
     all,
+    ...(bySeat ? { seat: bySeat } : {}),
   });
   backWith(back, { ok: undo ? "checkin_deshecho" : "embarcado" });
 }

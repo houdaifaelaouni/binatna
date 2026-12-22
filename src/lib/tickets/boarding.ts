@@ -64,7 +64,11 @@ export type BoardResult =
       status: "boarded" | "already" | "undone";
       reference: string;
       name: string;
+      /** People this scan covers: the whole booking, or 1 for a seat. */
       travellers: number;
+      /** Seat scanned (per-passenger QR) and the booking's size; null = whole booking. */
+      seat: number | null;
+      of: number;
       cashCents: number;
     }
   | {
@@ -73,20 +77,25 @@ export type BoardResult =
       detail?: string;
     };
 
+/** One seat's share of a booking's cash, so the driver collects per person. */
+const seatCash = (cash: number, travellers: number) =>
+  travellers > 0 ? Math.round(cash / travellers) : cash;
+
 /**
- * Boards every passenger of a booking (the driver scans one QR per booking),
- * or undoes it. Checks the ticket belongs to this departure and is paid.
+ * Boards a scanned ticket, or undoes it. Checks the ticket belongs to this
+ * departure and is paid. A per-passenger QR (`seat`, 1-based) boards only
+ * that passenger; an old one-per-booking QR (no seat) boards everyone.
  */
 export async function boardBooking(
   departureId: string,
   reference: string,
-  options: { undo?: boolean; by?: string | null } = {},
+  options: { undo?: boolean; by?: string | null; seat?: number | null } = {},
 ): Promise<BoardResult> {
   const db = createAdminClient();
   const { data: b } = await db
     .from("bookings")
     .select(
-      "id, reference, status, customer_name, travellers, total_cents, deposit_cents, departure_id, tour_departures!inner(starts_at, tours!inner(title)), booking_travellers(checked_in_at)",
+      "id, reference, status, customer_name, travellers, total_cents, deposit_cents, departure_id, tour_departures!inner(starts_at, tours!inner(title)), booking_travellers(position, name, checked_in_at)",
     )
     .eq("reference", reference)
     .maybeSingle();
@@ -98,10 +107,48 @@ export async function boardBooking(
       reference,
       detail: `${b.tour_departures.tours.title} · ${b.tour_departures.starts_at}`,
     };
+  const seat = options.seat ?? null;
+  if (seat !== null && seat > b.travellers)
+    return { status: "not_found", reference, detail: `Billete ${seat} de ${b.travellers}` };
+
+  await ensureTravellerRows({ id: b.id, travellers: b.travellers, customerName: b.customer_name });
+
+  if (seat !== null) {
+    // Rows may have just been created: read this seat fresh.
+    const { data: row } = await db
+      .from("booking_travellers")
+      .select("id, name, checked_in_at")
+      .eq("booking_id", b.id)
+      .eq("position", seat - 1)
+      .maybeSingle();
+    if (!row) return { status: "not_found", reference, detail: `Billete ${seat}` };
+    const base = {
+      reference: b.reference,
+      name: row.name,
+      travellers: 1,
+      seat,
+      of: b.travellers,
+      cashCents: seatCash(cashCents(b), b.travellers),
+    };
+    if (!options.undo && row.checked_in_at) return { status: "already", ...base };
+    const { error } = await db
+      .from("booking_travellers")
+      .update(
+        options.undo
+          ? { checked_in_at: null, checked_in_by: null }
+          : { checked_in_at: new Date().toISOString(), checked_in_by: options.by ?? null },
+      )
+      .eq("id", row.id);
+    if (error) throw new Error(`Failed to update boarding: ${error.message}`);
+    return { status: options.undo ? "undone" : "boarded", ...base };
+  }
+
   const base = {
     reference: b.reference,
     name: b.customer_name,
     travellers: b.travellers,
+    seat: null,
+    of: b.travellers,
     cashCents: cashCents(b),
   };
   if (
@@ -111,7 +158,6 @@ export async function boardBooking(
   ) {
     return { status: "already", ...base };
   }
-  await ensureTravellerRows({ id: b.id, travellers: b.travellers, customerName: b.customer_name });
   let q = db
     .from("booking_travellers")
     .update(

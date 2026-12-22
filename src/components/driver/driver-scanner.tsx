@@ -34,7 +34,8 @@ const TONE: Record<BoardResult["status"], string> = {
 
 /**
  * Camera QR scanner for the bus door. Uses jsQR on video frames, so it works
- * on iPhone Safari as well as Android Chrome. One scan boards a whole booking.
+ * on iPhone Safari as well as Android Chrome. A passenger's QR boards that
+ * seat; an old one-per-booking QR boards the whole booking.
  */
 export function DriverScanner({ departureId, driverKey, initial, heading }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -186,10 +187,25 @@ export function DriverScanner({ departureId, driverKey, initial, heading }: Prop
           <p className="text-2xl font-bold">{MESSAGES[result.status]}</p>
           {"name" in result ? (
             <p className="mt-1 text-lg">
-              {result.name} · {result.travellers} {result.travellers === 1 ? "persona" : "personas"}
+              {result.seat ? (
+                <>
+                  <span className="font-bold">{result.name}</span> · Billete {result.seat} de{" "}
+                  {result.of}
+                </>
+              ) : (
+                <>
+                  {result.name} · {result.travellers}{" "}
+                  {result.travellers === 1 ? "persona" : "personas"}
+                </>
+              )}
             </p>
           ) : (
-            result.reference && <p className="mt-1">{result.reference}</p>
+            result.reference && (
+              <p className="mt-1">
+                {result.reference}
+                {result.detail ? ` · ${result.detail}` : ""}
+              </p>
+            )
           )}
           {"cashCents" in result && result.cashCents > 0 && result.status !== "undone" ? (
             <p className="mt-2 rounded-xl bg-white/80 px-3 py-2 text-xl font-bold text-black">
@@ -200,7 +216,12 @@ export function DriverScanner({ departureId, driverKey, initial, heading }: Prop
             <button
               type="button"
               className="mt-2 text-sm underline"
-              onClick={() => submit(result.reference, true)}
+              onClick={() =>
+                submit(
+                  result.seat ? `${result.reference}?p=${result.seat}` : result.reference,
+                  true,
+                )
+              }
             >
               Deshacer
             </button>

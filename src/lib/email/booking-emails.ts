@@ -5,7 +5,7 @@ import { shownPassengers } from "@/lib/tickets/display";
 import { siteUrl } from "@/lib/seo/site-url";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getTicketBundle } from "@/lib/booking/passengers";
-import { buildTicketPdf } from "@/lib/tickets/pdf";
+import { buildPassengerPdfs } from "@/lib/tickets/pdf";
 import { walletAvailability } from "@/lib/wallet/config";
 import { sendEmail, type OutgoingEmail } from "./send";
 import {
@@ -32,12 +32,19 @@ async function emailWallet(bookingId: string): Promise<EmailWallet> {
   const on = await walletAvailability().catch(() => ({ google: false, apple: false }));
   return {
     ...on,
-    href: (kind, reference) =>
-      `${siteUrl()}/reservar/ticket/wallet/${kind}?id=${bookingId}&ref=${encodeURIComponent(reference)}`,
+    href: (kind, reference, seat) =>
+      `${siteUrl()}/reservar/ticket/wallet/${kind}?id=${bookingId}&ref=${encodeURIComponent(reference)}${seat ? `&p=${seat}` : ""}`,
   };
 }
 
-/** The e-ticket PDF of a booking (every trip of its cart), ready to attach. */
+/** Link to one passenger's own ticket PDF (cart lines carry their reference). */
+export const passengerPdfUrl = (id: string, reference: string, seat: number) =>
+  `${ticketUrls(id).pdf}&ref=${encodeURIComponent(reference)}&p=${seat}`;
+
+/**
+ * The e-ticket PDFs of a booking, ready to attach: one PDF per passenger
+ * (every trip of its cart), each with that passenger's own QR.
+ */
 export async function ticketAttachment(
   booking: BookingDetails,
 ): Promise<NonNullable<OutgoingEmail["attachments"]>> {
@@ -45,13 +52,15 @@ export async function ticketAttachment(
     getTicketBundle(booking),
     walletAvailability().catch(() => ({ google: false, apple: false })),
   ]);
-  return [
-    {
-      filename: `binatna-ticket-${booking.reference}.pdf`,
-      content: await buildTicketPdf(bundle, wallet),
-      contentType: "application/pdf",
-    },
-  ];
+  const pdfs = await buildPassengerPdfs(bundle, wallet);
+  return pdfs.map((p) => ({
+    filename:
+      p.of > 1
+        ? `binatna-ticket-${p.reference}-${p.seat}de${p.of}.pdf`
+        : `binatna-ticket-${p.reference}.pdf`,
+    content: p.pdf,
+    contentType: "application/pdf",
+  }));
 }
 
 /** The ticket cards of a booking for the emails, passengers as they stand. */
@@ -61,6 +70,7 @@ async function emailTicketLines(booking: BookingDetails): Promise<TicketEmailLin
     ...l,
     coverUrl: l.coverUrl?.startsWith("/") ? `${siteUrl()}${l.coverUrl}` : l.coverUrl,
     passengers: shownPassengers(l, booking.customerName),
+    pdfHref: (seat: number) => passengerPdfUrl(booking.id, l.reference, seat),
   }));
 }
 

@@ -864,4 +864,11 @@ export const fr: Dictionary = {
     "Rendez-vous à l'arrêt à côté de la Plaça de Catalunya, en plein centre de Barcelone.",
   "Parada al lado de Plaça de Catalunya, Barcelona":
     "Arrêt à côté de la Plaça de Catalunya, Barcelone",
+  // One ticket per passenger (2026-12-22).
+  "Billete {n} de {total}": "Billet {n} sur {total}",
+  "Pagado {paid} · efectivo al subir {cash}": "Payé {paid} · espèces à la montée {cash}",
+  "Descargar billete {n} (PDF)": "Télécharger le billet {n} (PDF)",
+  "Descargar todos los billetes (PDF)": "Télécharger tous les billets (PDF)",
+  "Una tarjeta por pasajero: cada uno tiene su propio QR.":
+    "Un billet par passager : chacun a son propre QR.",
 };

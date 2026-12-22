@@ -826,4 +826,11 @@ export const ar: Dictionary = {
   "Quedamos en la parada al lado de Plaça de Catalunya, en pleno centro de Barcelona.":
     "كنتلاقاو ف البلاصة اللي حدا Plaça de Catalunya، ف قلب برشلونة.",
   "Parada al lado de Plaça de Catalunya, Barcelona": "المحطة اللي حدا Plaça de Catalunya، برشلونة",
+  // One ticket per passenger (2026-12-22).
+  "Billete {n} de {total}": "التذكرة {n} من {total}",
+  "Pagado {paid} · efectivo al subir {cash}": "خلّصتي {paid} · كاش فالكار {cash}",
+  "Descargar billete {n} (PDF)": "حمّل التذكرة {n} (PDF)",
+  "Descargar todos los billetes (PDF)": "حمّل كاع التذاكر (PDF)",
+  "Una tarjeta por pasajero: cada uno tiene su propio QR.":
+    "تذكرة لكل مسافر: كل واحد عندو QR ديالو.",
 };

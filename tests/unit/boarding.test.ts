@@ -34,4 +34,25 @@ describe("driver links", () => {
     expect(referenceFromScan("%E0%A4%A")).toBeNull();
     expect(referenceFromScan("hello")).toBeNull();
   });
+
+  it("reads the seat of a per-passenger QR; old QRs have none", async () => {
+    const { ticketFromScan } = await import("@/lib/tickets/driver");
+    expect(ticketFromScan("https://binatnaa.com/admin/billetes/BN-2026-0042?p=2")).toEqual({
+      reference: "BN-2026-0042",
+      seat: 2,
+    });
+    expect(ticketFromScan("https://binatnaa.com/admin/billetes/BN-2026-0042")).toEqual({
+      reference: "BN-2026-0042",
+      seat: null,
+    });
+    expect(ticketFromScan("BN-2026-0042?p=0")?.seat).toBeNull();
+    expect(ticketFromScan("BN-2026-0042?p=abc")?.seat).toBeNull();
+    expect(ticketFromScan("nothing")).toBeNull();
+  });
+
+  it("puts the seat in the QR link only for per-passenger tickets", async () => {
+    const { checkinUrl } = await import("@/lib/tickets/codes");
+    expect(checkinUrl("BN-2026-0042", 3)).toMatch(/\/admin\/billetes\/BN-2026-0042\?p=3$/);
+    expect(checkinUrl("BN-2026-0042")).toMatch(/\/admin\/billetes\/BN-2026-0042$/);
+  });
 });
