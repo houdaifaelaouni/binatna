@@ -41,7 +41,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
       <div className="container-site grid gap-8 py-10 md:py-14 lg:grid-cols-[1fr_320px]">
         <section
           aria-labelledby="form-title"
-          className="rounded-2xl border border-secondary bg-white p-5 md:p-6"
+          className="rounded-2xl border border-border-secondary bg-white p-5 md:p-6"
         >
           <h2 id="form-title" className="mb-4 text-display-sm">
             {t(
@@ -65,7 +65,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                 {s.whatsappDisplay}
               </a>
             </p>
-            <p className="mt-1 text-sm text-tertiary">
+            <p className="mt-1 text-sm text-fg-tertiary">
               {t("Atención solo por WhatsApp (mensajes). No atendemos llamadas.")}
             </p>
             <div className="mt-3">

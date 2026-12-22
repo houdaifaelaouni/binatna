@@ -237,7 +237,7 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
                 autoComplete="off"
                 placeholder={source("STRIPE_WEBHOOK_SECRET")}
               />
-              <p className="text-sm text-tertiary">
+              <p className="text-sm text-fg-tertiary">
                 URL del webhook en Stripe:{" "}
                 <span className="font-mono text-xs">{appUrl() + PROVIDERS.stripe.hook}</span>
               </p>
@@ -337,26 +337,26 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
                     <tr key={b.id}>
                       <td className={td}>
                         <Link
-                          className="font-medium text-primary hover:text-brand-secondary hover:underline"
+                          className="font-medium text-fg-primary hover:text-fg-brand-secondary hover:underline"
                           href={`/admin/reservas/${b.id}`}
                         >
                           {b.customer_name}
                         </Link>
                         <br />
-                        <span className="text-tertiary">{b.email}</span>
-                        {b.phone && <span className="block text-tertiary">{b.phone}</span>}
+                        <span className="text-fg-tertiary">{b.email}</span>
+                        {b.phone && <span className="block text-fg-tertiary">{b.phone}</span>}
                       </td>
                       <td className={td}>
                         {b.tour_departures?.tours?.title ?? "-"}
                         <br />
-                        <span className="text-tertiary">
+                        <span className="text-fg-tertiary">
                           {b.travellers} {b.travellers === 1 ? "viajero" : "viajeros"}
                         </span>
                       </td>
                       <td className={td}>
                         <Link
                           href={`/admin/reservas/${b.id}`}
-                          className="font-medium text-primary hover:text-brand-secondary"
+                          className="font-medium text-fg-primary hover:text-fg-brand-secondary"
                         >
                           {b.reference}
                         </Link>
@@ -368,7 +368,7 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
                             {formatPrice(cash)}
                           </span>
                         ) : (
-                          <span className="text-tertiary">-</span>
+                          <span className="text-fg-tertiary">-</span>
                         )}
                       </td>
                       <td className={`${td} whitespace-nowrap`}>{when(b.created_at)}</td>
@@ -406,12 +406,12 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
                     <td className={td}>
                       {p.bookings.customer_name}
                       <br />
-                      <span className="text-tertiary">{p.bookings.email}</span>
+                      <span className="text-fg-tertiary">{p.bookings.email}</span>
                     </td>
                     <td className={td}>
                       <Link
                         href={`/admin/reservas/${p.bookings.id}`}
-                        className="font-medium text-primary hover:text-brand-secondary"
+                        className="font-medium text-fg-primary hover:text-fg-brand-secondary"
                       >
                         {p.bookings.reference}
                       </Link>

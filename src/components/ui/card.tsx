@@ -10,7 +10,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl bg-primary ring-1 ring-secondary ring-inset",
+        "rounded-xl bg-bg-primary ring-1 ring-border-secondary ring-inset",
         elevated && "shadow-xs",
         className,
       )}
@@ -28,7 +28,7 @@ const tones: Record<Tone, string> = {
   accent: "bg-utility-amber-50 text-utility-amber-700 ring-utility-amber-200",
   success: "bg-utility-green-50 text-utility-green-700 ring-utility-green-200",
   danger: "bg-utility-red-50 text-utility-red-700 ring-utility-red-200",
-  light: "bg-primary text-secondary ring-primary shadow-xs",
+  light: "bg-bg-primary text-fg-secondary ring-border-primary shadow-xs",
 };
 
 /** Pill badge (status, "Últimas plazas", counts). */

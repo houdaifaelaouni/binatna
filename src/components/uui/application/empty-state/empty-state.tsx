@@ -153,7 +153,7 @@ const Title = (props: ComponentPropsWithRef<"h1">) => {
     <h1
       {...props}
       className={cx(
-        "text-md font-semibold text-primary",
+        "text-md font-semibold text-fg-primary",
         size === "md" && "text-lg font-semibold",
         size === "lg" && "text-xl font-semibold",
         props.className,
@@ -169,7 +169,7 @@ const Description = (props: ComponentPropsWithRef<"p">) => {
     <p
       {...props}
       className={cx(
-        "text-center text-sm text-tertiary",
+        "text-center text-sm text-fg-tertiary",
         size === "lg" && "text-md",
         props.className,
       )}
@@ -218,7 +218,7 @@ const AvatarRadius = ({ avatars = [], ...props }: AvatarRadiusProps) => {
       {RING_RADII.map((radius) => (
         <div
           key={radius}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-secondary"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-border-secondary"
           style={{ width: radius * 2, height: radius * 2 }}
         />
       ))}
@@ -235,7 +235,7 @@ const AvatarRadius = ({ avatars = [], ...props }: AvatarRadiusProps) => {
           <div
             key={i}
             className={cx(
-              "absolute top-1/2 left-1/2 rounded-full bg-primary p-px shadow-xs ring-[0.5px] ring-black/10",
+              "absolute top-1/2 left-1/2 rounded-full bg-bg-primary p-px shadow-xs ring-[0.5px] ring-black/10",
               slot.size,
             )}
             style={{ transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))` }}
@@ -349,7 +349,7 @@ const AvatarGrid = ({ avatars = [], ...props }: AvatarGridProps) => {
     <div
       key={key}
       className={cx(
-        "shrink-0 bg-primary p-px shadow-xs ring-[0.75px] ring-black/10",
+        "shrink-0 bg-bg-primary p-px shadow-xs ring-[0.75px] ring-black/10",
         config.avatar,
       )}
     >

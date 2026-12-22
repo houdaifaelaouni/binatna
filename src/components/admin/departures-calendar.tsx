@@ -148,7 +148,7 @@ export function DeparturesCalendar({
           "flex w-full min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-left text-xs font-medium outline-focus-ring ring-1 transition ring-inset focus-visible:outline-2 focus-visible:outline-offset-1",
           active
             ? "bg-brand-solid text-white ring-transparent"
-            : "bg-primary text-secondary ring-secondary hover:bg-primary_hover",
+            : "bg-bg-primary text-fg-secondary ring-border-secondary hover:bg-bg-primary_hover",
           d.status === "cancelled" && !active && "text-quaternary line-through",
           wide && "py-2 text-sm",
         )}
@@ -168,7 +168,7 @@ export function DeparturesCalendar({
           <span
             className={cx(
               "ml-auto shrink-0 tabular-nums",
-              active ? "text-white/80" : "text-tertiary",
+              active ? "text-white/80" : "text-fg-tertiary",
             )}
           >
             {time(d.startsAt)} · {d.seatsTaken}/{d.capacity}
@@ -182,14 +182,14 @@ export function DeparturesCalendar({
     <section
       id="calendario"
       aria-label="Calendario de salidas"
-      className="mb-6 scroll-mt-20 overflow-hidden rounded-xl bg-primary ring-1 ring-secondary"
+      className="mb-6 scroll-mt-20 overflow-hidden rounded-xl bg-bg-primary ring-1 ring-border-secondary"
     >
-      <div className="flex flex-col gap-3 border-b border-secondary px-4 py-4 md:flex-row md:items-center md:justify-between md:px-5">
+      <div className="flex flex-col gap-3 border-b border-border-secondary px-4 py-4 md:flex-row md:items-center md:justify-between md:px-5">
         <div>
-          <h2 className="text-md font-semibold tracking-tight text-primary">
+          <h2 className="text-md font-semibold tracking-tight text-fg-primary">
             Calendario de salidas
           </h2>
-          <p className="mt-0.5 text-sm text-tertiary">
+          <p className="mt-0.5 text-sm text-fg-tertiary">
             Todas las fechas del mes. Pulsa una salida para ver sus plazas y abrirla.
           </p>
         </div>
@@ -204,7 +204,7 @@ export function DeparturesCalendar({
                 "rounded-md px-2.5 py-1 text-sm font-medium outline-focus-ring ring-1 ring-inset focus-visible:outline-2 focus-visible:outline-offset-2",
                 filter === f.id
                   ? "bg-brand-solid text-white ring-transparent"
-                  : "bg-primary text-secondary ring-secondary hover:bg-primary_hover",
+                  : "bg-bg-primary text-fg-secondary ring-border-secondary hover:bg-bg-primary_hover",
               )}
             >
               {f.label}
@@ -214,53 +214,53 @@ export function DeparturesCalendar({
       </div>
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="min-w-0 lg:border-r lg:border-secondary">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-secondary px-4 py-3 md:px-5">
+        <div className="min-w-0 lg:border-r lg:border-border-secondary">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-secondary px-4 py-3 md:px-5">
             <div className="flex items-center gap-1">
               <Link
                 href={nav(-1)}
                 scroll={false}
                 aria-label="Mes anterior"
-                className="inline-flex size-8 items-center justify-center rounded-md text-fg-quaternary hover:bg-primary_hover hover:text-fg-secondary"
+                className="inline-flex size-8 items-center justify-center rounded-md text-fg-quaternary hover:bg-bg-primary_hover hover:text-fg-secondary"
               >
                 <ChevronLeftIcon aria-hidden className="size-4" />
               </Link>
-              <span className="min-w-36 text-center text-sm font-semibold text-primary first-letter:uppercase">
+              <span className="min-w-36 text-center text-sm font-semibold text-fg-primary first-letter:uppercase">
                 {monthName}
               </span>
               <Link
                 href={nav(1)}
                 scroll={false}
                 aria-label="Mes siguiente"
-                className="inline-flex size-8 items-center justify-center rounded-md text-fg-quaternary hover:bg-primary_hover hover:text-fg-secondary"
+                className="inline-flex size-8 items-center justify-center rounded-md text-fg-quaternary hover:bg-bg-primary_hover hover:text-fg-secondary"
               >
                 <ChevronRightIcon aria-hidden className="size-4" />
               </Link>
             </div>
-            <dl className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-tertiary">
+            <dl className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-tertiary">
               <div className="flex items-center gap-1.5">
                 <span aria-hidden className="size-1.5 rounded-full bg-fg-success-secondary" />
                 <dt>Abiertas</dt>
-                <dd className="font-medium text-secondary tabular-nums">{counts.open}</dd>
+                <dd className="font-medium text-fg-secondary tabular-nums">{counts.open}</dd>
               </div>
               <div className="flex items-center gap-1.5">
                 <span aria-hidden className="size-1.5 rounded-full bg-fg-warning-secondary" />
                 <dt>Completas</dt>
-                <dd className="font-medium text-secondary tabular-nums">{counts.sold_out}</dd>
+                <dd className="font-medium text-fg-secondary tabular-nums">{counts.sold_out}</dd>
               </div>
               <div className="flex items-center gap-1.5">
                 <span aria-hidden className="size-1.5 rounded-full bg-fg-error-secondary" />
                 <dt>Canceladas</dt>
-                <dd className="font-medium text-secondary tabular-nums">{counts.cancelled}</dd>
+                <dd className="font-medium text-fg-secondary tabular-nums">{counts.cancelled}</dd>
               </div>
             </dl>
           </div>
 
           {/* Month grid (tablet and up) */}
           <div className="hidden md:block">
-            <div className="grid grid-cols-7 border-b border-secondary bg-secondary">
+            <div className="grid grid-cols-7 border-b border-border-secondary bg-bg-secondary">
               {WEEKDAYS.map((w) => (
-                <div key={w} className="py-2 text-center text-xs font-medium text-tertiary">
+                <div key={w} className="py-2 text-center text-xs font-medium text-fg-tertiary">
                   {w}
                 </div>
               ))}
@@ -279,8 +279,8 @@ export function DeparturesCalendar({
                   <div
                     key={key ?? `empty-${i}`}
                     className={cx(
-                      "min-h-28 border-b border-secondary p-1.5 [&:not(:nth-child(7n))]:border-r",
-                      !key && "bg-secondary/50",
+                      "min-h-28 border-b border-border-secondary p-1.5 [&:not(:nth-child(7n))]:border-r",
+                      !key && "bg-bg-secondary/50",
                     )}
                   >
                     {key && (
@@ -289,7 +289,7 @@ export function DeparturesCalendar({
                           <span
                             className={cx(
                               "inline-flex size-6 items-center justify-center rounded-full text-xs font-medium",
-                              key === today ? "bg-brand-solid text-white" : "text-secondary",
+                              key === today ? "bg-brand-solid text-white" : "text-fg-secondary",
                             )}
                           >
                             {day}
@@ -306,7 +306,7 @@ export function DeparturesCalendar({
                         <div className="flex flex-col gap-1">
                           {list.slice(0, MAX_PER_DAY).map((d) => chip(d))}
                           {list.length > MAX_PER_DAY && (
-                            <span className="px-1 text-[11px] text-tertiary">
+                            <span className="px-1 text-[11px] text-fg-tertiary">
                               +{list.length - MAX_PER_DAY} más
                             </span>
                           )}
@@ -326,7 +326,7 @@ export function DeparturesCalendar({
                 <p
                   className={cx(
                     "mb-2 text-xs font-medium first-letter:uppercase",
-                    key === today ? "text-brand-secondary" : "text-tertiary",
+                    key === today ? "text-fg-brand-secondary" : "text-fg-tertiary",
                   )}
                 >
                   {longDate(`${key}T12:00:00Z`)}
@@ -335,11 +335,11 @@ export function DeparturesCalendar({
               </li>
             ))}
             {byDay.size === 0 && (
-              <li className="px-4 py-8 text-center text-sm text-tertiary">Sin salidas este mes.</li>
+              <li className="px-4 py-8 text-center text-sm text-fg-tertiary">Sin salidas este mes.</li>
             )}
           </ul>
 
-          <p className="border-t border-secondary bg-secondary px-4 py-3 text-sm text-tertiary md:border-t-0 md:px-5">
+          <p className="border-t border-border-secondary bg-bg-secondary px-4 py-3 text-sm text-fg-tertiary md:border-t-0 md:px-5">
             {departures.length} {departures.length === 1 ? "salida" : "salidas"} este mes ·{" "}
             {seatsTaken} de {seatsTotal} plazas vendidas.
           </p>
@@ -347,49 +347,49 @@ export function DeparturesCalendar({
 
         <aside
           aria-label="Salida seleccionada"
-          className="border-t border-secondary p-4 md:p-5 lg:border-t-0"
+          className="border-t border-border-secondary p-4 md:p-5 lg:border-t-0"
         >
           {selected ? (
             <div className="flex h-full flex-col gap-5">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-tertiary">Salida</span>
+                  <span className="text-sm font-medium text-fg-tertiary">Salida</span>
                   <DepartureStatus status={selected.status} />
                 </div>
-                <p className="mt-3 text-lg leading-snug font-semibold text-primary">
+                <p className="mt-3 text-lg leading-snug font-semibold text-fg-primary">
                   {selected.tourTitle}
                 </p>
               </div>
               <dl className="flex flex-col gap-3 text-sm">
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-2 text-tertiary">
+                  <dt className="flex items-center gap-2 text-fg-tertiary">
                     <CalendarDaysIcon aria-hidden className="size-4 text-fg-quaternary" /> Fecha
                   </dt>
-                  <dd className="font-medium text-primary first-letter:uppercase">
+                  <dd className="font-medium text-fg-primary first-letter:uppercase">
                     {longDate(selected.startsAt)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-2 text-tertiary">
+                  <dt className="flex items-center gap-2 text-fg-tertiary">
                     <ClockIcon aria-hidden className="size-4 text-fg-quaternary" /> Hora
                   </dt>
-                  <dd className="font-medium text-primary tabular-nums">
+                  <dd className="font-medium text-fg-primary tabular-nums">
                     {time(selected.startsAt)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-2 text-tertiary">
+                  <dt className="flex items-center gap-2 text-fg-tertiary">
                     <BusIcon aria-hidden className="size-4 text-fg-quaternary" /> Precio
                   </dt>
-                  <dd className="font-medium text-primary tabular-nums">
+                  <dd className="font-medium text-fg-primary tabular-nums">
                     {euros(selected.priceCents)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="flex items-center gap-2 text-tertiary">
+                  <dt className="flex items-center gap-2 text-fg-tertiary">
                     <UsersIcon aria-hidden className="size-4 text-fg-quaternary" /> Plazas
                   </dt>
-                  <dd className="font-medium text-primary tabular-nums">
+                  <dd className="font-medium text-fg-primary tabular-nums">
                     {selected.seatsTaken} / {selected.capacity}
                   </dd>
                 </div>
@@ -412,7 +412,7 @@ export function DeparturesCalendar({
                     }}
                   />
                 </div>
-                <p className="mt-1.5 text-xs text-tertiary">
+                <p className="mt-1.5 text-xs text-fg-tertiary">
                   {Math.max(selected.capacity - selected.seatsTaken, 0)} plazas libres
                 </p>
               </div>
@@ -427,13 +427,13 @@ export function DeparturesCalendar({
                 )}
                 <Link
                   href={`/admin/excursiones/${selected.tourId}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-secondary shadow-xs ring-1 ring-primary ring-inset hover:bg-primary_hover"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-bg-primary px-3.5 py-2 text-sm font-semibold text-fg-secondary shadow-xs ring-1 ring-border-primary ring-inset hover:bg-bg-primary_hover"
                 >
                   <ExternalLinkIcon aria-hidden className="size-4" /> Ficha de la excursión
                 </Link>
               </div>
-              <div className="border-t border-secondary pt-4">
-                <p className="mb-2 text-xs font-medium text-tertiary">Misma semana</p>
+              <div className="border-t border-border-secondary pt-4">
+                <p className="mb-2 text-xs font-medium text-fg-tertiary">Misma semana</p>
                 <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
                   {[
                     ["Salidas", sameWeek.length],
@@ -447,8 +447,8 @@ export function DeparturesCalendar({
                     ],
                   ].map(([label, value]) => (
                     <div key={label} className="flex items-center justify-between">
-                      <dt className="text-tertiary">{label}</dt>
-                      <dd className="font-medium text-primary tabular-nums">{value}</dd>
+                      <dt className="text-fg-tertiary">{label}</dt>
+                      <dd className="font-medium text-fg-primary tabular-nums">{value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -457,8 +457,8 @@ export function DeparturesCalendar({
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-2 py-10 text-center">
               <CalendarDaysIcon aria-hidden className="size-6 text-fg-quaternary" />
-              <p className="text-sm font-medium text-primary">Sin salidas</p>
-              <p className="text-sm text-tertiary">
+              <p className="text-sm font-medium text-fg-primary">Sin salidas</p>
+              <p className="text-sm text-fg-tertiary">
                 Añade fechas desde la ficha de cada excursión.
               </p>
             </div>

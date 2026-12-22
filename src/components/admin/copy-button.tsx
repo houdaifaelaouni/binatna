@@ -17,7 +17,7 @@ export function CopyButton({ value, label = "Copiar" }: { value: string; label?:
           // Clipboard blocked: the link is visible to copy by hand.
         }
       }}
-      className="rounded-lg px-3 py-2 text-sm font-semibold text-secondary ring-1 ring-primary ring-inset hover:bg-primary_hover"
+      className="rounded-lg px-3 py-2 text-sm font-semibold text-fg-secondary ring-1 ring-border-primary ring-inset hover:bg-bg-primary_hover"
     >
       {done ? "¡Copiado!" : label}
     </button>

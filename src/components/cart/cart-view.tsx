@@ -20,7 +20,7 @@ export function CartView() {
     return (
       <div className="max-w-xl">
         <Illustration name="backpack" play="load" className="mb-2 aspect-[4/3] w-60" />
-        <p className="text-tertiary">
+        <p className="text-fg-tertiary">
           {t("Tu carrito está vacío. Elige una excursión y una fecha.")}
         </p>
         <Link href="/ofertas-de-viajes" className={buttonClasses({}, "mt-4")}>
@@ -39,14 +39,14 @@ export function CartView() {
         {lines.map((l) => (
           <li
             key={l.departureId}
-            className="rounded-xl border border-secondary bg-white p-5 shadow-sm"
+            className="rounded-xl border border-border-secondary bg-white p-5 shadow-sm"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                {l.area && <p className="text-sm text-tertiary">{t(l.area)}</p>}
+                {l.area && <p className="text-sm text-fg-tertiary">{t(l.area)}</p>}
                 <h2 className="text-base font-semibold">{l.title}</h2>
                 {l.startsAt && (
-                  <p className="text-sm text-tertiary">
+                  <p className="text-sm text-fg-tertiary">
                     <span className="first-letter:uppercase">
                       {formatDateLong(l.startsAt, locale)}
                     </span>{" "}
@@ -58,7 +58,7 @@ export function CartView() {
                 type="button"
                 onClick={() => removeFromCart(l.departureId)}
                 aria-label={t("Quitar {title} del carrito", { title: l.title })}
-                className="rounded-md p-2 text-tertiary hover:bg-secondary hover:text-primary"
+                className="rounded-md p-2 text-fg-tertiary hover:bg-bg-secondary hover:text-fg-primary"
               >
                 <Trash2 size={18} aria-hidden />
               </button>
@@ -86,9 +86,9 @@ export function CartView() {
         ))}
       </ul>
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="rounded-xl border border-secondary bg-white p-6 shadow-lg">
+        <div className="rounded-xl border border-border-secondary bg-white p-6 shadow-lg">
           <p className="flex items-baseline justify-between" aria-live="polite">
-            <span className="text-tertiary">{t("Total")}</span>
+            <span className="text-fg-tertiary">{t("Total")}</span>
             <span className="text-display-sm font-semibold">
               {loading ? "–" : formatPrice(total, locale)}
             </span>
@@ -116,7 +116,7 @@ export function CartView() {
               {t("Continuar al pago")}
             </Link>
           )}
-          <p className="mt-3 text-center text-sm text-tertiary">
+          <p className="mt-3 text-center text-sm text-fg-tertiary">
             {t("Un solo pago para todas las excursiones.")}
           </p>
           <Link

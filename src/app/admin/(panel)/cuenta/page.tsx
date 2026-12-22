@@ -18,8 +18,8 @@ export default async function AccountPage() {
         <div className="flex items-center gap-4">
           <Avatar size="lg" initials={staff.email.slice(0, 1).toUpperCase()} />
           <div>
-            <p className="text-sm font-semibold text-primary">{staff.email}</p>
-            <p className="text-sm text-tertiary">
+            <p className="text-sm font-semibold text-fg-primary">{staff.email}</p>
+            <p className="text-sm text-fg-tertiary">
               {staff.role === "owner" ? "Propietario" : "Editor"}
             </p>
           </div>

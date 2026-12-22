@@ -73,7 +73,7 @@ export default async function TranslationsAdmin({
             "rounded-lg px-3 py-2 text-sm font-semibold",
             k === kind
               ? "bg-brand-solid text-white"
-              : "bg-secondary text-secondary hover:bg-tertiary",
+              : "bg-bg-secondary text-fg-secondary hover:bg-tertiary",
           )}
         >
           {KINDS[k].label}
@@ -90,7 +90,7 @@ export default async function TranslationsAdmin({
           aria-current={l === lang ? "page" : undefined}
           className={cn(
             "rounded-full border px-3 py-1.5 text-sm font-medium",
-            l === lang ? "border-brand bg-brand-primary text-brand-secondary" : "border-secondary",
+            l === lang ? "border-brand bg-brand-primary text-fg-brand-secondary" : "border-border-secondary",
           )}
         >
           {localeNames[l]}
@@ -191,7 +191,7 @@ export default async function TranslationsAdmin({
                     <td className={td}>
                       <Link
                         href={href({ id: r.id })}
-                        className="font-semibold text-primary hover:underline"
+                        className="font-semibold text-fg-primary hover:underline"
                       >
                         {r.title}
                       </Link>
@@ -269,7 +269,7 @@ export default async function TranslationsAdmin({
               </div>
             </Panel>
           ))}
-          <div className="fixed inset-x-0 bottom-0 z-20 flex justify-end border-t border-secondary bg-primary px-4 py-3 lg:left-(--sidebar-offset)">
+          <div className="fixed inset-x-0 bottom-0 z-20 flex justify-end border-t border-border-secondary bg-bg-primary px-4 py-3 lg:left-(--sidebar-offset)">
             <Button type="submit" size="lg">
               Guardar traducción ({localeNames[lang]})
             </Button>
@@ -306,12 +306,12 @@ function TranslatedField({
   if (def.kind === "rich")
     return (
       <div>
-        <p className="mb-1.5 text-sm font-medium text-secondary">{def.label}</p>
+        <p className="mb-1.5 text-sm font-medium text-fg-secondary">{def.label}</p>
         {/* Starts from the Spanish text so it can be translated in place; saved
             unchanged it is ignored and the page keeps showing Spanish. */}
         <RichTextEditor name={name} initial={value ?? spanish} images={media} label={def.label} />
         {value == null && (
-          <p className="mt-1.5 text-sm text-tertiary">
+          <p className="mt-1.5 text-sm text-fg-tertiary">
             Sin traducir: ahora muestra el texto en español.
           </p>
         )}

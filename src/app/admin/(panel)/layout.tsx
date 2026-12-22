@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PanelLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <div className="min-h-full flex-1 bg-primary">
+    <div className="min-h-full flex-1 bg-bg-primary">
       <Suspense fallback={<LoadingScreen />}>
         <Shell>{children}</Shell>
       </Suspense>

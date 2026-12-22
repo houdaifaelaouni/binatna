@@ -68,21 +68,21 @@ export const styles = sortCx({
     },
     secondary: {
       root: [
-        "bg-primary text-secondary shadow-xs-skeuomorphic ring-1 ring-primary ring-inset hover:bg-primary_hover hover:text-secondary_hover data-loading:bg-primary_hover",
+        "bg-bg-primary text-fg-secondary shadow-xs-skeuomorphic ring-1 ring-border-primary ring-inset hover:bg-bg-primary_hover hover:text-fg-secondary_hover data-loading:bg-bg-primary_hover",
         // Icon styles
         "*:data-icon:text-fg-quaternary hover:*:data-icon:text-fg-quaternary_hover",
       ].join(" "),
     },
     tertiary: {
       root: [
-        "text-tertiary hover:bg-primary_hover hover:text-tertiary_hover data-loading:bg-primary_hover",
+        "text-fg-tertiary hover:bg-bg-primary_hover hover:text-fg-tertiary_hover data-loading:bg-bg-primary_hover",
         // Icon styles
         "*:data-icon:text-fg-quaternary hover:*:data-icon:text-fg-quaternary_hover",
       ].join(" "),
     },
     "link-color": {
       root: [
-        "justify-normal rounded p-0! text-brand-secondary hover:text-brand-secondary_hover",
+        "justify-normal rounded p-0! text-fg-brand-secondary hover:text-fg-brand-secondary_hover",
         // Inner text underline
         "*:data-text:underline *:data-text:decoration-transparent hover:*:data-text:decoration-fg-brand-secondary_alt",
         // Icon styles
@@ -91,7 +91,7 @@ export const styles = sortCx({
     },
     "link-gray": {
       root: [
-        "justify-normal rounded p-0! text-tertiary hover:text-tertiary_hover",
+        "justify-normal rounded p-0! text-fg-tertiary hover:text-fg-tertiary_hover",
         // Inner text underline
         "*:data-text:underline *:data-text:decoration-transparent hover:*:data-text:decoration-fg-quaternary",
         // Icon styles
@@ -109,7 +109,7 @@ export const styles = sortCx({
     },
     "secondary-destructive": {
       root: [
-        "bg-primary text-error-primary shadow-xs-skeuomorphic ring-1 ring-error_subtle outline-error ring-inset hover:bg-error-primary hover:text-error-primary_hover data-loading:bg-error-primary",
+        "bg-bg-primary text-error-primary shadow-xs-skeuomorphic ring-1 ring-error_subtle outline-error ring-inset hover:bg-error-primary hover:text-error-primary_hover data-loading:bg-error-primary",
         // Icon styles
         "*:data-icon:text-fg-error-secondary hover:*:data-icon:text-fg-error-primary",
       ].join(" "),

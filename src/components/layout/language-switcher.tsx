@@ -84,7 +84,7 @@ function Menu({ locale }: { locale: Locale }) {
       <details ref={detailsRef} className="peer relative"> 
         <summary
           ref={summaryRef}
-          className="flex h-10 cursor-pointer list-none items-center rounded-xl border border-secondary bg-primary px-2.5 text-fg-tertiary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary sm:px-3 [&::-webkit-details-marker]:hidden"
+          className="flex h-10 cursor-pointer list-none items-center rounded-xl border border-border-secondary bg-bg-primary px-2.5 text-fg-tertiary transition-colors hover:bg-bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary sm:px-3 [&::-webkit-details-marker]:hidden"
         >
           <span aria-hidden="true" dir="ltr" className="inline-flex items-center gap-1.5">
             <Globe className="size-5" strokeWidth={2} />
@@ -94,7 +94,7 @@ function Menu({ locale }: { locale: Locale }) {
             {t("Idioma")}: {localeNames[locale]}
           </span>
         </summary>
-        <ul className="absolute end-0 z-50 mt-2 min-w-40 rounded-xl bg-primary p-1 shadow-lg ring-1 ring-secondary">
+        <ul className="absolute end-0 z-50 mt-2 min-w-40 rounded-xl bg-bg-primary p-1 shadow-lg ring-1 ring-border-secondary">
           {MENU_LOCALES.map((l) => (
             <li key={l}>
               <NextLink
@@ -106,8 +106,8 @@ function Menu({ locale }: { locale: Locale }) {
                 onNavigate={(event) => chooseLanguage(event, l)}
                 aria-current={l === locale ? "true" : undefined}
                 className={cn(
-                  "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-secondary",
-                  l === locale ? "text-brand-secondary" : "text-secondary",
+                  "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-bg-secondary",
+                  l === locale ? "text-fg-brand-secondary" : "text-fg-secondary",
                 )}
               >
                 <Flag locale={l} />
@@ -121,7 +121,7 @@ function Menu({ locale }: { locale: Locale }) {
         role="status"
         className={cn(
           isSwitching
-            ? "pointer-events-none absolute end-0 top-full z-50 mt-2 rounded-md bg-primary px-3 py-2 text-sm text-primary whitespace-nowrap shadow-lg ring-1 ring-secondary peer-open:sr-only"
+            ? "pointer-events-none absolute end-0 top-full z-50 mt-2 rounded-md bg-bg-primary px-3 py-2 text-sm text-fg-primary whitespace-nowrap shadow-lg ring-1 ring-border-secondary peer-open:sr-only"
             : "sr-only",
         )}
       >
@@ -155,8 +155,8 @@ function Links({ locale }: { locale: Locale }) {
             onClick={() => rememberLocale(l)}
             aria-current={l === locale ? "true" : undefined}
             className={cn(
-              "inline-flex h-9 items-center rounded-full px-3 text-sm font-medium ring-1 ring-secondary ring-inset hover:bg-secondary",
-              l === locale ? "bg-brand-primary text-brand-secondary" : "text-secondary",
+              "inline-flex h-9 items-center rounded-full px-3 text-sm font-medium ring-1 ring-border-secondary ring-inset hover:bg-bg-secondary",
+              l === locale ? "bg-brand-primary text-fg-brand-secondary" : "text-fg-secondary",
             )}
           >
             {localeNames[l]}

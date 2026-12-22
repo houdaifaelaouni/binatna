@@ -40,14 +40,14 @@ export default async function ToursAdmin({ searchParams }: PageProps<"/admin/exc
               <>
                 <Link
                   href="/admin/importar"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-secondary px-3 py-2 text-sm font-semibold hover:bg-secondary"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border-secondary px-3 py-2 text-sm font-semibold hover:bg-bg-secondary"
                 >
                   <Upload aria-hidden size={15} /> Importar
                 </Link>
                 <Link
                   prefetch={false}
                   href="/admin/exportar/viajes"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-secondary px-3 py-2 text-sm font-semibold hover:bg-secondary"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border-secondary px-3 py-2 text-sm font-semibold hover:bg-bg-secondary"
                 >
                   <Download aria-hidden size={15} /> Exportar
                 </Link>
@@ -85,7 +85,7 @@ export default async function ToursAdmin({ searchParams }: PageProps<"/admin/exc
                 <tr key={t.id}>
                   <td className={td}>
                     <Link
-                      className="font-medium text-primary hover:text-brand-secondary"
+                      className="font-medium text-fg-primary hover:text-fg-brand-secondary"
                       href={`/admin/excursiones/${t.id}`}
                     >
                       {t.title}

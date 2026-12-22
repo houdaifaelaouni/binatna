@@ -46,11 +46,11 @@ export function PassengerForm({
       {lines.map((line, lineIndex) => (
         <fieldset
           key={line.bookingId}
-          className="rounded-2xl bg-primary p-5 ring-1 ring-secondary ring-inset md:p-6"
+          className="rounded-2xl bg-bg-primary p-5 ring-1 ring-border-secondary ring-inset md:p-6"
         >
           <legend className="sr-only">{line.title}</legend>
-          <p className="font-semibold text-primary">{line.title}</p>
-          <p className="text-sm text-tertiary first-letter:uppercase">{line.when}</p>
+          <p className="font-semibold text-fg-primary">{line.title}</p>
+          <p className="text-sm text-fg-tertiary first-letter:uppercase">{line.when}</p>
           <ol className="mt-4 space-y-4">
             {Array.from({ length: line.travellers }, (_, i) => {
               const nameKey = `name:${line.bookingId}:${i}`;
@@ -60,7 +60,7 @@ export function PassengerForm({
               return (
                 <li
                   key={nameKey}
-                  className="grid gap-3 border-t border-secondary pt-4 first:border-0 first:pt-0 sm:grid-cols-[1fr_12rem]"
+                  className="grid gap-3 border-t border-border-secondary pt-4 first:border-0 first:pt-0 sm:grid-cols-[1fr_12rem]"
                 >
                   <Input
                     label={t("Viajero {n}: nombre y apellidos", { n: i + 1 })}

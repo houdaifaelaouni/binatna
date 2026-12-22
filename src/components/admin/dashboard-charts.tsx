@@ -50,7 +50,7 @@ export function SalesChart({
         <AreaChart
           data={data}
           margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-          className="text-tertiary [&_.recharts-text]:text-xs"
+          className="text-fg-tertiary [&_.recharts-text]:text-xs"
         >
           <defs>
             <linearGradient id="sales-gradient" x1="0" y1="0" x2="0" y2="1">
@@ -129,7 +129,7 @@ export function OccupancyChart({
         <BarChart
           data={data}
           margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-          className="text-tertiary [&_.recharts-text]:text-xs"
+          className="text-fg-tertiary [&_.recharts-text]:text-xs"
         >
           <CartesianGrid
             vertical={false}

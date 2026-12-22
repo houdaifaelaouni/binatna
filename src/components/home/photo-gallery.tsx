@@ -98,15 +98,15 @@ export function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
   return (
     <div ref={root}>
       <div className="container-site flex items-center justify-end gap-4">
-        <p className="me-auto font-mono text-sm text-tertiary" aria-live="polite">
-          <span className="text-lg font-semibold text-primary">{pad(index + 1)}</span> /{" "}
+        <p className="me-auto font-mono text-sm text-fg-tertiary" aria-live="polite">
+          <span className="text-lg font-semibold text-fg-primary">{pad(index + 1)}</span> /{" "}
           {pad(photos.length)}
         </p>
         <button
           type="button"
           onClick={() => go(-1)}
           aria-label={t("Foto anterior")}
-          className="flex size-11 items-center justify-center rounded-full bg-primary text-fg-secondary shadow-xs ring-1 ring-primary transition ring-inset hover:bg-primary_hover"
+          className="flex size-11 items-center justify-center rounded-full bg-bg-primary text-fg-secondary shadow-xs ring-1 ring-border-primary transition ring-inset hover:bg-bg-primary_hover"
         >
           <ArrowLeft aria-hidden className="size-5" />
         </button>
@@ -136,7 +136,7 @@ export function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
             className="group w-[78vw] max-w-[420px] shrink-0 snap-start sm:w-[46vw] lg:w-[30vw]"
           >
             <Link href={p.href} draggable={false} className="block focus-visible:outline-offset-4">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-secondary">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-bg-secondary">
                 <Image
                   src={p.url}
                   alt={p.alt}
@@ -150,10 +150,10 @@ export function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
                 </span>
                 <PhotoCredit credit={p.credit} link={false} className="end-3 bottom-3" />
               </div>
-              <p className="mt-4 text-lg font-semibold text-primary group-hover:underline">
+              <p className="mt-4 text-lg font-semibold text-fg-primary group-hover:underline">
                 {p.title}
               </p>
-              {p.area && <p className="text-sm text-tertiary">{p.area}</p>}
+              {p.area && <p className="text-sm text-fg-tertiary">{p.area}</p>}
             </Link>
           </li>
         ))}

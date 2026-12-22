@@ -59,12 +59,12 @@ export default async function BlogAdmin({ searchParams }: PageProps<"/admin/blog
               <tr key={p.id}>
                 <td className={td}>
                   <Link
-                    className="font-medium text-primary hover:text-brand-secondary"
+                    className="font-medium text-fg-primary hover:text-fg-brand-secondary"
                     href={`/admin/blog/${p.id}`}
                   >
                     {p.title}
                   </Link>
-                  <div className="text-xs text-tertiary">/blog/{p.slug}</div>
+                  <div className="text-xs text-fg-tertiary">/blog/{p.slug}</div>
                 </td>
                 <td className={td}>{p.published_at ? formatDateShort(p.published_at) : "—"}</td>
                 <td className={td}>{formatDateShort(p.updated_at)}</td>

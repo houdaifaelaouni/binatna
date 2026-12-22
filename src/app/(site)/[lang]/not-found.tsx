@@ -20,18 +20,18 @@ export default function NotFound() {
           className="aspect-[4/3] w-64 max-w-full sm:w-80 lg:order-last lg:w-full"
         />
         <div>
-          <p className="text-sm font-semibold text-tertiary">{t("Error 404")}</p>
-          <h1 className="mt-2 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+          <p className="text-sm font-semibold text-fg-tertiary">{t("Error 404")}</p>
+          <h1 className="mt-2 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
             {t("No encontramos esta página")}
           </h1>
-          <p className="mt-3 max-w-xl text-tertiary">
+          <p className="mt-3 max-w-xl text-fg-tertiary">
             {t("Puede que el enlace haya cambiado. Busca tu próxima excursión o vuelve al inicio.")}
           </p>
 
           <form
             action={localizePath("/ofertas-de-viajes", locale)}
             method="get"
-            className="mt-8 flex max-w-md items-center gap-1 rounded-full border border-secondary bg-white p-1.5 shadow-lg"
+            className="mt-8 flex max-w-md items-center gap-1 rounded-full border border-border-secondary bg-white p-1.5 shadow-lg"
             role="search"
           >
             <label htmlFor="nf-zona" className="sr-only">

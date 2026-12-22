@@ -48,7 +48,7 @@ export default async function LandingEdit({
             href={`/l/${l.slug}?vista=${l.id}`}
             target="_blank"
             rel="noopener"
-            className="text-sm font-semibold text-brand-secondary hover:underline"
+            className="text-sm font-semibold text-fg-brand-secondary hover:underline"
           >
             Vista previa ↗
           </a>

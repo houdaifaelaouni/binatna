@@ -157,7 +157,7 @@ export function SidebarBrand() {
   return (
     <Link href="/admin" className="flex items-center gap-2 rounded-md">
       <Logo className="h-10" />
-      <span className="rounded-md bg-tertiary px-1.5 py-0.5 text-[11px] font-medium text-tertiary">
+      <span className="rounded-md bg-tertiary px-1.5 py-0.5 text-[11px] font-medium text-fg-tertiary">
         Admin
       </span>
     </Link>
@@ -171,12 +171,12 @@ function BrandMenu() {
       <SidebarMenuItem>
         <DropdownMenu>
           <SidebarMenuButton size="lg">
-            <span className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-primary ring-1 ring-secondary ring-inset">
+            <span className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-bg-primary ring-1 ring-border-secondary ring-inset">
               <LogoMark className="size-7" />
             </span>
             <span className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-semibold text-primary">Binatna</span>
-              <span className="truncate text-xs text-tertiary">Panel de administración</span>
+              <span className="truncate font-semibold text-fg-primary">Binatna</span>
+              <span className="truncate text-xs text-fg-tertiary">Panel de administración</span>
             </span>
             <ChevronsUpDownIcon aria-hidden className="ml-auto" />
           </SidebarMenuButton>
@@ -245,7 +245,7 @@ function NavMain({ nav }: { nav: Section[] }) {
                         <DropdownMenuItem
                           key={p.href}
                           href={p.href}
-                          className={isActive(path, p.href) ? "text-brand-secondary" : undefined}
+                          className={isActive(path, p.href) ? "text-fg-brand-secondary" : undefined}
                         >
                           {p.label}
                         </DropdownMenuItem>
@@ -262,7 +262,7 @@ function NavMain({ nav }: { nav: Section[] }) {
               <Collapsible defaultExpanded={open}>
                 <SidebarMenuButton slot="trigger" tooltip={section.label}>
                   <Icon aria-hidden className={open ? "text-fg-brand-primary!" : undefined} />
-                  <span className={open ? "text-primary" : undefined}>{section.label}</span>
+                  <span className={open ? "text-fg-primary" : undefined}>{section.label}</span>
                   <ChevronRightIcon
                     aria-hidden
                     className="ml-auto transition-transform duration-200 group-data-expanded/collapsible:rotate-90"
@@ -320,8 +320,8 @@ function NavUser({ staff }: { staff: Staff }) {
         <AvatarFallback className="rounded-lg">{initials(staff)}</AvatarFallback>
       </Avatar>
       <span className="grid flex-1 text-left text-sm leading-tight">
-        <span className="truncate font-semibold text-primary">{name}</span>
-        <span className="truncate text-xs text-tertiary">{staff.email}</span>
+        <span className="truncate font-semibold text-fg-primary">{name}</span>
+        <span className="truncate text-xs text-fg-tertiary">{staff.email}</span>
       </span>
     </>
   );
@@ -340,7 +340,7 @@ function NavUser({ staff }: { staff: Staff }) {
           >
             <DropdownMenuLabel className="flex items-center gap-2 px-2.5">
               {card}
-              <span className="rounded-md bg-tertiary px-1.5 py-0.5 text-[11px] font-medium text-tertiary">
+              <span className="rounded-md bg-tertiary px-1.5 py-0.5 text-[11px] font-medium text-fg-tertiary">
                 {role}
               </span>
             </DropdownMenuLabel>
@@ -375,12 +375,12 @@ function TopBar({ nav }: { nav: Section[] }) {
   const path = usePathname();
   const [section, page] = crumbs(path, nav);
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-secondary bg-primary/90 px-4 backdrop-blur transition-[height] duration-200 ease-linear md:px-6 lg:group-data-[state=collapsed]/sidebar-wrapper:h-12 print:hidden">
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border-secondary bg-bg-primary/90 px-4 backdrop-blur transition-[height] duration-200 ease-linear md:px-6 lg:group-data-[state=collapsed]/sidebar-wrapper:h-12 print:hidden">
       <SidebarTrigger className="-ml-1" />
       <span aria-hidden className="mx-1 h-4 w-px bg-border-secondary" />
       <nav aria-label="Ruta" className="min-w-0 text-sm">
         <ol className="flex items-center gap-1.5 truncate">
-          <li className={page ? "hidden text-tertiary sm:block" : "font-medium text-primary"}>
+          <li className={page ? "hidden text-fg-tertiary sm:block" : "font-medium text-fg-primary"}>
             {section}
           </li>
           {page ? (
@@ -388,7 +388,7 @@ function TopBar({ nav }: { nav: Section[] }) {
               <li aria-hidden className="hidden text-quaternary sm:block">
                 /
               </li>
-              <li className="truncate font-medium text-primary">{page}</li>
+              <li className="truncate font-medium text-fg-primary">{page}</li>
             </>
           ) : null}
         </ol>
@@ -398,7 +398,7 @@ function TopBar({ nav }: { nav: Section[] }) {
           href="/"
           target="_blank"
           rel="noreferrer"
-          className="hidden items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-tertiary transition-colors outline-focus-ring hover:bg-primary_hover hover:text-secondary focus-visible:outline-2 md:inline-flex"
+          className="hidden items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-fg-tertiary transition-colors outline-focus-ring hover:bg-bg-primary_hover hover:text-fg-secondary focus-visible:outline-2 md:inline-flex"
         >
           <ExternalLinkIcon aria-hidden className="size-4" />
           Ver la web

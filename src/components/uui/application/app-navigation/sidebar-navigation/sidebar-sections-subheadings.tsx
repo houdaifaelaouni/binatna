@@ -28,7 +28,7 @@ export const SidebarNavigationSectionsSubheadings = ({
           "--width": `${MAIN_SIDEBAR_WIDTH}px`,
         } as React.CSSProperties
       }
-      className="flex h-full w-full max-w-full flex-col justify-between overflow-auto bg-primary pt-4 shadow-xs ring-secondary ring-inset lg:w-(--width) lg:rounded-xl lg:ring-1"
+      className="flex h-full w-full max-w-full flex-col justify-between overflow-auto bg-bg-primary pt-4 shadow-xs ring-border-secondary ring-inset lg:w-(--width) lg:rounded-xl lg:ring-1"
     >
       <div className="flex items-center justify-between gap-5 px-4 lg:ps-5">
         <UntitledLogo className="h-6" />

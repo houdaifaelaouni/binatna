@@ -80,28 +80,28 @@ export function TourPerformance({ tours, days }: { tours: TourPerf[]; days: numb
   return (
     <section
       aria-label="Excursiones por ventas"
-      className="mb-6 overflow-hidden rounded-xl bg-primary ring-1 ring-secondary"
+      className="mb-6 overflow-hidden rounded-xl bg-bg-primary ring-1 ring-border-secondary"
     >
-      <div className="flex flex-col gap-1 border-b border-secondary px-4 py-4 md:px-5">
-        <h2 className="text-md font-semibold tracking-tight text-primary">
+      <div className="flex flex-col gap-1 border-b border-border-secondary px-4 py-4 md:px-5">
+        <h2 className="text-md font-semibold tracking-tight text-fg-primary">
           Qué excursiones venden más
         </h2>
-        <p className="text-sm text-tertiary">
+        <p className="text-sm text-fg-tertiary">
           Reservas pagadas de los últimos {days} días, {euros(total)} en total. Pulsa una excursión
           para ver cómo se llenan sus salidas.
         </p>
       </div>
       <div className="grid xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="min-w-0 overflow-x-auto xl:border-r xl:border-secondary">
-          <div className="flex items-center justify-between border-b border-secondary px-4 py-3 md:px-5">
-            <span className="text-sm font-semibold text-primary">Excursiones por ingresos</span>
-            <span className="text-xs text-tertiary">
+        <div className="min-w-0 overflow-x-auto xl:border-r xl:border-border-secondary">
+          <div className="flex items-center justify-between border-b border-border-secondary px-4 py-3 md:px-5">
+            <span className="text-sm font-semibold text-fg-primary">Excursiones por ingresos</span>
+            <span className="text-xs text-fg-tertiary">
               {tours.length} {tours.length === 1 ? "excursión" : "excursiones"}
             </span>
           </div>
           <table className="w-full min-w-[640px] text-sm">
             <thead>
-              <tr className="border-b border-secondary text-left text-xs font-medium text-tertiary">
+              <tr className="border-b border-border-secondary text-left text-xs font-medium text-fg-tertiary">
                 <th className="px-4 py-2.5 font-medium md:px-5">Excursión</th>
                 <th className="px-3 py-2.5 font-medium">Ingresos</th>
                 <th className="px-3 py-2.5 text-right font-medium">Reservas</th>
@@ -120,8 +120,8 @@ export function TourPerformance({ tours, days }: { tours: TourPerf[]; days: numb
                     key={t.id}
                     onClick={() => setSelectedId(t.id)}
                     className={cx(
-                      "cursor-pointer border-b border-secondary align-top transition last:border-b-0",
-                      active ? "bg-secondary" : "hover:bg-primary_hover",
+                      "cursor-pointer border-b border-border-secondary align-top transition last:border-b-0",
+                      active ? "bg-bg-secondary" : "hover:bg-bg-primary_hover",
                     )}
                   >
                     <td className="px-4 py-3 md:px-5">
@@ -132,13 +132,13 @@ export function TourPerformance({ tours, days }: { tours: TourPerf[]; days: numb
                           e.stopPropagation();
                           setSelectedId(t.id);
                         }}
-                        className="text-left font-medium text-primary outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2"
+                        className="text-left font-medium text-fg-primary outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2"
                       >
                         {t.title}
                       </button>
                     </td>
                     <td className="px-3 py-3">
-                      <span className="font-medium text-primary tabular-nums">
+                      <span className="font-medium text-fg-primary tabular-nums">
                         {euros(t.revenueCents)}
                       </span>
                       <span aria-hidden className="mt-1.5 block h-1 w-24 rounded-full bg-tertiary">
@@ -148,20 +148,20 @@ export function TourPerformance({ tours, days }: { tours: TourPerf[]; days: numb
                         />
                       </span>
                     </td>
-                    <td className="px-3 py-3 text-right text-secondary tabular-nums">
+                    <td className="px-3 py-3 text-right text-fg-secondary tabular-nums">
                       {t.bookings}
                     </td>
-                    <td className="px-3 py-3 text-right text-secondary tabular-nums">
+                    <td className="px-3 py-3 text-right text-fg-secondary tabular-nums">
                       {t.travellers}
                     </td>
-                    <td className="px-3 py-3 text-right text-secondary tabular-nums">
+                    <td className="px-3 py-3 text-right text-fg-secondary tabular-nums">
                       {euros(t.bookings ? t.revenueCents / t.bookings : 0)}
                     </td>
                     <td className="px-4 py-3 text-right md:px-5">
-                      <span className="font-medium text-primary tabular-nums">
+                      <span className="font-medium text-fg-primary tabular-nums">
                         {fill === null ? "–" : `${fill} %`}
                       </span>
-                      <span className="flex items-center justify-end gap-1.5 text-xs text-tertiary">
+                      <span className="flex items-center justify-end gap-1.5 text-xs text-fg-tertiary">
                         <span aria-hidden className={cx("size-1.5 rounded-full", label.tone)} />
                         {label.text}
                       </span>
@@ -175,10 +175,10 @@ export function TourPerformance({ tours, days }: { tours: TourPerf[]; days: numb
 
         <aside
           aria-label="Ocupación por salida"
-          className="border-t border-secondary p-4 md:p-5 xl:border-t-0"
+          className="border-t border-border-secondary p-4 md:p-5 xl:border-t-0"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-primary">Ocupación</span>
+            <span className="text-sm font-semibold text-fg-primary">Ocupación</span>
             <div role="group" aria-label="Qué salidas" className="flex gap-1.5">
               {(
                 [
@@ -195,7 +195,7 @@ export function TourPerformance({ tours, days }: { tours: TourPerf[]; days: numb
                     "rounded-md px-2.5 py-1 text-xs font-medium ring-1 outline-focus-ring ring-inset focus-visible:outline-2 focus-visible:outline-offset-2",
                     view === id
                       ? "bg-brand-solid text-white ring-transparent"
-                      : "bg-primary text-secondary ring-secondary hover:bg-primary_hover",
+                      : "bg-bg-primary text-fg-secondary ring-border-secondary hover:bg-bg-primary_hover",
                   )}
                 >
                   {label}
@@ -205,8 +205,8 @@ export function TourPerformance({ tours, days }: { tours: TourPerf[]; days: numb
           </div>
           {selected && (
             <>
-              <p className="mt-3 text-sm font-medium text-primary">{selected.title}</p>
-              <div className="mt-4 rounded-lg bg-secondary p-3 ring-1 ring-secondary ring-inset">
+              <p className="mt-3 text-sm font-medium text-fg-primary">{selected.title}</p>
+              <div className="mt-4 rounded-lg bg-bg-secondary p-3 ring-1 ring-border-secondary ring-inset">
                 {list.length ? (
                   <ul className="divide-y divide-secondary">
                     {list.map((d) => {
@@ -219,18 +219,18 @@ export function TourPerformance({ tours, days }: { tours: TourPerf[]; days: numb
                           <div className="min-w-0 flex-1">
                             <p
                               className={cx(
-                                "truncate text-sm text-secondary first-letter:uppercase",
+                                "truncate text-sm text-fg-secondary first-letter:uppercase",
                                 d.status === "cancelled" && "text-quaternary line-through",
                               )}
                             >
                               {shortDate(d.startsAt)}
                             </p>
-                            <p className="text-xs text-tertiary tabular-nums">
+                            <p className="text-xs text-fg-tertiary tabular-nums">
                               {d.seatsTaken} / {d.capacity} plazas
                             </p>
                           </div>
                           <div className="w-20 shrink-0 text-right">
-                            <span className="text-xs font-medium text-primary tabular-nums">
+                            <span className="text-xs font-medium text-fg-primary tabular-nums">
                               {d.status === "cancelled" ? "Cancelada" : `${p} %`}
                             </span>
                             <span aria-hidden className="mt-1 block h-1.5 rounded-full bg-tertiary">
@@ -248,13 +248,13 @@ export function TourPerformance({ tours, days }: { tours: TourPerf[]; days: numb
                     })}
                   </ul>
                 ) : (
-                  <p className="py-6 text-center text-sm text-tertiary">
+                  <p className="py-6 text-center text-sm text-fg-tertiary">
                     {view === "next" ? "Sin salidas programadas." : "Sin salidas recientes."}
                   </p>
                 )}
               </div>
               {avg !== null && (
-                <p className="mt-3 text-xs leading-5 text-tertiary">
+                <p className="mt-3 text-xs leading-5 text-fg-tertiary">
                   {selected.title}: las {view === "next" ? "próximas" : "últimas"} {live.length}{" "}
                   salidas van al {avg} % de media
                   {full ? `, y ${full} ${full === 1 ? "está llena" : "están llenas"}` : ""}.

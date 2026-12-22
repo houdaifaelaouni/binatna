@@ -9,8 +9,8 @@ type Tone = "soft" | "outline" | "brand";
 type Size = "sm" | "md" | "lg";
 
 const tones: Record<Tone, string> = {
-  soft: "bg-secondary text-primary hover:bg-border",
-  outline: "border border-secondary bg-white text-primary hover:shadow-lg",
+  soft: "bg-bg-secondary text-fg-primary hover:bg-border",
+  outline: "border border-border-secondary bg-white text-fg-primary hover:shadow-lg",
   brand: "bg-blue text-white hover:bg-blue-dark",
 };
 

@@ -82,8 +82,8 @@ async function CatalogResults({
                   className={cn(
                     "inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium whitespace-nowrap ring-1 transition-colors ring-inset",
                     active
-                      ? "bg-primary-solid text-white ring-transparent"
-                      : "bg-primary text-tertiary ring-secondary hover:bg-secondary hover:text-primary",
+                      ? "bg-bg-primary-solid text-white ring-transparent"
+                      : "bg-bg-primary text-fg-tertiary ring-border-secondary hover:bg-bg-secondary hover:text-fg-primary",
                   )}
                 >
                   {t(d.label)}
@@ -101,7 +101,7 @@ async function CatalogResults({
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <h2
               id="results-heading"
-              className="text-lg font-semibold text-primary"
+              className="text-lg font-semibold text-fg-primary"
               aria-live="polite"
             >
               {results.length === 1
@@ -110,8 +110,8 @@ async function CatalogResults({
               {hasActiveFilters(filters) && ` ${t("con estos filtros")}`}
             </h2>
             <nav aria-label={t("Ordenar")} className="flex items-center gap-2 text-sm">
-              <span className="text-tertiary">{t("Ordenar:")}</span>
-              <span className="inline-flex overflow-hidden rounded-lg shadow-xs ring-1 ring-primary ring-inset">
+              <span className="text-fg-tertiary">{t("Ordenar:")}</span>
+              <span className="inline-flex overflow-hidden rounded-lg shadow-xs ring-1 ring-border-primary ring-inset">
                 {(
                   [
                     ["salida", "Próxima salida"],
@@ -125,8 +125,8 @@ async function CatalogResults({
                     className={cn(
                       "px-4 py-2 font-semibold transition-colors not-last:border-e not-last:border-primary",
                       filters.orden === value
-                        ? "bg-secondary text-secondary_hover"
-                        : "bg-primary text-secondary hover:bg-primary_hover",
+                        ? "bg-bg-secondary text-fg-secondary_hover"
+                        : "bg-bg-primary text-fg-secondary hover:bg-bg-primary_hover",
                     )}
                   >
                     {t(label)}

@@ -44,7 +44,7 @@ export function CartLink() {
       className={iconButtonClasses(
         "soft",
         "md",
-        "relative size-9 rounded-lg bg-primary text-fg-tertiary ring-1 ring-secondary ring-inset hover:bg-secondary hover:text-fg-primary",
+        "relative size-9 rounded-lg bg-bg-primary text-fg-tertiary ring-1 ring-border-secondary ring-inset hover:bg-bg-secondary hover:text-fg-primary",
       )}
     >
       <ShoppingCart size={18} aria-hidden />

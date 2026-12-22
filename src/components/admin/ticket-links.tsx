@@ -18,7 +18,7 @@ export function TicketRefLink({
       target="_blank"
       rel="noopener"
       title="Abrir el ticket PDF"
-      className={className ?? "font-medium text-primary hover:text-brand-secondary hover:underline"}
+      className={className ?? "font-medium text-fg-primary hover:text-fg-brand-secondary hover:underline"}
     >
       {reference}
     </a>
@@ -51,7 +51,7 @@ export function WhatsappTicketLink({
       target="_blank"
       rel="noopener noreferrer"
       title="Enviar el ticket por WhatsApp"
-      className="whitespace-nowrap text-brand-secondary hover:underline"
+      className="whitespace-nowrap text-fg-brand-secondary hover:underline"
     >
       {phone} <span className="text-xs">· WhatsApp</span>
     </a>

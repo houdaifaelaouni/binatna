@@ -50,7 +50,7 @@ export function DeparturePicker({
   return (
     <form action={localizePath("/reservar", locale)} method="get" className="mt-4">
       <fieldset>
-        <legend className="text-md font-semibold text-primary">{t("Elige fecha")}</legend>
+        <legend className="text-md font-semibold text-fg-primary">{t("Elige fecha")}</legend>
         <ul className="mt-3 space-y-2">
           {departures.map((d) => {
             const soldOut = d.status !== "open" || d.seatsLeft === 0;
@@ -59,10 +59,10 @@ export function DeparturePicker({
               <li key={d.id}>
                 <label
                   className={cn(
-                    "group flex items-center gap-3 rounded-xl bg-primary p-2 pe-3 ring-1 transition-shadow ring-inset has-[:checked]:bg-brand-primary_alt has-[:checked]:ring-2 has-[:checked]:ring-brand has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-yellow",
+                    "group flex items-center gap-3 rounded-xl bg-bg-primary p-2 pe-3 ring-1 transition-shadow ring-inset has-[:checked]:bg-brand-primary_alt has-[:checked]:ring-2 has-[:checked]:ring-brand has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-yellow",
                     soldOut
-                      ? "cursor-not-allowed ring-secondary text-quaternary"
-                      : "cursor-pointer ring-secondary hover:ring-primary",
+                      ? "cursor-not-allowed ring-border-secondary text-quaternary"
+                      : "cursor-pointer ring-border-secondary hover:ring-border-primary",
                   )}
                 >
                   <input
@@ -79,18 +79,18 @@ export function DeparturePicker({
                     className={cn(
                       "flex size-12 shrink-0 flex-col items-center justify-center rounded-lg leading-none",
                       soldOut
-                        ? "bg-secondary line-through"
-                        : "bg-secondary text-primary group-has-[:checked]:bg-brand-solid group-has-[:checked]:text-white",
+                        ? "bg-bg-secondary line-through"
+                        : "bg-bg-secondary text-fg-primary group-has-[:checked]:bg-brand-solid group-has-[:checked]:text-white",
                     )}
                   >
                     <span className="text-base font-semibold">{day}</span>
                     <span className="text-badge uppercase">{month}</span>
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-primary first-letter:uppercase">
+                    <span className="block text-sm font-semibold text-fg-primary first-letter:uppercase">
                       {formatDateLong(d.startsAt, locale)}
                     </span>
-                    <span className="text-sm text-tertiary">
+                    <span className="text-sm text-fg-tertiary">
                       {t("Salida {time}", { time: formatTime(d.startsAt, locale) })} ·{" "}
                       {formatPrice(d.priceCents, locale)}
                     </span>
@@ -103,7 +103,7 @@ export function DeparturePicker({
                     <span
                       className={cn(
                         "text-caption whitespace-nowrap",
-                        d.seatsLeft <= 10 ? "font-semibold text-red-700" : "text-tertiary",
+                        d.seatsLeft <= 10 ? "font-semibold text-red-700" : "text-fg-tertiary",
                       )}
                     >
                       {d.seatsLeft <= 10
@@ -125,12 +125,12 @@ export function DeparturePicker({
         max={maxForSelected}
         value={travellers}
         onChange={setTravellers}
-        className="mt-5 border-t border-secondary pt-5"
+        className="mt-5 border-t border-border-secondary pt-5"
       />
 
       {current && (
         <p className="mt-5 flex items-baseline justify-between" aria-live="polite">
-          <span className="text-tertiary">{t("Total")}</span>
+          <span className="text-fg-tertiary">{t("Total")}</span>
           <span className="text-display-sm font-semibold">
             {formatPrice(current.priceCents * travellers, locale)}
           </span>

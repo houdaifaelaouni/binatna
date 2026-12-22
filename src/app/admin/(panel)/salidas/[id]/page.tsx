@@ -77,21 +77,21 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
       >
         <div className="px-4 pb-5 md:px-5">
           <dl className="grid grid-cols-3 gap-3 text-center sm:max-w-md">
-            <div className="rounded-xl bg-secondary p-3">
-              <dt className="text-xs text-tertiary">Tickets vendidos</dt>
+            <div className="rounded-xl bg-bg-secondary p-3">
+              <dt className="text-xs text-fg-tertiary">Tickets vendidos</dt>
               <dd className="text-2xl font-semibold">{pax}</dd>
             </div>
-            <div className="rounded-xl bg-secondary p-3">
-              <dt className="text-xs text-tertiary">A bordo</dt>
+            <div className="rounded-xl bg-bg-secondary p-3">
+              <dt className="text-xs text-fg-tertiary">A bordo</dt>
               <dd className="text-2xl font-semibold text-success-primary">{boarded}</dd>
             </div>
-            <div className="rounded-xl bg-secondary p-3">
-              <dt className="text-xs text-tertiary">Faltan</dt>
+            <div className="rounded-xl bg-bg-secondary p-3">
+              <dt className="text-xs text-fg-tertiary">Faltan</dt>
               <dd className="text-2xl font-semibold">{pax - boarded}</dd>
             </div>
           </dl>
           <div className="mt-4 flex flex-wrap items-center gap-2 print:hidden">
-            <code className="max-w-full truncate rounded-lg bg-secondary px-3 py-2 text-xs">
+            <code className="max-w-full truncate rounded-lg bg-bg-secondary px-3 py-2 text-xs">
               {driver}
             </code>
             <CopyButton value={driver} label="Copiar enlace" />
@@ -99,7 +99,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
               href={`https://wa.me/?text=${encodeURIComponent(`Enlace de embarque ${departure.tours.title} (${formatDateShort(departure.starts_at)}): ${driver}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-secondary ring-1 ring-primary ring-inset hover:bg-primary_hover"
+              className="rounded-lg px-3 py-2 text-sm font-semibold text-fg-secondary ring-1 ring-border-primary ring-inset hover:bg-bg-primary_hover"
             >
               Enviar por WhatsApp
             </a>
@@ -133,12 +133,12 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
                   <td className={td}>
                     <Link
                       href={`/admin/reservas/${b.id}`}
-                      className="font-medium text-primary hover:text-brand-secondary hover:underline print:no-underline"
+                      className="font-medium text-fg-primary hover:text-fg-brand-secondary hover:underline print:no-underline"
                     >
                       {b.customer_name}
                     </Link>
                     <br />
-                    <span className="text-tertiary">{b.email}</span>
+                    <span className="text-fg-tertiary">{b.email}</span>
                   </td>
                   <td className={td}>
                     <span className="print:hidden">
@@ -158,7 +158,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
                   <td className={td}>
                     {b.travellers}
                     {b.booking_travellers.length > 0 ? (
-                      <ol className="mt-1 list-decimal pl-4 text-tertiary">
+                      <ol className="mt-1 list-decimal pl-4 text-fg-tertiary">
                         {[...b.booking_travellers]
                           .sort((x, y) => x.position - y.position)
                           .map((p) => (
@@ -183,7 +183,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
                         {formatPrice(cashCents(b))}
                       </span>
                     ) : (
-                      <span className="text-tertiary">Pagado</span>
+                      <span className="text-fg-tertiary">Pagado</span>
                     )}
                   </td>
                   <td className={td}>
@@ -195,7 +195,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
                     <TicketRefLink id={b.id} reference={b.reference} />
                     <Link
                       href={`/admin/billetes/${b.reference}`}
-                      className="ml-2 text-xs text-brand-secondary hover:underline print:hidden"
+                      className="ml-2 text-xs text-fg-brand-secondary hover:underline print:hidden"
                     >
                       Embarque
                     </Link>
@@ -211,7 +211,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
         )}
       </Panel>
       {pending.length > 0 && (
-        <p className="mt-4 text-sm text-tertiary print:hidden">
+        <p className="mt-4 text-sm text-fg-tertiary print:hidden">
           Hay {pending.length} {pending.length === 1 ? "reserva pendiente" : "reservas pendientes"}{" "}
           de pago ({pending.reduce((n, b) => n + b.travellers, 0)} personas) que no se incluyen.
         </p>

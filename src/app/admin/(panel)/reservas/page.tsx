@@ -76,7 +76,7 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
         }
       >
         <form
-          className="-mx-5 -mt-5 grid grid-cols-1 items-end gap-3 border-b border-secondary bg-primary px-5 py-4 sm:grid-cols-[1fr_200px_auto]"
+          className="-mx-5 -mt-5 grid grid-cols-1 items-end gap-3 border-b border-border-secondary bg-bg-primary px-5 py-4 sm:grid-cols-[1fr_200px_auto]"
           role="search"
         >
           <Input
@@ -118,13 +118,13 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
                   </td>
                   <td className={td}>
                     <Link
-                      className="font-medium text-primary hover:text-brand-secondary hover:underline"
+                      className="font-medium text-fg-primary hover:text-fg-brand-secondary hover:underline"
                       href={`/admin/reservas/${b.id}`}
                     >
                       {b.customer_name}
                     </Link>
                     <br />
-                    <span className="text-tertiary">{b.email}</span>
+                    <span className="text-fg-tertiary">{b.email}</span>
                   </td>
                   <td className={td}>{b.tour_departures.tours.title}</td>
                   <td className={`${td} whitespace-nowrap`}>
@@ -138,7 +138,7 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
                         {formatPrice(cashCents(b))}
                       </span>
                     ) : (
-                      <span className="text-tertiary">-</span>
+                      <span className="text-fg-tertiary">-</span>
                     )}
                   </td>
                   <td className={td}>

@@ -33,10 +33,10 @@ export async function WhatsAppCta({
 export function CatalogEmptyState({ locale }: { locale: Locale }) {
   const t = createT(locale);
   return (
-    <div className="rounded-2xl bg-secondary px-6 py-12 text-center">
+    <div className="rounded-2xl bg-bg-secondary px-6 py-12 text-center">
       <Illustration name="search" className="mx-auto mb-2 aspect-[4/3] w-56" />
       <h2 className="text-display-sm">{t("No hay salidas con estos filtros")}</h2>
-      <p className="mx-auto mt-2 max-w-md text-tertiary">
+      <p className="mx-auto mt-2 max-w-md text-fg-tertiary">
         {t(
           "Prueba con otro mes o destino, o escríbenos: organizamos salidas a medida para grupos.",
         )}

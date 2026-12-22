@@ -42,7 +42,7 @@ const styles = sortCx({
       error: "before:border-utility-red-200 before:bg-utility-red-50 after:bg-error-solid",
       warning:
         "before:border-utility-yellow-200 before:bg-utility-yellow-50 after:bg-warning-solid",
-      success: "before:border-utility-green-200 before:bg-utility-green-50 after:bg-success-solid",
+      success: "before:border-utility-green-200 before:bg-utility-green-50 after:bg-bg-success-solid",
     },
   },
 
@@ -59,12 +59,12 @@ const styles = sortCx({
       gray: "bg-secondary-solid before:border-utility-neutral-200/12",
       error: "bg-error-solid before:border-utility-red-200/12",
       warning: "bg-warning-solid before:border-utility-yellow-200/12",
-      success: "bg-success-solid before:border-utility-green-200/12",
+      success: "bg-bg-success-solid before:border-utility-green-200/12",
     },
   },
 
   modern: {
-    base: "bg-primary shadow-xs-skeuomorphic ring-1 ring-primary ring-inset",
+    base: "bg-bg-primary shadow-xs-skeuomorphic ring-1 ring-border-primary ring-inset",
     sizes: {
       sm: "size-8 rounded-md",
       md: "size-10 rounded-lg",
@@ -81,9 +81,9 @@ const styles = sortCx({
   },
   "modern-neue": {
     base: [
-      "bg-primary_alt ring-1 ring-inset before:absolute before:inset-1",
+      "bg-bg-primary_alt ring-1 ring-inset before:absolute before:inset-1",
       // Shadow
-      "before:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1),0px_3px_3px_0px_rgba(0,0,0,0.09),1px_8px_5px_0px_rgba(0,0,0,0.05),2px_21px_6px_0px_rgba(0,0,0,0),0px_0px_0px_1px_rgba(0,0,0,0.08),1px_13px_5px_0px_rgba(0,0,0,0.01),0px_-2px_2px_0px_rgba(0,0,0,0.13)_inset] before:ring-1 before:ring-secondary_alt",
+      "before:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1),0px_3px_3px_0px_rgba(0,0,0,0.09),1px_8px_5px_0px_rgba(0,0,0,0.05),2px_21px_6px_0px_rgba(0,0,0,0),0px_0px_0px_1px_rgba(0,0,0,0.08),1px_13px_5px_0px_rgba(0,0,0,0.01),0px_-2px_2px_0px_rgba(0,0,0,0.13)_inset] before:ring-1 before:ring-border-secondary_alt",
     ].join(" "),
     sizes: {
       sm: "size-8 rounded-[8px] before:rounded-[4px]",
@@ -93,7 +93,7 @@ const styles = sortCx({
     },
     colors: {
       brand: "",
-      gray: "text-fg-secondary ring-primary",
+      gray: "text-fg-secondary ring-border-primary",
       error: "",
       warning: "",
       success: "",

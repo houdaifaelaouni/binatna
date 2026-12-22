@@ -56,7 +56,7 @@ export default async function Activity({ searchParams }: PageProps<"/admin/activ
         footer={<ResultCount count={rows?.length ?? 0} one="acción" many="acciones" />}
       >
         <form
-          className="-mx-5 -mt-5 flex flex-wrap items-end gap-3 border-b border-secondary px-5 py-4"
+          className="-mx-5 -mt-5 flex flex-wrap items-end gap-3 border-b border-border-secondary px-5 py-4"
           role="search"
         >
           <Select label="Sección" name="seccion" defaultValue={entity} className="min-w-56">
@@ -95,7 +95,7 @@ export default async function Activity({ searchParams }: PageProps<"/admin/activ
                         {" "}
                         <Link
                           href={`/admin/reservas/${r.entity_id}`}
-                          className="text-brand-secondary hover:underline"
+                          className="text-fg-brand-secondary hover:underline"
                         >
                           ver
                         </Link>

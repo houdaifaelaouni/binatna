@@ -122,7 +122,7 @@ export function MfaSetup() {
           {factors.map((f) => (
             <li
               key={f.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-secondary p-2 text-sm"
+              className="flex items-center justify-between gap-3 rounded-lg border border-border-secondary p-2 text-sm"
             >
               <span>✓ {f.name}</span>
               <button
@@ -136,7 +136,7 @@ export function MfaSetup() {
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-tertiary">
+        <p className="text-sm text-fg-tertiary">
           Sin verificación en dos pasos. Recomendada para el propietario.
         </p>
       )}
@@ -149,7 +149,7 @@ export function MfaSetup() {
             width={180}
             height={180}
           />
-          <p className="break-all text-xs text-tertiary">Clave manual: {enrolling.secret}</p>
+          <p className="break-all text-xs text-fg-tertiary">Clave manual: {enrolling.secret}</p>
           <Input
             label="Código de la app"
             name="code"

@@ -150,7 +150,7 @@ export function SidebarProvider({
   );
 }
 
-const panel = "flex h-full w-full flex-col bg-secondary text-secondary";
+const panel = "flex h-full w-full flex-col bg-bg-secondary text-fg-secondary";
 
 export function Sidebar({ children, label = "Menú" }: { children: ReactNode; label?: string }) {
   const { state, openMobile, setOpenMobile } = useSidebar();
@@ -190,7 +190,7 @@ export function Sidebar({ children, label = "Menú" }: { children: ReactNode; la
       >
         <aside
           aria-label={label}
-          className="fixed inset-y-0 start-0 z-40 flex h-svh w-(--sidebar-width) border-e border-secondary transition-[width] duration-200 ease-linear group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
+          className="fixed inset-y-0 start-0 z-40 flex h-svh w-(--sidebar-width) border-e border-border-secondary transition-[width] duration-200 ease-linear group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
         >
           <div className={panel}>{children}</div>
         </aside>
@@ -204,7 +204,7 @@ export function SidebarInset({ className, ...props }: ComponentProps<"div">) {
     <div
       {...props}
       className={cx(
-        "relative flex min-w-0 flex-1 flex-col bg-primary transition-[padding] duration-200 ease-linear lg:pl-(--sidebar-offset) print:ps-0",
+        "relative flex min-w-0 flex-1 flex-col bg-bg-primary transition-[padding] duration-200 ease-linear lg:pl-(--sidebar-offset) print:ps-0",
         className,
       )}
     />
@@ -220,7 +220,7 @@ export function SidebarTrigger({ className }: { className?: string }) {
       aria-label={isMobile ? "Abrir menú" : open ? "Contraer menú" : "Expandir menú"}
       title="Menú (Ctrl+B)"
       className={cx(
-        "inline-flex size-8 items-center justify-center rounded-md text-fg-quaternary outline-focus-ring transition hover:bg-primary_hover hover:text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2",
+        "inline-flex size-8 items-center justify-center rounded-md text-fg-quaternary outline-focus-ring transition hover:bg-bg-primary_hover hover:text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2",
         className,
       )}
     >
@@ -253,7 +253,7 @@ export function SidebarFooter({ className, ...props }: ComponentProps<"div">) {
 }
 
 export function SidebarSeparator({ className }: { className?: string }) {
-  return <hr className={cx("mx-2 border-secondary", className)} />;
+  return <hr className={cx("mx-2 border-border-secondary", className)} />;
 }
 
 export function SidebarContent({ className, ...props }: ComponentProps<"div">) {
@@ -293,7 +293,7 @@ export function SidebarMenuItem({ className, ...props }: ComponentProps<"li">) {
 }
 
 const buttonBase =
-  "peer/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm font-medium text-secondary outline-focus-ring transition-[width,height,padding] duration-200 ease-linear select-none hover:bg-primary_hover hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 data-[active=true]:bg-primary data-[active=true]:text-primary data-[active=true]:shadow-xs data-[active=true]:ring-1 data-[active=true]:ring-secondary data-[active=true]:ring-inset pressed:bg-primary_hover [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary data-[active=true]:[&>svg]:text-fg-brand-primary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!";
+  "peer/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm font-medium text-fg-secondary outline-focus-ring transition-[width,height,padding] duration-200 ease-linear select-none hover:bg-bg-primary_hover hover:text-fg-primary focus-visible:outline-2 focus-visible:-outline-offset-2 data-[active=true]:bg-bg-primary data-[active=true]:text-fg-primary data-[active=true]:shadow-xs data-[active=true]:ring-1 data-[active=true]:ring-border-secondary data-[active=true]:ring-inset pressed:bg-bg-primary_hover [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary data-[active=true]:[&>svg]:text-fg-brand-primary group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!";
 const buttonSizes = {
   default: "h-8",
   lg: "h-12 group-data-[collapsible=icon]:p-0!",
@@ -354,7 +354,7 @@ export function SidebarMenuSub({ className, ...props }: ComponentProps<"ul">) {
     <ul
       {...props}
       className={cx(
-        "mx-3.5 flex min-w-0 translate-x-px flex-col gap-0.5 border-s border-secondary px-2.5 py-0.5 group-data-[collapsible=icon]:hidden",
+        "mx-3.5 flex min-w-0 translate-x-px flex-col gap-0.5 border-s border-border-secondary px-2.5 py-0.5 group-data-[collapsible=icon]:hidden",
         className,
       )}
     />
@@ -381,7 +381,7 @@ export function SidebarMenuSubButton({
       data-active={isActive || undefined}
       aria-current={isActive ? "page" : undefined}
       className={cx(
-        "flex h-7 min-w-0 -translate-x-px cursor-pointer items-center gap-2 overflow-hidden rounded-md px-2 text-sm text-tertiary outline-focus-ring hover:bg-primary_hover hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 data-[active=true]:bg-primary data-[active=true]:font-medium data-[active=true]:text-brand-secondary data-[active=true]:shadow-xs data-[active=true]:ring-1 data-[active=true]:ring-secondary data-[active=true]:ring-inset [&>span:last-child]:truncate",
+        "flex h-7 min-w-0 -translate-x-px cursor-pointer items-center gap-2 overflow-hidden rounded-md px-2 text-sm text-fg-tertiary outline-focus-ring hover:bg-bg-primary_hover hover:text-fg-primary focus-visible:outline-2 focus-visible:-outline-offset-2 data-[active=true]:bg-bg-primary data-[active=true]:font-medium data-[active=true]:text-fg-brand-secondary data-[active=true]:shadow-xs data-[active=true]:ring-1 data-[active=true]:ring-border-secondary data-[active=true]:ring-inset [&>span:last-child]:truncate",
         className,
       )}
     >

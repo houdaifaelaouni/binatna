@@ -33,20 +33,20 @@ const COLORS: Record<ButtonVariant, string> = {
   primary:
     "bg-brand-solid text-white shadow-xs-skeuomorphic ring-1 ring-transparent ring-inset hover:bg-brand-solid_hover [&_svg]:text-white/80",
   secondary:
-    "bg-primary text-primary shadow-xs ring-1 ring-primary ring-inset hover:bg-secondary [&_svg]:text-fg-quaternary",
+    "bg-bg-primary text-fg-primary shadow-xs ring-1 ring-border-primary ring-inset hover:bg-bg-secondary [&_svg]:text-fg-quaternary",
   outline:
-    "bg-primary text-primary shadow-xs ring-1 ring-primary ring-inset hover:bg-secondary [&_svg]:text-fg-quaternary",
+    "bg-bg-primary text-fg-primary shadow-xs ring-1 ring-border-primary ring-inset hover:bg-bg-secondary [&_svg]:text-fg-quaternary",
   tertiary:
-    "text-tertiary hover:bg-primary_hover hover:text-tertiary_hover [&_svg]:text-fg-quaternary",
+    "text-fg-tertiary hover:bg-bg-primary_hover hover:text-fg-tertiary_hover [&_svg]:text-fg-quaternary",
   ghost:
-    "text-tertiary hover:bg-primary_hover hover:text-tertiary_hover [&_svg]:text-fg-quaternary",
-  link: "justify-normal rounded p-0! text-brand-secondary underline-offset-4 hover:text-brand-secondary_hover hover:underline",
+    "text-fg-tertiary hover:bg-bg-primary_hover hover:text-fg-tertiary_hover [&_svg]:text-fg-quaternary",
+  link: "justify-normal rounded p-0! text-fg-brand-secondary underline-offset-4 hover:text-fg-brand-secondary_hover hover:underline",
   danger:
     "bg-error-solid text-white shadow-xs-skeuomorphic outline-error hover:bg-error-solid_hover before:inset-px before:border before:border-white/12 before:mask-b-from-0%",
   whatsapp:
     "bg-whatsapp text-white shadow-xs-skeuomorphic hover:brightness-95 before:inset-px before:border before:border-white/12 before:mask-b-from-0%",
   "danger-outline":
-    "bg-primary text-error-primary shadow-xs-skeuomorphic ring-1 ring-error_subtle outline-error ring-inset hover:bg-error-primary hover:text-error-primary_hover",
+    "bg-bg-primary text-error-primary shadow-xs-skeuomorphic ring-1 ring-error_subtle outline-error ring-inset hover:bg-error-primary hover:text-error-primary_hover",
 };
 
 type StyleProps = { variant?: ButtonVariant; size?: Size };

@@ -97,15 +97,15 @@ export default async function BookingDetail({
       <div className="grid gap-x-6 lg:grid-cols-2">
         <Panel title="Cliente">
           <dl className="grid grid-cols-[120px_1fr] gap-y-1 text-sm">
-            <dt className="text-tertiary">Nombre</dt>
+            <dt className="text-fg-tertiary">Nombre</dt>
             <dd>{b.customer_name}</dd>
-            <dt className="text-tertiary">Email</dt>
+            <dt className="text-fg-tertiary">Email</dt>
             <dd>
-              <a className="text-brand-secondary hover:underline" href={`mailto:${b.email}`}>
+              <a className="text-fg-brand-secondary hover:underline" href={`mailto:${b.email}`}>
                 {b.email}
               </a>
             </dd>
-            <dt className="text-tertiary">Teléfono</dt>
+            <dt className="text-fg-tertiary">Teléfono</dt>
             <dd>
               <WhatsappTicketLink
                 phone={b.phone}
@@ -120,15 +120,15 @@ export default async function BookingDetail({
             </dd>
             {b.pickup_point && (
               <>
-                <dt className="text-tertiary">Punto de subida</dt>
+                <dt className="text-fg-tertiary">Punto de subida</dt>
                 <dd className="font-semibold">{pickupLabel(b.pickup_point)}</dd>
               </>
             )}
-            <dt className="text-tertiary">Comentarios</dt>
+            <dt className="text-fg-tertiary">Comentarios</dt>
             <dd className="whitespace-pre-line">{b.pickup_note || "—"}</dd>
             {b.notes && (
               <>
-                <dt className="text-tertiary">Notas</dt>
+                <dt className="text-fg-tertiary">Notas</dt>
                 <dd>{b.notes}</dd>
               </>
             )}
@@ -136,32 +136,32 @@ export default async function BookingDetail({
         </Panel>
         <Panel title="Excursión">
           <dl className="grid grid-cols-[120px_1fr] gap-y-1 text-sm">
-            <dt className="text-tertiary">Excursión</dt>
+            <dt className="text-fg-tertiary">Excursión</dt>
             <dd>
               <Link
-                className="text-brand-secondary hover:underline"
+                className="text-fg-brand-secondary hover:underline"
                 href={`/admin/excursiones/${dep.tours.id}`}
               >
                 {dep.tours.title}
               </Link>
             </dd>
-            <dt className="text-tertiary">Fecha</dt>
+            <dt className="text-fg-tertiary">Fecha</dt>
             <dd className="first-letter:uppercase">
               {formatDateLong(dep.starts_at)} · {formatTime(dep.starts_at)}
             </dd>
-            <dt className="text-tertiary">Viajeros</dt>
+            <dt className="text-fg-tertiary">Viajeros</dt>
             <dd>{b.travellers}</dd>
-            <dt className="text-tertiary">Total</dt>
+            <dt className="text-fg-tertiary">Total</dt>
             <dd className="font-semibold">{formatPrice(b.total_cents)}</dd>
             {cashCents(b) > 0 && (
               <>
-                <dt className="text-tertiary">Señal online €</dt>
+                <dt className="text-fg-tertiary">Señal online €</dt>
                 <dd>{formatPrice(onlineCents(b))}</dd>
-                <dt className="text-tertiary">Efectivo el día</dt>
+                <dt className="text-fg-tertiary">Efectivo el día</dt>
                 <dd className="font-semibold">{formatPrice(cashCents(b))}</dd>
               </>
             )}
-            <dt className="text-tertiary">Creada</dt>
+            <dt className="text-fg-tertiary">Creada</dt>
             <dd>{dateTime(b.created_at)}</dd>
           </dl>
         </Panel>
@@ -209,7 +209,7 @@ export default async function BookingDetail({
             </tbody>
           </Table>
         ) : (
-          <p className="text-sm text-tertiary">Sin intentos de pago.</p>
+          <p className="text-sm text-fg-tertiary">Sin intentos de pago.</p>
         )}
       </Panel>
 
@@ -223,7 +223,7 @@ export default async function BookingDetail({
                 {e.attempts > 1 && ` (${e.attempts} envíos)`} · {dateTime(e.updated_at)}
               </li>
             ))}
-            {!emails?.length && <li className="text-tertiary">Ningún email enviado.</li>}
+            {!emails?.length && <li className="text-fg-tertiary">Ningún email enviado.</li>}
           </ul>
           <form
             action={resendBookingEmail.bind(null, b.id)}
@@ -270,15 +270,15 @@ export default async function BookingDetail({
             </form>
           )}
           {(b.status === "cancelled" || b.status === "refunded") && (
-            <p className="text-sm text-tertiary">Reserva cerrada.</p>
+            <p className="text-sm text-fg-tertiary">Reserva cerrada.</p>
           )}
           {bookingCanBeAnonymised(b.status, dep?.starts_at) &&
             b.customer_name !== "Anonimizado" && (
               <form
                 action={anonymiseBookingAction.bind(null, b.id)}
-                className="mt-4 flex flex-col gap-2 border-t border-secondary pt-4 text-sm"
+                className="mt-4 flex flex-col gap-2 border-t border-border-secondary pt-4 text-sm"
               >
-                <p className="text-tertiary">
+                <p className="text-fg-tertiary">
                   Derecho de supresión: borra nombre, email, teléfono y notas. Se conservan la
                   referencia, el importe y las fechas para la contabilidad.
                 </p>
@@ -297,7 +297,7 @@ export default async function BookingDetail({
 
       {log && log.length > 0 && (
         <Panel title="Historial">
-          <ul className="text-sm text-tertiary">
+          <ul className="text-sm text-fg-tertiary">
             {log.map((l) => (
               <li key={l.id}>
                 {dateTime(l.created_at)} · {l.action}

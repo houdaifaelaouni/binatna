@@ -30,7 +30,7 @@ const TITLES: Record<AlertRule["id"], string> = {
 };
 
 const inline =
-  "mx-1 inline-block rounded-md bg-primary px-2 py-0.5 align-baseline text-sm font-semibold text-brand-secondary shadow-xs ring-1 ring-primary ring-inset outline-none focus:ring-2 focus:ring-brand";
+  "mx-1 inline-block rounded-md bg-bg-primary px-2 py-0.5 align-baseline text-sm font-semibold text-fg-brand-secondary shadow-xs ring-1 ring-border-primary ring-inset outline-none focus:ring-2 focus:ring-brand";
 
 function NumberField({
   value,
@@ -187,11 +187,11 @@ export function AlertRulesEditor({
 
       <section
         aria-label="Avisos"
-        className="overflow-hidden rounded-xl bg-primary ring-1 ring-secondary"
+        className="overflow-hidden rounded-xl bg-bg-primary ring-1 ring-border-secondary"
       >
-        <div className="border-b border-secondary px-4 py-4 md:px-5">
-          <h2 className="text-md font-semibold tracking-tight text-primary">Tus avisos</h2>
-          <p className="mt-0.5 text-sm text-tertiary">
+        <div className="border-b border-border-secondary px-4 py-4 md:px-5">
+          <h2 className="text-md font-semibold tracking-tight text-fg-primary">Tus avisos</h2>
+          <p className="mt-0.5 text-sm text-fg-tertiary">
             Actívalos o desactívalos. Pulsa uno para cambiar sus números.
           </p>
         </div>
@@ -204,7 +204,7 @@ export function AlertRulesEditor({
                 key={r.id}
                 className={cx(
                   "flex items-start gap-3 px-4 py-4 md:items-center md:px-5",
-                  active && "bg-secondary",
+                  active && "bg-bg-secondary",
                 )}
               >
                 <span className="relative mt-0.5 inline-flex h-5 w-9 shrink-0 md:mt-0">
@@ -228,19 +228,19 @@ export function AlertRulesEditor({
                   className="flex min-w-0 flex-1 flex-col gap-1 text-left outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2 md:flex-row md:items-center md:justify-between md:gap-4"
                 >
                   <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-primary">{TITLES[r.id]}</span>
+                    <span className="block text-sm font-semibold text-fg-primary">{TITLES[r.id]}</span>
                     <span
                       className={cx(
                         "block text-sm",
-                        r.enabled ? "text-tertiary" : "text-quaternary",
+                        r.enabled ? "text-fg-tertiary" : "text-quaternary",
                       )}
                     >
                       {ruleSentence(r)}
                     </span>
                   </span>
-                  <span className="shrink-0 text-xs text-tertiary md:text-right">
+                  <span className="shrink-0 text-xs text-fg-tertiary md:text-right">
                     {r.enabled ? "Habría saltado" : "Desactivado · habría saltado"}{" "}
-                    <span className="font-semibold text-primary tabular-nums">{n}</span>{" "}
+                    <span className="font-semibold text-fg-primary tabular-nums">{n}</span>{" "}
                     {n === 1 ? "vez" : "veces"}
                   </span>
                 </button>
@@ -252,22 +252,22 @@ export function AlertRulesEditor({
 
       <section
         aria-label="Editar este aviso"
-        className="overflow-hidden rounded-xl bg-primary ring-1 ring-secondary"
+        className="overflow-hidden rounded-xl bg-bg-primary ring-1 ring-border-secondary"
       >
-        <div className="border-b border-secondary px-4 py-4 md:px-5">
-          <h2 className="text-md font-semibold tracking-tight text-primary">Editar este aviso</h2>
-          <p className="mt-0.5 text-sm text-tertiary">{TITLES[rule.id]}</p>
+        <div className="border-b border-border-secondary px-4 py-4 md:px-5">
+          <h2 className="text-md font-semibold tracking-tight text-fg-primary">Editar este aviso</h2>
+          <p className="mt-0.5 text-sm text-fg-tertiary">{TITLES[rule.id]}</p>
         </div>
         <div className="flex flex-col gap-6 px-4 py-5 md:px-5">
-          <p className="text-md leading-9 text-secondary">{sentence}</p>
+          <p className="text-md leading-9 text-fg-secondary">{sentence}</p>
 
-          <div className="rounded-lg bg-secondary p-4 ring-1 ring-secondary ring-inset">
-            <p className="text-sm text-tertiary">Con los datos de hoy habría saltado</p>
+          <div className="rounded-lg bg-bg-secondary p-4 ring-1 ring-border-secondary ring-inset">
+            <p className="text-sm text-fg-tertiary">Con los datos de hoy habría saltado</p>
             <p className="mt-1 flex items-baseline gap-2">
-              <span className="text-display-xs font-semibold text-primary tabular-nums">
+              <span className="text-display-xs font-semibold text-fg-primary tabular-nums">
                 {count}
               </span>
-              <span className="text-sm text-tertiary">
+              <span className="text-sm text-fg-tertiary">
                 {count === 1 ? "vez" : "veces"} · {count} {ev.summary}
               </span>
             </p>
@@ -277,14 +277,14 @@ export function AlertRulesEditor({
                 <div
                   role="img"
                   aria-label={`${ev.caption} Línea en ${ev.threshold}${ev.unit ? ` ${ev.unit}` : ""}. ${ev.series.filter((s) => s.over).length} de ${ev.series.length} por encima.`}
-                  className="relative flex h-36 items-end gap-1 border-b border-secondary"
+                  className="relative flex h-36 items-end gap-1 border-b border-border-secondary"
                 >
                   <span
                     aria-hidden
                     className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-dashed border-fg-error-secondary"
                     style={{ bottom: `${line}%` }}
                   >
-                    <span className="absolute -top-5 right-0 rounded bg-primary px-1 text-xs font-medium text-error-primary">
+                    <span className="absolute -top-5 right-0 rounded bg-bg-primary px-1 text-xs font-medium text-error-primary">
                       {ev.threshold}
                       {ev.unit && ` ${ev.unit}`}
                     </span>
@@ -307,22 +307,22 @@ export function AlertRulesEditor({
                 </div>
               </div>
             ) : (
-              <p className="mt-4 py-6 text-center text-sm text-tertiary">
+              <p className="mt-4 py-6 text-center text-sm text-fg-tertiary">
                 No hay datos para este aviso ahora mismo.
               </p>
             )}
-            <p className="mt-3 text-xs leading-5 text-tertiary">{ev.caption}</p>
+            <p className="mt-3 text-xs leading-5 text-fg-tertiary">{ev.caption}</p>
           </div>
 
           {ev.hits.length > 0 && (
             <div>
-              <p className="text-sm font-medium text-secondary">Ahora mismo</p>
-              <ul className="mt-2 divide-y divide-secondary rounded-lg ring-1 ring-secondary">
+              <p className="text-sm font-medium text-fg-secondary">Ahora mismo</p>
+              <ul className="mt-2 divide-y divide-secondary rounded-lg ring-1 ring-border-secondary">
                 {ev.hits.slice(0, 8).map((h) => (
                   <li key={h.key}>
                     <Link
                       href={h.href}
-                      className="block px-3 py-2.5 text-sm text-secondary outline-focus-ring hover:bg-primary_hover focus-visible:outline-2"
+                      className="block px-3 py-2.5 text-sm text-fg-secondary outline-focus-ring hover:bg-bg-primary_hover focus-visible:outline-2"
                     >
                       {h.text}
                     </Link>
@@ -330,13 +330,13 @@ export function AlertRulesEditor({
                 ))}
               </ul>
               {ev.hits.length > 8 && (
-                <p className="mt-2 text-xs text-tertiary">Y {ev.hits.length - 8} más.</p>
+                <p className="mt-2 text-xs text-fg-tertiary">Y {ev.hits.length - 8} más.</p>
               )}
             </div>
           )}
         </div>
-        <div className="flex flex-col gap-3 border-t border-secondary bg-secondary px-4 py-3 sm:flex-row sm:items-center sm:justify-between md:px-5">
-          <span role="status" className="text-sm text-tertiary">
+        <div className="flex flex-col gap-3 border-t border-border-secondary bg-bg-secondary px-4 py-3 sm:flex-row sm:items-center sm:justify-between md:px-5">
+          <span role="status" className="text-sm text-fg-tertiary">
             {dirty ? "Tienes cambios sin guardar." : "Sin cambios."}
           </span>
           <div className="flex gap-2">

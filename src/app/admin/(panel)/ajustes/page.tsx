@@ -158,7 +158,7 @@ export default async function SettingsAdmin({ searchParams }: PageProps<"/admin/
           />
           <p className="text-sm">
             <Link
-              className="font-semibold text-primary hover:underline"
+              className="font-semibold text-fg-primary hover:underline"
               href="/admin/ajustes/qr-resenas"
             >
               Imprimir el cartel con el QR para el autocar

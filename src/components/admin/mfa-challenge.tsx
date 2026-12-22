@@ -38,10 +38,10 @@ export function MfaChallenge({ next }: { next: string }) {
 
   return (
     <div>
-      <h1 className="text-2xl leading-8 font-semibold tracking-[-0.025em] text-primary md:text-3xl md:leading-9">
+      <h1 className="text-2xl leading-8 font-semibold tracking-[-0.025em] text-fg-primary md:text-3xl md:leading-9">
         Verificación en dos pasos
       </h1>
-      <p className="mt-3 text-md text-tertiary">
+      <p className="mt-3 text-md text-fg-tertiary">
         Escribe el código de 6 dígitos de tu app de autenticación.
       </p>
       <form action={verify} className="mt-8 flex flex-col gap-5">

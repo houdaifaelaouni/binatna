@@ -22,7 +22,7 @@ export function CatalogFilters({ filters, locale }: { filters: Filters; locale: 
       action={localizePath("/ofertas-de-viajes", locale)}
       method="get"
       aria-label={t("Filtrar excursiones")}
-      className="grid gap-4 rounded-2xl bg-primary p-5 shadow-xs ring-1 ring-secondary ring-inset lg:sticky lg:top-24"
+      className="grid gap-4 rounded-2xl bg-bg-primary p-5 shadow-xs ring-1 ring-border-secondary ring-inset lg:sticky lg:top-24"
     >
       <Select label={t("Destino")} name="zona" defaultValue={filters.zona ?? ""}>
         <option value="">{t("Todos los destinos")}</option>

@@ -59,7 +59,7 @@ export const ToggleBase = ({
   return (
     <div
       className={cx(
-        "shrink-0 cursor-pointer rounded-full bg-tertiary ring-[0.5px] ring-secondary outline-focus-ring transition duration-150 ease-linear ring-inset",
+        "shrink-0 cursor-pointer rounded-full bg-tertiary ring-[0.5px] ring-border-secondary outline-focus-ring transition duration-150 ease-linear ring-inset",
         isSelected && "bg-brand-solid",
         isSelected && isHovered && "bg-brand-solid_hover",
         isDisabled && "cursor-not-allowed opacity-50",
@@ -152,11 +152,11 @@ export const Toggle = ({
           {(label || hint) && (
             <div className={cx("flex flex-col", styles[size].textWrapper)}>
               {label && (
-                <p className={cx("text-secondary select-none", styles[size].label)}>{label}</p>
+                <p className={cx("text-fg-secondary select-none", styles[size].label)}>{label}</p>
               )}
               {hint && (
                 <span
-                  className={cx("text-tertiary", styles[size].hint)}
+                  className={cx("text-fg-tertiary", styles[size].hint)}
                   onClick={(event) => event.stopPropagation()}
                 >
                   {hint}

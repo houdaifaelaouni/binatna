@@ -142,7 +142,7 @@ export async function TicketCard({
       float={false}
     >
       <article
-        className="overflow-hidden rounded-[1.75rem] bg-primary text-primary shadow-[0_24px_60px_-20px_rgba(4,34,75,.45)]"
+        className="overflow-hidden rounded-[1.75rem] bg-bg-primary text-fg-primary shadow-[0_24px_60px_-20px_rgba(4,34,75,.45)]"
         style={{ mask, WebkitMask: mask }}
         aria-label={t("Ticket {ref}", { ref: line.reference })}
       >
@@ -194,7 +194,7 @@ export async function TicketCard({
           <ol className="relative grid w-full grid-flow-col items-center gap-2">
             <span
               aria-hidden
-              className="absolute top-1/2 end-6 start-6 -z-0 border-t-2 border-dashed border-secondary"
+              className="absolute top-1/2 end-6 start-6 -z-0 border-t-2 border-dashed border-border-secondary"
             />
             {times.map(([label, value, accent], i) => (
               <li
@@ -202,7 +202,7 @@ export async function TicketCard({
                 className={`relative flex flex-col ${i === 0 ? "items-start" : i === times.length - 1 ? "items-end" : "items-center"}`}
               >
                 <span
-                  className={`rounded-2xl px-3 py-2 text-center ${accent ? "bg-mint text-navy" : "bg-secondary text-primary"}`}
+                  className={`rounded-2xl px-3 py-2 text-center ${accent ? "bg-mint text-navy" : "bg-bg-secondary text-fg-primary"}`}
                 >
                   <span className="block text-[0.6875rem] font-bold tracking-wider uppercase opacity-70">
                     {label}
@@ -215,14 +215,14 @@ export async function TicketCard({
         </div>
 
         <div aria-hidden className="px-6">
-          <span data-ticket-perf className="block border-t-2 border-dashed border-secondary" />
+          <span data-ticket-perf className="block border-t-2 border-dashed border-border-secondary" />
         </div>
 
         <div data-ticket-stub className="grid gap-6 px-5 pt-6 pb-6 sm:px-6">
           {/* QR + who */}
           <div className="flex items-center gap-4 sm:gap-5">
             <div
-              className="size-28 shrink-0 rounded-2xl sm:size-32 bg-white p-2.5 ring-1 ring-secondary [&_svg]:size-full"
+              className="size-28 shrink-0 rounded-2xl sm:size-32 bg-white p-2.5 ring-1 ring-border-secondary [&_svg]:size-full"
               role="img"
               aria-label={t("Código QR de embarque")}
               dangerouslySetInnerHTML={{ __html: qr }}
@@ -255,14 +255,14 @@ export async function TicketCard({
               </div>
             </dl>
           </div>
-          <p className="-mt-3 text-xs text-tertiary">
+          <p className="-mt-3 text-xs text-fg-tertiary">
             {t("Muestra este QR al subir al bus. Llega {n} minutos antes.", {
               n: BOARDING_MINUTES,
             })}
           </p>
 
           {/* Meeting point + Google Maps */}
-          <section className="overflow-hidden rounded-2xl ring-1 ring-secondary">
+          <section className="overflow-hidden rounded-2xl ring-1 ring-border-secondary">
             <a href={mapsHref} target="_blank" rel="noopener" tabIndex={-1} aria-hidden>
               <MiniMap label={meeting.split(/[,.(]/)[0]} />
             </a>
@@ -294,14 +294,14 @@ export async function TicketCard({
                 {passengers.map((p, i) => (
                   <li
                     key={i}
-                    className="flex items-center gap-2.5 rounded-xl bg-secondary px-3 py-2"
+                    className="flex items-center gap-2.5 rounded-xl bg-bg-secondary px-3 py-2"
                   >
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-tertiary">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-bg-primary text-xs font-bold text-fg-tertiary">
                       {i + 1}
                     </span>
                     <span className="min-w-0 truncate text-sm font-medium">
                       {p.name}
-                      {p.documentId && <span className="text-tertiary"> · {p.documentId}</span>}
+                      {p.documentId && <span className="text-fg-tertiary"> · {p.documentId}</span>}
                     </span>
                   </li>
                 ))}

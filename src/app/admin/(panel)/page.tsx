@@ -276,7 +276,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
                     <tr key={b.id}>
                       <td className={td}>
                         <Link
-                          className="font-medium text-primary hover:text-brand-secondary"
+                          className="font-medium text-fg-primary hover:text-fg-brand-secondary"
                           href={`/admin/reservas/${b.id}`}
                         >
                           {b.reference}
@@ -284,7 +284,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
                       </td>
                       <td className={td}>
                         {b.customer_name}
-                        <span className="block text-xs text-tertiary">
+                        <span className="block text-xs text-fg-tertiary">
                           {b.travellers} {b.travellers === 1 ? "viajero" : "viajeros"}
                         </span>
                       </td>
@@ -421,13 +421,13 @@ function AlertsPanel({ alerts }: { alerts: { rule: AlertRule; ev: AlertEvaluatio
       <ul className="space-y-5">
         {alerts.map(({ rule, ev }) => (
           <li key={rule.id}>
-            <p className="text-sm font-medium text-secondary">{ruleSentence(rule)}</p>
-            <ul className="mt-2 divide-y divide-secondary rounded-lg ring-1 ring-secondary">
+            <p className="text-sm font-medium text-fg-secondary">{ruleSentence(rule)}</p>
+            <ul className="mt-2 divide-y divide-secondary rounded-lg ring-1 ring-border-secondary">
               {ev.hits.slice(0, 5).map((h) => (
                 <li key={h.key}>
                   <Link
                     href={h.href}
-                    className="block px-3 py-2.5 text-sm text-tertiary outline-focus-ring hover:bg-primary_hover focus-visible:outline-2"
+                    className="block px-3 py-2.5 text-sm text-fg-tertiary outline-focus-ring hover:bg-bg-primary_hover focus-visible:outline-2"
                   >
                     {h.text}
                   </Link>
@@ -435,7 +435,7 @@ function AlertsPanel({ alerts }: { alerts: { rule: AlertRule; ev: AlertEvaluatio
               ))}
             </ul>
             {ev.hits.length > 5 && (
-              <p className="mt-1.5 text-xs text-tertiary">Y {ev.hits.length - 5} más.</p>
+              <p className="mt-1.5 text-xs text-fg-tertiary">Y {ev.hits.length - 5} más.</p>
             )}
           </li>
         ))}
@@ -474,8 +474,8 @@ function HealthPanel({ report }: { report: HealthReport | null }) {
           ["Emails enviados", report.emailsSent],
         ].map(([label, value]) => (
           <div key={label as string}>
-            <dt className="text-sm font-medium text-tertiary">{label}</dt>
-            <dd className="mt-1 text-2xl leading-8 font-semibold text-primary">{value}</dd>
+            <dt className="text-sm font-medium text-fg-tertiary">{label}</dt>
+            <dd className="mt-1 text-2xl leading-8 font-semibold text-fg-primary">{value}</dd>
           </div>
         ))}
       </dl>

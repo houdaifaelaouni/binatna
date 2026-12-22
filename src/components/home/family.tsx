@@ -30,19 +30,19 @@ export function FamilySection({
   ].filter((f): f is { value: number; label: string } => f.value !== null);
 
   return (
-    <section aria-labelledby="familia-heading" className="bg-secondary py-16 md:py-24">
+    <section aria-labelledby="familia-heading" className="bg-bg-secondary py-16 md:py-24">
       <div className="container-site">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[13px] font-medium tracking-[0.03em] text-brand-secondary">
+          <p className="text-[13px] font-medium tracking-[0.03em] text-fg-brand-secondary">
             {t("Nuestra familia")}
           </p>
           <h2
             id="familia-heading"
-            className="mt-3 text-3xl leading-[1.15] font-semibold text-primary md:text-4xl"
+            className="mt-3 text-3xl leading-[1.15] font-semibold text-fg-primary md:text-4xl"
           >
             {t("Más que un viaje, una familia")}
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-tertiary">
+          <p className="mt-5 text-lg leading-relaxed text-fg-tertiary">
             {t(
               "Binatna nació para nuestra comunidad: gente que comparte idioma, cultura y ganas de descubrir. Viajamos juntos, hablamos tu idioma y cuidamos de cada uno como si fuera de casa. Aquí no eres un cliente: eres parte de la familia.",
             )}
@@ -62,7 +62,7 @@ export function FamilySection({
                 href={instagramHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-primary ring-1 ring-secondary ring-inset hover:bg-primary_hover"
+                className="inline-flex items-center gap-2 rounded-lg bg-bg-primary px-5 py-3 font-semibold text-fg-primary ring-1 ring-border-secondary ring-inset hover:bg-bg-primary_hover"
               >
                 <Camera aria-hidden className="size-5" />
                 {t("Síguenos en Instagram")}
@@ -79,10 +79,10 @@ export function FamilySection({
             {figures.map((f) => (
               <div
                 key={f.label}
-                className="flex flex-col-reverse rounded-2xl bg-primary px-4 py-6 text-center ring-1 ring-secondary ring-inset"
+                className="flex flex-col-reverse rounded-2xl bg-bg-primary px-4 py-6 text-center ring-1 ring-border-secondary ring-inset"
               >
-                <dt className="mt-1 text-sm text-tertiary">{f.label}</dt>
-                <dd className="text-3xl font-semibold tracking-tight text-brand-secondary md:text-4xl">
+                <dt className="mt-1 text-sm text-fg-tertiary">{f.label}</dt>
+                <dd className="text-3xl font-semibold tracking-tight text-fg-brand-secondary md:text-4xl">
                   {fmt.format(f.value)}+
                 </dd>
               </div>

@@ -127,30 +127,30 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
         ])}
       />
 
-      <header className="bg-secondary">
+      <header className="bg-bg-secondary">
         <div className="container-site grid items-center gap-8 py-10 md:py-14 lg:grid-cols-[1fr_1fr] lg:gap-14">
           <HeroIntro>
             <p
               data-intro
-              className="text-[13px] font-semibold tracking-[0.12em] text-brand-secondary uppercase"
+              className="text-[13px] font-semibold tracking-[0.12em] text-fg-brand-secondary uppercase"
             >
               {t("Sobre nosotros")}
             </p>
             <h1
               data-intro
-              className="mt-3 text-[2.125rem] leading-[1.1] font-semibold tracking-[-0.035em] text-primary md:text-5xl"
+              className="mt-3 text-[2.125rem] leading-[1.1] font-semibold tracking-[-0.035em] text-fg-primary md:text-5xl"
             >
               {t("Tu escapada de un día, desde Barcelona")}
             </h1>
             <span data-intro aria-hidden className="mt-5 block h-1 w-14 rounded-full bg-yellow" />
-            <p data-intro className="mt-5 max-w-xl text-lg leading-relaxed text-tertiary">
+            <p data-intro className="mt-5 max-w-xl text-lg leading-relaxed text-fg-tertiary">
               {t(
                 "Binatna es una familia que viaja junta. Organizamos viajes de un día desde Barcelona para nuestra comunidad, que comparte idioma, cultura y ganas de descubrir. Salimos por la mañana, pasamos el día juntos y volvemos por la noche. Tú solo tienes que disfrutar.",
               )}
             </p>
           </HeroIntro>
           {hero && (
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-brand-primary ring-1 ring-secondary ring-inset lg:aspect-[4/3] lg:rounded-3xl">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-brand-primary ring-1 ring-border-secondary ring-inset lg:aspect-[4/3] lg:rounded-3xl">
               <Image
                 src={hero.url}
                 alt={hero.alt}
@@ -169,7 +169,7 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
         <div className="container-site">
           <h2
             id="diferentes-heading"
-            className="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.25rem]"
+            className="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.25rem]"
           >
             {t("Lo que nos hace diferentes")}
           </h2>
@@ -179,15 +179,15 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
                 <li
                   key={title}
                   data-reveal
-                  className="rounded-2xl bg-primary p-5 ring-1 ring-secondary ring-inset md:p-6"
+                  className="rounded-2xl bg-bg-primary p-5 ring-1 ring-border-secondary ring-inset md:p-6"
                 >
                   <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-4">
                     <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-yellow md:size-11">
                       <Icon aria-hidden className="size-5" />
                     </span>
-                    <h3 className="text-lg font-semibold tracking-tight text-primary">{title}</h3>
+                    <h3 className="text-lg font-semibold tracking-tight text-fg-primary">{title}</h3>
                   </div>
-                  <p className="mt-2 leading-relaxed text-tertiary">{body}</p>
+                  <p className="mt-2 leading-relaxed text-fg-tertiary">{body}</p>
                 </li>
               ))}
             </ul>
@@ -195,11 +195,11 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
         </div>
       </section>
 
-      <section aria-labelledby="como-heading" className="bg-secondary py-12 md:py-20">
+      <section aria-labelledby="como-heading" className="bg-bg-secondary py-12 md:py-20">
         <div className="container-site">
           <h2
             id="como-heading"
-            className="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.25rem]"
+            className="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.25rem]"
           >
             {t("Cómo funciona")}
           </h2>
@@ -209,7 +209,7 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
                 <li
                   key={step}
                   data-reveal
-                  className="flex items-start gap-4 rounded-2xl bg-primary p-5 ring-1 ring-secondary ring-inset lg:flex-col"
+                  className="flex items-start gap-4 rounded-2xl bg-bg-primary p-5 ring-1 ring-border-secondary ring-inset lg:flex-col"
                 >
                   <span
                     aria-hidden
@@ -217,7 +217,7 @@ async function AboutBody({ params }: { params: PageProps<"/[lang]/sobre-nosotros
                   >
                     {i + 1}
                   </span>
-                  <p className="pt-1.5 leading-relaxed font-medium text-primary lg:pt-0">
+                  <p className="pt-1.5 leading-relaxed font-medium text-fg-primary lg:pt-0">
                     <span className="sr-only">{i + 1}. </span>
                     {step}
                   </p>

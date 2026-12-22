@@ -144,10 +144,10 @@ export default async function Integrations({ searchParams }: PageProps<"/admin/i
 
       <form action={saveIntegrations} autoComplete="off" className="mt-6">
         <div className="mb-4">
-          <h2 className="text-md font-semibold tracking-tight text-primary">
+          <h2 className="text-md font-semibold tracking-tight text-fg-primary">
             Conectar plataformas
           </h2>
-          <p className="mt-0.5 text-sm text-tertiary">
+          <p className="mt-0.5 text-sm text-fg-tertiary">
             Pega los IDs y tokens de cada plataforma. Los tokens se guardan cifrados y no se vuelven
             a mostrar: deja el campo vacío para no cambiarlo.
           </p>
@@ -270,7 +270,7 @@ export default async function Integrations({ searchParams }: PageProps<"/admin/i
           </ConnectCard>
         </div>
         <div className="mt-6 flex flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
-          <p className="text-xs text-tertiary">
+          <p className="text-xs text-fg-tertiary">
             Se guarda todo junto. Los píxeles solo se cargan con cookies aceptadas.
           </p>
           <Button type="submit">Guardar integraciones</Button>
@@ -347,7 +347,7 @@ export default async function Integrations({ searchParams }: PageProps<"/admin/i
               </tbody>
             </Table>
           ) : (
-            <p className="px-4 pb-5 text-sm text-tertiary md:px-5">
+            <p className="px-4 pb-5 text-sm text-fg-tertiary md:px-5">
               Todavía no hay reservas pagadas en estos 90 días.
             </p>
           )}

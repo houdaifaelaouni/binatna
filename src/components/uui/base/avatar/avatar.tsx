@@ -184,7 +184,7 @@ export const Avatar = ({
         // Focus styles
         focusable &&
           "outline-transparent group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-focus-ring",
-        border && "ring-1 ring-secondary_alt",
+        border && "ring-1 ring-border-secondary_alt",
         border && styles[size].rootWithBorder,
         styles[size].root,
         className,

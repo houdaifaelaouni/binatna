@@ -54,12 +54,12 @@ export default async function Preview({ params }: PageProps<"/admin/vista-previa
         </Badge>
         <Link
           href={`/admin/${kind}/${id}`}
-          className="text-sm text-brand-secondary hover:underline"
+          className="text-sm text-fg-brand-secondary hover:underline"
         >
           Volver a editar
         </Link>
       </div>
-      <article className="rounded-2xl border border-secondary bg-primary p-5 md:p-8">
+      <article className="rounded-2xl border border-border-secondary bg-bg-primary p-5 md:p-8">
         <h1 className="text-display-xl">{title}</h1>
         {cover && (
           // eslint-disable-next-line @next/next/no-img-element

@@ -33,17 +33,17 @@ export default async function ImportToursPage({
         description="Sube un archivo JSON con la lista de excursiones. Una excursión con la misma URL se actualiza; las nuevas se crean. Las salidas que ya existen no se tocan."
       >
         <form action={importToursFile} className="grid max-w-xl gap-4">
-          <label className="grid gap-1.5 text-sm font-medium text-secondary">
+          <label className="grid gap-1.5 text-sm font-medium text-fg-secondary">
             Archivo JSON
             <input
               type="file"
               name="file"
               accept=".json,application/json"
               required
-              className="rounded-lg border border-secondary bg-primary px-3 py-2 text-sm file:me-3 file:rounded-md file:border-0 file:bg-secondary file:px-3 file:py-1.5 file:text-sm file:font-semibold"
+              className="rounded-lg border border-border-secondary bg-bg-primary px-3 py-2 text-sm file:me-3 file:rounded-md file:border-0 file:bg-bg-secondary file:px-3 file:py-1.5 file:text-sm file:font-semibold"
             />
           </label>
-          <p className="text-sm text-tertiary">
+          <p className="text-sm text-fg-tertiary">
             Las fotos se descargan de sus enlaces y se guardan en Medios. Puede tardar un poco si
             hay muchas.
           </p>
@@ -61,7 +61,7 @@ export default async function ImportToursPage({
         <Link
           prefetch={false}
           href="/admin/exportar/viajes"
-          className="inline-flex items-center gap-2 rounded-lg bg-secondary px-4 py-2 text-sm font-semibold text-primary hover:bg-tertiary"
+          className="inline-flex items-center gap-2 rounded-lg bg-bg-secondary px-4 py-2 text-sm font-semibold text-fg-primary hover:bg-tertiary"
         >
           <Download aria-hidden size={16} />
           Descargar JSON

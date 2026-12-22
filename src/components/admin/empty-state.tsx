@@ -32,7 +32,7 @@ export function EmptyState({
           />
         </UuiEmptyState.Header>
         <UuiEmptyState.Content className="mb-4!">
-          {title && <p className="text-lg font-semibold text-primary">{title}</p>}
+          {title && <p className="text-lg font-semibold text-fg-primary">{title}</p>}
           <UuiEmptyState.Description>{children}</UuiEmptyState.Description>
         </UuiEmptyState.Content>
         {action && <UuiEmptyState.Footer>{action}</UuiEmptyState.Footer>}

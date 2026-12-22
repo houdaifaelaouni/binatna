@@ -81,7 +81,7 @@ export default async function FaqAdmin({ searchParams }: PageProps<"/admin/faqs"
           <details>
             <summary className="cursor-pointer font-semibold">
               {f.question}{" "}
-              <span className="font-normal text-tertiary">
+              <span className="font-normal text-fg-tertiary">
                 ·{" "}
                 {f.status === "published"
                   ? "publicada"

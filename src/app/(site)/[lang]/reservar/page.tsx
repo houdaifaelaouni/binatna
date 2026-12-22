@@ -101,19 +101,19 @@ async function Checkout({
         provider={await checkoutGateway()}
         summary={
           <div className="mt-4">
-            <p className="text-sm text-tertiary">
+            <p className="text-sm text-fg-tertiary">
               {departure.tour.area ? t(departure.tour.area) : null}
             </p>
-            <h3 className="text-base font-semibold text-primary">{departure.tour.title}</h3>
-            <dl className="mt-3 divide-y divide-secondary border-t border-secondary text-sm">
+            <h3 className="text-base font-semibold text-fg-primary">{departure.tour.title}</h3>
+            <dl className="mt-3 divide-y divide-secondary border-t border-border-secondary text-sm">
               <div className="flex justify-between gap-4 py-2.5">
-                <dt className="text-tertiary">{t("Fecha")}</dt>
+                <dt className="text-fg-tertiary">{t("Fecha")}</dt>
                 <dd className="text-end font-semibold first-letter:uppercase">
                   {formatDateLong(departure.startsAt, locale)}
                 </dd>
               </div>
               <div className="flex justify-between gap-4 py-2.5">
-                <dt className="text-tertiary">{t("Horario")}</dt>
+                <dt className="text-fg-tertiary">{t("Horario")}</dt>
                 <dd className="text-end font-semibold">
                   {t("Salida {time}", { time: formatTime(departure.startsAt, locale) })}
                   {departure.endsAt &&
@@ -121,19 +121,19 @@ async function Checkout({
                 </dd>
               </div>
               <div className="flex justify-between gap-4 py-2.5">
-                <dt className="text-tertiary">{t("Punto de encuentro")}</dt>
+                <dt className="text-fg-tertiary">{t("Punto de encuentro")}</dt>
                 <dd className="max-w-[60%] text-end">
                   {t(departure.tour.meetingPoint ?? site.meetingPoint)}
                 </dd>
               </div>
               <div className="flex justify-between gap-4 py-2.5">
-                <dt className="text-tertiary">{t("Precio por persona")}</dt>
+                <dt className="text-fg-tertiary">{t("Precio por persona")}</dt>
                 <dd className="font-semibold">{formatPrice(quote.unitCents, locale)}</dd>
               </div>
             </dl>
             <Link
               href={`/excursiones/${departure.tour.slug}`}
-              className="mt-2 inline-block text-sm font-semibold text-brand-secondary underline underline-offset-2"
+              className="mt-2 inline-block text-sm font-semibold text-fg-brand-secondary underline underline-offset-2"
             >
               {t("Cambiar fecha")}
             </Link>
@@ -148,7 +148,7 @@ function NoDeparture({ locale }: { locale: Locale }) {
   const t = createT(locale);
   return (
     <div className="mt-6 max-w-xl">
-      <p className="text-tertiary">
+      <p className="text-fg-tertiary">
         {t("Primero elige una excursión y una fecha. Si prefieres, te ayudamos por WhatsApp.")}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -177,7 +177,7 @@ function Unavailable({
       <h2 className="mt-6 text-display-sm">{tour.title}</h2>
       {others.length > 0 ? (
         <>
-          <p className="mt-1 text-tertiary">{t("Estas fechas todavía tienen plazas:")}</p>
+          <p className="mt-1 text-fg-tertiary">{t("Estas fechas todavía tienen plazas:")}</p>
           <ul className="mt-3 space-y-2">
             {others.slice(0, 5).map((d) => (
               <li key={d.id}>
@@ -187,7 +187,7 @@ function Unavailable({
                 >
                   {formatDateLong(d.startsAt, locale)}
                 </Link>{" "}
-                <span className="text-sm text-tertiary">
+                <span className="text-sm text-fg-tertiary">
                   · {t("{n} plazas", { n: d.seatsLeft })}
                 </span>
               </li>
@@ -195,7 +195,7 @@ function Unavailable({
           </ul>
         </>
       ) : (
-        <p className="mt-1 text-tertiary">{t("No hay otras fechas con plazas ahora mismo.")}</p>
+        <p className="mt-1 text-fg-tertiary">{t("No hay otras fechas con plazas ahora mismo.")}</p>
       )}
       <div className="mt-6 flex flex-wrap gap-2">
         <WhatsAppCta

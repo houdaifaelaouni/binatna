@@ -31,14 +31,14 @@ export function SectionHeader({
   return (
     <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
       <div className="max-w-3xl">
-        <p className="text-[13px] font-medium tracking-[0.03em] text-brand-secondary">{eyebrow}</p>
+        <p className="text-[13px] font-medium tracking-[0.03em] text-fg-brand-secondary">{eyebrow}</p>
         <h2
           id={id}
-          className="mt-3 text-3xl leading-[1.15] font-semibold text-primary md:text-4xl md:leading-[1.15]"
+          className="mt-3 text-3xl leading-[1.15] font-semibold text-fg-primary md:text-4xl md:leading-[1.15]"
         >
           {title}
         </h2>
-        {lead && <p className="mt-4 text-lg text-tertiary">{lead}</p>}
+        {lead && <p className="mt-4 text-lg text-fg-tertiary">{lead}</p>}
       </div>
       {action}
     </div>
@@ -75,7 +75,7 @@ export function ContactSection({
     },
   ];
   return (
-    <section aria-labelledby="hablemos-heading" className="bg-secondary py-16 md:py-24">
+    <section aria-labelledby="hablemos-heading" className="bg-bg-secondary py-16 md:py-24">
       <div className="container-site grid gap-12 lg:grid-cols-2">
         <div>
           <SectionHeader
@@ -91,13 +91,13 @@ export function ContactSection({
               <li key={it.title} className="flex gap-4">
                 <FeaturedIcon icon={it.icon} color="brand" theme="light" size="lg" />
                 <div>
-                  <h3 className="text-lg font-semibold text-primary">{it.title}</h3>
+                  <h3 className="text-lg font-semibold text-fg-primary">{it.title}</h3>
                   <a
                     href={it.href}
                     {...(it.href.startsWith("http")
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className="text-md text-brand-secondary hover:underline"
+                    className="text-md text-fg-brand-secondary hover:underline"
                   >
                     {it.body}
                   </a>
@@ -106,7 +106,7 @@ export function ContactSection({
             ))}
           </ul>
         </div>
-        <div className="rounded-xl bg-primary p-6 ring-1 ring-secondary ring-inset md:p-8">
+        <div className="rounded-xl bg-bg-primary p-6 ring-1 ring-border-secondary ring-inset md:p-8">
           <ContactForm />
         </div>
       </div>

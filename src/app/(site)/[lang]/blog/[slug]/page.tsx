@@ -75,7 +75,7 @@ async function PostPageBody({ params }: { params: PageProps<"/[lang]/blog/[slug]
             ]),
           ]}
         />
-        <nav aria-label={t("Migas de pan")} className="text-sm text-tertiary">
+        <nav aria-label={t("Migas de pan")} className="text-sm text-fg-tertiary">
           <Link
             href="/blog"
             className="inline-flex items-center gap-1 underline-offset-2 hover:underline"
@@ -84,17 +84,17 @@ async function PostPageBody({ params }: { params: PageProps<"/[lang]/blog/[slug]
             {t("Blog")}
           </Link>
         </nav>
-        <h1 className="mt-3 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+        <h1 className="mt-3 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
           {post.title}
         </h1>
-        <p className="mt-2 text-sm text-tertiary">
+        <p className="mt-2 text-sm text-fg-tertiary">
           {post.publishedAt && (
             <time dateTime={post.publishedAt}>{dateFmt.format(new Date(post.publishedAt))}</time>
           )}
           {post.readingMinutes ? ` · ${t("{n} min de lectura", { n: post.readingMinutes })}` : ""}
         </p>
         {post.cover && (
-          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-xl bg-secondary">
+          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-xl bg-bg-secondary">
             <Image
               src={post.cover.url}
               alt={post.cover.alt}
@@ -108,7 +108,7 @@ async function PostPageBody({ params }: { params: PageProps<"/[lang]/blog/[slug]
         )}
         <RichText className="mt-8" doc={post.content} />
         {post.tags.length > 0 && (
-          <div className="mt-10 border-t border-secondary pt-6">
+          <div className="mt-10 border-t border-border-secondary pt-6">
             <h2 className="sr-only">{t("Etiquetas")}</h2>
             <ul className="flex flex-wrap gap-2">
               {post.tags.map((tag) => (

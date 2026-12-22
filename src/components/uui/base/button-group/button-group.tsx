@@ -21,13 +21,13 @@ import { isReactComponent } from "@/components/uui/utils/is-react-component";
 export const styles = sortCx({
   common: {
     root: [
-      "group/button-group inline-flex h-max cursor-pointer items-center bg-primary font-semibold whitespace-nowrap text-secondary shadow-skeuomorphic ring-1 ring-primary outline-brand transition duration-100 ease-linear ring-inset",
+      "group/button-group inline-flex h-max cursor-pointer items-center bg-bg-primary font-semibold whitespace-nowrap text-fg-secondary shadow-skeuomorphic ring-1 ring-border-primary outline-brand transition duration-100 ease-linear ring-inset",
       // Hover and focus styles
-      "hover:bg-primary_hover hover:text-secondary_hover focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2",
+      "hover:bg-bg-primary_hover hover:text-fg-secondary_hover focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2",
       // Disabled styles
-      "disabled:cursor-not-allowed disabled:text-secondary/50 disabled:*:opacity-50",
+      "disabled:cursor-not-allowed disabled:text-fg-secondary/50 disabled:*:opacity-50",
       // Selected styles
-      "selected:bg-primary_hover selected:text-secondary_hover",
+      "selected:bg-bg-primary_hover selected:text-fg-secondary_hover",
     ].join(" "),
     icon: "pointer-events-none text-fg-quaternary transition-[inherit] group-hover/button-group:text-fg-quaternary_hover group-selected/button-group:text-fg-quaternary_hover",
   },

@@ -18,7 +18,7 @@ export function PasswordInput({
   const [shown, setShown] = useState(false);
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={fieldId} className="text-sm font-medium text-secondary">
+      <label htmlFor={fieldId} className="text-sm font-medium text-fg-secondary">
         {label}
         {required && (
           <span className="ml-0.5 text-brand-tertiary" aria-hidden>

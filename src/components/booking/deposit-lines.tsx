@@ -30,19 +30,19 @@ export function DepositLines({
     >
       <dl className="grid gap-1.5 text-sm">
         <div className="flex items-baseline justify-between gap-4">
-          <dt className="text-secondary">
+          <dt className="text-fg-secondary">
             {paid ? t("Pagado online (señal)") : t("A pagar ahora (señal)")}
           </dt>
-          <dd className="text-base font-semibold text-primary">
+          <dd className="text-base font-semibold text-fg-primary">
             {formatPrice(onlineCents, locale)}
           </dd>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <dt className="text-secondary">{t("En efectivo el día del viaje")}</dt>
-          <dd className="text-base font-semibold text-primary">{formatPrice(cash, locale)}</dd>
+          <dt className="text-fg-secondary">{t("En efectivo el día del viaje")}</dt>
+          <dd className="text-base font-semibold text-fg-primary">{formatPrice(cash, locale)}</dd>
         </div>
       </dl>
-      <p className="mt-2 text-xs text-secondary">
+      <p className="mt-2 text-xs text-fg-secondary">
         {paid
           ? t("Recuerda llevar {cash} en efectivo: los pagas al subir al autocar.", {
               cash: formatPrice(cash, locale),

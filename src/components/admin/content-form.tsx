@@ -42,7 +42,7 @@ export function ContentForm({
   return (
     <form action={action}>
       {readOnly && (
-        <p role="note" className="mb-4 rounded-xl border border-secondary bg-primary p-3 text-sm">
+        <p role="note" className="mb-4 rounded-xl border border-border-secondary bg-bg-primary p-3 text-sm">
           {readOnly}
         </p>
       )}
@@ -147,7 +147,7 @@ export function ContentForm({
             <Button type="submit">Guardar</Button>
             <Link
               href={previewHref}
-              className="text-sm text-brand-secondary hover:underline"
+              className="text-sm text-fg-brand-secondary hover:underline"
               target="_blank"
             >
               Vista previa (guarda antes) ↗
@@ -155,7 +155,7 @@ export function ContentForm({
             {values.status === "published" && (
               <Link
                 href={publicPath}
-                className="text-sm text-brand-secondary hover:underline"
+                className="text-sm text-fg-brand-secondary hover:underline"
                 target="_blank"
               >
                 Ver en la web ↗
