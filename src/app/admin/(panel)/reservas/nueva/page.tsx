@@ -18,7 +18,9 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
   const db = await createClient();
   const { data: departures } = await db
     .from("tour_departures")
-    .select("id, starts_at, capacity, seats_taken, price_cents, status, tours!inner(title, status, pickup_points)")
+    .select(
+      "id, starts_at, capacity, seats_taken, price_cents, status, tours!inner(title, status, pickup_points)",
+    )
     .gt("starts_at", new Date().toISOString())
     .eq("status", "open")
     .eq("tours.status", "published")

@@ -3,7 +3,11 @@
 import { useState } from "react";
 import { Select } from "@/components/admin/fields";
 
-export type DepartureOption = { id: string; label: string; points: { value: string; label: string }[] };
+export type DepartureOption = {
+  id: string;
+  label: string;
+  points: { value: string; label: string }[];
+};
 
 /**
  * Departure select plus, for trips with several boarding points, the point
