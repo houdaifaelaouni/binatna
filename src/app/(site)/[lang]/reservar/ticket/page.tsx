@@ -12,6 +12,7 @@ import { getTicketBundle } from "@/lib/booking/passengers";
 import { isLocale } from "@/lib/i18n/config";
 import { createT } from "@/lib/i18n/translate";
 import { formatDateLong, formatTime } from "@/lib/tours/format";
+import { passengerTickets } from "@/lib/tickets/display";
 import { walletAvailability } from "@/lib/wallet/config";
 
 export async function generateMetadata({
@@ -80,6 +81,9 @@ async function Ticket({
   }
 
   const sent = one(query.enviado) === "1";
+  const cards = bundle.lines.flatMap((line) =>
+    passengerTickets(line, booking.customerName).map((ticket) => ({ line, ticket })),
+  );
   const walletFailed = one(query.wallet) === "no";
   return (
     <>
@@ -96,6 +100,11 @@ async function Ticket({
             })
           : t("Muéstralo en el móvil o impreso el día de la excursión.")}
       </p>
+      {cards.length > 1 && (
+        <p className="mt-1 text-sm font-medium text-secondary">
+          {t("Una tarjeta por pasajero: cada uno tiene su propio QR.")}
+        </p>
+      )}
       {walletFailed && (
         <p role="status" className="mt-4 rounded-xl bg-secondary px-4 py-3 text-sm text-secondary">
           {t(
@@ -103,28 +112,28 @@ async function Ticket({
           )}
         </p>
       )}
+      {/* One ticket per passenger, each with its own QR (boards only that seat). */}
       <div className="mt-8 space-y-8">
-        {bundle.lines.map((line, i) => (
+        {cards.map(({ line, ticket }, i) => (
           <TicketCard
-            key={line.bookingId}
+            key={`${line.bookingId}:${ticket.seat}`}
             line={line}
+            ticket={ticket}
             locale={locale}
             index={i}
-            customerName={booking.customerName}
-            count={bundle.lines.length}
             bookingId={booking.id}
             wallet={wallet}
           />
         ))}
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
-        {/* A plain link: the PDF is a download, not a page. */}
+        {/* A plain link: the PDF is a download, not a page. One page per passenger. */}
         <a
           href={`/reservar/ticket/pdf?id=${booking.id}`}
           download
           className={buttonClasses({ size: "lg" })}
         >
-          {t("Descargar ticket (PDF)")}
+          {cards.length > 1 ? t("Descargar todos los billetes (PDF)") : t("Descargar ticket (PDF)")}
         </a>
         <ButtonLink
           href={`/reservar/ticket?id=${booking.id}&editar=1`}

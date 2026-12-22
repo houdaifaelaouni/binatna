@@ -46,6 +46,8 @@ export async function savePassengers(
     name: string;
     document_id: string | null;
     position: number;
+    checked_in_at?: string | null;
+    checked_in_by?: string | null;
   }[] = [];
   for (const line of bundle.lines) {
     for (let i = 0; i < line.travellers; i++) {
@@ -65,6 +67,19 @@ export async function savePassengers(
 
   const db = createAdminClient();
   const ids = bundle.lines.map((l) => l.bookingId);
+  // Each seat keeps its boarding status when the names are edited: a
+  // passenger's QR is seat N, so the check-in belongs to the seat.
+  const { data: before } = await db
+    .from("booking_travellers")
+    .select("booking_id, position, checked_in_at, checked_in_by")
+    .in("booking_id", ids)
+    .not("checked_in_at", "is", null);
+  const boarded = new Map((before ?? []).map((r) => [`${r.booking_id}:${r.position}`, r] as const));
+  for (const row of rows) {
+    const was = boarded.get(`${row.booking_id}:${row.position}`);
+    if (was)
+      Object.assign(row, { checked_in_at: was.checked_in_at, checked_in_by: was.checked_in_by });
+  }
   const del = await db.from("booking_travellers").delete().in("booking_id", ids);
   if (del.error) return { status: "error", message: "No hemos podido guardar los datos.", values };
   const ins = await db.from("booking_travellers").insert(rows);

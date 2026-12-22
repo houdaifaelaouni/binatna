@@ -12,6 +12,43 @@ export function shownPassengers(line: TicketLine, customerName: string): Passeng
   }));
 }
 
+/** Share `i` (0-based) of `total` split in `n` parts; leftover cents go to the first seats. */
+export function shareCents(total: number, n: number, i: number): number {
+  if (n <= 1) return total;
+  const base = Math.floor(total / n);
+  return base + (i < total - base * n ? 1 : 0);
+}
+
+/** One passenger's own ticket: seat X of N, their name, and their share of the price. */
+export type PassengerTicket = {
+  /** 1-based seat number (passenger position + 1); the QR carries it as `?p=`. */
+  seat: number;
+  of: number;
+  passenger: Passenger;
+  /** Price per person, paid online, and cash to pay when boarding. */
+  priceCents: number;
+  onlineCents: number;
+  cashCents: number;
+};
+
+/** A trip line split into one ticket per passenger (never one ticket with several names). */
+export function passengerTickets(line: TicketLine, customerName: string): PassengerTicket[] {
+  const people = shownPassengers(line, customerName);
+  const of = Math.max(line.travellers, people.length);
+  return people.map((passenger, i) => {
+    const priceCents = shareCents(line.totalCents, of, i);
+    const onlineCents = shareCents(line.onlineCents, of, i);
+    return {
+      seat: i + 1,
+      of,
+      passenger,
+      priceCents,
+      onlineCents,
+      cashCents: priceCents - onlineCents,
+    };
+  });
+}
+
 /**
  * wa.me link that opens WhatsApp on the customer's number with the ticket
  * link already typed. Spanish numbers without a country code get +34.

@@ -1,7 +1,7 @@
 "use server";
 
 import { boardBooking, getDepartureBoard, type BoardResult, type DepartureBoard } from "./boarding";
-import { isDriverKey, referenceFromScan } from "./driver";
+import { isDriverKey, ticketFromScan } from "./driver";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -19,9 +19,9 @@ export async function driverScan(
   undo = false,
 ): Promise<DriverResponse> {
   if (!allowed(departureId, key)) return { result: null, board: null };
-  const reference = referenceFromScan(String(scanned).slice(0, 500));
-  const result: BoardResult = reference
-    ? await boardBooking(departureId, reference, { undo })
+  const ticket = ticketFromScan(String(scanned).slice(0, 500));
+  const result: BoardResult = ticket
+    ? await boardBooking(departureId, ticket.reference, { undo, seat: ticket.seat })
     : { status: "not_found", reference: null };
   return { result, board: await getDepartureBoard(departureId) };
 }

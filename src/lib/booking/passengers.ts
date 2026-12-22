@@ -5,7 +5,7 @@ import type { BookingDetails } from "./details";
 
 export type Passenger = { name: string; documentId: string | null };
 
-/** One ticket per booking line: a single booking, or every line of a paid cart. */
+/** One booking line (trip): a single booking, or every line of a paid cart. */
 export type TicketLine = {
   bookingId: string;
   reference: string;
@@ -20,6 +20,9 @@ export type TicketLine = {
   /** The tour's cover photo (site-relative or absolute URL), for the ticket header. */
   coverUrl: string | null;
   passengers: Passenger[];
+  /** What the line costs in total and what was charged online (the rest is cash). */
+  totalCents: number;
+  onlineCents: number;
 };
 
 export type TicketBundle = {
@@ -44,6 +47,8 @@ export async function getTicketBundle(booking: BookingDetails): Promise<TicketBu
         travellers: l.travellers,
         meetingPoint: l.meetingPoint,
         mapUrl: l.mapUrl,
+        totalCents: l.totalCents,
+        onlineCents: l.onlineCents,
       }))
     : [
         {
@@ -56,6 +61,8 @@ export async function getTicketBundle(booking: BookingDetails): Promise<TicketBu
           travellers: booking.travellers,
           meetingPoint: booking.tour.meetingPoint,
           mapUrl: booking.tour.mapUrl,
+          totalCents: booking.totalCents,
+          onlineCents: booking.onlineCents,
         },
       ];
   const ids = base.map((l) => l.bookingId);

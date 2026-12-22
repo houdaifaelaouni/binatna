@@ -1406,4 +1406,7 @@ export const adminEn: Record<string, string> = {
   "Aparecerán aquí en cuanto alguien pague una reserva.":
     "They will appear here as soon as someone pays for a booking.",
   "Efectivo el día (EUR)": "Cash on the day (EUR)",
+  "✓ Embarcado": "✓ Boarded",
+  "Embarcar a este pasajero": "Board this passenger",
+  "Este billete no existe en la reserva": "This ticket is not part of the booking",
 };

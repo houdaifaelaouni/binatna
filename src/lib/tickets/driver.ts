@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { siteUrl } from "@/lib/seo/site-url";
+import { parseSeat } from "./codes";
 
 /*
  * Driver boarding links: one secret link per departure, no login. The key is
@@ -40,4 +41,15 @@ export function referenceFromScan(text: string): string | null {
   }
   const m = /BN-\d{4}-\d{3,8}/i.exec(raw);
   return m ? m[0].toUpperCase() : null;
+}
+
+/**
+ * A scanned QR read as reference + seat: per-passenger QRs carry `?p=N`
+ * (seat N of the booking); old one-per-booking QRs have no seat (null).
+ */
+export function ticketFromScan(text: string): { reference: string; seat: number | null } | null {
+  const reference = referenceFromScan(text);
+  if (!reference) return null;
+  const seat = /[?&]p=(\d+)(?:[&#]|$)/.exec(text.trim());
+  return { reference, seat: parseSeat(seat?.[1]) };
 }

@@ -1,10 +1,14 @@
 import { checkStaff } from "@/lib/auth/staff";
 import { getBookingDetails } from "@/lib/booking/details";
 import { getTicketBundle } from "@/lib/booking/passengers";
+import { parseSeat } from "@/lib/tickets/codes";
 import { buildTicketPdf } from "@/lib/tickets/pdf";
 
-/** Staff: the e-ticket PDF of any booking, opened in the browser (not downloaded). */
-export async function GET(_request: Request, ctx: RouteContext<"/admin/exportar/ticket/[id]">) {
+/**
+ * Staff: the e-ticket PDF of any booking, opened in the browser (not
+ * downloaded). One page per passenger; `?p=N` (and `ref` in a cart) for one.
+ */
+export async function GET(request: Request, ctx: RouteContext<"/admin/exportar/ticket/[id]">) {
   const check = await checkStaff("any");
   if (check.status !== "ok")
     return new Response(check.status === "forbidden" ? "Forbidden" : "Unauthorized", {
@@ -12,7 +16,12 @@ export async function GET(_request: Request, ctx: RouteContext<"/admin/exportar/
     });
   const booking = await getBookingDetails({ id: (await ctx.params).id });
   if (!booking) return new Response("Not found", { status: 404 });
-  const pdf = await buildTicketPdf(await getTicketBundle(booking));
+  const q = new URL(request.url).searchParams;
+  const pdf = await buildTicketPdf(await getTicketBundle(booking), undefined, {
+    reference: q.get("ref"),
+    seat: parseSeat(q.get("p")),
+  });
+  if (!pdf) return new Response("Not found", { status: 404 });
   return new Response(Buffer.from(pdf), {
     headers: {
       "Content-Type": "application/pdf",

@@ -52,6 +52,8 @@ const bundle: TicketBundle = {
       mapUrl: "https://maps.app.goo.gl/V7QCXqumeqdD4YBFA",
       coverUrl: "/photos/tours/andorra/01.jpg",
       passengers: [],
+      totalCents: 7200,
+      onlineCents: 7200,
     },
   ],
 };
@@ -178,5 +180,17 @@ describe("Apple Wallet", () => {
 
   it("crc32 matches the reference value", () => {
     expect(crc32(new TextEncoder().encode("123456789"))).toBe(0xcbf43926);
+  });
+});
+
+describe("per-passenger pass", () => {
+  it("holds only that passenger and a QR that boards only their seat", () => {
+    const one = passData(bundle, bundle.lines[0], 2);
+    expect(one.holder).toBe("Viajero 2");
+    expect(one.passengers).toEqual(["Viajero 2"]);
+    expect(one.seat).toEqual({ n: 2, of: 2 });
+    expect(one.qr).toMatch(/\/admin\/billetes\/BN-2026-0042\?p=2$/);
+    expect(one.serial).not.toBe(data.serial);
+    expect(data.seat).toBeNull();
   });
 });

@@ -5,7 +5,7 @@ import { BookingStatus, PageTitle, Panel, StatusBadge, Table, td, th } from "@/c
 import { setCheckin } from "@/lib/admin/ticket-actions";
 import { requireStaff } from "@/lib/auth/staff";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { isReference } from "@/lib/tickets/codes";
+import { isReference, parseSeat } from "@/lib/tickets/codes";
 import { formatDateLong, formatTime } from "@/lib/tours/format";
 
 export const metadata: Metadata = { title: "Embarque" };
@@ -32,7 +32,9 @@ export default async function Checkin({
 }: PageProps<"/admin/billetes/[ref]">) {
   await requireStaff("any");
   const ref = decodeURIComponent((await params).ref).toUpperCase();
-  const { ok, error } = await searchParams;
+  const { ok, error, p: seatParam } = await searchParams;
+  // Per-passenger QR (?p=N): this scan is for seat N only.
+  const seat = parseSeat(Array.isArray(seatParam) ? seatParam[0] : seatParam);
   const { data: b } = isReference(ref)
     ? await createAdminClient()
         .from("bookings")
@@ -60,6 +62,7 @@ export default async function Checkin({
   const valid = b.status === "paid";
   const pax = [...b.booking_travellers].sort((x, y) => x.position - y.position);
   const boarded = pax.filter((p) => p.checked_in_at).length;
+  const scanned = seat ? pax.find((p) => p.position === seat - 1) : undefined;
 
   return (
     <>
@@ -84,6 +87,39 @@ export default async function Checkin({
         <BookingStatus status={b.status} />
       </div>
 
+      {seat && (
+        <Panel title={`Billete ${seat} de ${b.travellers}`}>
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-5 md:px-5">
+            <div>
+              <p className="text-lg font-semibold">
+                {scanned?.name ?? (seat === 1 ? b.customer_name : `Viajero ${seat}`)}
+              </p>
+              {scanned?.document_id && (
+                <p className="text-sm text-tertiary">{scanned.document_id}</p>
+              )}
+            </div>
+            {seat > b.travellers ? (
+              <StatusBadge tone="danger">Este billete no existe en la reserva</StatusBadge>
+            ) : scanned?.checked_in_at ? (
+              <StatusBadge tone="success">✓ Embarcado {hhmm(scanned.checked_in_at)}</StatusBadge>
+            ) : (
+              <form action={setCheckin}>
+                <input type="hidden" name="ref" value={b.reference} />
+                <input type="hidden" name="p" value={seat} />
+                {scanned ? (
+                  <input type="hidden" name="traveller" value={scanned.id} />
+                ) : (
+                  <input type="hidden" name="seat" value={seat} />
+                )}
+                <Button type="submit" disabled={!valid}>
+                  Embarcar a este pasajero
+                </Button>
+              </form>
+            )}
+          </div>
+        </Panel>
+      )}
+
       <Panel
         title="Pasajeros"
         actions={
@@ -91,6 +127,7 @@ export default async function Checkin({
             <form action={setCheckin}>
               <input type="hidden" name="ref" value={b.reference} />
               <input type="hidden" name="all" value="1" />
+              {seat && <input type="hidden" name="p" value={seat} />}
               <Button type="submit">Embarcar a todos</Button>
             </form>
           ) : undefined
@@ -107,13 +144,14 @@ export default async function Checkin({
             </thead>
             <tbody>
               {pax.map((p) => (
-                <tr key={p.id}>
+                <tr key={p.id} className={p.id === scanned?.id ? "bg-brand-primary" : undefined}>
                   <td className={`${td} font-medium`}>{p.name}</td>
                   <td className={td}>{p.document_id ?? "-"}</td>
                   <td className={td}>
                     <form action={setCheckin} className="flex items-center gap-2">
                       <input type="hidden" name="ref" value={b.reference} />
                       <input type="hidden" name="traveller" value={p.id} />
+                      {seat && <input type="hidden" name="p" value={seat} />}
                       {p.checked_in_at ? (
                         <>
                           <span className="text-success-primary">✓ {hhmm(p.checked_in_at)}</span>
