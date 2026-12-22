@@ -1,5 +1,9 @@
 /** Languages of the public site. Spanish is the default and has no URL prefix. */
-export const locales = ["es", "ar", "fr", "en"] as const;
+/**
+ * "ar" is Moroccan Darija (Morocco flag, the /ar site); "arb" is Modern
+ * Standard Arabic (Saudi flag, /arb). Owner, 2026-12-22.
+ */
+export const locales = ["es", "ar", "arb", "en", "fr"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "es";
 
@@ -8,7 +12,8 @@ export const isLocale = (value: string | undefined | null): value is Locale =>
 
 export const localeNames: Record<Locale, string> = {
   es: "Español",
-  ar: "العربية",
+  ar: "الدارجة",
+  arb: "العربية",
   fr: "Français",
   en: "English",
 };
@@ -17,21 +22,35 @@ export const localeNames: Record<Locale, string> = {
 export const localeFlags: Record<Locale, string> = {
   es: "🇪🇸",
   ar: "🇲🇦",
+  arb: "🇸🇦",
   fr: "🇫🇷",
   en: "🇬🇧",
 };
 
 /** Right-to-left languages. */
-export const isRtl = (locale: Locale) => locale === "ar";
+export const isRtl = (locale: Locale) => locale === "ar" || locale === "arb";
 export const dirOf = (locale: Locale): "rtl" | "ltr" => (isRtl(locale) ? "rtl" : "ltr");
 
 /** BCP 47 / OpenGraph locale codes. */
 export const ogLocales: Record<Locale, string> = {
   es: "es_ES",
   ar: "ar_MA",
+  arb: "ar_AR",
   fr: "fr_FR",
   en: "en_GB",
 };
+
+/** hreflang / <html lang>: Darija is Arabic as written in Morocco. */
+export const htmlLang: Record<Locale, string> = {
+  es: "es",
+  ar: "ar-MA",
+  arb: "ar",
+  fr: "fr",
+  en: "en",
+};
+
+/** Trip and page texts stored per language: both Arabic sites share "ar". */
+export const contentLocale = (locale: Locale): Locale => (locale === "arb" ? "ar" : locale);
 
 const isExternal = (href: string) =>
   /^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href) || href === "" || !href.startsWith("/");
@@ -48,7 +67,7 @@ export function localizePath(href: string, locale: Locale): string {
 
 /** "/en/excursiones/x" -> { locale: "en", path: "/excursiones/x" }; no prefix means Spanish. */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
-  const m = pathname.match(/^\/([a-z]{2})(\/.*)?$/);
+  const m = pathname.match(/^\/([a-z]{2,3})(\/.*)?$/);
   if (m && isLocale(m[1]) && m[1] !== defaultLocale) return { locale: m[1], path: m[2] || "/" };
   return { locale: defaultLocale, path: pathname };
 }

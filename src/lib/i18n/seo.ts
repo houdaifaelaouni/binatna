@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { defaultLocale, localizePath, locales, ogLocales, type Locale } from "./config";
+import { defaultLocale, htmlLang, localizePath, locales, ogLocales, type Locale } from "./config";
 
 const BRAND = "Binatna";
 /** Site-wide share image (1920×1080) for pages without a photo of their own. */
@@ -10,7 +10,7 @@ export function alternatesFor(path: string, locale: Locale) {
   return {
     canonical: localizePath(path, locale),
     languages: {
-      ...Object.fromEntries(locales.map((l) => [l, localizePath(path, l)])),
+      ...Object.fromEntries(locales.map((l) => [htmlLang[l], localizePath(path, l)])),
       "x-default": localizePath(path, defaultLocale),
     },
   };

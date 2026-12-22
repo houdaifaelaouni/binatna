@@ -18,6 +18,7 @@ import enAlts from "./alts/en.json";
 
 const ALT_PACKS: Partial<Record<Locale, Record<string, string>>> = {
   ar: arAlts,
+  arb: arAlts,
   fr: frAlts,
   en: enAlts,
 };

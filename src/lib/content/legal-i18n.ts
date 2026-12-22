@@ -5,7 +5,7 @@ import en from "./legal/en.json";
 
 type LegalPack = { titles: Record<string, string>; texts: Record<string, string> };
 
-const PACKS: Partial<Record<Locale, LegalPack>> = { ar, fr, en };
+const PACKS: Partial<Record<Locale, LegalPack>> = { ar, arb: ar, fr, en };
 
 type Node = { type?: string; text?: string; content?: Node[] };
 

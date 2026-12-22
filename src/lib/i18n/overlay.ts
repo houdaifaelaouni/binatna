@@ -1,6 +1,6 @@
 import "server-only";
 import { createPublicClient } from "@/lib/supabase/public";
-import { defaultLocale, type Locale } from "./config";
+import { contentLocale, defaultLocale, type Locale } from "./config";
 
 export type Entity = "tour" | "tour_itinerary" | "tour_faq" | "faq" | "post" | "page";
 export type Overlay = Map<string, Record<string, unknown>>;
@@ -17,7 +17,7 @@ export async function loadOverlay(entity: Entity, ids: string[], locale: Locale)
     .from("content_translations")
     .select("entity_id, field, value")
     .eq("entity", entity)
-    .eq("locale", locale)
+    .eq("locale", contentLocale(locale))
     .in("entity_id", ids);
   // Translations are an enhancement: if they cannot be read, show Spanish.
   if (error || !data) return out;

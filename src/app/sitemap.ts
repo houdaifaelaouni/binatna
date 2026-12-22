@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { createPublicClient } from "@/lib/supabase/public";
-import { defaultLocale, localizePath, locales } from "@/lib/i18n/config";
+import { defaultLocale, htmlLang, localizePath, locales } from "@/lib/i18n/config";
 import { siteUrl } from "@/lib/seo/site-url";
 import { getPublishedTours } from "@/lib/tours/queries";
 
@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...rest,
       alternates: {
         languages: {
-          ...Object.fromEntries(locales.map((l) => [l, abs(path, l)])),
+          ...Object.fromEntries(locales.map((l) => [htmlLang[l], abs(path, l)])),
           "x-default": abs(path, defaultLocale),
         },
       },
