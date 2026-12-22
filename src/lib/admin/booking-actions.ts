@@ -93,6 +93,7 @@ const manualSchema = z.object({
   email: z.email({ error: "Email no válido." }).trim(),
   phone: z.string().trim().max(30).optional().default(""),
   pickupNote: z.string().trim().max(500).optional().default(""),
+  pickupPoint: z.string().trim().max(500).optional().default(""),
   payment: z.enum(["cash", "transfer", "pending"]),
   notify: z.string().optional(),
 });

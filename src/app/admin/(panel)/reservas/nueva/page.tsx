@@ -3,6 +3,8 @@ import { Flash } from "@/components/admin/flash";
 import { PageTitle, Panel, ProgressSteps } from "@/components/admin/ui";
 import { Button } from "@/components/admin/button";
 import { Checkbox, Input, Select, Textarea } from "@/components/admin/fields";
+import { DeparturePickupFields } from "@/components/admin/departure-pickup-fields";
+import { pickupLabel, pickupList } from "@/lib/booking/pickup";
 import { createManualBooking } from "@/lib/admin/booking-actions";
 import { requireStaff } from "@/lib/auth/staff";
 import { createClient } from "@/lib/supabase/server";
@@ -16,7 +18,9 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
   const db = await createClient();
   const { data: departures } = await db
     .from("tour_departures")
-    .select("id, starts_at, capacity, seats_taken, price_cents, status, tours!inner(title, status)")
+    .select(
+      "id, starts_at, capacity, seats_taken, price_cents, status, tours!inner(title, status, pickup_points)",
+    )
     .gt("starts_at", new Date().toISOString())
     .eq("status", "open")
     .eq("tours.status", "published")
@@ -42,23 +46,16 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
           <form action={createManualBooking} className="flex max-w-2xl flex-col gap-8">
             <fieldset id="paso-salida" className="grid scroll-mt-8 gap-4 md:grid-cols-2">
               <legend className="mb-4 text-lg font-semibold text-primary">1. Salida</legend>
-              <Select
-                label="Salida"
-                name="departureId"
-                required
-                className="md:col-span-2"
-                defaultValue=""
-              >
-                <option value="" disabled>
-                  Elige una salida
-                </option>
-                {(departures ?? []).map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {formatDateShort(d.starts_at)} {formatTime(d.starts_at)} · {d.tours.title} ·{" "}
-                    {formatPrice(d.price_cents)} · quedan {d.capacity - d.seats_taken}
-                  </option>
-                ))}
-              </Select>
+              <DeparturePickupFields
+                departures={(departures ?? []).map((d) => ({
+                  id: d.id,
+                  label: `${formatDateShort(d.starts_at)} ${formatTime(d.starts_at)} · ${d.tours.title} · ${formatPrice(d.price_cents)} · quedan ${d.capacity - d.seats_taken}`,
+                  points: pickupList(d.tours.pickup_points).map((p) => ({
+                    value: p,
+                    label: pickupLabel(p),
+                  })),
+                }))}
+              />
               <Input
                 label="Viajeros"
                 name="travellers"
