@@ -78,7 +78,7 @@ export default async function MediaAdmin({ searchParams }: PageProps<"/admin/med
           {pending > 0 && (
             <form action={copyLegacyMedia} className="flex flex-wrap items-center gap-3">
               <Button type="submit">Copiar imágenes ({pending} pendientes)</Button>
-              <span className="text-sm text-tertiary">
+              <span className="text-sm text-fg-tertiary">
                 Cada pulsación copia unas cuantas (unos 40 segundos). No cierres la página.
               </span>
             </form>
@@ -121,7 +121,7 @@ export default async function MediaAdmin({ searchParams }: PageProps<"/admin/med
             Filtrar
           </Button>
         </form>
-        <p className="mt-3 text-sm text-tertiary">
+        <p className="mt-3 text-sm text-fg-tertiary">
           {count ?? 0} imágenes
           {(count ?? 0) > PAGE ? ` (se muestran las ${PAGE} más recientes)` : ""}.
         </p>
@@ -135,8 +135,8 @@ export default async function MediaAdmin({ searchParams }: PageProps<"/admin/med
             const url = mediaUrl(m);
             const used = usage.get(m.id) ?? 0;
             return (
-              <li key={m.id} className="overflow-hidden rounded-xl border border-secondary">
-                <div className="aspect-[4/3] bg-secondary">
+              <li key={m.id} className="overflow-hidden rounded-xl border border-border-secondary">
+                <div className="aspect-[4/3] bg-bg-secondary">
                   {url && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -148,7 +148,7 @@ export default async function MediaAdmin({ searchParams }: PageProps<"/admin/med
                   )}
                 </div>
                 <div className="space-y-2 p-3">
-                  <p className="truncate text-xs text-tertiary" title={m.path}>
+                  <p className="truncate text-xs text-fg-tertiary" title={m.path}>
                     {m.path.split("/").pop()}
                     {m.width ? ` · ${m.width}×${m.height}` : ""}
                   </p>
@@ -166,7 +166,7 @@ export default async function MediaAdmin({ searchParams }: PageProps<"/admin/med
                       </Button>
                       {staff.role === "owner" &&
                         (used > 0 ? (
-                          <span className="text-xs text-tertiary">
+                          <span className="text-xs text-fg-tertiary">
                             En uso ({used}): no se puede borrar
                           </span>
                         ) : (

@@ -24,7 +24,7 @@ const MESSAGES: Record<BoardResult["status"], string> = {
 };
 
 const TONE: Record<BoardResult["status"], string> = {
-  boarded: "bg-success-solid text-white",
+  boarded: "bg-bg-success-solid text-white",
   undone: "bg-gray-700 text-white",
   already: "bg-yellow text-ink",
   not_found: "bg-error-solid text-white",
@@ -128,25 +128,25 @@ export function DriverScanner({ departureId, driverKey, initial, heading }: Prop
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-xs font-semibold tracking-wide text-brand-secondary uppercase">
+        <p className="text-xs font-semibold tracking-wide text-fg-brand-secondary uppercase">
           Embarque · Binatna
         </p>
-        <h1 className="mt-1 text-xl leading-tight font-semibold text-primary">{heading.title}</h1>
-        <p className="text-sm text-tertiary first-letter:uppercase">{heading.when}</p>
+        <h1 className="mt-1 text-xl leading-tight font-semibold text-fg-primary">{heading.title}</h1>
+        <p className="text-sm text-fg-tertiary first-letter:uppercase">{heading.when}</p>
       </header>
 
       <dl className="grid grid-cols-3 gap-2 text-center" aria-live="polite">
-        <div className="rounded-xl bg-success-solid/10 p-3">
-          <dt className="text-xs text-tertiary">A bordo</dt>
+        <div className="rounded-xl bg-bg-success-solid/10 p-3">
+          <dt className="text-xs text-fg-tertiary">A bordo</dt>
           <dd className="text-3xl font-semibold text-success-primary">{totals.boarded}</dd>
         </div>
-        <div className="rounded-xl bg-secondary p-3">
-          <dt className="text-xs text-tertiary">Faltan</dt>
-          <dd className="text-3xl font-semibold text-primary">{totals.pending}</dd>
+        <div className="rounded-xl bg-bg-secondary p-3">
+          <dt className="text-xs text-fg-tertiary">Faltan</dt>
+          <dd className="text-3xl font-semibold text-fg-primary">{totals.pending}</dd>
         </div>
-        <div className="rounded-xl bg-secondary p-3">
-          <dt className="text-xs text-tertiary">Tickets</dt>
-          <dd className="text-3xl font-semibold text-primary">{totals.tickets}</dd>
+        <div className="rounded-xl bg-bg-secondary p-3">
+          <dt className="text-xs text-fg-tertiary">Tickets</dt>
+          <dd className="text-3xl font-semibold text-fg-primary">{totals.tickets}</dd>
         </div>
       </dl>
 
@@ -222,7 +222,7 @@ export function DriverScanner({ departureId, driverKey, initial, heading }: Prop
           placeholder="Referencia, ej. BN-2026-0042"
           aria-label="Referencia del ticket"
           autoCapitalize="characters"
-          className="min-w-0 flex-1 rounded-lg px-3 py-2.5 ring-1 ring-primary ring-inset"
+          className="min-w-0 flex-1 rounded-lg px-3 py-2.5 ring-1 ring-border-primary ring-inset"
         />
         <button
           type="submit"
@@ -234,8 +234,8 @@ export function DriverScanner({ departureId, driverKey, initial, heading }: Prop
       </form>
 
       <section>
-        <h2 className="mb-2 text-sm font-semibold text-primary">Reservas ({totals.bookings})</h2>
-        <ul className="divide-y divide-secondary rounded-2xl ring-1 ring-secondary ring-inset">
+        <h2 className="mb-2 text-sm font-semibold text-fg-primary">Reservas ({totals.bookings})</h2>
+        <ul className="divide-y divide-secondary rounded-2xl ring-1 ring-border-secondary ring-inset">
           {board.bookings.map((b) => {
             const done = b.boarded >= b.travellers;
             return (
@@ -244,12 +244,12 @@ export function DriverScanner({ departureId, driverKey, initial, heading }: Prop
                   aria-hidden
                   className={cn(
                     "size-2.5 shrink-0 rounded-full",
-                    done ? "bg-success-solid" : b.boarded ? "bg-yellow" : "bg-gray-300",
+                    done ? "bg-bg-success-solid" : b.boarded ? "bg-yellow" : "bg-gray-300",
                   )}
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{b.customerName}</span>
-                  <span className="block text-xs text-tertiary">
+                  <span className="block text-xs text-fg-tertiary">
                     {b.reference} · {b.boarded}/{b.travellers} a bordo
                     {b.cashCents > 0 && (
                       <strong className="text-warning-primary">
@@ -266,7 +266,7 @@ export function DriverScanner({ departureId, driverKey, initial, heading }: Prop
                   className={cn(
                     "rounded-lg px-3 py-1.5 text-sm font-semibold",
                     done
-                      ? "text-tertiary ring-1 ring-secondary ring-inset"
+                      ? "text-fg-tertiary ring-1 ring-border-secondary ring-inset"
                       : "bg-brand-solid text-white",
                   )}
                 >
@@ -276,7 +276,7 @@ export function DriverScanner({ departureId, driverKey, initial, heading }: Prop
             );
           })}
           {board.bookings.length === 0 && (
-            <li className="px-4 py-6 text-center text-sm text-tertiary">
+            <li className="px-4 py-6 text-center text-sm text-fg-tertiary">
               Todavía no hay reservas pagadas para esta salida.
             </li>
           )}

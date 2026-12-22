@@ -55,7 +55,7 @@ export default async function Inbox({ searchParams }: PageProps<"/admin/solicitu
         Solicitudes
       </PageTitle>
       <Flash ok={sp.ok} error={sp.error} />
-      <nav aria-label="Tipo" className="mb-5 flex gap-6 overflow-x-auto border-b border-secondary">
+      <nav aria-label="Tipo" className="mb-5 flex gap-6 overflow-x-auto border-b border-border-secondary">
         {[
           ["presupuestos", "Presupuestos", newQuotes ?? 0],
           ["mensajes", "Mensajes de contacto", newMessages ?? 0],
@@ -67,15 +67,15 @@ export default async function Inbox({ searchParams }: PageProps<"/admin/solicitu
             className={cn(
               "-mb-px inline-flex items-center gap-2 border-b-2 py-3 text-sm font-semibold whitespace-nowrap",
               tab === t
-                ? "border-navy text-brand-secondary"
-                : "border-transparent text-tertiary hover:text-primary",
+                ? "border-navy text-fg-brand-secondary"
+                : "border-transparent text-fg-tertiary hover:text-fg-primary",
             )}
           >
             {label}
             <span
               className={cn(
                 "rounded-full px-2 py-0.5 text-xs",
-                tab === t ? "bg-brand-solid text-white" : "bg-secondary text-primary",
+                tab === t ? "bg-brand-solid text-white" : "bg-bg-secondary text-fg-primary",
               )}
             >
               {n}
@@ -86,7 +86,7 @@ export default async function Inbox({ searchParams }: PageProps<"/admin/solicitu
       </nav>
       <nav
         aria-label="Estado"
-        className="mb-5 inline-flex flex-wrap gap-1 rounded-lg border border-secondary bg-primary p-1"
+        className="mb-5 inline-flex flex-wrap gap-1 rounded-lg border border-border-secondary bg-bg-primary p-1"
       >
         {[null, ...STATUSES].map((s) => (
           <Link
@@ -95,7 +95,7 @@ export default async function Inbox({ searchParams }: PageProps<"/admin/solicitu
             aria-current={status === s ? "true" : undefined}
             className={cn(
               "rounded-[6px] px-3 py-1.5 text-sm font-semibold",
-              status === s ? "bg-secondary text-primary" : "text-tertiary hover:text-primary",
+              status === s ? "bg-bg-secondary text-fg-primary" : "text-fg-tertiary hover:text-fg-primary",
             )}
           >
             {s ? REQUEST_LABELS[s] : "Todas"}
@@ -138,7 +138,7 @@ async function Quotes({ status }: { status: Status | null }) {
               <td className={td}>
                 <Link
                   href={`/admin/solicitudes/${r.id}`}
-                  className="font-medium text-primary hover:text-brand-secondary"
+                  className="font-medium text-fg-primary hover:text-fg-brand-secondary"
                 >
                   {r.name}
                 </Link>
@@ -199,7 +199,7 @@ async function Messages({ status }: { status: Status | null }) {
                 <td className={td}>
                   <Link
                     href={`/admin/solicitudes/mensajes/${m.id}`}
-                    className="font-medium text-primary hover:text-brand-secondary"
+                    className="font-medium text-fg-primary hover:text-fg-brand-secondary"
                   >
                     {p.name ?? "—"}
                   </Link>

@@ -96,7 +96,7 @@ export default async function ContactMessage({
       {!p.anonymised && <AnonymiseForm action={anonymiseLeadAction.bind(null, m.id)} />}
       <Link
         href="/admin/solicitudes?tipo=mensajes"
-        className="text-sm text-brand-secondary hover:underline"
+        className="text-sm text-fg-brand-secondary hover:underline"
       >
         ← Todos los mensajes
       </Link>

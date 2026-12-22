@@ -20,7 +20,7 @@ export function LoginCarousel({ slides }: { slides: Slide[] }) {
         <Illustration
           name="bus"
           play="load"
-          className="aspect-[4/3] w-full rounded-2xl bg-primary/90 p-6"
+          className="aspect-[4/3] w-full rounded-2xl bg-bg-primary/90 p-6"
         />
       </div>
     );
@@ -39,11 +39,11 @@ export function LoginCarousel({ slides }: { slides: Slide[] }) {
         ))}
       </Carousel.Content>
       <div className="absolute right-12 bottom-14 flex gap-3">
-        <Carousel.PrevTrigger className="flex size-12 items-center justify-center rounded-full text-white ring-1 ring-white/30 ring-inset hover:bg-primary/10">
+        <Carousel.PrevTrigger className="flex size-12 items-center justify-center rounded-full text-white ring-1 ring-white/30 ring-inset hover:bg-bg-primary/10">
           <ArrowLeft aria-hidden className="size-5" />
           <span className="sr-only">Foto anterior</span>
         </Carousel.PrevTrigger>
-        <Carousel.NextTrigger className="flex size-12 items-center justify-center rounded-full text-white ring-1 ring-white/30 ring-inset hover:bg-primary/10">
+        <Carousel.NextTrigger className="flex size-12 items-center justify-center rounded-full text-white ring-1 ring-white/30 ring-inset hover:bg-bg-primary/10">
           <ArrowRight aria-hidden className="size-5" />
           <span className="sr-only">Foto siguiente</span>
         </Carousel.NextTrigger>
@@ -54,7 +54,7 @@ export function LoginCarousel({ slides }: { slides: Slide[] }) {
             key={index}
             index={index}
             className={({ isSelected }) =>
-              cx("h-1 w-10 rounded-full", isSelected ? "bg-primary" : "bg-primary/40")
+              cx("h-1 w-10 rounded-full", isSelected ? "bg-bg-primary" : "bg-bg-primary/40")
             }
           />
         )}

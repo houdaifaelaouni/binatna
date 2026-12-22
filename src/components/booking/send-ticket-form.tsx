@@ -15,7 +15,7 @@ export function SendTicketForm({ bookingId }: { bookingId: string }) {
   return (
     <form
       action={action}
-      className="mt-8 rounded-2xl bg-secondary p-5 ring-1 ring-secondary ring-inset"
+      className="mt-8 rounded-2xl bg-bg-secondary p-5 ring-1 ring-border-secondary ring-inset"
     >
       <input type="hidden" name="bookingId" value={bookingId} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">

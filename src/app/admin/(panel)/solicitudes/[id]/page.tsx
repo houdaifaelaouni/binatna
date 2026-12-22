@@ -55,7 +55,7 @@ export default async function QuoteRequest({
               "Plan",
               r.tours ? (
                 <Link
-                  className="text-brand-secondary hover:underline"
+                  className="text-fg-brand-secondary hover:underline"
                   href={`/excursiones/${r.tours.slug}`}
                   target="_blank"
                 >
@@ -111,7 +111,7 @@ export default async function QuoteRequest({
             </a>
           )}
         </div>
-        <p className="mt-2 text-sm text-tertiary">
+        <p className="mt-2 text-sm text-fg-tertiary">
           Cuando envíes la propuesta, marca la solicitud como «Presupuestada».
         </p>
       </Panel>
@@ -123,7 +123,7 @@ export default async function QuoteRequest({
       {r.name !== "Anonimizado" && (
         <AnonymiseForm action={anonymiseRequestAction.bind(null, r.id)} />
       )}
-      <Link href="/admin/solicitudes" className="text-sm text-brand-secondary hover:underline">
+      <Link href="/admin/solicitudes" className="text-sm text-fg-brand-secondary hover:underline">
         ← Todas las solicitudes
       </Link>
     </>

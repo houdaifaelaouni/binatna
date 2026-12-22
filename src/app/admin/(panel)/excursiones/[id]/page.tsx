@@ -130,8 +130,8 @@ export default async function TourEdit({
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
         {/* Summary card: like a listing's reservation card, sticky on large screens. */}
         <aside className="lg:sticky lg:top-24 lg:order-2">
-          <div className="overflow-hidden rounded-xl border border-secondary bg-primary shadow-lg">
-            <div className="relative aspect-[16/10] bg-secondary">
+          <div className="overflow-hidden rounded-xl border border-border-secondary bg-bg-primary shadow-lg">
+            <div className="relative aspect-[16/10] bg-bg-secondary">
               {coverUrl ? (
                 <Image
                   src={coverUrl}
@@ -148,9 +148,9 @@ export default async function TourEdit({
               )}
             </div>
             <div className="flex flex-col gap-5 p-5">
-              <p className="text-sm text-tertiary">
+              <p className="text-sm text-fg-tertiary">
                 Desde{" "}
-                <span className="text-lg font-semibold text-primary">
+                <span className="text-lg font-semibold text-fg-primary">
                   {tour.price_from_cents == null ? "—" : formatPrice(tour.price_from_cents)}
                 </span>{" "}
                 por persona
@@ -164,9 +164,9 @@ export default async function TourEdit({
               </ul>
               <a
                 href="#salidas"
-                className="rounded-lg border border-secondary p-3 text-sm transition-colors hover:border-primary"
+                className="rounded-lg border border-border-secondary p-3 text-sm transition-colors hover:border-primary"
               >
-                <span className="block text-xs font-semibold tracking-wide text-tertiary uppercase">
+                <span className="block text-xs font-semibold tracking-wide text-fg-tertiary uppercase">
                   Próxima salida
                 </span>
                 {next ? (
@@ -174,7 +174,7 @@ export default async function TourEdit({
                     <span className="mt-0.5 block font-semibold first-letter:uppercase">
                       {formatDateShort(next.starts_at)} · {isoToMadrid(next.starts_at).time}
                     </span>
-                    <span className="text-tertiary">
+                    <span className="text-fg-tertiary">
                       {Math.max(next.capacity - next.seats_taken, 0)} de {next.capacity} plazas
                       libres
                     </span>
@@ -193,7 +193,7 @@ export default async function TourEdit({
               </Button>
               {tour.status === "published" && (
                 <Link
-                  className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-brand-secondary hover:underline"
+                  className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-fg-brand-secondary hover:underline"
                   href={`/excursiones/${tour.slug}`}
                   target="_blank"
                 >
@@ -308,14 +308,14 @@ export default async function TourEdit({
                   defaultValue={asLines(tour.highlights)}
                 />
                 <div>
-                  <p className="mb-1.5 text-sm font-medium text-secondary">Descripción completa</p>
+                  <p className="mb-1.5 text-sm font-medium text-fg-secondary">Descripción completa</p>
                   <RichTextEditor
                     name="description"
                     initial={tour.description}
                     images={allMedia}
                     label="Descripción completa"
                   />
-                  <p className="mt-1.5 text-sm text-tertiary">
+                  <p className="mt-1.5 text-sm text-fg-tertiary">
                     El texto largo de la ficha. Déjalo vacío para mostrar solo el resumen.
                   </p>
                 </div>
@@ -386,12 +386,12 @@ export default async function TourEdit({
                 }))}
               />
             ) : (
-              <p className="text-sm text-tertiary">Esta excursión aún no tiene fotos.</p>
+              <p className="text-sm text-fg-tertiary">Esta excursión aún no tiene fotos.</p>
             )}
 
             <form
               action={addTourImage.bind(null, tour.id)}
-              className="mt-6 grid gap-4 border-t border-secondary pt-6 sm:grid-cols-2 sm:items-start"
+              className="mt-6 grid gap-4 border-t border-border-secondary pt-6 sm:grid-cols-2 sm:items-start"
             >
               <MediaDropzone />
               <Input
@@ -406,8 +406,8 @@ export default async function TourEdit({
             </form>
 
             {library.length > 0 && (
-              <details className="mt-6 border-t border-secondary pt-6">
-                <summary className="cursor-pointer text-sm font-semibold text-brand-secondary">
+              <details className="mt-6 border-t border-border-secondary pt-6">
+                <summary className="cursor-pointer text-sm font-semibold text-fg-brand-secondary">
                   Elegir una foto de Medios
                 </summary>
                 <form action={addTourImage.bind(null, tour.id)} className="mt-4">
@@ -417,7 +417,7 @@ export default async function TourEdit({
                       {library.map((m) => (
                         <label
                           key={m.id}
-                          className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-secondary ring-brand-solid has-[:checked]:ring-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus-ring"
+                          className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-bg-secondary ring-brand-solid has-[:checked]:ring-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus-ring"
                         >
                           <input
                             type="radio"
@@ -452,22 +452,22 @@ export default async function TourEdit({
             description="Las paradas del itinerario, en orden. Salen en la ficha y en el mapa de ruta."
           >
             {(stops ?? []).length === 0 && (
-              <p className="mb-4 text-sm text-tertiary">Aún no hay paradas.</p>
+              <p className="mb-4 text-sm text-fg-tertiary">Aún no hay paradas.</p>
             )}
             <ol className="grid gap-3">
               {(stops ?? []).map((s) => (
-                <li key={s.id} className="rounded-xl border border-secondary">
+                <li key={s.id} className="rounded-xl border border-border-secondary">
                   <details>
                     <summary className="flex cursor-pointer items-center gap-3 px-4 py-3 text-sm">
-                      <span className="w-14 shrink-0 font-semibold text-brand-secondary">
+                      <span className="w-14 shrink-0 font-semibold text-fg-brand-secondary">
                         {s.time_label ?? "—"}
                       </span>
                       <span className="min-w-0 flex-1 truncate font-semibold">{s.title}</span>
-                      <Pencil aria-hidden size={16} className="text-tertiary" />
+                      <Pencil aria-hidden size={16} className="text-fg-tertiary" />
                     </summary>
                     <form
                       action={saveItineraryStop.bind(null, tour.id, s.id)}
-                      className="grid gap-3 border-t border-secondary p-4 sm:grid-cols-[120px_1fr_90px]"
+                      className="grid gap-3 border-t border-border-secondary p-4 sm:grid-cols-[120px_1fr_90px]"
                     >
                       <Input label="Hora" name="time_label" defaultValue={s.time_label ?? ""} />
                       <Input label="Parada" name="title" required defaultValue={s.title} />
@@ -536,19 +536,19 @@ export default async function TourEdit({
             description="Las preguntas frecuentes que salen al final de la ficha."
           >
             {(tourFaqs ?? []).length === 0 && (
-              <p className="mb-4 text-sm text-tertiary">Aún no hay preguntas.</p>
+              <p className="mb-4 text-sm text-fg-tertiary">Aún no hay preguntas.</p>
             )}
             <ul className="grid gap-3">
               {(tourFaqs ?? []).map((f) => (
-                <li key={f.id} className="rounded-xl border border-secondary">
+                <li key={f.id} className="rounded-xl border border-border-secondary">
                   <details>
                     <summary className="flex cursor-pointer items-center gap-3 px-4 py-3 text-sm">
                       <span className="min-w-0 flex-1 truncate font-semibold">{f.question}</span>
-                      <Pencil aria-hidden size={16} className="text-tertiary" />
+                      <Pencil aria-hidden size={16} className="text-fg-tertiary" />
                     </summary>
                     <form
                       action={saveTourFaq.bind(null, tour.id, f.id)}
-                      className="grid gap-3 border-t border-secondary p-4 sm:grid-cols-[1fr_90px]"
+                      className="grid gap-3 border-t border-border-secondary p-4 sm:grid-cols-[1fr_90px]"
                     >
                       <Input label="Pregunta" name="question" required defaultValue={f.question} />
                       <Input
@@ -646,7 +646,7 @@ export default async function TourEdit({
                           aria-hidden
                           className={
                             cancelled
-                              ? "flex size-14 shrink-0 flex-col items-center justify-center rounded-full border border-secondary text-tertiary"
+                              ? "flex size-14 shrink-0 flex-col items-center justify-center rounded-full border border-border-secondary text-fg-tertiary"
                               : "flex size-14 shrink-0 flex-col items-center justify-center rounded-full border border-fg-primary"
                           }
                         >
@@ -660,14 +660,14 @@ export default async function TourEdit({
                             </strong>
                             <DepartureStatus status={d.status} />
                           </div>
-                          <p className="mt-0.5 text-sm text-tertiary">
+                          <p className="mt-0.5 text-sm text-fg-tertiary">
                             {start.time}
                             {end && `–${end}`} · {euros(d.price_cents)} € · {d.seats_taken} de{" "}
                             {d.capacity} plazas ocupadas o retenidas
                           </p>
                           <div
                             aria-hidden
-                            className="mt-2 h-1.5 max-w-60 overflow-hidden rounded-full bg-secondary"
+                            className="mt-2 h-1.5 max-w-60 overflow-hidden rounded-full bg-bg-secondary"
                           >
                             <div
                               className="h-full rounded-full bg-brand-solid"
@@ -675,7 +675,7 @@ export default async function TourEdit({
                             />
                           </div>
                           {isOwner && d.seats_taken > 0 && (
-                            <span className="mt-2 flex flex-wrap gap-x-4 text-sm font-semibold text-brand-secondary">
+                            <span className="mt-2 flex flex-wrap gap-x-4 text-sm font-semibold text-fg-brand-secondary">
                               <Link href={`/admin/salidas/${d.id}`} className="hover:underline">
                                 Ver pasajeros
                               </Link>
@@ -691,7 +691,7 @@ export default async function TourEdit({
                       </div>
                       {isOwner && !cancelled && (
                         <details className="group mt-3 sm:ml-18">
-                          <summary className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg text-sm font-semibold text-brand-secondary hover:underline">
+                          <summary className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg text-sm font-semibold text-fg-brand-secondary hover:underline">
                             <Pencil aria-hidden size={14} />
                             Editar salida
                           </summary>
@@ -785,7 +785,7 @@ export default async function TourEdit({
                 className="mt-5 grid grid-cols-2 items-end gap-3 rounded-xl border border-dashed border-primary p-4 md:grid-cols-3"
               >
                 <p className="col-span-2 flex items-center gap-2 text-base font-semibold md:col-span-3">
-                  <CalendarPlus aria-hidden size={18} className="text-brand-secondary" />
+                  <CalendarPlus aria-hidden size={18} className="text-fg-brand-secondary" />
                   Nueva salida
                 </p>
                 <Input label="Fecha" name="date" type="date" required />
@@ -813,7 +813,7 @@ export default async function TourEdit({
 
             {past.length > 0 && (
               <details className="mt-5 text-sm">
-                <summary className="cursor-pointer font-semibold text-tertiary">
+                <summary className="cursor-pointer font-semibold text-fg-tertiary">
                   Salidas pasadas
                 </summary>
                 <Table className="mt-2">
@@ -845,12 +845,12 @@ export default async function TourEdit({
       </div>
 
       {/* Phones and tablets: the save button stays in reach, as a bottom bar. */}
-      <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-secondary bg-primary px-4 py-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-border-secondary bg-bg-primary px-4 py-3 lg:hidden">
         <p className="min-w-0 truncate text-sm">
           <span className="font-semibold">
             {tour.price_from_cents == null ? "—" : formatPrice(tour.price_from_cents)}
           </span>{" "}
-          <span className="text-tertiary">desde</span>
+          <span className="text-fg-tertiary">desde</span>
         </p>
         <Button type="submit" form="tour-form">
           Guardar excursión
@@ -871,9 +871,9 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="mb-6 rounded-xl border border-secondary bg-primary p-5 md:p-6">
+    <section className="mb-6 rounded-xl border border-border-secondary bg-bg-primary p-5 md:p-6">
       <h2 className="text-lg font-semibold">{title}</h2>
-      {description && <p className="mt-1 mb-5 text-sm text-tertiary">{description}</p>}
+      {description && <p className="mt-1 mb-5 text-sm text-fg-tertiary">{description}</p>}
       {children}
     </section>
   );
@@ -882,7 +882,7 @@ function Section({
 function Fact({ icon: Icon, children }: { icon: typeof MapPin; children: ReactNode }) {
   return (
     <li className="flex items-center gap-3">
-      <Icon aria-hidden size={18} className="shrink-0 text-brand-secondary" />
+      <Icon aria-hidden size={18} className="shrink-0 text-fg-brand-secondary" />
       <span className="first-letter:uppercase">{children}</span>
     </li>
   );

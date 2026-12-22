@@ -34,7 +34,7 @@ export function HowItWorks({
 }) {
   const t = createT(locale);
   return (
-    <section aria-labelledby="como-heading" className="border-t border-secondary py-16 md:py-24">
+    <section aria-labelledby="como-heading" className="border-t border-border-secondary py-16 md:py-24">
       <div className="container-site">
         <div className="flex items-center justify-between gap-10">
           <SectionHeader
@@ -45,10 +45,10 @@ export function HowItWorks({
           />
         </div>
         <Reveal>
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-xl bg-border-secondary ring-1 ring-secondary sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-12 grid gap-px overflow-hidden rounded-xl bg-border-secondary ring-1 ring-border-secondary sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => {
               return (
-                <li key={s.title} data-reveal className="flex flex-col gap-5 bg-primary p-6">
+                <li key={s.title} data-reveal className="flex flex-col gap-5 bg-bg-primary p-6">
                   <div className="relative">
                     <Illustration
                       name={stepScenes[i % stepScenes.length]}
@@ -59,10 +59,10 @@ export function HowItWorks({
                     </span>
                   </div>
                   <div>
-                    <h3 className="text-md font-semibold tracking-tight text-primary">
+                    <h3 className="text-md font-semibold tracking-tight text-fg-primary">
                       {t(s.title)}
                     </h3>
-                    <p className="mt-1.5 text-sm text-tertiary">{t(s.body)}</p>
+                    <p className="mt-1.5 text-sm text-fg-tertiary">{t(s.body)}</p>
                   </div>
                 </li>
               );
@@ -76,7 +76,7 @@ export function HowItWorks({
 
 /** Half-circle punches on a ticket's tear line (the card clips the outer half). */
 function Punches({ className }: { className?: string }) {
-  const dot = "absolute size-4 rounded-full bg-primary ring-1 ring-secondary";
+  const dot = "absolute size-4 rounded-full bg-bg-primary ring-1 ring-border-secondary";
   return (
     <>
       {/* Stacked (mobile): the tear line is horizontal, punches left and right. */}
@@ -118,12 +118,12 @@ export function DeparturesTable({ tours, locale }: { tours: TourSummary[]; local
               <li key={d.id} data-reveal>
                 <article
                   className={cn(
-                    "relative grid overflow-hidden rounded-2xl bg-primary shadow-xs ring-1 ring-secondary transition-[box-shadow,transform] duration-200 ring-inset hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:grid-cols-[96px_minmax(0,1fr)_auto]",
+                    "relative grid overflow-hidden rounded-2xl bg-bg-primary shadow-xs ring-1 ring-border-secondary transition-[box-shadow,transform] duration-200 ring-inset hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:grid-cols-[96px_minmax(0,1fr)_auto]",
                     full && "opacity-70",
                   )}
                 >
                   {/* Date stub */}
-                  <div className="relative flex items-center justify-between gap-3 border-b border-dashed border-primary bg-brand-primary_alt px-5 py-4 text-brand-secondary sm:flex-col sm:justify-center sm:border-e sm:border-b-0 sm:px-0">
+                  <div className="relative flex items-center justify-between gap-3 border-b border-dashed border-primary bg-brand-primary_alt px-5 py-4 text-fg-brand-secondary sm:flex-col sm:justify-center sm:border-e sm:border-b-0 sm:px-0">
                     <span
                       aria-hidden
                       className="absolute inset-x-0 top-0 h-1 bg-yellow sm:inset-y-0 sm:end-auto sm:h-auto sm:w-1"
@@ -131,7 +131,7 @@ export function DeparturesTable({ tours, locale }: { tours: TourSummary[]; local
                     <span className="text-[11px] font-semibold tracking-[0.08em] uppercase">
                       {date.month}
                     </span>
-                    <span className="text-4xl leading-none font-semibold tracking-tight text-primary sm:text-[2.5rem]">
+                    <span className="text-4xl leading-none font-semibold tracking-tight text-fg-primary sm:text-[2.5rem]">
                       {date.day}
                     </span>
                     <span className="text-sm font-medium sm:mt-1">
@@ -149,7 +149,7 @@ export function DeparturesTable({ tours, locale }: { tours: TourSummary[]; local
                       {tour.area ? ` · ${tour.area}` : ""}
                       {tour.durationMinutes ? ` · ${formatDuration(tour.durationMinutes)}` : ""}
                     </p>
-                    <h3 className="text-base leading-snug font-semibold tracking-tight text-primary">
+                    <h3 className="text-base leading-snug font-semibold tracking-tight text-fg-primary">
                       <Link
                         href={`/excursiones/${tour.slug}`}
                         className="after:absolute after:inset-0 hover:underline"
@@ -162,7 +162,7 @@ export function DeparturesTable({ tours, locale }: { tours: TourSummary[]; local
 
                   {/* Price and seats */}
                   <div className="flex items-center justify-between gap-4 px-5 py-4 sm:min-w-36 sm:flex-col sm:items-end sm:justify-center sm:gap-2">
-                    <p className="text-2xl font-semibold tracking-tight whitespace-nowrap text-primary">
+                    <p className="text-2xl font-semibold tracking-tight whitespace-nowrap text-fg-primary">
                       {formatPrice(d.priceCents, locale)}
                     </p>
                     {full ? (

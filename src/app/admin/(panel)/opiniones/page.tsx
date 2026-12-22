@@ -101,7 +101,7 @@ export default async function ReviewsAdmin({ searchParams }: PageProps<"/admin/o
                 </span>
               )}
               {r.author}{" "}
-              <span className="font-normal text-tertiary">
+              <span className="font-normal text-fg-tertiary">
                 · {r.source} · {STATUS_LABEL[r.status]}
               </span>
             </summary>

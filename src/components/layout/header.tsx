@@ -18,11 +18,11 @@ import { MobileNav } from "./mobile-nav";
  * one blue primary CTA right.
  */
 const navLink =
-  "flex items-center gap-0.5 rounded-md px-3 py-1.5 text-sm font-medium text-tertiary transition-colors hover:bg-secondary hover:text-primary";
+  "flex items-center gap-0.5 rounded-md px-3 py-1.5 text-sm font-medium text-fg-tertiary transition-colors hover:bg-bg-secondary hover:text-fg-primary";
 const action = iconButtonClasses(
   "soft",
   "md",
-  "size-9 rounded-lg bg-primary text-fg-tertiary ring-1 ring-secondary ring-inset hover:bg-secondary hover:text-fg-primary",
+  "size-9 rounded-lg bg-bg-primary text-fg-tertiary ring-1 ring-border-secondary ring-inset hover:bg-bg-secondary hover:text-fg-primary",
 );
 
 export async function Header({ locale }: { locale: Locale }) {
@@ -30,7 +30,7 @@ export async function Header({ locale }: { locale: Locale }) {
   const [site, content] = await Promise.all([getSiteSettings(), getSiteContent()]);
   const primaryNav = content.nav;
   return (
-    <header className="sticky top-0 z-40 transition-shadow duration-300 data-[scrolled=true]:shadow-sm border-b border-secondary bg-primary/85 text-primary backdrop-blur-md backdrop-saturate-150">
+    <header className="sticky top-0 z-40 transition-shadow duration-300 data-[scrolled=true]:shadow-sm border-b border-border-secondary bg-bg-primary/85 text-fg-primary backdrop-blur-md backdrop-saturate-150">
       <div className="container-site grid h-16 grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className="flex items-center justify-self-start rounded-md">
           <Logo className="h-10 sm:h-12" priority />
@@ -54,12 +54,12 @@ export async function Header({ locale }: { locale: Locale }) {
                     />
                   </Link>
                   {/* Opens on hover and on keyboard focus inside the item. */}
-                  <ul className="invisible absolute top-full start-0 mt-2 min-w-60 rounded-xl bg-primary p-1 text-secondary opacity-0 shadow-lg ring-1 ring-secondary transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="invisible absolute top-full start-0 mt-2 min-w-60 rounded-xl bg-bg-primary p-1 text-fg-secondary opacity-0 shadow-lg ring-1 ring-border-secondary transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                     {item.children.map((child) => (
                       <li key={child.href}>
                         <Link
                           href={child.href}
-                          className="block rounded-md px-3 py-2 text-sm font-medium hover:bg-secondary hover:text-primary"
+                          className="block rounded-md px-3 py-2 text-sm font-medium hover:bg-bg-secondary hover:text-fg-primary"
                         >
                           {t(child.label)}
                         </Link>
@@ -83,7 +83,7 @@ export async function Header({ locale }: { locale: Locale }) {
             href={site.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-tertiary whitespace-nowrap hover:bg-secondary hover:text-primary 2xl:flex"
+            className="hidden items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-fg-tertiary whitespace-nowrap hover:bg-bg-secondary hover:text-fg-primary 2xl:flex"
           >
             <WhatsAppIcon />
             <span>{site.whatsappDisplay}</span>

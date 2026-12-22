@@ -201,9 +201,9 @@ export const FileUploadDropZone = ({
       onDragEnd={handleDragOut}
       onDrop={handleDrop}
       className={cx(
-        "relative flex flex-col items-center gap-3 rounded-xl bg-primary px-6 py-4 text-tertiary ring-1 ring-secondary transition duration-100 ease-linear ring-inset",
+        "relative flex flex-col items-center gap-3 rounded-xl bg-bg-primary px-6 py-4 text-fg-tertiary ring-1 ring-border-secondary transition duration-100 ease-linear ring-inset",
         isDraggingOver && "ring-2 ring-brand",
-        isDisabled && "cursor-not-allowed bg-secondary",
+        isDisabled && "cursor-not-allowed bg-bg-secondary",
         className,
       )}
     >
@@ -290,7 +290,7 @@ export const FileListItemProgressBar = ({
     <motion.li
       layout="position"
       className={cx(
-        "relative flex gap-3 rounded-xl bg-primary p-4 ring-1 ring-secondary transition-shadow duration-100 ease-linear ring-inset",
+        "relative flex gap-3 rounded-xl bg-bg-primary p-4 ring-1 ring-border-secondary transition-shadow duration-100 ease-linear ring-inset",
         failed && "ring-2 ring-error",
         className,
       )}
@@ -311,10 +311,10 @@ export const FileListItemProgressBar = ({
       <div className="flex min-w-0 flex-1 flex-col items-start">
         <div className="flex w-full max-w-full min-w-0 flex-1">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-secondary">{name}</p>
+            <p className="truncate text-sm font-medium text-fg-secondary">{name}</p>
 
             <div className="mt-0.5 flex items-center gap-2">
-              <p className="truncate text-sm whitespace-nowrap text-tertiary">
+              <p className="truncate text-sm whitespace-nowrap text-fg-tertiary">
                 {getReadableFileSize(size)}
               </p>
 
@@ -381,13 +381,13 @@ export const FileListItemProgressFill = ({
   return (
     <motion.li
       layout="position"
-      className={cx("relative flex gap-3 overflow-hidden rounded-xl bg-primary p-4", className)}
+      className={cx("relative flex gap-3 overflow-hidden rounded-xl bg-bg-primary p-4", className)}
     >
       {/* Progress fill. */}
       <div
         style={{ transform: `translateX(-${100 - progress}%)` }}
         className={cx(
-          "absolute inset-0 size-full bg-secondary transition duration-75 ease-linear",
+          "absolute inset-0 size-full bg-bg-secondary transition duration-75 ease-linear",
           isComplete && "opacity-0",
         )}
         role="progressbar"
@@ -398,7 +398,7 @@ export const FileListItemProgressFill = ({
       {/* Inner ring. */}
       <div
         className={cx(
-          "absolute inset-0 size-full rounded-[inherit] ring-1 ring-secondary transition duration-100 ease-linear ring-inset",
+          "absolute inset-0 size-full rounded-[inherit] ring-1 ring-border-secondary transition duration-100 ease-linear ring-inset",
           failed && "ring-2 ring-error",
         )}
       />
@@ -418,10 +418,10 @@ export const FileListItemProgressFill = ({
       <div className="relative flex min-w-0 flex-1">
         <div className="relative flex min-w-0 flex-1 flex-col items-start">
           <div className="w-full min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-secondary">{name}</p>
+            <p className="truncate text-sm font-medium text-fg-secondary">{name}</p>
 
             <div className="mt-0.5 flex items-center gap-2">
-              <p className="text-sm text-tertiary">
+              <p className="text-sm text-fg-tertiary">
                 {failed ? "Upload failed, please try again" : getReadableFileSize(size)}
               </p>
 
@@ -436,7 +436,7 @@ export const FileListItemProgressFill = ({
                       <UploadCloud02 className="size-4 stroke-[2.5px] text-fg-quaternary" />
                     )}
 
-                    <p className="text-sm text-tertiary">{progress}%</p>
+                    <p className="text-sm text-fg-tertiary">{progress}%</p>
                   </div>
                 </>
               )}

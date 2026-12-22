@@ -185,7 +185,7 @@ async function TourPageBody({
                 <div className={`grid gap-4 ${past ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
                   <InfoCard title={t("Qué incluye")}>
                     {tour.inclusions.length > 0 ? (
-                      <ul className="space-y-2 text-sm text-tertiary">
+                      <ul className="space-y-2 text-sm text-fg-tertiary">
                         {tour.inclusions.slice(0, 6).map((item) => (
                           <li key={item} className="flex gap-2">
                             <Check
@@ -197,23 +197,23 @@ async function TourPageBody({
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-sm text-tertiary">{t("Autocar y guía incluidos.")}</p>
+                      <p className="text-sm text-fg-tertiary">{t("Autocar y guía incluidos.")}</p>
                     )}
                   </InfoCard>
                   <InfoCard title={t("Punto de encuentro")} tinted>
-                    <p className="text-sm text-secondary">
+                    <p className="text-sm text-fg-secondary">
                       {/* The place itself opens the trip's Maps pin (owner 2026-12-21). */}
                       <a
                         href={tour.mapUrl ?? site.meetingPointMapHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline decoration-dotted underline-offset-2 hover:text-brand-secondary"
+                        className="underline decoration-dotted underline-offset-2 hover:text-fg-brand-secondary"
                       >
                         {t(tour.meetingPoint ?? site.meetingPoint)}
                       </a>
                     </p>
                     {next && (
-                      <p className="mt-2 text-sm text-tertiary">
+                      <p className="mt-2 text-sm text-fg-tertiary">
                         {t("Salida a las {time}.", { time: formatTime(next.startsAt, locale) })}
                       </p>
                     )}
@@ -221,22 +221,22 @@ async function TourPageBody({
                       href={tour.mapUrl ?? site.meetingPointMapHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-block text-sm font-semibold text-brand-secondary underline-offset-2 hover:underline"
+                      className="mt-3 inline-block text-sm font-semibold text-fg-brand-secondary underline-offset-2 hover:underline"
                     >
                       {t("Ver en Google Maps")}
                     </a>
                   </InfoCard>
                   {!past && (
                     <InfoCard title={t("Antes de reservar")}>
-                      <p className="mb-3 text-sm text-secondary">
-                        <strong className="font-semibold text-primary">
+                      <p className="mb-3 text-sm text-fg-secondary">
+                        <strong className="font-semibold text-fg-primary">
                           {t(
                             "Cancelación gratuita hasta 14 días antes del viaje (reembolso del 100 %).",
                           )}
                         </strong>{" "}
                         {t("A partir de entonces, no hay reembolso.")}
                       </p>
-                      <ul className="space-y-2 text-sm font-medium text-primary">
+                      <ul className="space-y-2 text-sm font-medium text-fg-primary">
                         {[
                           [t("Política de cancelación"), "/politica-de-devoluciones"],
                           [t("Preguntas frecuentes"), "/preguntas-frecuentes"],
@@ -245,12 +245,12 @@ async function TourPageBody({
                           <li key={href}>
                             <Link
                               href={href}
-                              className="group flex items-center justify-between rounded-lg px-2 py-1.5 ring-1 ring-secondary ring-inset transition hover:bg-secondary"
+                              className="group flex items-center justify-between rounded-lg px-2 py-1.5 ring-1 ring-border-secondary ring-inset transition hover:bg-bg-secondary"
                             >
                               {label}
                               <ArrowRight
                                 aria-hidden
-                                className="size-4 text-brand-secondary transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none"
+                                className="size-4 text-fg-brand-secondary transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none"
                               />
                             </Link>
                           </li>
@@ -299,11 +299,11 @@ async function TourPageBody({
       {related.length > 0 && (
         <section
           aria-labelledby="related-heading"
-          className="container-detail mt-16 border-t border-secondary py-16"
+          className="container-detail mt-16 border-t border-border-secondary py-16"
         >
           <h2
             id="related-heading"
-            className="text-2xl font-semibold tracking-tight text-primary md:text-3xl"
+            className="text-2xl font-semibold tracking-tight text-fg-primary md:text-3xl"
           >
             {t("Otras excursiones")}
           </h2>
@@ -325,7 +325,7 @@ async function TourPageBody({
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="py-8">
-      <h2 className="mb-5 text-xl font-semibold text-primary">{title}</h2>
+      <h2 className="mb-5 text-xl font-semibold text-fg-primary">{title}</h2>
       {children}
     </section>
   );
@@ -344,11 +344,11 @@ function InfoCard({
     <div
       data-reveal
       className={
-        "rounded-2xl p-5 shadow-xs ring-1 ring-secondary ring-inset transition-shadow duration-200 hover:shadow-md " +
-        (tinted ? "bg-brand-primary" : "bg-primary")
+        "rounded-2xl p-5 shadow-xs ring-1 ring-border-secondary ring-inset transition-shadow duration-200 hover:shadow-md " +
+        (tinted ? "bg-brand-primary" : "bg-bg-primary")
       }
     >
-      <h3 className="mb-3 text-md font-semibold text-primary">{title}</h3>
+      <h3 className="mb-3 text-md font-semibold text-fg-primary">{title}</h3>
       {children}
     </div>
   );
@@ -364,7 +364,7 @@ function List({
   columns?: boolean;
 }) {
   return (
-    <ul className={columns ? "grid gap-3 text-tertiary sm:grid-cols-2" : "space-y-3 text-tertiary"}>
+    <ul className={columns ? "grid gap-3 text-fg-tertiary sm:grid-cols-2" : "space-y-3 text-fg-tertiary"}>
       {items.map((item) => (
         <li key={item} className="flex gap-3">
           {kind === "yes" && (
@@ -416,7 +416,7 @@ function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }
             </small>
           </p>
         ) : (
-          <p className="text-sm text-tertiary">{t("Nuevas fechas próximamente")}</p>
+          <p className="text-sm text-fg-tertiary">{t("Nuevas fechas próximamente")}</p>
         )}
         {next && (
           <ButtonLink
@@ -452,7 +452,7 @@ function PriceNote({ text, className = "" }: { text: string; className?: string 
 function PastTripPanel({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   const t = createT(locale);
   return (
-    <div className="overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-secondary ring-inset">
+    <div className="overflow-hidden rounded-2xl bg-bg-primary shadow-lg ring-1 ring-border-secondary ring-inset">
       <p className="flex items-center gap-2 bg-navy px-6 py-3 text-sm font-semibold text-white">
         <History aria-hidden className="size-4 text-mint" />
         {t("Viaje ya realizado")}
@@ -460,14 +460,14 @@ function PastTripPanel({ tour, locale }: { tour: TourDetail; locale: Locale }) {
       <div className="p-6">
         {tour.priceFromCents !== null && (
           <p>
-            <span className="text-display-xs font-semibold text-primary">
+            <span className="text-display-xs font-semibold text-fg-primary">
               {formatPrice(tour.priceFromCents, locale)}
             </span>
-            <span className="text-sm text-tertiary"> / {t("persona")}</span>
+            <span className="text-sm text-fg-tertiary"> / {t("persona")}</span>
           </p>
         )}
         {tour.priceNote && <PriceNote text={tour.priceNote} className="mt-3" />}
-        <p className="mt-4 text-sm leading-relaxed text-tertiary">
+        <p className="mt-4 text-sm leading-relaxed text-fg-tertiary">
           {t(
             "Este viaje ya lo hicimos con nuestra comunidad. Aquí tienes el programa y el precio.",
           )}
@@ -488,13 +488,13 @@ function BookingPanel({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   const t = createT(locale);
   const price = tour.departures.find((d) => d.status === "open")?.priceCents ?? tour.priceFromCents;
   return (
-    <div className="rounded-2xl bg-primary p-6 shadow-lg ring-1 ring-secondary ring-inset">
+    <div className="rounded-2xl bg-bg-primary p-6 shadow-lg ring-1 ring-border-secondary ring-inset">
       {price !== null && (
         <p>
-          <span className="text-display-xs font-semibold text-primary">
+          <span className="text-display-xs font-semibold text-fg-primary">
             {formatPrice(price, locale)}
           </span>
-          <span className="text-sm text-tertiary"> / {t("persona")}</span>
+          <span className="text-sm text-fg-tertiary"> / {t("persona")}</span>
         </p>
       )}
       {tour.priceNote && <PriceNote text={tour.priceNote} className="mt-3" />}
@@ -502,7 +502,7 @@ function BookingPanel({ tour, locale }: { tour: TourDetail; locale: Locale }) {
       <Suspense fallback={<CachedDates tour={tour} locale={locale} />}>
         <LiveAvailability tour={tour} locale={locale} />
       </Suspense>
-      <ul className="mt-6 space-y-2 border-t border-secondary pt-5 text-sm text-tertiary">
+      <ul className="mt-6 space-y-2 border-t border-border-secondary pt-5 text-sm text-fg-tertiary">
         <li className="flex items-center gap-2">
           <CreditCard aria-hidden className="size-4 text-fg-quaternary" />
           {t("Pago seguro con tarjeta")}
@@ -512,7 +512,7 @@ function BookingPanel({ tour, locale }: { tour: TourDetail; locale: Locale }) {
           {t("Confirmación por email")}
         </li>
       </ul>
-      <div className="mt-5 border-t border-secondary pt-5">
+      <div className="mt-5 border-t border-border-secondary pt-5">
         <ul className="flex flex-wrap items-center gap-2" aria-label={t("Tarjetas aceptadas")}>
           {PAYMENT_METHODS.map((m) => (
             <li key={m.name}>
@@ -521,7 +521,7 @@ function BookingPanel({ tour, locale }: { tour: TourDetail; locale: Locale }) {
                 alt={m.name}
                 width={72}
                 height={45}
-                className="h-6 w-auto rounded ring-1 ring-secondary ring-inset"
+                className="h-6 w-auto rounded ring-1 ring-border-secondary ring-inset"
               />
             </li>
           ))}
@@ -561,7 +561,7 @@ function NoDates({ soldOut, locale }: { soldOut: boolean; locale: Locale }) {
   const t = createT(locale);
   return (
     <div className="mt-4">
-      <p className="text-tertiary">
+      <p className="text-fg-tertiary">
         {soldOut
           ? t("Todas las fechas publicadas están completas.")
           : t("Estamos preparando nuevas fechas para esta excursión.")}

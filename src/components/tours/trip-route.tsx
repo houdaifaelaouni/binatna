@@ -160,7 +160,7 @@ export function TripRoute({ stops, fallback }: { stops: Stop[]; fallback: string
                     className="pointer-events-none absolute inset-0 rounded-full bg-cyan opacity-0"
                   />
                   {isEnd ? (
-                    <span className="relative flex size-9 items-center justify-center rounded-full border-2 border-secondary bg-primary text-quaternary transition-colors duration-500 group-data-reached/stop:border-brand-solid group-data-reached/stop:bg-brand-solid group-data-reached/stop:text-white motion-reduce:transition-none">
+                    <span className="relative flex size-9 items-center justify-center rounded-full border-2 border-border-secondary bg-bg-primary text-quaternary transition-colors duration-500 group-data-reached/stop:border-brand-solid group-data-reached/stop:bg-brand-solid group-data-reached/stop:text-white motion-reduce:transition-none">
                       {row.kind === "origin" ? (
                         <MapPin aria-hidden className="size-4" />
                       ) : (
@@ -171,7 +171,7 @@ export function TripRoute({ stops, fallback }: { stops: Stop[]; fallback: string
                     <span
                       role="img"
                       aria-label={t("Parada {i} de {n}", { i: row.index + 1, n: total })}
-                      className="relative inline-flex h-6 min-w-10 items-center justify-center rounded-full border border-secondary bg-primary px-2 font-mono text-[11px] font-medium text-tertiary tabular-nums transition-colors duration-500 group-data-reached/stop:border-brand-solid group-data-reached/stop:bg-brand-solid group-data-reached/stop:text-white motion-reduce:transition-none"
+                      className="relative inline-flex h-6 min-w-10 items-center justify-center rounded-full border border-border-secondary bg-bg-primary px-2 font-mono text-[11px] font-medium text-fg-tertiary tabular-nums transition-colors duration-500 group-data-reached/stop:border-brand-solid group-data-reached/stop:bg-brand-solid group-data-reached/stop:text-white motion-reduce:transition-none"
                     >
                       {row.index + 1}/{total}
                     </span>
@@ -184,25 +184,25 @@ export function TripRoute({ stops, fallback }: { stops: Stop[]; fallback: string
               >
                 {isEnd ? (
                   <>
-                    <p className="text-xs font-semibold tracking-[0.06em] text-brand-secondary uppercase">
+                    <p className="text-xs font-semibold tracking-[0.06em] text-fg-brand-secondary uppercase">
                       {row.kind === "origin" ? t("Salida") : t("Regreso")}
                     </p>
-                    <h3 className="text-base font-semibold tracking-tight text-primary md:text-lg">
+                    <h3 className="text-base font-semibold tracking-tight text-fg-primary md:text-lg">
                       {row.title}
                     </h3>
                   </>
                 ) : (
                   <>
                     {row.stop.timeLabel && (
-                      <p className="font-mono text-xs font-medium text-brand-secondary">
+                      <p className="font-mono text-xs font-medium text-fg-brand-secondary">
                         {row.stop.timeLabel}
                       </p>
                     )}
-                    <h3 className="text-base font-semibold tracking-tight text-primary md:text-lg">
+                    <h3 className="text-base font-semibold tracking-tight text-fg-primary md:text-lg">
                       {row.stop.title}
                     </h3>
                     {row.stop.body && (
-                      <p className="mt-1 leading-relaxed text-tertiary">{row.stop.body}</p>
+                      <p className="mt-1 leading-relaxed text-fg-tertiary">{row.stop.body}</p>
                     )}
                     {collapsible && !open && row.index === shown.length - 1 && (
                       <MoreButton open={open} hidden={total - COLLAPSED_COUNT} onToggle={setOpen} />
@@ -219,7 +219,7 @@ export function TripRoute({ stops, fallback }: { stops: Stop[]; fallback: string
           <MoreButton open={open} hidden={0} onToggle={setOpen} />
         </div>
       )}
-      <p className="mt-4 text-sm text-tertiary">
+      <p className="mt-4 text-sm text-fg-tertiary">
         {t("Horarios aproximados: pueden variar según el tráfico y la meteorología.")}
       </p>
     </div>
@@ -241,7 +241,7 @@ function MoreButton({
       type="button"
       aria-expanded={open}
       onClick={() => onToggle((o) => !o)}
-      className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3 py-1.5 text-sm font-medium text-secondary transition-colors hover:bg-brand-primary hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-bg-secondary px-3 py-1.5 text-sm font-medium text-fg-secondary transition-colors hover:bg-brand-primary hover:text-fg-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       {open ? t("Mostrar menos") : t("Mostrar {n} más", { n: hidden })}
       <ChevronDown

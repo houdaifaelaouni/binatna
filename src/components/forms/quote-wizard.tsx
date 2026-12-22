@@ -155,7 +155,7 @@ export function QuoteWizard({
       <Honeypot />
       {enhanced && (
         <div>
-          <p className="text-sm text-tertiary">
+          <p className="text-sm text-fg-tertiary">
             {t("Paso {n} de {total}", { n: step + 1, total: STEPS.length })}
           </p>
           <ol className="mt-2 grid grid-cols-4 gap-2" aria-label={t("Pasos")}>
@@ -171,7 +171,7 @@ export function QuoteWizard({
                 <span
                   className={cn(
                     "mt-2 hidden truncate text-caption sm:block",
-                    i === step ? "font-semibold text-primary" : "text-tertiary",
+                    i === step ? "font-semibold text-fg-primary" : "text-fg-tertiary",
                   )}
                 >
                   {t(label)}
@@ -242,7 +242,7 @@ export function QuoteWizard({
               error={tr(errors.groupSize)}
             />
           </div>
-          {groupNote && <p className="text-tertiary">{t(groupNote)}</p>}
+          {groupNote && <p className="text-fg-tertiary">{t(groupNote)}</p>}
         </fieldset>
 
         <fieldset className={cn("space-y-4", !shown(2) && "hidden")}>
@@ -327,7 +327,7 @@ export function QuoteWizard({
             error={tr(errors.message)}
           />
           <PrivacyConsent error={tr(errors.privacy)} />
-          <p className="text-sm text-tertiary">
+          <p className="text-sm text-fg-tertiary">
             {t("Te confirmaremos el precio final sin compromiso.")}
           </p>
         </fieldset>

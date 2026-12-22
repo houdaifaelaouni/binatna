@@ -67,7 +67,7 @@ const SelectValue = ({
     <AriaButton
       ref={ref}
       className={cx(
-        "relative flex w-full cursor-pointer items-center rounded-lg bg-primary shadow-xs ring-1 ring-primary outline-hidden transition duration-100 ease-linear ring-inset",
+        "relative flex w-full cursor-pointer items-center rounded-lg bg-bg-primary shadow-xs ring-1 ring-border-primary outline-hidden transition duration-100 ease-linear ring-inset",
         (isFocused || isOpen) && "ring-2 ring-brand",
         isDisabled && "cursor-not-allowed opacity-50",
       )}
@@ -108,11 +108,11 @@ const SelectValue = ({
 
               {selectedItem ? (
                 <section className={cx("flex w-full truncate", sizes[size].textContainer)}>
-                  <p className={cx("truncate font-medium text-primary", sizes[size].text)}>
+                  <p className={cx("truncate font-medium text-fg-primary", sizes[size].text)}>
                     {selectedItem?.label}
                   </p>
                   {selectedItem?.supportingText && (
-                    <p className={cx("text-tertiary", sizes[size].text)}>
+                    <p className={cx("text-fg-tertiary", sizes[size].text)}>
                       {selectedItem?.supportingText}
                     </p>
                   )}

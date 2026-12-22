@@ -146,7 +146,7 @@ export const LoadingIndicator = ({
   return (
     <div className={cx("flex flex-col items-center justify-center", styles[size].root)}>
       {renderSpinner()}
-      {label && <span className={cx("text-secondary", styles[size].label)}>{label}</span>}
+      {label && <span className={cx("text-fg-secondary", styles[size].label)}>{label}</span>}
     </div>
   );
 };

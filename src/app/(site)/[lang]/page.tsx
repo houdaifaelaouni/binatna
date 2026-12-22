@@ -112,11 +112,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           ]}
         />
         {upcoming.length === 0 ? (
-          <div className="rounded-xl bg-secondary px-6 py-12 text-center ring-1 ring-secondary ring-inset">
-            <h3 className="text-lg font-semibold text-primary">
+          <div className="rounded-xl bg-bg-secondary px-6 py-12 text-center ring-1 ring-border-secondary ring-inset">
+            <h3 className="text-lg font-semibold text-fg-primary">
               {t("Estamos preparando nuevas salidas")}
             </h3>
-            <p className="mt-2 text-tertiary">
+            <p className="mt-2 text-fg-tertiary">
               {t("Vuelve pronto para descubrir nuestros próximos viajes.")}
             </p>
           </div>
@@ -135,20 +135,20 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <section
           id="viajes-realizados"
           aria-labelledby="past-heading"
-          className="scroll-mt-20 bg-secondary py-16 md:py-24"
+          className="scroll-mt-20 bg-bg-secondary py-16 md:py-24"
         >
           <div className="container-site">
             <div className="mb-10 max-w-2xl">
-              <p className="text-sm font-semibold tracking-[0.14em] text-brand-secondary uppercase">
+              <p className="text-sm font-semibold tracking-[0.14em] text-fg-brand-secondary uppercase">
                 {t("Nuestra historia")}
               </p>
               <h2
                 id="past-heading"
-                className="mt-2 text-display-sm font-semibold tracking-tight text-primary md:text-display-md"
+                className="mt-2 text-display-sm font-semibold tracking-tight text-fg-primary md:text-display-md"
               >
                 {t("Viajes que ya hicimos")}
               </h2>
-              <p className="mt-3 text-lg text-tertiary">
+              <p className="mt-3 text-lg text-fg-tertiary">
                 {t(
                   "Algunos de los viajes que hemos hecho con nuestra comunidad. Mira el programa y el precio de cada uno.",
                 )}

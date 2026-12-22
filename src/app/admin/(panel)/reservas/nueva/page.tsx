@@ -41,7 +41,7 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
         <Panel>
           <form action={createManualBooking} className="flex max-w-2xl flex-col gap-8">
             <fieldset id="paso-salida" className="grid scroll-mt-8 gap-4 md:grid-cols-2">
-              <legend className="mb-4 text-lg font-semibold text-primary">1. Salida</legend>
+              <legend className="mb-4 text-lg font-semibold text-fg-primary">1. Salida</legend>
               <Select
                 label="Salida"
                 name="departureId"
@@ -70,9 +70,9 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
             </fieldset>
             <fieldset
               id="paso-cliente"
-              className="grid scroll-mt-8 gap-4 border-t border-secondary pt-6 md:grid-cols-2"
+              className="grid scroll-mt-8 gap-4 border-t border-border-secondary pt-6 md:grid-cols-2"
             >
-              <legend className="float-left mb-4 w-full text-lg font-semibold text-primary">
+              <legend className="float-left mb-4 w-full text-lg font-semibold text-fg-primary">
                 2. Cliente
               </legend>
               <Input label="Nombre y apellidos" name="name" required />
@@ -82,9 +82,9 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
             </fieldset>
             <fieldset
               id="paso-pago"
-              className="grid scroll-mt-8 gap-4 border-t border-secondary pt-6 md:grid-cols-2"
+              className="grid scroll-mt-8 gap-4 border-t border-border-secondary pt-6 md:grid-cols-2"
             >
-              <legend className="float-left mb-4 w-full text-lg font-semibold text-primary">
+              <legend className="float-left mb-4 w-full text-lg font-semibold text-fg-primary">
                 3. Pago
               </legend>
               <Select label="Pago" name="payment" defaultValue="cash">
@@ -99,7 +99,7 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
                   label="Enviar email de confirmación al cliente"
                 />
               </div>
-              <p className="text-sm text-tertiary md:col-span-2">
+              <p className="text-sm text-fg-tertiary md:col-span-2">
                 El precio se calcula con el precio de la salida. Las plazas se descuentan igual que
                 en la web.
               </p>

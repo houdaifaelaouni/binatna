@@ -39,7 +39,7 @@ export const Label = ({
       data-label="true"
       {...props}
       className={cx(
-        "flex cursor-default items-center gap-0.5 text-sm font-medium text-secondary",
+        "flex cursor-default items-center gap-0.5 text-sm font-medium text-fg-secondary",
         className,
       )}
     >

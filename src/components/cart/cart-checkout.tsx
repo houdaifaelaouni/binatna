@@ -42,7 +42,7 @@ export function CartCheckout({ provider }: { provider: PaymentProvider | "choice
   if (empty) {
     return (
       <div className="max-w-xl">
-        <p className="text-tertiary">{t("Tu carrito está vacío.")}</p>
+        <p className="text-fg-tertiary">{t("Tu carrito está vacío.")}</p>
         <Link href="/ofertas-de-viajes" className={buttonClasses({}, "mt-4")}>
           {t("Ver excursiones")}
         </Link>
@@ -114,23 +114,23 @@ export function CartCheckout({ provider }: { provider: PaymentProvider | "choice
       </div>
 
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="rounded-3xl bg-secondary p-6 ring-1 ring-secondary ring-inset md:p-7">
-          <h2 className="text-xl font-semibold tracking-tight text-primary">
+        <div className="rounded-3xl bg-bg-secondary p-6 ring-1 ring-border-secondary ring-inset md:p-7">
+          <h2 className="text-xl font-semibold tracking-tight text-fg-primary">
             {t("Tu pedido")} ({items.length}{" "}
             {items.length === 1 ? t("excursión") : t("excursiones")})
           </h2>
-          <ul className="mt-4 divide-y divide-secondary border-t border-secondary">
+          <ul className="mt-4 divide-y divide-secondary border-t border-border-secondary">
             {lines.map((l) => (
               <li key={l.departureId} className="py-3">
-                <p className="font-semibold text-primary">{l.title}</p>
+                <p className="font-semibold text-fg-primary">{l.title}</p>
                 {l.startsAt && (
-                  <p className="text-sm text-tertiary first-letter:uppercase">
+                  <p className="text-sm text-fg-tertiary first-letter:uppercase">
                     {formatDateLong(l.startsAt, locale)}
                   </p>
                 )}
-                <p className="text-sm text-tertiary">
+                <p className="text-sm text-fg-tertiary">
                   {l.travellers} × {formatPrice(l.unitCents, locale)} ·{" "}
-                  <strong className="text-primary">
+                  <strong className="text-fg-primary">
                     {formatPrice(l.unitCents * l.travellers, locale)}
                   </strong>
                 </p>
@@ -140,7 +140,7 @@ export function CartCheckout({ provider }: { provider: PaymentProvider | "choice
           </ul>
           <Link
             href="/carrito"
-            className="mt-1 inline-block text-sm font-semibold text-brand-secondary underline underline-offset-2"
+            className="mt-1 inline-block text-sm font-semibold text-fg-brand-secondary underline underline-offset-2"
           >
             {t("Modificar carrito")}
           </Link>
@@ -148,8 +148,8 @@ export function CartCheckout({ provider }: { provider: PaymentProvider | "choice
             className="mt-4 flex items-baseline justify-between border-t border-dashed border-primary pt-4"
             aria-live="polite"
           >
-            <span className="font-semibold text-primary">{t("Total")}</span>
-            <span className="text-display-xs font-semibold text-primary">
+            <span className="font-semibold text-fg-primary">{t("Total")}</span>
+            <span className="text-display-xs font-semibold text-fg-primary">
               {loading ? "–" : formatPrice(total, locale)}
             </span>
           </p>
@@ -201,7 +201,7 @@ export function CartCheckout({ provider }: { provider: PaymentProvider | "choice
               .
             </p>
           )}
-          <p className="mt-3 text-center text-sm text-tertiary">
+          <p className="mt-3 text-center text-sm text-fg-tertiary">
             {t("Guardamos tus plazas 15 minutos mientras completas el pago.")}
           </p>
         </div>

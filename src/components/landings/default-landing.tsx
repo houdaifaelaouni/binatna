@@ -65,26 +65,26 @@ export function DefaultLanding({
         </div>
       </section>
       <section className="container-site grid gap-10 py-12 md:grid-cols-[1fr_380px] md:py-16">
-        <ul className="grid content-start gap-4 text-primary">
+        <ul className="grid content-start gap-4 text-fg-primary">
           <li>
             <p className="font-semibold">{t("Punto de encuentro")}</p>
-            <p className="text-tertiary">{meetingPoint}</p>
+            <p className="text-fg-tertiary">{meetingPoint}</p>
           </li>
           <li>
             <p className="font-semibold">{t("Ticket por email")}</p>
-            <p className="text-tertiary">
+            <p className="text-fg-tertiary">
               {t("Después de pagar recibes el ticket con código QR por email.")}
             </p>
           </li>
           <li>
             <p className="font-semibold">{t("¿Dudas?")}</p>
-            <p className="text-tertiary">
+            <p className="text-fg-tertiary">
               {t("Escríbenos por WhatsApp:")}{" "}
               <a
                 href={`https://wa.me/${phoneDisplay.replace(/\D/g, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-secondary underline"
+                className="text-fg-brand-secondary underline"
               >
                 {phoneDisplay}
               </a>

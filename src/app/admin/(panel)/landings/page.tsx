@@ -85,7 +85,7 @@ export default async function Landings({ searchParams }: PageProps<"/admin/landi
                     <td className={td}>
                       <Link
                         href={`/admin/landings/${l.id}`}
-                        className="font-medium text-primary hover:text-brand-secondary"
+                        className="font-medium text-fg-primary hover:text-fg-brand-secondary"
                       >
                         {l.title}
                       </Link>

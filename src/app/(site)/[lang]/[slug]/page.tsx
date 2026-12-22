@@ -77,7 +77,7 @@ async function ContentPageBody({ params }: { params: PageProps<"/[lang]/[slug]">
           tokens={page.kind === "legal" ? legalTokens(settings) : {}}
         />
         {page.kind === "legal" && (
-          <p className="mt-10 text-sm text-tertiary">
+          <p className="mt-10 text-sm text-fg-tertiary">
             {t("Versión publicada en esta web el {date}.", {
               date: updatedFmt.format(new Date(page.updatedAt)),
             })}

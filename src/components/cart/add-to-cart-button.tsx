@@ -43,11 +43,11 @@ export function AddToCartButton({
       </button>
       <p className="mt-2 text-sm" role="status" aria-live="polite">
         {result === "added" && (
-          <span className="text-tertiary">
+          <span className="text-fg-tertiary">
             {t("Añadido.")}{" "}
             <Link
               href="/carrito"
-              className="font-semibold text-primary underline underline-offset-2"
+              className="font-semibold text-fg-primary underline underline-offset-2"
             >
               {t("Ver carrito")}
             </Link>

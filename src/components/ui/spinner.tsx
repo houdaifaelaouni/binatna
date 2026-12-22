@@ -54,8 +54,8 @@ export function SpinnerInlineWithText({
 }) {
   return (
     <div role="status" aria-live="polite" className={cn("flex items-center gap-2", className)}>
-      <Spinner size={size} decorative className="text-brand-secondary" />
-      <span className="text-sm text-secondary">{label}</span>
+      <Spinner size={size} decorative className="text-fg-brand-secondary" />
+      <span className="text-sm text-fg-secondary">{label}</span>
     </div>
   );
 }

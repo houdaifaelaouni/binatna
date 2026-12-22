@@ -17,7 +17,7 @@ export function LoginForm({ next, notice }: { next: string; notice?: string }) {
   if (mode === "reset") {
     return (
       <div>
-        <h1 className="text-2xl leading-8 font-semibold tracking-[-0.025em] text-primary md:text-3xl md:leading-9">
+        <h1 className="text-2xl leading-8 font-semibold tracking-[-0.025em] text-fg-primary md:text-3xl md:leading-9">
           Crear o recuperar contraseña
         </h1>
         <form action={reset} className="mt-8 flex flex-col gap-5">
@@ -32,7 +32,7 @@ export function LoginForm({ next, notice }: { next: string; notice?: string }) {
           </Button>
           <button
             type="button"
-            className="text-sm font-semibold text-brand-secondary hover:underline"
+            className="text-sm font-semibold text-fg-brand-secondary hover:underline"
             onClick={() => setMode("login")}
           >
             Volver a iniciar sesión
@@ -44,10 +44,10 @@ export function LoginForm({ next, notice }: { next: string; notice?: string }) {
 
   return (
     <div>
-      <h1 className="text-2xl leading-8 font-semibold tracking-[-0.025em] text-primary md:text-3xl md:leading-9">
+      <h1 className="text-2xl leading-8 font-semibold tracking-[-0.025em] text-fg-primary md:text-3xl md:leading-9">
         Iniciar sesión
       </h1>
-      <p className="mt-3 text-md text-tertiary">
+      <p className="mt-3 text-md text-fg-tertiary">
         Bienvenido de nuevo. Entra con tu email del equipo.
       </p>
       {notice && (
@@ -74,7 +74,7 @@ export function LoginForm({ next, notice }: { next: string; notice?: string }) {
         </Button>
         <button
           type="button"
-          className="text-sm font-semibold text-brand-secondary hover:underline"
+          className="text-sm font-semibold text-fg-brand-secondary hover:underline"
           onClick={() => setMode("reset")}
         >
           ¿Primera vez o has olvidado la contraseña?

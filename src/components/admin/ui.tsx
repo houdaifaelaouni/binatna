@@ -24,7 +24,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
         <li className="flex items-center">
           <Link
             href="/admin"
-            className="flex rounded-md p-1 text-fg-quaternary hover:bg-primary_hover hover:text-fg-quaternary_hover"
+            className="flex rounded-md p-1 text-fg-quaternary hover:bg-bg-primary_hover hover:text-fg-quaternary_hover"
           >
             <HomeLine aria-hidden className="size-5" />
             <span className="sr-only">Panel</span>
@@ -38,14 +38,14 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
               {c.href && !last ? (
                 <Link
                   href={c.href}
-                  className="rounded-md px-1 py-0.5 text-tertiary hover:bg-primary_hover hover:text-tertiary_hover"
+                  className="rounded-md px-1 py-0.5 text-fg-tertiary hover:bg-bg-primary_hover hover:text-fg-tertiary_hover"
                 >
                   {c.label}
                 </Link>
               ) : (
                 <span
                   aria-current={last ? "page" : undefined}
-                  className="rounded-md bg-primary_hover px-2 py-1 font-semibold text-fg-secondary"
+                  className="rounded-md bg-bg-primary_hover px-2 py-1 font-semibold text-fg-secondary"
                 >
                   {c.label}
                 </span>
@@ -94,12 +94,12 @@ export function PageTitle({
   return (
     <header className="mb-8">
       {trail && <Breadcrumbs items={trail} />}
-      <div className="flex flex-col gap-4 border-b border-secondary pb-5 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-4 border-b border-border-secondary pb-5 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <h1 className="text-2xl leading-8 font-semibold tracking-[-0.025em] text-primary md:text-3xl md:leading-9">
+          <h1 className="text-2xl leading-8 font-semibold tracking-[-0.025em] text-fg-primary md:text-3xl md:leading-9">
             {children}
           </h1>
-          {description && <div className="mt-1.5 text-sm text-tertiary">{description}</div>}
+          {description && <div className="mt-1.5 text-sm text-fg-tertiary">{description}</div>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
       </div>
@@ -124,16 +124,16 @@ export function SectionHeader({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 border-b border-secondary pb-5 md:flex-row md:items-start md:justify-between",
+        "flex flex-col gap-4 border-b border-border-secondary pb-5 md:flex-row md:items-start md:justify-between",
         className,
       )}
     >
       <div className="min-w-0">
-        <h2 className="flex items-center gap-2 text-lg font-semibold tracking-normal text-primary">
+        <h2 className="flex items-center gap-2 text-lg font-semibold tracking-normal text-fg-primary">
           {title}
           {badge}
         </h2>
-        {description && <p className="mt-1 text-sm text-tertiary">{description}</p>}
+        {description && <p className="mt-1 text-sm text-fg-tertiary">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
     </div>
@@ -149,8 +149,8 @@ export function SectionFooter({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 border-t border-secondary pt-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="text-sm text-tertiary">{children}</div>
+    <div className="flex flex-col gap-4 border-t border-border-secondary pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="text-sm text-fg-tertiary">{children}</div>
       {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
     </div>
   );
@@ -185,20 +185,20 @@ export function Panel({
     <section
       id={id}
       className={cn(
-        "mb-6 flex flex-col overflow-hidden rounded-xl bg-primary ring-1 ring-secondary",
+        "mb-6 flex flex-col overflow-hidden rounded-xl bg-bg-primary ring-1 ring-border-secondary",
         className,
       )}
     >
       {hasHeader && (
-        <div className="flex flex-col gap-3 border-b border-secondary px-4 py-4 md:flex-row md:items-center md:justify-between md:px-5">
+        <div className="flex flex-col gap-3 border-b border-border-secondary px-4 py-4 md:flex-row md:items-center md:justify-between md:px-5">
           <div className="min-w-0">
             {title && (
-              <h2 className="flex items-center gap-2 text-md font-semibold tracking-tight text-primary">
+              <h2 className="flex items-center gap-2 text-md font-semibold tracking-tight text-fg-primary">
                 {title}
                 {badge}
               </h2>
             )}
-            {description && <p className="mt-0.5 text-sm text-tertiary">{description}</p>}
+            {description && <p className="mt-0.5 text-sm text-fg-tertiary">{description}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </div>
@@ -207,7 +207,7 @@ export function Panel({
         {children}
       </div>
       {footer && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-secondary bg-secondary px-4 py-3 text-sm text-tertiary md:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-secondary bg-bg-secondary px-4 py-3 text-sm text-fg-tertiary md:px-5">
           {footer}
         </div>
       )}
@@ -218,7 +218,7 @@ export function Panel({
 /** Count badge for card headers ("12 reservas"). */
 export function CountBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full bg-brand-primary px-2 py-0.5 text-xs font-medium text-brand-secondary ring-1 ring-brand-200 ring-inset">
+    <span className="rounded-full bg-brand-primary px-2 py-0.5 text-xs font-medium text-fg-brand-secondary ring-1 ring-brand-200 ring-inset">
       {children}
     </span>
   );
@@ -237,7 +237,7 @@ export function Table({ className, ...props }: ComponentProps<"table">) {
     >
       <table
         className={cn(
-          "w-full min-w-[560px] border-collapse text-left text-sm [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-secondary [&_tbody_tr:last-child>td]:border-b-0",
+          "w-full min-w-[560px] border-collapse text-left text-sm [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-bg-secondary [&_tbody_tr:last-child>td]:border-b-0",
           className,
         )}
         {...props}
@@ -247,14 +247,14 @@ export function Table({ className, ...props }: ComponentProps<"table">) {
 }
 
 export const th =
-  "h-9 border-b border-secondary bg-secondary px-4 py-2 text-xs font-medium whitespace-nowrap text-quaternary first:pl-4 md:px-5";
-export const td = "border-b border-secondary px-4 py-3 align-middle text-sm text-tertiary md:px-5";
+  "h-9 border-b border-border-secondary bg-bg-secondary px-4 py-2 text-xs font-medium whitespace-nowrap text-quaternary first:pl-4 md:px-5";
+export const td = "border-b border-border-secondary px-4 py-3 align-middle text-sm text-fg-tertiary md:px-5";
 
 /** Footer line under a list: "12 reservas". */
 export function ResultCount({ count, one, many }: { count: number; one: string; many: string }) {
   return (
-    <p role="status" className="text-sm text-tertiary">
-      <span className="font-semibold text-secondary">{count}</span> {count === 1 ? one : many}
+    <p role="status" className="text-sm text-fg-tertiary">
+      <span className="font-semibold text-fg-secondary">{count}</span> {count === 1 ? one : many}
     </p>
   );
 }
@@ -281,7 +281,7 @@ export function StatCard({
         <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand-primary text-fg-brand-primary ring-1 ring-brand ring-inset sm:size-8">
           <Icon aria-hidden className="size-4" />
         </span>
-        <span className="text-xs leading-5 font-medium text-tertiary sm:text-sm">{label}</span>
+        <span className="text-xs leading-5 font-medium text-fg-tertiary sm:text-sm">{label}</span>
         {href && (
           <ArrowUpRight
             aria-hidden
@@ -290,7 +290,7 @@ export function StatCard({
         )}
       </div>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-2 sm:mt-5">
-        <span className="text-2xl leading-8 font-semibold tracking-[-0.03em] text-primary tabular-nums sm:text-3xl sm:leading-9">
+        <span className="text-2xl leading-8 font-semibold tracking-[-0.03em] text-fg-primary tabular-nums sm:text-3xl sm:leading-9">
           {value}
         </span>
         {trend && (
@@ -306,17 +306,17 @@ export function StatCard({
           </span>
         )}
       </div>
-      {hint && <p className="mt-1 text-xs text-tertiary sm:mt-2 sm:text-sm">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-fg-tertiary sm:mt-2 sm:text-sm">{hint}</p>}
     </>
   );
   const cls =
-    "group flex flex-col rounded-xl bg-primary p-4 shadow-xs ring-1 ring-secondary sm:p-5";
+    "group flex flex-col rounded-xl bg-bg-primary p-4 shadow-xs ring-1 ring-border-secondary sm:p-5";
   return href ? (
     <Link
       href={href}
       className={cn(
         cls,
-        "transition-[background-color,box-shadow] outline-focus-ring hover:bg-primary_hover hover:shadow-sm focus-visible:outline-2",
+        "transition-[background-color,box-shadow] outline-focus-ring hover:bg-bg-primary_hover hover:shadow-sm focus-visible:outline-2",
       )}
     >
       {body}
@@ -402,7 +402,7 @@ export function ProgressBar({ value, label }: { value: number; label?: string })
       >
         <div className="h-full rounded-md bg-fg-brand-primary" style={{ width: `${pct}%` }} />
       </div>
-      <span className="shrink-0 text-sm font-medium text-secondary tabular-nums">{pct}%</span>
+      <span className="shrink-0 text-sm font-medium text-fg-secondary tabular-nums">{pct}%</span>
     </div>
   );
 }
@@ -434,8 +434,8 @@ export function ProgressSteps({
             {i + 1}
           </a>
           <div className="pt-1">
-            <p className="text-sm font-semibold text-secondary">{s.title}</p>
-            <p className="text-sm text-tertiary">{s.description}</p>
+            <p className="text-sm font-semibold text-fg-secondary">{s.title}</p>
+            <p className="text-sm text-fg-tertiary">{s.description}</p>
           </div>
         </li>
       ))}

@@ -94,7 +94,7 @@ export const SelectItem = ({
             (state.isFocused ||
               state.isHovered ||
               (state.isSelected && selectionIndicator !== "checkbox")) &&
-              "bg-primary_hover",
+              "bg-bg-primary_hover",
             state.isDisabled && "cursor-not-allowed opacity-50",
             state.isFocusVisible && "ring-2 ring-focus-ring ring-inset",
 
@@ -130,7 +130,7 @@ export const SelectItem = ({
             <AriaText
               slot="label"
               className={cx(
-                "truncate font-medium whitespace-nowrap text-primary",
+                "truncate font-medium whitespace-nowrap text-fg-primary",
                 sizes[size].text,
               )}
             >
@@ -140,7 +140,7 @@ export const SelectItem = ({
             {supportingText && (
               <AriaText
                 slot="description"
-                className={cx("whitespace-nowrap text-tertiary", sizes[size].text)}
+                className={cx("whitespace-nowrap text-fg-tertiary", sizes[size].text)}
               >
                 {supportingText}
               </AriaText>

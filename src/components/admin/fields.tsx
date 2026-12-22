@@ -8,10 +8,10 @@ import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export const adminControl = cn(
-  "w-full rounded-lg bg-primary px-3.5 py-2.5 text-md text-primary shadow-xs ring-1 ring-primary ring-inset outline-none",
+  "w-full rounded-lg bg-bg-primary px-3.5 py-2.5 text-md text-fg-primary shadow-xs ring-1 ring-border-primary ring-inset outline-none",
   "transition-shadow duration-100 ease-linear placeholder:text-placeholder",
   "focus:ring-2 focus:ring-brand",
-  "disabled:cursor-not-allowed disabled:bg-secondary disabled:text-quaternary disabled:ring-secondary",
+  "disabled:cursor-not-allowed disabled:bg-bg-secondary disabled:text-quaternary disabled:ring-border-secondary",
   "aria-invalid:ring-error_subtle aria-invalid:focus:ring-2 aria-invalid:focus:ring-error",
 );
 
@@ -34,7 +34,7 @@ function Message({ id, hint, error }: { id: string; hint?: ReactNode; error?: st
     );
   if (hint)
     return (
-      <p id={`${id}-hint`} className="text-sm text-tertiary">
+      <p id={`${id}-hint`} className="text-sm text-fg-tertiary">
         {hint}
       </p>
     );
@@ -55,7 +55,7 @@ function Shell({
     <div className={cn("flex flex-col gap-1.5", className)}>
       <label
         htmlFor={id}
-        className={cn("text-sm font-medium text-secondary", hideLabel && "sr-only")}
+        className={cn("text-sm font-medium text-fg-secondary", hideLabel && "sr-only")}
       >
         {label}
         <Required show={required} />
@@ -174,7 +174,7 @@ export function Checkbox({ label, hint, error, id, className, required, ...props
             aria-invalid={error ? true : undefined}
             aria-describedby={describedBy(fieldId, hint, error)}
             className={cn(
-              "peer size-4 cursor-pointer appearance-none rounded bg-primary ring-1 ring-primary ring-inset",
+              "peer size-4 cursor-pointer appearance-none rounded bg-bg-primary ring-1 ring-border-primary ring-inset",
               "checked:bg-brand-solid checked:ring-brand-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
               "aria-invalid:ring-error",
               className,
@@ -196,7 +196,7 @@ export function Checkbox({ label, hint, error, id, className, required, ...props
             />
           </svg>
         </span>
-        <span className="min-w-0 text-sm font-medium text-secondary">
+        <span className="min-w-0 text-sm font-medium text-fg-secondary">
           {label}
           <Required show={required} />
         </span>
@@ -234,9 +234,9 @@ export function Switch({ label, hint, id, className, ...props }: Omit<ChoiceProp
         />
       </span>
       <span className="min-w-0">
-        <span className="block text-sm font-medium text-secondary">{label}</span>
+        <span className="block text-sm font-medium text-fg-secondary">{label}</span>
         {hint && (
-          <span id={`${fieldId}-hint`} className="block text-sm text-tertiary">
+          <span id={`${fieldId}-hint`} className="block text-sm text-fg-tertiary">
             {hint}
           </span>
         )}

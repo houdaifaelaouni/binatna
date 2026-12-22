@@ -22,10 +22,10 @@ export async function WalletKeys() {
   return (
     <form id="wallet" action={saveWalletKeys} autoComplete="off" className="mt-10 scroll-mt-24">
       <div className="mb-4">
-        <h2 className="text-md font-semibold tracking-tight text-primary">
+        <h2 className="text-md font-semibold tracking-tight text-fg-primary">
           Tickets en el móvil (Wallet)
         </h2>
-        <p className="mt-0.5 text-sm text-tertiary">
+        <p className="mt-0.5 text-sm text-fg-tertiary">
           Con estas claves, cada ticket muestra «Añadir a Google Wallet» y «Añadir a Apple Wallet».
           Sin ellas, los botones no salen. Se guardan cifradas y no se vuelven a mostrar.
         </p>

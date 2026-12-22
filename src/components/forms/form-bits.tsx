@@ -57,12 +57,12 @@ export function FormAlert({ message }: { message: string }) {
 
 export function FormSuccess({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div role="status" className="rounded-2xl border border-secondary bg-white p-6 shadow-lg">
+    <div role="status" className="rounded-2xl border border-border-secondary bg-white p-6 shadow-lg">
       <span className="flex size-12 items-center justify-center rounded-full bg-success/10 text-success">
         <CircleCheck aria-hidden size={24} />
       </span>
       <h2 className="mt-4 text-display-sm">{title}</h2>
-      <div className="mt-2 text-tertiary">{children}</div>
+      <div className="mt-2 text-fg-tertiary">{children}</div>
     </div>
   );
 }

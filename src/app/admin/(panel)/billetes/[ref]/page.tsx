@@ -133,7 +133,7 @@ export default async function Checkin({
             </tbody>
           </Table>
         ) : (
-          <p className="px-4 pb-5 text-sm text-tertiary md:px-5">
+          <p className="px-4 pb-5 text-sm text-fg-tertiary md:px-5">
             El cliente aún no ha escrito los nombres de los pasajeros ({b.travellers} plazas).
             Teléfono: {b.phone ?? "-"}.
           </p>

@@ -46,8 +46,8 @@ export function TourCard({
   const date = next ? dateParts(next.startsAt, locale) : null;
 
   return (
-    <article className="group relative flex w-full flex-col overflow-hidden rounded-2xl bg-primary ring-1 ring-secondary ring-inset transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+    <article className="group relative flex w-full flex-col overflow-hidden rounded-2xl bg-bg-primary ring-1 ring-border-secondary ring-inset transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-border-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      <div className="relative aspect-[4/3] overflow-hidden bg-bg-secondary">
         {tour.image && (
           <Image
             src={tour.image.url}
@@ -66,12 +66,12 @@ export function TourCard({
         {date && (
           <div
             aria-hidden
-            className="absolute top-3 start-3 flex min-w-12 flex-col items-center rounded-lg bg-primary/95 px-2 py-1 text-center shadow-sm ring-1 ring-black/5 backdrop-blur"
+            className="absolute top-3 start-3 flex min-w-12 flex-col items-center rounded-lg bg-bg-primary/95 px-2 py-1 text-center shadow-sm ring-1 ring-black/5 backdrop-blur"
           >
-            <span className="text-[11px] font-medium tracking-[0.06em] text-brand-secondary uppercase">
+            <span className="text-[11px] font-medium tracking-[0.06em] text-fg-brand-secondary uppercase">
               {date.month}
             </span>
-            <span className="text-lg leading-6 font-semibold tracking-tight text-primary">
+            <span className="text-lg leading-6 font-semibold tracking-tight text-fg-primary">
               {date.day}
             </span>
           </div>
@@ -89,7 +89,7 @@ export function TourCard({
           </div>
         )}
         {tour.area && (
-          <p className="absolute bottom-3 start-3 inline-flex items-center gap-1 rounded-full bg-primary/95 px-2.5 py-1 text-xs font-medium text-secondary shadow-sm ring-1 ring-black/5 backdrop-blur">
+          <p className="absolute bottom-3 start-3 inline-flex items-center gap-1 rounded-full bg-bg-primary/95 px-2.5 py-1 text-xs font-medium text-fg-secondary shadow-sm ring-1 ring-black/5 backdrop-blur">
             <MapPin aria-hidden className="size-3.5 text-fg-brand-primary" />
             {t(tour.area)}
           </p>
@@ -97,7 +97,7 @@ export function TourCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-5 pt-4 pb-5">
-        <h3 className="text-lg leading-snug font-semibold tracking-tight text-primary">
+        <h3 className="text-lg leading-snug font-semibold tracking-tight text-fg-primary">
           <Link
             href={href}
             className="line-clamp-2 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none group-focus-within:underline"
@@ -106,9 +106,9 @@ export function TourCard({
           </Link>
         </h3>
         {tour.summary && (
-          <p className="line-clamp-2 text-sm leading-relaxed text-tertiary">{tour.summary}</p>
+          <p className="line-clamp-2 text-sm leading-relaxed text-fg-tertiary">{tour.summary}</p>
         )}
-        <ul className="mt-auto flex flex-col gap-2 pt-1 text-sm text-secondary">
+        <ul className="mt-auto flex flex-col gap-2 pt-1 text-sm text-fg-secondary">
           <li className="flex items-start gap-2.5">
             <IconDot accent>
               <Calendar aria-hidden className="size-3.5" />
@@ -155,23 +155,23 @@ export function TourCard({
       <div
         className={
           past
-            ? "flex items-center justify-between gap-4 border-t border-secondary bg-secondary px-5 py-4 text-primary transition-colors duration-200 group-hover:bg-brand-primary motion-reduce:transition-none"
+            ? "flex items-center justify-between gap-4 border-t border-border-secondary bg-bg-secondary px-5 py-4 text-fg-primary transition-colors duration-200 group-hover:bg-brand-primary motion-reduce:transition-none"
             : "flex items-center justify-between gap-4 border-t-4 border-yellow bg-brand-solid px-5 py-4 text-white transition-colors duration-200 group-hover:bg-brand-solid_hover motion-reduce:transition-none"
         }
       >
         <span aria-hidden className="inline-flex items-center gap-2 text-base font-semibold">
           {past ? t("Ver programa") : t("Ver viaje")}
           <ArrowRight
-            className={`size-5 ${past ? "text-brand-secondary" : "text-yellow"} transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none`}
+            className={`size-5 ${past ? "text-fg-brand-secondary" : "text-yellow"} transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none`}
           />
         </span>
         {price !== null && (
           <span className="flex flex-col items-end leading-none">
             <span
-              className={`text-xl font-semibold tracking-tight ${past ? "text-brand-secondary" : "text-yellow"}`}
+              className={`text-xl font-semibold tracking-tight ${past ? "text-fg-brand-secondary" : "text-yellow"}`}
             >
               {formatPrice(price, locale)}
-              <span className={`text-sm font-medium ${past ? "text-tertiary" : "text-white"}`}>
+              <span className={`text-sm font-medium ${past ? "text-fg-tertiary" : "text-white"}`}>
                 {" "}
                 / {t("persona")}
               </span>
@@ -189,7 +189,7 @@ function IconDot({ children, accent = false }: { children: ReactNode; accent?: b
     <span
       className={
         accent
-          ? "flex size-6 shrink-0 items-center justify-center rounded-full bg-yellow/25 text-brand-secondary"
+          ? "flex size-6 shrink-0 items-center justify-center rounded-full bg-yellow/25 text-fg-brand-secondary"
           : "flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-primary text-fg-brand-primary"
       }
     >

@@ -9,7 +9,7 @@ import { cx, sortCx } from "@/components/uui/utils/cx";
 
 const styles = sortCx({
   root: "group relative flex max-h-8 w-full cursor-pointer items-center rounded-md outline-focus-ring transition duration-100 ease-linear select-none hover:bg-tertiary focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2",
-  rootSelected: "bg-primary shadow-xs ring-1 ring-secondary ring-inset hover:bg-primary",
+  rootSelected: "bg-bg-primary shadow-xs ring-1 ring-border-secondary ring-inset hover:bg-bg-primary",
 });
 
 /**
@@ -80,9 +80,9 @@ export const NavItemBase = (props: NavItemBaseProps) => {
   const labelElement = (
     <span
       className={cx(
-        "flex-1 text-sm font-medium text-tertiary transition-inherit-all group-hover/item:text-primary",
+        "flex-1 text-sm font-medium text-fg-tertiary transition-inherit-all group-hover/item:text-fg-primary",
         truncate && "truncate",
-        current && "text-primary",
+        current && "text-fg-primary",
       )}
     >
       {children}

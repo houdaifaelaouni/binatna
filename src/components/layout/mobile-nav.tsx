@@ -50,7 +50,7 @@ export function MobileNav({ nav: primaryNav }: { nav: NavLink[] }) {
         className={iconButtonClasses(
           "soft",
           "md",
-          "size-9 rounded-lg bg-primary text-fg-tertiary ring-1 ring-secondary ring-inset hover:bg-secondary hover:text-fg-primary",
+          "size-9 rounded-lg bg-bg-primary text-fg-tertiary ring-1 ring-border-secondary ring-inset hover:bg-bg-secondary hover:text-fg-primary",
         )}
         aria-label={t("Abrir menú")}
         aria-haspopup="dialog"
@@ -63,9 +63,9 @@ export function MobileNav({ nav: primaryNav }: { nav: NavLink[] }) {
         ref={dialogRef}
         onClose={() => setOpen(false)}
         aria-label={t("Menú")}
-        className="m-0 ms-auto h-dvh max-h-dvh w-[min(22rem,88vw)] max-w-none rounded-s-2xl bg-white p-0 text-primary backdrop:bg-ink/40 backdrop:backdrop-blur-sm"
+        className="m-0 ms-auto h-dvh max-h-dvh w-[min(22rem,88vw)] max-w-none rounded-s-2xl bg-white p-0 text-fg-primary backdrop:bg-ink/40 backdrop:backdrop-blur-sm"
       >
-        <div className="flex h-16 items-center justify-between border-b border-secondary px-6">
+        <div className="flex h-16 items-center justify-between border-b border-border-secondary px-6">
           <span className="text-lg font-semibold tracking-tight">{t("Menú")}</span>
           <button
             type="button"
@@ -88,7 +88,7 @@ export function MobileNav({ nav: primaryNav }: { nav: NavLink[] }) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block rounded-lg px-3 py-2.5 font-medium hover:bg-secondary"
+                  className="block rounded-lg px-3 py-2.5 font-medium hover:bg-bg-secondary"
                 >
                   {t(item.label)}
                 </Link>
@@ -98,7 +98,7 @@ export function MobileNav({ nav: primaryNav }: { nav: NavLink[] }) {
                       <li key={child.href}>
                         <Link
                           href={child.href}
-                          className="block rounded-lg py-2.5 pe-3 ps-6 text-sm text-tertiary hover:bg-secondary hover:text-primary"
+                          className="block rounded-lg py-2.5 pe-3 ps-6 text-sm text-fg-tertiary hover:bg-bg-secondary hover:text-fg-primary"
                         >
                           {t(child.label)}
                         </Link>
@@ -110,8 +110,8 @@ export function MobileNav({ nav: primaryNav }: { nav: NavLink[] }) {
             ))}
           </ul>
         </nav>
-        <div className="border-t border-secondary p-6">
-          <p className="mb-3 text-sm font-medium text-tertiary">{t("Idioma")}</p>
+        <div className="border-t border-border-secondary p-6">
+          <p className="mb-3 text-sm font-medium text-fg-tertiary">{t("Idioma")}</p>
           <LanguageLinks locale={locale} />
         </div>
       </dialog>

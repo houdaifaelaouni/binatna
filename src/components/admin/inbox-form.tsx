@@ -40,7 +40,7 @@ export function Facts({ items }: { items: [string, React.ReactNode][] }) {
     <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[180px_1fr]">
       {items.map(([k, v]) => (
         <div key={k} className="contents">
-          <dt className="text-tertiary">{k}</dt>
+          <dt className="text-fg-tertiary">{k}</dt>
           <dd className="font-semibold break-words">{v}</dd>
         </div>
       ))}

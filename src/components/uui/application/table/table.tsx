@@ -77,7 +77,7 @@ const TableCardRoot = ({
       <div
         {...props}
         className={cx(
-          "overflow-hidden rounded-xl bg-primary shadow-xs ring-1 ring-secondary",
+          "overflow-hidden rounded-xl bg-bg-primary shadow-xs ring-1 ring-border-secondary",
           className,
         )}
       >
@@ -112,14 +112,14 @@ const TableCardHeader = ({
   return (
     <div
       className={cx(
-        "relative flex flex-col items-start gap-4 border-b border-secondary bg-primary px-4 md:flex-row",
+        "relative flex flex-col items-start gap-4 border-b border-border-secondary bg-bg-primary px-4 md:flex-row",
         size === "sm" ? "py-4 md:px-5" : "py-5 md:px-6",
         className,
       )}
     >
       <div className="flex flex-1 flex-col gap-0.5">
         <div className="flex items-center gap-2">
-          <h2 className="text-md font-semibold text-primary">{title}</h2>
+          <h2 className="text-md font-semibold text-fg-primary">{title}</h2>
           {badge ? (
             isValidElement(badge) ? (
               badge
@@ -130,7 +130,7 @@ const TableCardHeader = ({
             )
           ) : null}
         </div>
-        {description && <p className="text-sm text-tertiary">{description}</p>}
+        {description && <p className="text-sm text-fg-tertiary">{description}</p>}
       </div>
       {contentTrailing}
     </div>
@@ -192,7 +192,7 @@ const TableHeader = <T extends object>({
       {...props}
       className={(state) =>
         cx(
-          "relative bg-secondary",
+          "relative bg-bg-secondary",
           size === "sm" ? "h-9" : "h-11",
 
           // Row border—using an "after" pseudo-element to avoid the border taking up space.
@@ -316,9 +316,9 @@ const TableRow = <T extends object>({
       {...props}
       className={(state) =>
         cx(
-          "relative outline-focus-ring transition-colors after:pointer-events-none hover:bg-secondary focus-visible:outline-2 focus-visible:-outline-offset-2",
+          "relative outline-focus-ring transition-colors after:pointer-events-none hover:bg-bg-secondary focus-visible:outline-2 focus-visible:-outline-offset-2",
           size === "sm" ? "h-14" : "h-18",
-          highlightSelectedRow && "selected:bg-secondary",
+          highlightSelectedRow && "selected:bg-bg-secondary",
 
           // Row border—using an "after" pseudo-element to avoid the border taking up space.
           "[&>td]:after:absolute [&>td]:after:inset-x-0 [&>td]:after:bottom-0 [&>td]:after:h-px [&>td]:after:w-full [&>td]:after:bg-border-secondary last:[&>td]:after:hidden [&>td]:focus-visible:after:opacity-0 focus-visible:[&>td]:after:opacity-0",
@@ -362,7 +362,7 @@ const TableCell = ({ className, children, size: sizeProp, ...props }: TableCellP
       {...props}
       className={(state) =>
         cx(
-          "relative text-sm text-tertiary outline-focus-ring focus-visible:z-1 focus-visible:outline-2 focus-visible:-outline-offset-2",
+          "relative text-sm text-fg-tertiary outline-focus-ring focus-visible:z-1 focus-visible:outline-2 focus-visible:-outline-offset-2",
           size === "sm" && "px-5 py-3",
           size === "md" && "px-6 py-4",
 

@@ -67,12 +67,12 @@ export function Tracking({ config }: { config: TrackingConfig }) {
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-title"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-xl bg-primary p-4 shadow-xl ring-1 ring-secondary md:p-5"
+      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-xl bg-bg-primary p-4 shadow-xl ring-1 ring-border-secondary md:p-5"
     >
-      <p id="cookie-title" className="font-semibold text-primary">
+      <p id="cookie-title" className="font-semibold text-fg-primary">
         {t("Cookies")}
       </p>
-      <p className="mt-1 text-sm text-tertiary">
+      <p className="mt-1 text-sm text-fg-tertiary">
         {t(
           "Usamos cookies de medición y publicidad (Meta, TikTok, Google) para saber qué anuncios funcionan. Solo se activan si aceptas.",
         )}{" "}
@@ -106,7 +106,7 @@ export function CookieSettingsButton() {
   return (
     <button
       type="button"
-      className="hover:text-primary"
+      className="hover:text-fg-primary"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
     >
       {t("Preferencias de cookies")}

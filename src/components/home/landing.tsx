@@ -61,7 +61,7 @@ export function AnnouncementBar({ next, locale }: { next: NextTrip; locale: Loca
   const t = createT(locale);
   const { tour, departure } = next;
   return (
-    <div className="hidden border-b border-brand-100 bg-brand-primary text-sm text-brand-secondary md:block">
+    <div className="hidden border-b border-brand-100 bg-brand-primary text-sm text-fg-brand-secondary md:block">
       <p className="container-site flex min-h-10 flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2 text-center">
         <span className="font-semibold">{t("Próxima salida:")}</span>
         <span className="first-letter:uppercase">{formatDateLong(departure.startsAt, locale)}</span>
@@ -74,7 +74,7 @@ export function AnnouncementBar({ next, locale }: { next: NextTrip; locale: Loca
         )}
         <Link
           href={`/excursiones/${tour.slug}`}
-          className="inline-flex items-center gap-1 font-semibold underline underline-offset-2 hover:text-brand-secondary_hover"
+          className="inline-flex items-center gap-1 font-semibold underline underline-offset-2 hover:text-fg-brand-secondary_hover"
         >
           {t("Reservar plaza")}
           <ArrowRight aria-hidden className="size-3.5" />
@@ -222,7 +222,7 @@ function NextTripCard({ next, locale }: { next: NonNullable<NextTrip>; locale: L
     <TicketMotion className="relative z-10 w-full max-w-md drop-shadow-[0_10px_18px_rgb(0_0_0/0.22)] lg:w-[360px]">
       <Link
         href={`/excursiones/${tour.slug}`}
-        className="group block overflow-hidden rounded-2xl bg-primary text-primary"
+        className="group block overflow-hidden rounded-2xl bg-bg-primary text-fg-primary"
         style={{ mask: TICKET_NOTCH_MASK, WebkitMask: TICKET_NOTCH_MASK }}
       >
         <span data-ticket-photo className="relative block h-36 overflow-hidden bg-ink">
@@ -239,7 +239,7 @@ function NextTripCard({ next, locale }: { next: NonNullable<NextTrip>; locale: L
             aria-hidden
             className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent"
           />
-          <span className="absolute top-3 start-3 flex min-w-14 flex-col items-center rounded-lg bg-white/95 px-2 py-1.5 text-center text-brand-secondary shadow-sm">
+          <span className="absolute top-3 start-3 flex min-w-14 flex-col items-center rounded-lg bg-white/95 px-2 py-1.5 text-center text-fg-brand-secondary shadow-sm">
             <span className="text-[11px] font-medium tracking-[0.06em] uppercase">
               {date.month}
             </span>
@@ -250,17 +250,17 @@ function NextTripCard({ next, locale }: { next: NonNullable<NextTrip>; locale: L
           </span>
         </span>
         <span aria-hidden className="relative block px-5">
-          <span data-ticket-perf className="block border-t-2 border-dashed border-secondary" />
+          <span data-ticket-perf className="block border-t-2 border-dashed border-border-secondary" />
         </span>
         <span data-ticket-stub className="flex items-center gap-4 px-5 pt-3 pb-4">
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-medium text-quaternary">
               {t("Próxima salida")} · {formatTime(departure.startsAt, locale)}
             </span>
-            <span className="mt-0.5 line-clamp-2 block text-sm font-semibold text-primary">
+            <span className="mt-0.5 line-clamp-2 block text-sm font-semibold text-fg-primary">
               {tour.title}
             </span>
-            <span className="mt-0.5 block text-sm text-tertiary">
+            <span className="mt-0.5 block text-sm text-fg-tertiary">
               {departure.seatsLeft === 1
                 ? t("1 plaza libre")
                 : t("{n} plazas libres", { n: departure.seatsLeft })}
@@ -286,12 +286,12 @@ export function DestinationStrip({
   const t = createT(locale);
   return (
     <section aria-labelledby="destinos-strip" className="container-site py-14 md:py-20">
-      <p className="text-[13px] font-medium tracking-[0.03em] text-brand-secondary">
+      <p className="text-[13px] font-medium tracking-[0.03em] text-fg-brand-secondary">
         {t("Destinos")}
       </p>
       <h2
         id="destinos-strip"
-        className="mt-3 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]"
+        className="mt-3 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]"
       >
         {t("Nuestros destinos")}
       </h2>
@@ -303,7 +303,7 @@ export function DestinationStrip({
               <li key={d.area} data-reveal>
                 <Link
                   href={catalogHref({ zona: d.area })}
-                  className="group relative flex aspect-[3/4] items-end overflow-hidden rounded-2xl bg-ink ring-1 ring-secondary ring-inset"
+                  className="group relative flex aspect-[3/4] items-end overflow-hidden rounded-2xl bg-ink ring-1 ring-border-secondary ring-inset"
                 >
                   {photo ? (
                     <Image
@@ -360,9 +360,9 @@ export function WhyBinatna({
 }) {
   const t = createT(locale);
   return (
-    <section aria-labelledby="por-que-heading" className="border-t border-secondary py-16 md:py-24">
+    <section aria-labelledby="por-que-heading" className="border-t border-border-secondary py-16 md:py-24">
       <div className="container-site grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-        <div className="relative order-last aspect-[4/5] overflow-hidden rounded-2xl bg-brand-primary ring-1 ring-secondary ring-inset lg:order-first">
+        <div className="relative order-last aspect-[4/5] overflow-hidden rounded-2xl bg-brand-primary ring-1 ring-border-secondary ring-inset lg:order-first">
           {photo && (
             <Image
               src={photo.url}
@@ -384,7 +384,7 @@ export function WhyBinatna({
                 <li
                   key={title}
                   data-reason
-                  className="group relative flex gap-4 overflow-hidden rounded-xl bg-primary p-4 ps-5 ring-1 ring-secondary transition-shadow duration-200 ring-inset hover:shadow-md motion-reduce:transition-none"
+                  className="group relative flex gap-4 overflow-hidden rounded-xl bg-bg-primary p-4 ps-5 ring-1 ring-border-secondary transition-shadow duration-200 ring-inset hover:shadow-md motion-reduce:transition-none"
                 >
                   <span
                     aria-hidden
@@ -401,10 +401,10 @@ export function WhyBinatna({
                     </span>
                   </span>
                   <div>
-                    <h3 className="text-md font-semibold tracking-tight text-primary">
+                    <h3 className="text-md font-semibold tracking-tight text-fg-primary">
                       {t(title)}
                     </h3>
-                    <p className="mt-1 text-sm text-tertiary">{t(body)}</p>
+                    <p className="mt-1 text-sm text-fg-tertiary">{t(body)}</p>
                   </div>
                 </li>
               );
@@ -433,7 +433,7 @@ export function HomeFaq({
   if (faqs.length === 0) return null;
   const t = createT(locale);
   return (
-    <section aria-labelledby="faq-heading" className="border-t border-secondary py-16 md:py-24">
+    <section aria-labelledby="faq-heading" className="border-t border-border-secondary py-16 md:py-24">
       <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div>
           <SectionHeader
@@ -460,17 +460,17 @@ export function HomeFaq({
             </a>
           </div>
         </div>
-        <div className="divide-y divide-secondary border-y border-secondary">
+        <div className="divide-y divide-secondary border-y border-border-secondary">
           {faqs.map((f) => (
             <details key={f.id} className="group py-1">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md py-4 text-md font-semibold text-primary [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md py-4 text-md font-semibold text-fg-primary [&::-webkit-details-marker]:hidden">
                 {t(f.question)}
                 <ChevronDown
                   aria-hidden
                   className="size-5 shrink-0 text-fg-quaternary transition-transform group-open:rotate-180 motion-reduce:transition-none"
                 />
               </summary>
-              <p className="pb-5 text-md whitespace-pre-line text-tertiary">{t(f.answer)}</p>
+              <p className="pb-5 text-md whitespace-pre-line text-fg-tertiary">{t(f.answer)}</p>
             </details>
           ))}
         </div>

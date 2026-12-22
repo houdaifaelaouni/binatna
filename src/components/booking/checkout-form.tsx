@@ -69,7 +69,7 @@ export function CheckoutForm({
         {state.status === "error" && <FormAlert message={state.message} />}
 
         <FormCard title="Detalles de facturación">
-          <div className="rounded-xl border border-secondary p-4">
+          <div className="rounded-xl border border-border-secondary p-4">
             <QuantityStepper
               label={t("Viajeros")}
               hint={t("Quedan {n} plazas en esta salida.", { n: seatsLeft })}
@@ -124,7 +124,7 @@ export function CheckoutForm({
                 {pickupPoints.map((point, i) => (
                   <label
                     key={point}
-                    className="flex cursor-pointer items-start gap-3 rounded-xl p-4 ring-1 ring-secondary ring-inset has-[:checked]:bg-brand-primary_alt has-[:checked]:ring-2 has-[:checked]:ring-brand"
+                    className="flex cursor-pointer items-start gap-3 rounded-xl p-4 ring-1 ring-border-secondary ring-inset has-[:checked]:bg-brand-primary_alt has-[:checked]:ring-2 has-[:checked]:ring-brand"
                   >
                     <input
                       type="radio"
@@ -138,7 +138,7 @@ export function CheckoutForm({
                       }
                       className="mt-1 size-4 accent-brand-600"
                     />
-                    <span className="text-sm text-primary">{pickupLabel(point)}</span>
+                    <span className="text-sm text-fg-primary">{pickupLabel(point)}</span>
                   </label>
                 ))}
               </div>
@@ -164,17 +164,17 @@ export function CheckoutForm({
       </div>
 
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="rounded-3xl bg-secondary p-6 ring-1 ring-secondary ring-inset md:p-7">
-          <h2 className="text-xl font-semibold tracking-tight text-primary">{t("Tu pedido")}</h2>
+        <div className="rounded-3xl bg-bg-secondary p-6 ring-1 ring-border-secondary ring-inset md:p-7">
+          <h2 className="text-xl font-semibold tracking-tight text-fg-primary">{t("Tu pedido")}</h2>
           {summary}
           <p
             className="mt-4 flex items-baseline justify-between border-t border-dashed border-primary pt-4"
             aria-live="polite"
           >
-            <span className="font-semibold text-primary">
+            <span className="font-semibold text-fg-primary">
               {t("Total")} ({travellers > 0 ? travellers : "–"} × {formatPrice(unitCents, locale)})
             </span>
-            <span className="text-display-xs font-semibold text-primary">
+            <span className="text-display-xs font-semibold text-fg-primary">
               {travellers > 0 && travellers <= max
                 ? formatPrice(unitCents * travellers, locale)
                 : "–"}
@@ -238,7 +238,7 @@ export function CheckoutForm({
                   })
                 : t("Confirmar y pagar")}
           </button>
-          <p className="mt-3 text-center text-sm text-tertiary">
+          <p className="mt-3 text-center text-sm text-fg-tertiary">
             {t("Guardamos tus plazas 15 minutos mientras completas el pago.")}
           </p>
         </div>

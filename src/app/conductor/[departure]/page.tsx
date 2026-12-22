@@ -14,8 +14,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  */
 export default function DriverPage({ params, searchParams }: PageProps<"/conductor/[departure]">) {
   return (
-    <main className="mx-auto min-h-dvh max-w-lg bg-primary px-4 py-5">
-      <Suspense fallback={<p className="text-tertiary">Cargando…</p>}>
+    <main className="mx-auto min-h-dvh max-w-lg bg-bg-primary px-4 py-5">
+      <Suspense fallback={<p className="text-fg-tertiary">Cargando…</p>}>
         <Driver params={params} searchParams={searchParams} />
       </Suspense>
     </main>

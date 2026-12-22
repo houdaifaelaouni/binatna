@@ -55,10 +55,10 @@ async function Ticket({
   if (editing) {
     return (
       <>
-        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
           {bundle.completedAt ? t("Editar pasajeros") : t("Datos de los pasajeros")}
         </h1>
-        <p className="mt-2 mb-6 text-tertiary">
+        <p className="mt-2 mb-6 text-fg-tertiary">
           {t("Escribe el nombre de cada viajero. Te enviaremos el ticket a {email}.", {
             email: booking.email,
           })}
@@ -86,10 +86,10 @@ async function Ticket({
       <p className="text-sm font-semibold tracking-wide text-success uppercase">
         {t("Ticket listo")}
       </p>
-      <h1 className="mt-1 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+      <h1 className="mt-1 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
         {t("Aquí tienes tu ticket")}
       </h1>
-      <p className="mt-2 text-tertiary" role={sent ? "status" : undefined}>
+      <p className="mt-2 text-fg-tertiary" role={sent ? "status" : undefined}>
         {sent
           ? t("Te lo hemos enviado a {email}. Si no lo ves, revisa la carpeta de spam.", {
               email: booking.email,
@@ -97,7 +97,7 @@ async function Ticket({
           : t("Muéstralo en el móvil o impreso el día de la excursión.")}
       </p>
       {walletFailed && (
-        <p role="status" className="mt-4 rounded-xl bg-secondary px-4 py-3 text-sm text-secondary">
+        <p role="status" className="mt-4 rounded-xl bg-bg-secondary px-4 py-3 text-sm text-fg-secondary">
           {t(
             "No hemos podido preparar el pase para el móvil. Usa el PDF o este ticket, valen igual.",
           )}

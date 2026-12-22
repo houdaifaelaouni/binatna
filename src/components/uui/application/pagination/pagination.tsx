@@ -40,9 +40,9 @@ const PaginationItem = ({
       isCurrent={isCurrent}
       className={({ isSelected }) =>
         cx(
-          "flex size-9 cursor-pointer items-center justify-center p-3 text-sm font-medium text-quaternary outline-focus-ring transition duration-100 ease-linear hover:bg-primary_hover hover:text-secondary focus-visible:z-10 focus-visible:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2",
+          "flex size-9 cursor-pointer items-center justify-center p-3 text-sm font-medium text-quaternary outline-focus-ring transition duration-100 ease-linear hover:bg-bg-primary_hover hover:text-fg-secondary focus-visible:z-10 focus-visible:bg-bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2",
           rounded ? "rounded-full" : "rounded-lg",
-          isSelected && "bg-primary_hover text-secondary",
+          isSelected && "bg-bg-primary_hover text-fg-secondary",
         )
       }
     >
@@ -112,7 +112,7 @@ export const PaginationPageDefault = ({
       page={page}
       total={total}
       className={cx(
-        "flex w-full items-center justify-between gap-3 border-t border-secondary pt-4 md:pt-5",
+        "flex w-full items-center justify-between gap-3 border-t border-border-secondary pt-4 md:pt-5",
         className,
       )}
     >
@@ -140,7 +140,7 @@ export const PaginationPageDefault = ({
                 ) : (
                   <Pagination.Ellipsis
                     key={index}
-                    className="flex size-9 shrink-0 items-center justify-center text-tertiary"
+                    className="flex size-9 shrink-0 items-center justify-center text-fg-tertiary"
                   >
                     &#8230;
                   </Pagination.Ellipsis>
@@ -187,7 +187,7 @@ export const PaginationPageMinimalCenter = ({
       page={page}
       total={total}
       className={cx(
-        "flex w-full items-center justify-between gap-3 border-t border-secondary pt-4 md:pt-5",
+        "flex w-full items-center justify-between gap-3 border-t border-border-secondary pt-4 md:pt-5",
         className,
       )}
     >
@@ -209,7 +209,7 @@ export const PaginationPageMinimalCenter = ({
                 ) : (
                   <Pagination.Ellipsis
                     key={index}
-                    className="flex size-9 shrink-0 items-center justify-center text-tertiary"
+                    className="flex size-9 shrink-0 items-center justify-center text-fg-tertiary"
                   >
                     &#8230;
                   </Pagination.Ellipsis>
@@ -249,7 +249,7 @@ export const PaginationCardDefault = ({
       {...props}
       page={page}
       total={total}
-      className="flex w-full items-center justify-between gap-3 border-t border-secondary px-4 py-3 md:px-6 md:pt-3 md:pb-4"
+      className="flex w-full items-center justify-between gap-3 border-t border-border-secondary px-4 py-3 md:px-6 md:pt-3 md:pb-4"
     >
       <div className="flex flex-1 justify-start">
         <Pagination.PrevTrigger asChild>
@@ -269,7 +269,7 @@ export const PaginationCardDefault = ({
                 ) : (
                   <Pagination.Ellipsis
                     key={index}
-                    className="flex size-9 shrink-0 items-center justify-center text-tertiary"
+                    className="flex size-9 shrink-0 items-center justify-center text-fg-tertiary"
                   >
                     &#8230;
                   </Pagination.Ellipsis>
@@ -323,7 +323,7 @@ export const PaginationCardMinimal = ({
   onPageSizeChange,
 }: PaginationCardMinimalProps) => {
   return (
-    <div className={cx("border-t border-secondary px-4 py-3 md:px-6 md:pt-3 md:pb-4", className)}>
+    <div className={cx("border-t border-border-secondary px-4 py-3 md:px-6 md:pt-3 md:pb-4", className)}>
       <MobilePagination page={page} total={total} onPageChange={onPageChange} />
 
       <nav
@@ -401,7 +401,7 @@ export const PaginationButtonGroup = ({
   return (
     <div
       className={cx(
-        "flex border-t border-secondary px-4 py-3 md:px-6 md:pt-3 md:pb-4",
+        "flex border-t border-border-secondary px-4 py-3 md:px-6 md:pt-3 md:pb-4",
         align === "left" && "justify-start",
         align === "center" && "justify-center",
         align === "right" && "justify-end",
@@ -476,7 +476,7 @@ export const PaginationCardAdvanced = ({
   onPageSizeChange,
 }: PaginationCardAdvancedProps) => {
   return (
-    <div className={cx("border-t border-secondary px-4 py-3 md:px-6 md:pt-3 md:pb-4", className)}>
+    <div className={cx("border-t border-border-secondary px-4 py-3 md:px-6 md:pt-3 md:pb-4", className)}>
       <Pagination.Root
         page={page}
         total={total}
@@ -506,7 +506,7 @@ export const PaginationCardAdvanced = ({
         <div
           className={cx("hidden items-center gap-2 md:flex", align === "center" && "order-last")}
         >
-          <span className="text-sm font-medium whitespace-nowrap text-secondary">
+          <span className="text-sm font-medium whitespace-nowrap text-fg-secondary">
             Rows per page
           </span>
           <Select
@@ -558,7 +558,7 @@ export const PaginationCardAdvanced = ({
                     ) : (
                       <Pagination.Ellipsis
                         key={index}
-                        className="flex size-9 shrink-0 items-center justify-center text-tertiary"
+                        className="flex size-9 shrink-0 items-center justify-center text-fg-tertiary"
                       >
                         &#8230;
                       </Pagination.Ellipsis>

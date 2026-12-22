@@ -14,9 +14,9 @@ const STEPS = ["Carrito", "Datos y pago", "Confirmación"];
 export function CheckoutBand({ current = 2 }: { current?: 1 | 2 | 3 }) {
   const t = useT();
   return (
-    <header className="border-b border-secondary bg-secondary">
+    <header className="border-b border-border-secondary bg-bg-secondary">
       <div className="container-detail flex flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between md:py-10">
-        <h1 className="text-3xl leading-[1.1] font-semibold tracking-[-0.035em] text-primary md:text-[2.5rem]">
+        <h1 className="text-3xl leading-[1.1] font-semibold tracking-[-0.035em] text-fg-primary md:text-[2.5rem]">
           {t("Finalizar compra")}
         </h1>
         <ol aria-label={t("Progreso de la compra")} className="flex items-center gap-3 text-sm">
@@ -34,8 +34,8 @@ export function CheckoutBand({ current = 2 }: { current?: 1 | 2 | 3 }) {
                   className={cn(
                     "flex size-7 items-center justify-center rounded-full text-xs font-semibold ring-1 ring-inset",
                     done && "bg-brand-solid text-white ring-transparent",
-                    active && "bg-primary-solid text-white ring-transparent",
-                    !done && !active && "bg-primary text-tertiary ring-primary",
+                    active && "bg-bg-primary-solid text-white ring-transparent",
+                    !done && !active && "bg-bg-primary text-fg-tertiary ring-border-primary",
                   )}
                 >
                   {done ? <Check aria-hidden className="size-4" /> : n}
@@ -43,7 +43,7 @@ export function CheckoutBand({ current = 2 }: { current?: 1 | 2 | 3 }) {
                 <span
                   className={cn(
                     "hidden sm:inline",
-                    active ? "font-semibold text-primary" : "text-tertiary",
+                    active ? "font-semibold text-fg-primary" : "text-fg-tertiary",
                   )}
                 >
                   {t(label)}
@@ -66,8 +66,8 @@ export function CheckoutBand({ current = 2 }: { current?: 1 | 2 | 3 }) {
 export function FormCard({ title, children }: { title: string; children: ReactNode }) {
   const t = useT();
   return (
-    <section className="rounded-3xl bg-primary p-6 shadow-xs ring-1 ring-secondary ring-inset md:p-8">
-      <h2 className="mb-5 text-xl font-semibold tracking-tight text-primary">{t(title)}</h2>
+    <section className="rounded-3xl bg-bg-primary p-6 shadow-xs ring-1 ring-border-secondary ring-inset md:p-8">
+      <h2 className="mb-5 text-xl font-semibold tracking-tight text-fg-primary">{t(title)}</h2>
       <div className="space-y-5">{children}</div>
     </section>
   );
@@ -88,8 +88,8 @@ export function PaymentMethodCard({ provider }: { provider: PaymentProvider | "c
   const t = useT();
   return (
     <fieldset className="mt-6">
-      <legend className="mb-3 text-sm font-semibold text-primary">{t("Método de pago")}</legend>
-      <div className="rounded-2xl bg-primary p-4 ring-2 ring-brand">
+      <legend className="mb-3 text-sm font-semibold text-fg-primary">{t("Método de pago")}</legend>
+      <div className="rounded-2xl bg-bg-primary p-4 ring-2 ring-brand">
         <div className="flex items-start gap-3">
           <span
             aria-hidden
@@ -98,8 +98,8 @@ export function PaymentMethodCard({ provider }: { provider: PaymentProvider | "c
             <span className="size-2 rounded-full bg-brand-solid" />
           </span>
           <div>
-            <p className="font-semibold text-primary">{t("Tarjeta de crédito o débito")}</p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-sm text-tertiary">
+            <p className="font-semibold text-fg-primary">{t("Tarjeta de crédito o débito")}</p>
+            <p className="mt-0.5 flex items-center gap-1.5 text-sm text-fg-tertiary">
               <Lock aria-hidden className="size-3.5" />
               {provider ? t(GATEWAY[provider]) : t("Pago con tarjeta no disponible ahora mismo")}
             </p>
@@ -113,7 +113,7 @@ export function PaymentMethodCard({ provider }: { provider: PaymentProvider | "c
                 alt={m.name}
                 width={72}
                 height={45}
-                className="h-6 w-auto rounded ring-1 ring-secondary ring-inset"
+                className="h-6 w-auto rounded ring-1 ring-border-secondary ring-inset"
               />
             </li>
           ))}

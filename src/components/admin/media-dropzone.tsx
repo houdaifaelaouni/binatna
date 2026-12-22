@@ -32,7 +32,7 @@ export function MediaDropzone({ required = true }: { required?: boolean }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm font-medium text-secondary">Imagen</p>
+      <p className="text-sm font-medium text-fg-secondary">Imagen</p>
       <FileUploadDropZone
         accept={ACCEPT}
         maxSize={MAX}

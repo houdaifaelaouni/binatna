@@ -123,25 +123,25 @@ export function UtmBuilder({ pages }: { pages: { label: string; url: string }[] 
           onChange={(e) => setContent(e.target.value)}
         />
       </div>
-      <div className="flex items-center gap-3 rounded-lg bg-secondary p-3">
-        <code className="min-w-0 flex-1 text-xs break-all text-primary">
+      <div className="flex items-center gap-3 rounded-lg bg-bg-secondary p-3">
+        <code className="min-w-0 flex-1 text-xs break-all text-fg-primary">
           {url || "Elige una página"}
         </code>
         {url && <Copy text={url} />}
       </div>
       <div>
-        <p className="text-sm font-semibold text-primary">
+        <p className="text-sm font-semibold text-fg-primary">
           Parámetros dinámicos para pegar en cada plataforma
         </p>
-        <p className="text-sm text-tertiary">
+        <p className="text-sm text-fg-tertiary">
           Así cada anuncio se etiqueta solo con el nombre de su campaña y anuncio.
         </p>
         <ul className="mt-3 space-y-3">
           {DYNAMIC_PARAMS.map((d) => (
-            <li key={d.label} className="rounded-lg ring-1 ring-secondary">
-              <p className="px-3 pt-2 text-xs font-medium text-tertiary">{d.label}</p>
+            <li key={d.label} className="rounded-lg ring-1 ring-border-secondary">
+              <p className="px-3 pt-2 text-xs font-medium text-fg-tertiary">{d.label}</p>
               <div className="flex items-center gap-3 p-3 pt-1">
-                <code className="min-w-0 flex-1 text-xs break-all text-primary">{d.value}</code>
+                <code className="min-w-0 flex-1 text-xs break-all text-fg-primary">{d.value}</code>
                 <Copy text={d.value} />
               </div>
             </li>

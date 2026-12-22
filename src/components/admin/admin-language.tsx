@@ -184,7 +184,7 @@ export function AdminLanguageSwitch({ className }: { className?: string }) {
       role="group"
       aria-label="Idioma del panel"
       className={cx(
-        "inline-flex items-center rounded-lg bg-secondary p-0.5 ring-1 ring-secondary ring-inset",
+        "inline-flex items-center rounded-lg bg-bg-secondary p-0.5 ring-1 ring-border-secondary ring-inset",
         className,
       )}
       data-no-translate
@@ -200,8 +200,8 @@ export function AdminLanguageSwitch({ className }: { className?: string }) {
           className={cx(
             "rounded-md px-2 py-1 text-xs font-semibold transition-colors outline-focus-ring focus-visible:outline-2",
             lang === l.id
-              ? "bg-primary text-primary shadow-xs ring-1 ring-secondary"
-              : "text-tertiary hover:text-secondary",
+              ? "bg-bg-primary text-fg-primary shadow-xs ring-1 ring-border-secondary"
+              : "text-fg-tertiary hover:text-fg-secondary",
           )}
         >
           {l.short}

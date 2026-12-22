@@ -58,7 +58,7 @@ async function Confirmed({
     return (
       <>
         <Illustration name="lost" play="load" className="mb-4 aspect-[4/3] w-56 md:w-64" />
-        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
           {t("No encontramos esta reserva")}
         </h1>
       </>
@@ -69,10 +69,10 @@ async function Confirmed({
       <>
         <meta httpEquiv="refresh" content="5" />
         <Illustration name="phone" play="load" className="mb-4 aspect-[4/3] w-56 md:w-64" />
-        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
           {t("Estamos confirmando tu pago…")}
         </h1>
-        <p className="mt-2 text-tertiary" role="status">
+        <p className="mt-2 text-fg-tertiary" role="status">
           {t(
             "El banco nos está enviando la confirmación. Esta página se actualiza sola en unos segundos.",
           )}
@@ -86,7 +86,7 @@ async function Confirmed({
     return (
       <>
         <Illustration name="card" play="load" className="mb-4 aspect-[4/3] w-56 md:w-64" />
-        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
           {booking.status === "refunded" ? t("Reserva reembolsada") : t("Reserva cancelada")}
         </h1>
         <BookingSummary booking={booking} locale={locale} />
@@ -140,12 +140,12 @@ async function Confirmed({
       <p className="mt-2 text-sm font-semibold tracking-wide text-success uppercase">
         {t("Pago recibido")}
       </p>
-      <h1 className="mt-1 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+      <h1 className="mt-1 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
         {t("¡Reserva confirmada!")}
       </h1>
-      <p className="mt-2 text-tertiary">
+      <p className="mt-2 text-fg-tertiary">
         {t("Te hemos enviado la confirmación a")}{" "}
-        <strong className="text-primary">{booking.email}</strong>.{" "}
+        <strong className="text-fg-primary">{booking.email}</strong>.{" "}
         {t("Si no la ves, revisa la carpeta de spam.")}
       </p>
       <BookingSummary booking={booking} locale={locale} />
@@ -154,11 +154,11 @@ async function Confirmed({
         id="pasajeros"
         className="mt-8 scroll-mt-24 rounded-3xl border-2 border-dashed border-yellow bg-yellow/5 p-5 md:p-6"
       >
-        <p className="text-sm font-semibold tracking-wide text-brand-secondary uppercase">
+        <p className="text-sm font-semibold tracking-wide text-fg-brand-secondary uppercase">
           E-ticket
         </p>
         <h2 className="mt-1 text-display-sm">{t("Tu ticket está listo")}</h2>
-        <p className="mt-1 mb-4 text-tertiary">
+        <p className="mt-1 mb-4 text-fg-tertiary">
           {t("Te lo hemos enviado por email. También puedes verlo y descargarlo aquí.")}
         </p>
         <div className="flex flex-wrap gap-3">
@@ -176,7 +176,7 @@ async function Confirmed({
         <p className="mt-4 text-sm">
           <Link
             href={`/reservar/ticket?id=${booking.id}&editar=1`}
-            className="font-medium text-brand-secondary underline"
+            className="font-medium text-fg-brand-secondary underline"
           >
             {bundle.completedAt
               ? t("Editar pasajeros")

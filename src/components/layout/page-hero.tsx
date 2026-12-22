@@ -20,7 +20,7 @@ export function PageHero({
   compact?: boolean;
 }) {
   return (
-    <header className="relative overflow-hidden border-b border-secondary bg-secondary">
+    <header className="relative overflow-hidden border-b border-border-secondary bg-bg-secondary">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,--alpha(var(--color-cyan)/12%),transparent_45%)]"
@@ -32,17 +32,17 @@ export function PageHero({
         )}
       >
         <HeroIntro>
-          <p data-intro className="text-[13px] font-medium tracking-[0.03em] text-brand-secondary">
+          <p data-intro className="text-[13px] font-medium tracking-[0.03em] text-fg-brand-secondary">
             {eyebrow}
           </p>
           <h1
             data-intro
-            className="mt-3 text-3xl leading-[1.1] font-semibold tracking-[-0.035em] text-primary md:text-[2.75rem]"
+            className="mt-3 text-3xl leading-[1.1] font-semibold tracking-[-0.035em] text-fg-primary md:text-[2.75rem]"
           >
             {title}
           </h1>
           {intro && (
-            <p data-intro className="mt-4 max-w-xl text-lg text-tertiary">
+            <p data-intro className="mt-4 max-w-xl text-lg text-fg-tertiary">
               {intro}
             </p>
           )}

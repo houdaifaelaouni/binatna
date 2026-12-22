@@ -60,25 +60,25 @@ export default async function CreditsPage({ params }: PageProps<"/[lang]/credito
       />
       <div className="container-site space-y-14 py-10 md:py-14">
         <section aria-labelledby="video-credit">
-          <h2 id="video-credit" className="text-xl font-semibold text-primary">
+          <h2 id="video-credit" className="text-xl font-semibold text-fg-primary">
             {t("Vídeo de portada")}
           </h2>
-          <p className="mt-3 text-tertiary">
+          <p className="mt-3 text-fg-tertiary">
             {t("El vídeo de portada es nuestro: lo grabamos en la Costa Brava.")}
           </p>
         </section>
         {groups.map((g) => (
           <section key={g.title} aria-label={g.title}>
-            <h2 className="text-xl font-semibold text-primary">{g.title}</h2>
+            <h2 className="text-xl font-semibold text-fg-primary">{g.title}</h2>
             <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {g.photos.map((p) => (
                 <li key={p.url} className="flex gap-3">
-                  <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-secondary">
+                  <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-bg-secondary">
                     <Image src={p.url} alt="" fill sizes="80px" className="object-cover" />
                   </div>
                   <div className="min-w-0 text-sm">
-                    <p className="font-medium text-primary">{p.alt}</p>
-                    <p className="mt-1 text-tertiary">
+                    <p className="font-medium text-fg-primary">{p.alt}</p>
+                    <p className="mt-1 text-fg-tertiary">
                       © {p.credit.author} ·{" "}
                       {p.credit.licenseUrl ? (
                         <a

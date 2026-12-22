@@ -13,11 +13,11 @@ import { cn } from "@/lib/cn";
 /** 56px control, 8px corners, hairline border that turns 2px ink on focus. */
 // Untitled UI input style (MIT, see THIRD_PARTY_NOTICES.md).
 export const controlClasses = cn(
-  "h-12 w-full rounded-lg bg-primary px-3.5 text-md text-primary shadow-xs ring-1 ring-primary ring-inset outline-none",
+  "h-12 w-full rounded-lg bg-bg-primary px-3.5 text-md text-fg-primary shadow-xs ring-1 ring-border-primary ring-inset outline-none",
   "transition-shadow duration-100 ease-linear motion-reduce:transition-none",
   "placeholder:text-placeholder",
   "focus:ring-2 focus:ring-brand",
-  "disabled:cursor-not-allowed disabled:bg-secondary disabled:text-quaternary",
+  "disabled:cursor-not-allowed disabled:bg-bg-secondary disabled:text-quaternary",
   "aria-invalid:ring-error_subtle aria-invalid:focus:ring-2 aria-invalid:focus:ring-error",
 );
 
@@ -47,7 +47,7 @@ function Message({ id, hint, error }: { id: string; hint?: ReactNode; error?: st
   }
   if (hint) {
     return (
-      <p id={`${id}-hint`} className="text-sm text-tertiary">
+      <p id={`${id}-hint`} className="text-sm text-fg-tertiary">
         {hint}
       </p>
     );
@@ -68,7 +68,7 @@ function FieldShell({
     <div className="flex flex-col gap-1.5">
       <label
         htmlFor={id}
-        className={cn("text-sm font-medium text-secondary", hideLabel && "sr-only")}
+        className={cn("text-sm font-medium text-fg-secondary", hideLabel && "sr-only")}
       >
         {label}
         <RequiredMark show={required} />
@@ -212,7 +212,7 @@ export function Checkbox({ label, hint, error, id, className, required, ...props
               "peer size-5 cursor-pointer appearance-none rounded-[6px] border border-primary bg-white",
               "transition-[background-color,border-color] duration-150 motion-reduce:transition-none",
               "checked:border-brand-solid checked:bg-brand-solid hover:border-brand",
-              "aria-invalid:border-danger disabled:cursor-not-allowed disabled:bg-secondary",
+              "aria-invalid:border-danger disabled:cursor-not-allowed disabled:bg-bg-secondary",
               className,
             )}
             {...props}
@@ -224,7 +224,7 @@ export function Checkbox({ label, hint, error, id, className, required, ...props
             className="pointer-events-none absolute inset-0 m-auto text-white opacity-0 peer-checked:opacity-100"
           />
         </span>
-        <span className="min-w-0 text-base text-primary">
+        <span className="min-w-0 text-base text-fg-primary">
           {label}
           <RequiredMark show={required} />
         </span>
@@ -256,9 +256,9 @@ export function Radio({ label, hint, id, className, ...props }: Omit<ChoiceProps
         {...props}
       />
       <span className="min-w-0">
-        <span className="block text-base text-primary">{label}</span>
+        <span className="block text-base text-fg-primary">{label}</span>
         {hint && (
-          <span id={`${fieldId}-hint`} className="block text-sm text-tertiary">
+          <span id={`${fieldId}-hint`} className="block text-sm text-fg-tertiary">
             {hint}
           </span>
         )}
@@ -289,7 +289,7 @@ export function RadioGroup({
       aria-invalid={error ? true : undefined}
       aria-describedby={error ? `${id}-error` : undefined}
     >
-      <legend className={cn("mb-1 text-sm font-medium text-primary", hideLegend && "sr-only")}>
+      <legend className={cn("mb-1 text-sm font-medium text-fg-primary", hideLegend && "sr-only")}>
         {legend}
         <RequiredMark show={required} />
       </legend>
@@ -312,9 +312,9 @@ export function Switch({ label, hint, id, className, ...props }: Omit<ChoiceProp
       className="flex cursor-pointer items-start justify-between gap-4 has-disabled:cursor-not-allowed has-disabled:opacity-60"
     >
       <span className="min-w-0">
-        <span className="block text-base font-medium text-primary">{label}</span>
+        <span className="block text-base font-medium text-fg-primary">{label}</span>
         {hint && (
-          <span id={`${fieldId}-hint`} className="mt-0.5 block text-sm text-tertiary">
+          <span id={`${fieldId}-hint`} className="mt-0.5 block text-sm text-fg-tertiary">
             {hint}
           </span>
         )}

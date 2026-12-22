@@ -23,9 +23,9 @@ const base = cn(
 const variants: Record<Variant, string> = {
   primary: "bg-mint text-navy shadow-xs ring-1 ring-black/5 ring-inset hover:bg-mint-dark",
   secondary:
-    "bg-primary-solid text-white shadow-xs ring-1 ring-transparent ring-inset hover:bg-neutral-800",
-  outline: "bg-primary text-primary shadow-xs ring-1 ring-primary ring-inset hover:bg-secondary",
-  ghost: "text-brand-secondary underline-offset-4 hover:text-brand-secondary_hover hover:underline",
+    "bg-bg-primary-solid text-white shadow-xs ring-1 ring-transparent ring-inset hover:bg-neutral-800",
+  outline: "bg-bg-primary text-fg-primary shadow-xs ring-1 ring-border-primary ring-inset hover:bg-bg-secondary",
+  ghost: "text-fg-brand-secondary underline-offset-4 hover:text-fg-brand-secondary_hover hover:underline",
   whatsapp:
     "bg-whatsapp text-white shadow-xs-skeuomorphic ring-1 ring-transparent ring-inset hover:brightness-95",
 };

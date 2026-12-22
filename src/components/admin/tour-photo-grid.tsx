@@ -117,7 +117,7 @@ export function TourPhotoGrid({ tourId, photos }: { tourId: string; photos: Tour
         aria-live="polite"
         className={cn(
           "mt-3 min-h-5 text-sm",
-          status?.ok === false ? "text-error-primary" : "text-tertiary",
+          status?.ok === false ? "text-error-primary" : "text-fg-tertiary",
         )}
       >
         {pending ? "Guardando el orden…" : (status?.text ?? "")}
@@ -163,7 +163,7 @@ function SortablePhoto({
         aria-label={`${index === 0 ? "Principal · " : ""}Arrastrar foto ${n}`}
         title="Arrastra para cambiar el orden"
         className={cn(
-          "group relative aspect-[4/3] cursor-grab touch-manipulation overflow-hidden rounded-lg bg-secondary outline-brand select-none focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing",
+          "group relative aspect-[4/3] cursor-grab touch-manipulation overflow-hidden rounded-lg bg-bg-secondary outline-brand select-none focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing",
           isDragging && "shadow-xl ring-2 ring-brand",
         )}
         style={{ WebkitTouchCallout: "none" }}
@@ -178,12 +178,12 @@ function SortablePhoto({
             className="pointer-events-none object-cover"
           />
         )}
-        <span className="absolute top-2 left-2 rounded-md bg-primary px-2 py-0.5 text-xs font-semibold shadow-xs">
+        <span className="absolute top-2 left-2 rounded-md bg-bg-primary px-2 py-0.5 text-xs font-semibold shadow-xs">
           {index === 0 ? "Principal" : `${n}`}
         </span>
         <span
           aria-hidden
-          className="absolute top-2 right-2 rounded-md bg-primary/90 p-1 text-secondary shadow-xs"
+          className="absolute top-2 right-2 rounded-md bg-bg-primary/90 p-1 text-fg-secondary shadow-xs"
         >
           <GripVertical className="size-4" />
         </span>

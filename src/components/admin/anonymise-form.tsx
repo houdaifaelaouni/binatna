@@ -7,7 +7,7 @@ export function AnonymiseForm({ action }: { action: (form: FormData) => Promise<
   return (
     <Panel title="Protección de datos">
       <form action={action} className="flex flex-col gap-2 text-sm">
-        <p className="text-tertiary">
+        <p className="text-fg-tertiary">
           Si esta persona pide que borremos sus datos, anonimiza la solicitud: se borran nombre,
           email, teléfono, mensaje y notas.
         </p>

@@ -42,7 +42,7 @@ export default async function TeamPage({ searchParams }: PageProps<"/admin/equip
                   <div className="flex items-center gap-3">
                     <Avatar size="md" initials={m.email.slice(0, 1).toUpperCase()} />
                     <div>
-                      <p className="font-medium text-primary">{m.email}</p>
+                      <p className="font-medium text-fg-primary">{m.email}</p>
                       {m.full_name && <p>{m.full_name}</p>}
                     </div>
                   </div>
@@ -77,7 +77,7 @@ export default async function TeamPage({ searchParams }: PageProps<"/admin/equip
         </Table>
       </Panel>
       <Panel title="Invitar a alguien">
-        <p className="mb-3 text-sm text-tertiary">
+        <p className="mb-3 text-sm text-fg-tertiary">
           Los editores pueden cambiar textos de las excursiones. Solo el propietario ve reservas,
           datos de clientes, precios y plazas.
         </p>

@@ -18,7 +18,7 @@ export default async function CartPage({ params }: PageProps<"/[lang]/carrito">)
   const t = createT(isLocale(lang) ? lang : "es");
   return (
     <div className="container-detail py-8 md:py-12">
-      <h1 className="mb-8 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+      <h1 className="mb-8 text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
         {t("Tu carrito")}
       </h1>
       <CartView />

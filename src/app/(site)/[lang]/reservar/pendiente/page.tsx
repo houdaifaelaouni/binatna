@@ -71,7 +71,7 @@ async function Pending({
     return (
       <>
         <Illustration name="lost" play="load" className="mb-4 aspect-[4/3] w-56 md:w-64" />
-        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
           {t("No encontramos esta reserva")}
         </h1>
       </>
@@ -80,7 +80,7 @@ async function Pending({
   if (booking.status === "paid") {
     return (
       <>
-        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
           {t("Esta reserva ya está pagada")}
         </h1>
         <BookingSummary booking={booking} locale={locale} />
@@ -97,10 +97,10 @@ async function Pending({
     return (
       <>
         <Illustration name="card" play="load" className="mb-4 aspect-[4/3] w-56 md:w-64" />
-        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+        <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
           {t("Reserva cancelada")}
         </h1>
-        <p className="mt-2 text-tertiary">
+        <p className="mt-2 text-fg-tertiary">
           {t("La reserva {ref} ya no está activa.", { ref: booking.reference })}
         </p>
         <div className="mt-6">
@@ -121,10 +121,10 @@ async function Pending({
   return (
     <>
       <ClearCart />
-      <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
+      <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-fg-primary md:text-[2.5rem]">
         {t("Revisa y paga tu reserva")}
       </h1>
-      <p className="mt-2 text-tertiary">
+      <p className="mt-2 text-fg-tertiary">
         {t(
           "Guardamos tus plazas durante 15 minutos. La reserva se confirma en cuanto el banco autoriza el pago.",
         )}
@@ -141,16 +141,16 @@ async function Pending({
           <input type="hidden" name="locale" value={locale} />
           {providers.length > 1 && (
             <fieldset className="mb-4 space-y-2">
-              <legend className="mb-2 text-sm font-semibold text-primary">
+              <legend className="mb-2 text-sm font-semibold text-fg-primary">
                 {t("Elige la pasarela de pago")}
               </legend>
               {providers.map((p, i) => (
                 <label
                   key={p}
-                  className="flex cursor-pointer items-center gap-3 rounded-xl bg-primary p-3 ring-1 ring-secondary ring-inset has-[:checked]:ring-2 has-[:checked]:ring-brand"
+                  className="flex cursor-pointer items-center gap-3 rounded-xl bg-bg-primary p-3 ring-1 ring-border-secondary ring-inset has-[:checked]:ring-2 has-[:checked]:ring-brand"
                 >
                   <input type="radio" name="provider" value={p} defaultChecked={i === 0} />
-                  <span className="font-medium text-primary">{GATEWAY_NAME[p]}</span>
+                  <span className="font-medium text-fg-primary">{GATEWAY_NAME[p]}</span>
                 </label>
               ))}
             </fieldset>
@@ -160,7 +160,7 @@ async function Pending({
               amount: formatPrice(booking.cart?.onlineCents ?? booking.onlineCents, locale),
             })}
           </Button>
-          <p className="mt-2 text-sm text-tertiary">
+          <p className="mt-2 text-sm text-fg-tertiary">
             {providers.length > 1
               ? t("Pago seguro con 3D Secure en la pasarela que elijas.")
               : t(

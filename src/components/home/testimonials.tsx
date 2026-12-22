@@ -44,7 +44,7 @@ function Avatar({ name, src }: { name: string; src: string | null }) {
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setBroken(true)}
-        className="size-12 shrink-0 rounded-full object-cover ring-1 ring-secondary"
+        className="size-12 shrink-0 rounded-full object-cover ring-1 ring-border-secondary"
       />
     );
   }
@@ -71,7 +71,7 @@ function ReviewCard({ review, inSlider = true }: { review: Review; inSlider?: bo
           : ""
       }
     >
-      <figure className="flex h-full flex-col rounded-3xl bg-primary p-7 shadow-lg ring-1 ring-secondary ring-inset">
+      <figure className="flex h-full flex-col rounded-3xl bg-bg-primary p-7 shadow-lg ring-1 ring-border-secondary ring-inset">
         <svg aria-hidden viewBox="0 0 32 24" className="h-6 w-8 text-brand-300" fill="currentColor">
           <path d="M0 24V14.4C0 6.4 4.5 1.3 12 0l1.6 3.2C9.7 4.5 8 7 7.8 10H13v14H0Zm19 0V14.4C19 6.4 23.5 1.3 31 0l1.6 3.2c-3.9 1.3-5.6 3.8-5.8 6.8H32v14H19Z" />
         </svg>
@@ -96,7 +96,7 @@ function ReviewCard({ review, inSlider = true }: { review: Review; inSlider?: bo
         )}
         <blockquote
           className={
-            "mt-4 text-md whitespace-pre-line text-secondary " +
+            "mt-4 text-md whitespace-pre-line text-fg-secondary " +
             (open || !inSlider ? "" : "line-clamp-6")
           }
         >
@@ -107,7 +107,7 @@ function ReviewCard({ review, inSlider = true }: { review: Review; inSlider?: bo
             type="button"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="mt-3 self-start rounded-md text-md font-medium text-brand-secondary hover:underline"
+            className="mt-3 self-start rounded-md text-md font-medium text-fg-brand-secondary hover:underline"
           >
             {open ? t("Leer menos") : t("Leer más")}
           </button>
@@ -115,8 +115,8 @@ function ReviewCard({ review, inSlider = true }: { review: Review; inSlider?: bo
         <figcaption className="mt-auto flex items-center gap-3 pt-6">
           <Avatar name={review.author} src={review.avatarUrl} />
           <span>
-            <span className="block font-semibold text-primary">{review.author}</span>
-            <span className="flex items-center gap-1.5 text-sm text-tertiary">
+            <span className="block font-semibold text-fg-primary">{review.author}</span>
+            <span className="flex items-center gap-1.5 text-sm text-fg-tertiary">
               <GoogleG className="size-4" />
               {t("Reseña de Google")}
             </span>
@@ -139,14 +139,14 @@ function GoogleReviewCard({ review }: { review: Review }) {
   const long = review.text.length > LONG;
   return (
     <li className="w-[92%] shrink-0 snap-center sm:w-[calc(50%-12px)] sm:snap-start lg:w-[calc(33.333%-16px)]">
-      <figure className="flex h-full flex-col rounded-2xl bg-primary p-6 shadow-[0_8px_30px_rgba(4,34,75,0.08)] ring-1 ring-secondary ring-inset">
+      <figure className="flex h-full flex-col rounded-2xl bg-bg-primary p-6 shadow-[0_8px_30px_rgba(4,34,75,0.08)] ring-1 ring-border-secondary ring-inset">
         <figcaption className="flex items-start gap-3.5">
           <Avatar name={review.author} src={review.avatarUrl} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-lg leading-6 font-semibold text-primary">
+            <span className="block truncate text-lg leading-6 font-semibold text-fg-primary">
               {review.author}
             </span>
-            <span className="block text-sm text-tertiary">{t("Reseña de Google")}</span>
+            <span className="block text-sm text-fg-tertiary">{t("Reseña de Google")}</span>
           </span>
           <GoogleG className="size-7 shrink-0" />
         </figcaption>
@@ -174,7 +174,7 @@ function GoogleReviewCard({ review }: { review: Review }) {
         </div>
         <blockquote
           className={
-            "mt-3 text-md leading-7 whitespace-pre-line text-primary " +
+            "mt-3 text-md leading-7 whitespace-pre-line text-fg-primary " +
             (open ? "" : "line-clamp-5")
           }
         >
@@ -185,7 +185,7 @@ function GoogleReviewCard({ review }: { review: Review }) {
             type="button"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="mt-2 self-start rounded-md text-sm font-medium text-tertiary hover:text-primary hover:underline"
+            className="mt-2 self-start rounded-md text-sm font-medium text-fg-tertiary hover:text-fg-primary hover:underline"
           >
             {open ? t("Leer menos") : t("Leer más")}
           </button>
@@ -299,7 +299,7 @@ export function Testimonials({
     el.scrollBy({ left: dir * (card + 24), behavior: reduce ? "auto" : "smooth" });
   };
   const arrow =
-    "flex size-12 items-center justify-center rounded-full bg-primary text-primary shadow-xs ring-1 ring-primary ring-inset transition hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600";
+    "flex size-12 items-center justify-center rounded-full bg-bg-primary text-fg-primary shadow-xs ring-1 ring-border-primary ring-inset transition hover:bg-bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600";
 
   const { featured, rest } = pickFeatured(reviews, 5);
   const label =
@@ -314,16 +314,16 @@ export function Testimonials({
   return (
     <section
       aria-labelledby="opiniones-heading"
-      className="border-t border-secondary py-16 md:py-24"
+      className="border-t border-border-secondary py-16 md:py-24"
     >
       <div className="container-site">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-[0.2em] text-brand-secondary uppercase">
+          <p className="text-sm font-bold tracking-[0.2em] text-fg-brand-secondary uppercase">
             {t("Opiniones")}
           </p>
           <h2
             id="opiniones-heading"
-            className="mt-4 text-3xl leading-[1.1] font-bold text-primary uppercase md:text-5xl md:leading-[1.1]"
+            className="mt-4 text-3xl leading-[1.1] font-bold text-fg-primary uppercase md:text-5xl md:leading-[1.1]"
           >
             {title ?? t("Lo que nuestros clientes dicen de nosotros")}
           </h2>
@@ -364,9 +364,9 @@ export function Testimonials({
 
         {summary && summary.count > 0 && (
           <div className="mx-auto mt-8 flex max-w-xl flex-col items-center gap-3 text-center">
-            <p className="text-3xl font-bold tracking-wide text-primary md:text-4xl">{label}</p>
+            <p className="text-3xl font-bold tracking-wide text-fg-primary md:text-4xl">{label}</p>
             <Stars rating={summary.rating} locale={locale} />
-            <p className="text-lg text-primary md:text-xl">
+            <p className="text-lg text-fg-primary md:text-xl">
               {before}
               <strong className="font-bold">{summary.count}</strong>
               {after}

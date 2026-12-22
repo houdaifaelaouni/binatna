@@ -17,7 +17,7 @@ export const metadata: Metadata = {
  */
 export default function AuthLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <div className="grid min-h-dvh flex-1 bg-primary lg:grid-cols-2">
+    <div className="grid min-h-dvh flex-1 bg-bg-primary lg:grid-cols-2">
       <div className="flex flex-col px-4 py-8 md:px-8">
         <div className="flex items-center justify-between gap-4">
           <SidebarBrand />
@@ -26,7 +26,7 @@ export default function AuthLayout({ children }: LayoutProps<"/admin">) {
         <main id="contenido" className="flex flex-1 items-center justify-center py-12">
           <div className="w-full max-w-90">{children}</div>
         </main>
-        <p className="text-sm text-tertiary">© Binatna · Panel de gestión</p>
+        <p className="text-sm text-fg-tertiary">© Binatna · Panel de gestión</p>
       </div>
       <div className="relative hidden overflow-hidden lg:block">
         <Suspense fallback={<div className="h-full bg-brand-section" />}>

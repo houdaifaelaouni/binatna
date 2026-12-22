@@ -96,7 +96,7 @@ export function PhotoCards({
         aria-label={t("Fotos: {title}", { title })}
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-white p-0 backdrop:bg-ink/60"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-secondary bg-white px-4 py-3">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border-secondary bg-white px-4 py-3">
           <p className="truncate text-sm font-semibold">{title}</p>
           <button
             type="button"
@@ -111,7 +111,7 @@ export function PhotoCards({
           {images.map((img, i) => (
             <li key={img.url} id={`foto-${i}`} className="scroll-mt-20">
               <figure>
-                <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-secondary">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-bg-secondary">
                   <Image
                     src={img.url}
                     alt={img.alt}
@@ -122,7 +122,7 @@ export function PhotoCards({
                   />
                 </div>
                 {(img.alt || img.credit) && (
-                  <figcaption className="mt-2 text-caption text-tertiary">
+                  <figcaption className="mt-2 text-caption text-fg-tertiary">
                     {img.alt}
                     {img.credit && (
                       <>

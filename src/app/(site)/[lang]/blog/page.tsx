@@ -40,7 +40,7 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
       />
       <div className="container-site py-10 md:py-14">
         {posts.length === 0 ? (
-          <p className="mt-8 rounded-2xl bg-secondary px-6 py-12 text-center text-tertiary">
+          <p className="mt-8 rounded-2xl bg-bg-secondary px-6 py-12 text-center text-fg-tertiary">
             {t("Pronto publicaremos nuevas guías.")}
           </p>
         ) : (
@@ -48,7 +48,7 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
             {posts.map((p) => (
               <li key={p.slug}>
                 <article className="group relative flex flex-col gap-3">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-secondary">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-bg-secondary">
                     {p.cover && (
                       <Image
                         src={p.cover.url}
@@ -61,7 +61,7 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
                     <PhotoCredit credit={p.cover?.credit} link={false} />
                   </div>
                   <div>
-                    <p className="text-caption text-tertiary">
+                    <p className="text-caption text-fg-tertiary">
                       {p.publishedAt && (
                         <time dateTime={p.publishedAt}>
                           {dateFmt.format(new Date(p.publishedAt))}
@@ -80,7 +80,7 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
                       </Link>
                     </h2>
                     {p.excerpt && (
-                      <p className="mt-1 line-clamp-2 text-sm text-tertiary">{p.excerpt}</p>
+                      <p className="mt-1 line-clamp-2 text-sm text-fg-tertiary">{p.excerpt}</p>
                     )}
                   </div>
                 </article>
