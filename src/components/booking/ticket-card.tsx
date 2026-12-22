@@ -168,12 +168,12 @@ export async function TicketCard({
                 <span className="flex h-9 items-center rounded-lg bg-white px-2 shadow-sm">
                   <Logo className="h-7 w-auto" />
                 </span>
-                <span className="rounded-full bg-mint px-2.5 py-1 text-xs font-bold tracking-wider text-navy">
+                <span className="rounded-full bg-mint px-2.5 py-1 text-xs font-bold tracking-wider whitespace-nowrap text-navy">
                   E-TICKET
                 </span>
               </span>
               {of > 1 && (
-                <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold backdrop-blur">
+                <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold whitespace-nowrap backdrop-blur">
                   {seat} / {of}
                 </span>
               )}
@@ -223,14 +223,14 @@ export async function TicketCard({
 
         <div data-ticket-stub className="grid gap-6 px-5 pt-6 pb-6 sm:px-6">
           {/* QR + who */}
-          <div className="flex items-center gap-4 sm:gap-5">
+          <div className="flex min-w-0 items-center gap-4 sm:gap-5">
             <div
               className="size-28 shrink-0 rounded-2xl sm:size-32 bg-white p-2.5 ring-1 ring-secondary [&_svg]:size-full"
               role="img"
               aria-label={t("Código QR de embarque")}
               dangerouslySetInnerHTML={{ __html: qr }}
             />
-            <dl className="grid min-w-0 flex-1 gap-3">
+            <dl className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] gap-3">
               <div>
                 <dt className="text-xs font-semibold tracking-wide text-quaternary uppercase">
                   {t("Referencia")}
@@ -239,27 +239,22 @@ export async function TicketCard({
                   {line.reference}
                 </dd>
               </div>
-              <div className="flex gap-6">
-                <div className="min-w-0">
-                  <dt className="text-xs font-semibold tracking-wide text-quaternary uppercase">
-                    {t("Pasajero")}
-                  </dt>
-                  <dd className="truncate font-semibold">{passenger.name}</dd>
-                  {passenger.documentId && (
-                    <dd className="truncate text-sm text-tertiary">{passenger.documentId}</dd>
-                  )}
-                </div>
-                <div className="shrink-0">
-                  <dt className="text-xs font-semibold tracking-wide text-quaternary uppercase">
-                    {t("Billete")}
-                  </dt>
-                  <dd className="flex items-center gap-1 font-semibold whitespace-nowrap">
-                    <Ticket aria-hidden className="size-4 text-quaternary" />
-                    {seat}/{of}
+              <div className="min-w-0">
+                <dt className="flex flex-wrap items-center gap-x-2 text-xs font-semibold tracking-wide text-quaternary uppercase">
+                  <span>{t("Pasajero")}</span>
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap text-secondary">
+                    <Ticket aria-hidden className="size-3.5" />
+                    {seatLabel}
+                  </span>
+                </dt>
+                <dd className="font-semibold [overflow-wrap:anywhere]">{passenger.name}</dd>
+                {passenger.documentId && (
+                  <dd className="text-sm text-tertiary [overflow-wrap:anywhere]">
+                    {passenger.documentId}
                   </dd>
-                </div>
+                )}
               </div>
-              <div>
+              <div className="min-w-0">
                 <dt className="text-xs font-semibold tracking-wide text-quaternary uppercase">
                   {t("Precio por persona")}
                 </dt>
