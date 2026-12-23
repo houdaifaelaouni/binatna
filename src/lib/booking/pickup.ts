@@ -64,3 +64,64 @@ export function pickupList(value: unknown): string[] {
     ? value.filter((v): v is string => typeof v === "string" && v.trim() !== "")
     : [];
 }
+
+export type DepartureStop = {
+  /** Town the coach leaves from, e.g. "Barcelona" or "Mataró". */
+  city: string;
+  /** "08:30", or null when the line has no time. */
+  time: string | null;
+  /** The exact spot, e.g. "Parada al lado de Plaça de Catalunya". */
+  place: string;
+  /** Google Maps link of that spot. */
+  mapUrl: string;
+};
+
+export type DepartureCity = { city: string; time: string | null; stops: DepartureStop[] };
+
+/**
+ * Departure points of a trip grouped by town, for the "Salida: Barcelona y
+ * Mataró" block (owner 2026-12-23). Uses pickup_points lines
+ * ("Mataró · 08:30 · Estación de Servicio Repsol · https://…"); a trip with
+ * none falls back to its single meeting point ("Spot, Barcelona" + map_url).
+ */
+export function departureCities(tour: {
+  pickupPoints: string[];
+  meetingPoint: string | null;
+  mapUrl: string | null;
+  fallbackPoint: string;
+  fallbackMapUrl: string;
+}): DepartureCity[] {
+  const stops: DepartureStop[] = tour.pickupPoints.map((line) => {
+    const parts = pickupLabel(line)
+      .split("·")
+      .map((p) => p.trim())
+      .filter(Boolean);
+    const timeAt = parts.findIndex((p) => TIME.test(p) && p.length <= 6);
+    const time = timeAt >= 0 ? parts[timeAt]!.match(TIME)![0].replace(/[.h]/, ":") : null;
+    const rest = parts.filter((_, i) => i !== timeAt);
+    const city = rest[0] ?? line;
+    const place = rest.slice(1).join(" · ") || city;
+    return { city, time, place, mapUrl: pickupMapUrl(line) };
+  });
+
+  if (stops.length === 0) {
+    const meeting = tour.meetingPoint?.trim() || tour.fallbackPoint;
+    const pieces = meeting.split(",").map((p) => p.trim());
+    const city = pieces.length > 1 ? pieces[pieces.length - 1]! : "Barcelona";
+    const place = pieces.length > 1 ? pieces.slice(0, -1).join(", ") : meeting;
+    stops.push({
+      city,
+      time: null,
+      place,
+      mapUrl: tour.mapUrl ?? (tour.meetingPoint ? pickupMapUrl(meeting) : tour.fallbackMapUrl),
+    });
+  }
+
+  const cities: DepartureCity[] = [];
+  for (const stop of stops) {
+    const found = cities.find((c) => c.city === stop.city);
+    if (found) found.stops.push(stop);
+    else cities.push({ city: stop.city, time: stop.time, stops: [stop] });
+  }
+  return cities;
+}

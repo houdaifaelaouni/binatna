@@ -20,6 +20,33 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export type Stop = { title: string; timeLabel: string | null; body: string | null };
 
+/** A departure town with its spots, already translated (names = every spelling to match). */
+export type RouteDeparture = {
+  names: string[];
+  stops: { place: string; mapUrl: string }[];
+};
+
+/**
+ * The departure town a leading "Salida desde Barcelona" / "Salida desde
+ * Mataró" stop is about, so its spots can be listed under it (owner
+ * 2026-12-23). Only the first stops count: "Llegada a Barcelona" later on
+ * must not get them.
+ */
+function departureFor(programme: Stop[], departures: RouteDeparture[]) {
+  const found = new Map<number, RouteDeparture>();
+  for (let i = 0; i < programme.length; i++) {
+    const title = programme[i]!.title.toLocaleLowerCase();
+    const d = departures.find(
+      (dep) =>
+        !Array.from(found.values()).includes(dep) &&
+        dep.names.some((n) => title.includes(n.toLocaleLowerCase())),
+    );
+    if (!d) break;
+    found.set(i, d);
+  }
+  return found;
+}
+
 /** Above this many programme stops the list starts collapsed. */
 const COLLAPSE_AFTER = 5;
 /** How many programme stops a collapsed list shows. */
@@ -28,7 +55,15 @@ const COLLAPSED_COUNT = 4;
 type Row =
   { kind: "origin" | "return"; title: string } | { kind: "stop"; stop: Stop; index: number };
 
-export function TripRoute({ stops, fallback }: { stops: Stop[]; fallback: string }) {
+export function TripRoute({
+  stops,
+  fallback,
+  departures = [],
+}: {
+  stops: Stop[];
+  fallback: string;
+  departures?: RouteDeparture[];
+}) {
   const t = useT();
   const root = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -36,6 +71,7 @@ export function TripRoute({ stops, fallback }: { stops: Stop[]; fallback: string
   const total = programme.length;
   const collapsible = total > COLLAPSE_AFTER;
   const shown = collapsible && !open ? programme.slice(0, COLLAPSED_COUNT) : programme;
+  const spots = departureFor(programme, departures);
 
   const rows: Row[] = [
     { kind: "origin", title: "Barcelona" },
@@ -203,6 +239,29 @@ export function TripRoute({ stops, fallback }: { stops: Stop[]; fallback: string
                     </h3>
                     {row.stop.body && (
                       <p className="mt-1 leading-relaxed text-tertiary">{row.stop.body}</p>
+                    )}
+                    {spots.get(row.index) && (
+                      <ul className="mt-1.5 space-y-1">
+                        {spots.get(row.index)!.stops.map((s) => (
+                          <li
+                            key={s.mapUrl + s.place}
+                            className="flex items-start gap-2 text-secondary"
+                          >
+                            <span
+                              aria-hidden
+                              className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-brand-solid"
+                            />
+                            <a
+                              href={s.mapUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-medium underline decoration-dotted underline-offset-4 hover:text-brand-secondary"
+                            >
+                              {s.place}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
                     )}
                     {collapsible && !open && row.index === shown.length - 1 && (
                       <MoreButton open={open} hidden={total - COLLAPSED_COUNT} onToggle={setOpen} />
