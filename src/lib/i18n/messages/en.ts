@@ -857,6 +857,8 @@ export const en: Dictionary = {
   "{a} y {b}": "{a} and {b}",
   Barcelona: "Barcelona",
   Mataró: "Mataró",
+  "Barcelona (Plaça de Catalunya) y Mataró (Estación de Servicio Repsol)":
+    "Barcelona (Plaça de Catalunya) and Mataró (Repsol petrol station)",
   "Parada al lado de Plaça de Catalunya": "Stop next to Plaça de Catalunya",
   "Parada al lado de Estació del Nord": "Stop next to Estació del Nord",
   "Estación de Servicio Repsol": "Repsol service station",

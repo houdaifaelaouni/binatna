@@ -71,7 +71,7 @@ export function ContactSection({
       icon: MapPin,
       title: t("Punto de salida"),
       body: t(meetingPoint),
-      href: `https://www.google.com/maps/search/${encodeURIComponent(meetingPoint)}`,
+      href: site.meetingPointMapHref,
     },
   ];
   return (

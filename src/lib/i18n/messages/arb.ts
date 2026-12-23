@@ -846,6 +846,8 @@ export const arb: Dictionary = {
   "{a} y {b}": "{a} و{b}",
   Barcelona: "برشلونة",
   Mataró: "ماطارو",
+  "Barcelona (Plaça de Catalunya) y Mataró (Estación de Servicio Repsol)":
+    "برشلونة (Plaça de Catalunya) وماتارو (محطة الوقود Repsol)",
   "Parada al lado de Plaça de Catalunya": "المحطة المجاورة لـ Plaça de Catalunya",
   "Parada al lado de Estació del Nord": "المحطة المجاورة لـ Estació del Nord",
   "Estación de Servicio Repsol": "محطة الوقود Repsol",
