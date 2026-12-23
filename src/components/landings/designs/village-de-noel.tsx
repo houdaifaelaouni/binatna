@@ -247,7 +247,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
                 href={checkoutHref}
                 size="lg"
                 shape="pill"
-                className="min-h-[52px] px-6 font-bold text-[#0F172A] shadow-[0_8px_20px_rgba(252,185,44,0.35)] hover:bg-yellow/90 bg-yellow"
+                className="min-h-[52px] px-6 font-bold text-navy shadow-[0_8px_20px_rgba(16,185,129,0.45)] hover:bg-mint-dark bg-mint"
               >
                 Reservar mi plaza
               </ButtonLink>
@@ -558,7 +558,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
               href={checkoutHref}
               size="lg"
               shape="pill"
-              className="mt-5 min-h-[52px] px-6 font-bold bg-yellow text-[#0F172A] hover:bg-yellow/90"
+              className="mt-5 min-h-[52px] px-6 font-bold bg-mint text-navy hover:bg-mint-dark"
             >
               Reservar mi plaza
             </ButtonLink>
@@ -698,7 +698,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
                 </dl>
                 <button
                   type="submit"
-                  className="mt-4 min-h-[52px] w-full rounded-full bg-yellow px-6 text-[16px] font-bold text-[#0F172A] shadow-[0_8px_20px_rgba(252,185,44,0.35)] transition-transform hover:-translate-y-px"
+                  className="mt-4 min-h-[52px] w-full rounded-full bg-mint px-6 text-[16px] font-bold text-navy shadow-[0_8px_20px_rgba(16,185,129,0.45)] transition-transform hover:-translate-y-px"
                 >
                   Pagar con tarjeta
                 </button>
@@ -753,7 +753,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
           href={checkoutHref}
           size="md"
           shape="pill"
-          className="min-h-12 px-5 font-bold bg-yellow text-[#0F172A] hover:bg-yellow/90"
+          className="min-h-12 px-5 font-bold bg-mint text-navy hover:bg-mint-dark"
         >
           Reservar plaza
         </ButtonLink>

@@ -2,7 +2,7 @@
  * Hero of the product page, rebuilt on the owner's v2 mock ("Le Village de
  * Noël · Binatna v2"): navy gradient, a "tag" pill, the Lora headline (the
  * part after the colon in yellow italic), the summary as lead, fact chips,
- * the price next to a yellow "Reservar mi plaza" pill and a countdown to the
+ * the price next to a mint "Reservar mi plaza" pill and a countdown to the
  * next departure. Desktop puts the cover photo in a 4:5 frame on the right
  * with the yellow date chip; phones get the mock's full-bleed photo on top
  * with the copy rising over its fade.
@@ -243,7 +243,7 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
                 href="#reservar"
                 size="lg"
                 shape="pill"
-                className="min-h-[52px] bg-yellow px-6 font-bold text-[#0F172A] shadow-[0_8px_20px_rgba(252,185,44,0.35)] hover:bg-yellow/90"
+                className="min-h-[52px] bg-mint px-6 font-bold text-navy shadow-[0_8px_20px_rgba(16,185,129,0.45)] hover:bg-mint-dark"
               >
                 {t("Reservar mi plaza")}
               </ButtonLink>
