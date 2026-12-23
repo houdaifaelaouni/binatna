@@ -15,7 +15,13 @@ import { cartTotal, useCartLines } from "./use-cart-lines";
 import { FormCard, PaymentMethodCard } from "@/components/booking/checkout-ui";
 import type { PaymentProvider } from "@/lib/payments/config";
 
-export function CartCheckout({ provider }: { provider: PaymentProvider | "choice" | null }) {
+export function CartCheckout({
+  provider,
+  bizum = false,
+}: {
+  provider: PaymentProvider | "choice" | null;
+  bizum?: boolean;
+}) {
   const items = useCart();
   const { lines, loading, empty } = useCartLines();
   const locale = useLocale();
@@ -154,7 +160,7 @@ export function CartCheckout({ provider }: { provider: PaymentProvider | "choice
             </span>
           </p>
 
-          <PaymentMethodCard provider={provider} />
+          <PaymentMethodCard provider={provider} bizum={bizum} />
 
           <div className="mt-5">
             <Checkbox

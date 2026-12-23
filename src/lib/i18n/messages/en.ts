@@ -836,8 +836,8 @@ export const en: Dictionary = {
   "En efectivo el día del viaje": "In cash on the day of the trip",
   "Recuerda llevar {cash} en efectivo: los pagas al subir al autocar.":
     "Remember to bring {cash} in cash: you pay it when you board the coach.",
-  "Hoy pagas solo la señal con tarjeta. Los {cash} restantes los pagas en efectivo al subir al autocar.":
-    "Today you only pay the deposit by card. The remaining {cash} is paid in cash when you board the coach.",
+  "Hoy pagas solo la señal online. Los {cash} restantes los pagas en efectivo al subir al autocar.":
+    "Today you only pay the deposit online. The remaining {cash} is paid in cash when you board the coach.",
   "Confirmar y pagar {amount}": "Confirm and pay {amount}",
   "Pagar {amount} con tarjeta": "Pay {amount} by card",
   "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf":
@@ -862,4 +862,10 @@ export const en: Dictionary = {
   "Parada al lado de Plaça de Catalunya": "Stop next to Plaça de Catalunya",
   "Parada al lado de Estació del Nord": "Stop next to Estació del Nord",
   "Estación de Servicio Repsol": "Repsol service station",
+  "Pagar {amount} con Bizum": "Pay {amount} with Bizum",
+  "Pago seguro en la pasarela del banco: con tarjeta (3D Secure) o con Bizum desde tu móvil.":
+    "Secure payment on the bank's page: by card (3D Secure) or with Bizum from your phone.",
+  Bizum: "Bizum",
+  "Paga desde tu móvil. Eliges tarjeta o Bizum en el siguiente paso.":
+    "Pay from your phone. You choose card or Bizum in the next step.",
 };

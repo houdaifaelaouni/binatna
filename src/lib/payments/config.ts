@@ -85,6 +85,15 @@ export async function stripeConfig(env?: PaymentEnv): Promise<StripeConfig | nul
 export type PaymentProvider = "redsys" | "paycomet" | "stripe";
 
 /**
+ * Bizum goes through the Redsys terminal (the bank activates it there), so it
+ * is offered whenever Redsys takes payments. REDSYS_BIZUM=off hides it again
+ * without a code change.
+ */
+export function bizumAvailable(provider: PaymentProvider | "choice" | null | undefined): boolean {
+  return provider === "redsys" && process.env.REDSYS_BIZUM !== "off";
+}
+
+/**
  * Which gateway takes new card payments. The payment provider setting picks it (default
  * redsys, so nothing changes until it is set to "paycomet" or "stripe"); null when the
  * chosen one is not configured. Refunds always go to the gateway that took

@@ -42,6 +42,22 @@ describe("Redsys signature", () => {
     expect(req.Ds_Signature).toBe(sign(KEY, "1234ABCDEFGH", req.Ds_MerchantParameters));
   });
 
+  it("asks Redsys for Bizum only when the customer picked it", () => {
+    const base = {
+      order: "1234ABCDEFGH",
+      amountCents: 2600,
+      description: "BN-2026-0001 · Pas de la Casa",
+      notificationUrl: "u",
+      okUrl: "u",
+      koUrl: "u",
+    };
+    const card = decodeParameters(buildPaymentRequest(creds, base).Ds_MerchantParameters);
+    expect(card.DS_MERCHANT_PAYMETHODS).toBeUndefined();
+    const bizum = buildPaymentRequest(creds, { ...base, payMethod: "bizum" });
+    expect(decodeParameters(bizum.Ds_MerchantParameters).DS_MERCHANT_PAYMETHODS).toBe("z");
+    expect(bizum.Ds_Signature).toBe(sign(KEY, base.order, bizum.Ds_MerchantParameters));
+  });
+
   it("rejects bad orders and amounts", () => {
     const base = { description: "x", notificationUrl: "u", okUrl: "u", koUrl: "u" };
     expect(() =>

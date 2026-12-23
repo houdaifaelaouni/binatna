@@ -829,8 +829,8 @@ export const arb: Dictionary = {
   "En efectivo el día del viaje": "نقدًا يوم الرحلة",
   "Recuerda llevar {cash} en efectivo: los pagas al subir al autocar.":
     "لا تنسَ إحضار {cash} نقدًا: تدفعها عند الصعود إلى الحافلة.",
-  "Hoy pagas solo la señal con tarjeta. Los {cash} restantes los pagas en efectivo al subir al autocar.":
-    "اليوم تدفع العربون فقط بالبطاقة. والمبلغ المتبقي {cash} تدفعه نقدًا عند الصعود إلى الحافلة.",
+  "Hoy pagas solo la señal online. Los {cash} restantes los pagas en efectivo al subir al autocar.":
+    "اليوم تدفع العربون فقط عبر الإنترنت. والمبلغ المتبقي {cash} تدفعه نقدًا عند الصعود إلى الحافلة.",
   "Confirmar y pagar {amount}": "تأكيد ودفع {amount}",
   "Pagar {amount} con tarjeta": "ادفع {amount} بالبطاقة",
   "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf":
@@ -851,4 +851,10 @@ export const arb: Dictionary = {
   "Parada al lado de Plaça de Catalunya": "المحطة المجاورة لـ Plaça de Catalunya",
   "Parada al lado de Estació del Nord": "المحطة المجاورة لـ Estació del Nord",
   "Estación de Servicio Repsol": "محطة الوقود Repsol",
+  "Pagar {amount} con Bizum": "ادفع {amount} عبر Bizum",
+  "Pago seguro en la pasarela del banco: con tarjeta (3D Secure) o con Bizum desde tu móvil.":
+    "دفع آمن عبر بوابة البنك: بالبطاقة (3D Secure) أو عبر Bizum من هاتفك.",
+  Bizum: "Bizum",
+  "Paga desde tu móvil. Eliges tarjeta o Bizum en el siguiente paso.":
+    "ادفع من هاتفك. ستختار البطاقة أو Bizum في الخطوة التالية.",
 };

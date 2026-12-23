@@ -48,7 +48,7 @@ export function DepositLines({
               cash: formatPrice(cash, locale),
             })
           : t(
-              "Hoy pagas solo la señal con tarjeta. Los {cash} restantes los pagas en efectivo al subir al autocar.",
+              "Hoy pagas solo la señal online. Los {cash} restantes los pagas en efectivo al subir al autocar.",
               { cash: formatPrice(cash, locale) },
             )}
       </p>
