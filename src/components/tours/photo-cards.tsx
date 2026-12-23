@@ -88,21 +88,24 @@ export function PhotoCards({
   return (
     <>
       <div aria-label={t("Fotos: {title}", { title })} role="group">
-        <button
-          type="button"
-          onClick={() => open(0)}
-          aria-label={t("Foto {n} de {total}", { n: 1, total })}
-          className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-[18px] bg-[#E3EDF8] shadow-[0_10px_30px_rgba(4,34,75,0.10)]"
-        >
-          <Image
-            src={main.url}
-            alt={main.alt}
-            fill
-            sizes="(min-width: 1024px) 680px, (min-width: 768px) 90vw, 100vw"
-            className="object-cover transition-transform duration-600 group-hover:scale-[1.03] motion-reduce:transition-none"
-          />
+        {/* The credit sits beside the button, so its text isn't part of the button's name. */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => open(0)}
+            aria-label={t("Foto {n} de {total}", { n: 1, total })}
+            className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-[18px] bg-[#E3EDF8] shadow-[0_10px_30px_rgba(4,34,75,0.10)]"
+          >
+            <Image
+              src={main.url}
+              alt={main.alt}
+              fill
+              sizes="(min-width: 1024px) 680px, (min-width: 768px) 90vw, 100vw"
+              className="object-cover transition-transform duration-600 group-hover:scale-[1.03] motion-reduce:transition-none"
+            />
+          </button>
           <PhotoCredit credit={main.credit} link={false} className="pointer-events-none" />
-        </button>
+        </div>
 
         {thumbs.length > 0 && (
           <ul className="mt-2.5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
