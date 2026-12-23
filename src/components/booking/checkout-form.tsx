@@ -43,6 +43,7 @@ export function CheckoutForm({
     status: "idle",
   });
   const errors = state.status === "error" ? state.fieldErrors : {};
+  const missing = (state.status === "error" && state.missingCompanions) || [];
   const values = state.status === "error" ? state.values : {};
   const max = Math.min(seatsLeft, MAX_TRAVELLERS);
   const [travellers, setTravellers] = useState(
@@ -128,7 +129,7 @@ export function CheckoutForm({
           <FormCard title="Tus acompañantes">
             <p className="text-sm text-tertiary">
               {t(
-                "Opcional: escribe el nombre de cada viajero para que cada uno reciba su propio billete con su nombre.",
+                "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.",
               )}
             </p>
             {Array.from({ length: travellers - 1 }, (_, i) => {
@@ -140,10 +141,16 @@ export function CheckoutForm({
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <Input
-                      label={t("Nombre y apellidos (opcional)")}
+                      label={t("Nombre y apellidos")}
                       name={`companionName:${n}`}
                       autoComplete="off"
+                      required
                       maxLength={120}
+                      error={
+                        missing.includes(n) && !(companions[i]?.name.trim().length >= 2)
+                          ? t("Escribe el nombre y apellidos.")
+                          : undefined
+                      }
                       value={companions[i]?.name ?? ""}
                       onChange={(e) => setCompanion(i, "name", e.target.value)}
                     />

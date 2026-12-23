@@ -38,6 +38,8 @@ export type CheckoutState =
       message: string;
       fieldErrors: Partial<Record<CheckoutField, string>>;
       values: Partial<Record<CheckoutField, string>>;
+      /** Traveller numbers (2…n) whose name is missing. */
+      missingCompanions?: number[];
     };
 
 /** First error per field, for inline messages. */

@@ -61,6 +61,19 @@ export async function startCheckout(_prev: CheckoutState, form: FormData): Promi
   }
   const input = parsed.data;
 
+  // Every traveller's name and surname is required (owner 2026-12-23); phone is optional.
+  const companions = readCompanions(form, input.travellers);
+  const missing = companions.flatMap((c, i) => (c.name.length < 2 ? [i + 2] : []));
+  if (missing.length) {
+    return {
+      status: "error",
+      message: "Escribe el nombre y apellidos de cada viajero.",
+      fieldErrors: {},
+      values: echo(form),
+      missingCompanions: missing,
+    };
+  }
+
   const result = await createPendingBooking({
     departureId: input.departureId,
     travellers: input.travellers,
@@ -70,7 +83,7 @@ export async function startCheckout(_prev: CheckoutState, form: FormData): Promi
     pickupNote: input.pickupNote,
     pickupPoint: input.pickupPoint,
     attribution: await readAttribution(),
-    companions: readCompanions(form, input.travellers),
+    companions,
   });
   if (!result.ok) {
     return {
