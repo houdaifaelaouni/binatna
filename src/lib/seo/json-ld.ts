@@ -8,6 +8,11 @@ type Json = Record<string, unknown>;
 
 const ORG_ID = () => `${siteUrl()}/#organization`;
 
+/** Google wants absolute image URLs in structured data; local photos are stored as "/photos/...". */
+export function absoluteUrl(url: string): string {
+  return /^https?:\/\//i.test(url) ? url : `${siteUrl()}${url.startsWith("/") ? "" : "/"}${url}`;
+}
+
 /** Brand entity for Google's knowledge panel and AI answers; contact data comes from Ajustes. */
 export function organizationJsonLd(s: SiteSettings): Json {
   const sameAs = Object.values(s.socials);
@@ -50,7 +55,7 @@ export function tourJsonLd(tour: TourDetail, locale: Locale): Json {
     name: tour.title,
     url,
     description: tour.seoDescription ?? tour.summary ?? undefined,
-    image: tour.images.slice(0, 5).map((i) => i.url),
+    image: tour.images.slice(0, 5).map((i) => absoluteUrl(i.url)),
     touristType: "Grupos",
     itinerary: tour.itinerary.length
       ? {
@@ -113,7 +118,7 @@ export function blogPostingJsonLd(
     description: post.seoDescription ?? post.excerpt ?? undefined,
     datePublished: post.publishedAt ?? undefined,
     dateModified: post.updatedAt,
-    image: post.cover ? [post.cover.url] : undefined,
+    image: post.cover ? [absoluteUrl(post.cover.url)] : undefined,
     mainEntityOfPage: `${siteUrl()}${localizePath(`/blog/${post.slug}`, locale)}`,
     inLanguage: locale,
     author: { "@id": ORG_ID() },
