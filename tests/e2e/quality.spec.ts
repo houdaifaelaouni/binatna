@@ -54,10 +54,10 @@ test.describe("responsive layout", () => {
         await page.goto(path);
         const [overflow, culprits] = await page.evaluate(() => {
           const w = document.documentElement.clientWidth;
-          // Name the widest elements past the edge, so a failure says what to fix.
+          // Name the outermost elements past the edge, so a failure says what to fix.
           const wide = [...document.querySelectorAll("body *")]
             .filter((el) => el.getBoundingClientRect().right > w + 1)
-            .slice(-3)
+            .slice(0, 4)
             .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)}`);
           return [document.documentElement.scrollWidth - w, wide] as const;
         });
