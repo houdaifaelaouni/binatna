@@ -14,7 +14,7 @@ export const TOURS_TAG = "tours";
 
 const SUMMARY_SELECT = `
   id, slug, title, area, area_slug, difficulty, duration_minutes, price_from_cents,
-  summary, meeting_point,
+  summary, meeting_point, pickup_points,
   tour_departures ( id, starts_at, ends_at, capacity, seats_taken, price_cents, deposit_cents, status ),
   tour_images ( storage_path, alt, sort_order, media ( bucket, path, source_url, width ) )
 `;
@@ -88,6 +88,7 @@ function toSummary(
     price_from_cents: number | null;
     summary?: string | null;
     meeting_point?: string | null;
+    pickup_points?: unknown;
     tour_departures: DepartureRow[];
     tour_images: ImageRow[];
   },
@@ -114,6 +115,7 @@ function toSummary(
     priceFromCents: row.price_from_cents,
     summary: str(tr.summary, row.summary ?? null),
     meetingPoint: str(tr.meeting_point, row.meeting_point ?? null),
+    pickupPoints: pickupList(row.pickup_points),
     image: images[0] ?? null,
     gallery: images,
     departures: toDepartures(row.tour_departures, now),

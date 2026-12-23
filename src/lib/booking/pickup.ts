@@ -134,3 +134,16 @@ export function departureCities(tour: {
   }
   return cities;
 }
+
+/** Towns of a trip's boarding points, in order, without repeats ("Barcelona", "Mataró"). */
+export function pickupTowns(pickupPoints: string[]): string[] {
+  if (pickupPoints.length === 0) return [];
+  const cities = departureCities({
+    pickupPoints,
+    meetingPoint: null,
+    mapUrl: null,
+    fallbackPoint: "",
+    fallbackMapUrl: "",
+  });
+  return cities.map((c) => c.city);
+}
