@@ -839,7 +839,7 @@ export const arb: Dictionary = {
   // Departure points block (2026-12-23)
   "{a} y {b}": "{a} و{b}",
   Barcelona: "برشلونة",
-  Mataró: "ماتارو",
+  Mataró: "ماطارو",
   "Parada al lado de Plaça de Catalunya": "المحطة المجاورة لـ Plaça de Catalunya",
   "Parada al lado de Estació del Nord": "المحطة المجاورة لـ Estació del Nord",
   "Estación de Servicio Repsol": "محطة الوقود Repsol",
