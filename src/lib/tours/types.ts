@@ -27,6 +27,8 @@ export type TourSummary = {
   /** Short teaser shown under the title on cards. */
   summary?: string | null;
   meetingPoint?: string | null;
+  /** Boarding points ("Mataró · 08:30 · …"); cards show their towns. */
+  pickupPoints?: string[];
   image: TourImage | null;
   /** Every published photo of the tour, in order (home gallery). */
   gallery?: TourImage[];

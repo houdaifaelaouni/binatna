@@ -14,6 +14,7 @@ import {
 } from "@/lib/tours/format";
 import type { Departure, TourSummary } from "@/lib/tours/types";
 import { createT } from "@/lib/i18n/translate";
+import { pickupTowns } from "@/lib/booking/pickup";
 import type { Locale } from "@/lib/i18n/config";
 
 /**
@@ -35,6 +36,12 @@ export function TourCard({
   priority?: boolean;
 }) {
   const t = createT(locale);
+  // Owner 2026-12-23: cards show the towns ("Barcelona y Mataró"), like the trip page's "Salida" line.
+  const towns = pickupTowns(tour.pickupPoints ?? []).map((town) => t(town));
+  const departureLine =
+    towns.length >= 2
+      ? t("{a} y {b}", { a: towns.slice(0, -1).join(", "), b: towns[towns.length - 1]! })
+      : (towns[0] ?? tour.meetingPoint ?? null);
   const next = departure ?? tour.departures.find((d) => d.status === "open") ?? null;
   // No upcoming departure: a trip we already did (programme + price only).
   const past = !departure && tour.departures.length === 0;
@@ -138,14 +145,14 @@ export function TourCard({
               <span>{formatDuration(minutes)}</span>
             </li>
           )}
-          {tour.meetingPoint && (
+          {departureLine && (
             <li className="flex items-center gap-2.5">
               <IconDot>
                 <MapPin aria-hidden className="size-3.5" />
               </IconDot>
               <span className="line-clamp-1">
                 <span className="sr-only">{t("Punto de encuentro")}: </span>
-                {tour.meetingPoint}
+                {departureLine}
               </span>
             </li>
           )}
