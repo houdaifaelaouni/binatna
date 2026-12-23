@@ -24,7 +24,7 @@ export const site = {
   email: null as string | null,
   // Owner 2026-12-21: every Barcelona departure leaves from here (their own Maps pin).
   meetingPoint: "Parada al lado de Plaça de Catalunya, Barcelona",
-  meetingPointMapHref: "https://maps.app.goo.gl/nRZgBygdwfnp9C188",
+  meetingPointMapHref: "https://maps.app.goo.gl/wYhPp2Zf6cc6NRmq7",
 } as const;
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };

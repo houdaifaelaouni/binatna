@@ -24,6 +24,7 @@ import {
   formatTime,
 } from "@/lib/tours/format";
 import { site } from "@/lib/site";
+import { departureCities } from "@/lib/booking/pickup";
 import type { TourDetail } from "@/lib/tours/types";
 
 const lora = Lora({
@@ -55,8 +56,21 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
   const cover = tour.image ?? tour.images[0] ?? null;
   const price = next?.priceCents ?? tour.priceFromCents;
   const minutes = tour.durationMinutes ?? (next ? departureMinutes(next) : null);
-  const meeting = t(tour.meetingPoint ?? site.meetingPoint);
-  const meetingShort = meeting.split(/[,(]/)[0]?.trim() || meeting;
+  const cities = departureCities({
+    pickupPoints: tour.pickupPoints,
+    meetingPoint: tour.meetingPoint,
+    mapUrl: tour.mapUrl,
+    fallbackPoint: site.meetingPoint,
+    fallbackMapUrl: site.meetingPointMapHref,
+  });
+  const cityNames = cities.map((c) => t(c.city));
+  const citiesLabel =
+    cityNames.length > 1
+      ? t("{a} y {b}", {
+          a: cityNames.slice(0, -1).join(", "),
+          b: cityNames[cityNames.length - 1]!,
+        })
+      : (cityNames[0] ?? "");
   const dateFmt = (opts: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale, { ...opts, timeZone: TZ }).format(new Date(next!.startsAt));
 
@@ -75,7 +89,6 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
         ? `${formatTime(next.startsAt, locale)} – ${formatTime(next.endsAt, locale)} h`
         : t("Salida {time}", { time: formatTime(next.startsAt, locale) }),
     },
-    { icon: MapPin, label: t("Salida: {place}", { place: meetingShort }) },
     !next?.endsAt && minutes ? { icon: Timer, label: formatDuration(minutes) } : null,
     tour.difficulty ? { icon: Mountain, label: t(tour.difficulty) } : null,
   ].filter((f): f is { icon: typeof Clock; label: string } => Boolean(f));
@@ -194,6 +207,45 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
               </li>
             ))}
           </ul>
+          {/* "Salida: Barcelona y Mataró", each town with its spots underneath;
+              a spot opens its own Google Maps pin (owner 2026-12-23). */}
+          <div className="mt-2.5 inline-block max-w-full rounded-xl bg-white/8 px-3 py-2.5 text-[13px] sm:px-3.5 sm:text-sm">
+            <p className="flex items-center gap-2 font-semibold">
+              <MapPin aria-hidden className="size-[16px] shrink-0 text-yellow sm:size-[18px]" />
+              {t("Salida: {place}", { place: citiesLabel })}
+            </p>
+            <ul className="mt-2 space-y-2 ps-6 sm:ps-[26px]">
+              {cities.map((c) => (
+                <li key={c.city}>
+                  <p className="font-semibold text-white">
+                    {t(c.city)}
+                    {c.time && <span className="font-medium text-[#B5C3D7]"> · {c.time}</span>}
+                  </p>
+                  <ul className="mt-1 space-y-1">
+                    {c.stops.map((s) => (
+                      <li
+                        key={s.mapUrl + s.place}
+                        className="flex items-start gap-2 text-[#D6E2F2]"
+                      >
+                        <span
+                          aria-hidden
+                          className="mt-[0.5em] size-1.5 shrink-0 rounded-full bg-yellow"
+                        />
+                        <a
+                          href={s.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium underline decoration-dotted underline-offset-4 hover:text-yellow"
+                        >
+                          {t(s.place)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-4">
             {price != null && (
               <p className="me-3 flex items-baseline gap-2">

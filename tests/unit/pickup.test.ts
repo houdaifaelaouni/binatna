@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { pickupLabel, pickupMapUrl, pickupMinutes, pickupStartsAt } from "@/lib/booking/pickup";
+import {
+  pickupLabel,
+  pickupMapUrl,
+  pickupMinutes,
+  pickupStartsAt,
+  departureCities,
+} from "@/lib/booking/pickup";
 import { ownerAlertEmail, ticketEmail } from "@/lib/email/templates";
 
 describe("pickup points", () => {
@@ -59,5 +65,65 @@ describe("pickup points", () => {
     expect(mail.html).toContain("(tu punto de subida)");
     expect(mail.text).toContain("- Mataró · 08:30 · Renfe (tu punto de subida)");
     expect(ownerAlertEmail(b).text).toContain("Punto de subida");
+  });
+});
+
+describe("departureCities", () => {
+  const base = {
+    meetingPoint: null,
+    mapUrl: null,
+    fallbackPoint: "Parada al lado de Plaça de Catalunya, Barcelona",
+    fallbackMapUrl: "https://maps.example/bcn",
+  };
+
+  it("groups pickup lines by town with time, spot and map link", () => {
+    const cities = departureCities({
+      ...base,
+      pickupPoints: [
+        "Barcelona · 08:00 · Parada al lado de Plaça de Catalunya · https://maps.app.goo.gl/a",
+        "Mataró · 08:30 · Estación de Servicio Repsol · https://maps.app.goo.gl/b",
+      ],
+    });
+    expect(cities).toEqual([
+      {
+        city: "Barcelona",
+        time: "08:00",
+        stops: [
+          {
+            city: "Barcelona",
+            time: "08:00",
+            place: "Parada al lado de Plaça de Catalunya",
+            mapUrl: "https://maps.app.goo.gl/a",
+          },
+        ],
+      },
+      {
+        city: "Mataró",
+        time: "08:30",
+        stops: [
+          {
+            city: "Mataró",
+            time: "08:30",
+            place: "Estación de Servicio Repsol",
+            mapUrl: "https://maps.app.goo.gl/b",
+          },
+        ],
+      },
+    ]);
+  });
+
+  it("falls back to the single meeting point and its map link", () => {
+    const [c] = departureCities({
+      ...base,
+      pickupPoints: [],
+      meetingPoint: "Parada al lado de Plaça de Catalunya, Barcelona",
+      mapUrl: "https://maps.app.goo.gl/x",
+    });
+    expect(c).toMatchObject({
+      city: "Barcelona",
+      stops: [
+        { place: "Parada al lado de Plaça de Catalunya", mapUrl: "https://maps.app.goo.gl/x" },
+      ],
+    });
   });
 });

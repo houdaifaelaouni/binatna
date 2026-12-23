@@ -871,4 +871,11 @@ export const fr: Dictionary = {
   "Descargar todos los billetes (PDF)": "Télécharger tous les billets (PDF)",
   "Una tarjeta por pasajero: cada uno tiene su propio QR.":
     "Un billet par passager : chacun a son propre QR.",
+  // Departure points block (2026-12-23)
+  "{a} y {b}": "{a} et {b}",
+  Barcelona: "Barcelone",
+  Mataró: "Mataró",
+  "Parada al lado de Plaça de Catalunya": "Arrêt à côté de la Plaça de Catalunya",
+  "Parada al lado de Estació del Nord": "Arrêt à côté de l'Estació del Nord",
+  "Estación de Servicio Repsol": "Station-service Repsol",
 };

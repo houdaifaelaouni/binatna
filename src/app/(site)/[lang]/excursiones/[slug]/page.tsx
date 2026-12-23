@@ -23,6 +23,7 @@ import { TourCard } from "@/components/tours/tour-card";
 import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/lib/site";
+import { departureCities } from "@/lib/booking/pickup";
 import { createT } from "@/lib/i18n/translate";
 import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n/config";
@@ -201,30 +202,49 @@ async function TourPageBody({
                     )}
                   </InfoCard>
                   <InfoCard title={t("Punto de encuentro")} tinted>
-                    <p className="text-sm text-secondary">
-                      {/* The place itself opens the trip's Maps pin (owner 2026-12-21). */}
-                      <a
-                        href={tour.mapUrl ?? site.meetingPointMapHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline decoration-dotted underline-offset-2 hover:text-brand-secondary"
-                      >
-                        {t(tour.meetingPoint ?? site.meetingPoint)}
-                      </a>
-                    </p>
-                    {next && (
-                      <p className="mt-2 text-sm text-tertiary">
-                        {t("Salida a las {time}.", { time: formatTime(next.startsAt, locale) })}
-                      </p>
-                    )}
-                    <a
-                      href={tour.mapUrl ?? site.meetingPointMapHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-block text-sm font-semibold text-brand-secondary underline-offset-2 hover:underline"
-                    >
-                      {t("Ver en Google Maps")}
-                    </a>
+                    {/* Each spot opens its own Maps pin (owner 2026-12-21, 2026-12-23). */}
+                    <ul className="space-y-3 text-sm">
+                      {departureCities({
+                        pickupPoints: tour.pickupPoints,
+                        meetingPoint: tour.meetingPoint,
+                        mapUrl: tour.mapUrl,
+                        fallbackPoint: site.meetingPoint,
+                        fallbackMapUrl: site.meetingPointMapHref,
+                      }).map((c) => (
+                        <li key={c.city}>
+                          <p className="font-semibold text-primary">
+                            {t(c.city)}
+                            {(c.time ?? (next ? formatTime(next.startsAt, locale) : null)) && (
+                              <span className="font-medium text-tertiary">
+                                {" "}
+                                · {c.time ?? formatTime(next!.startsAt, locale)}
+                              </span>
+                            )}
+                          </p>
+                          <ul className="mt-1 space-y-1">
+                            {c.stops.map((s) => (
+                              <li
+                                key={s.mapUrl + s.place}
+                                className="flex items-start gap-2 text-secondary"
+                              >
+                                <span
+                                  aria-hidden
+                                  className="mt-[0.5em] size-1.5 shrink-0 rounded-full bg-brand-solid"
+                                />
+                                <a
+                                  href={s.mapUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="underline decoration-dotted underline-offset-2 hover:text-brand-secondary"
+                                >
+                                  {t(s.place)}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
                   </InfoCard>
                   {!past && (
                     <InfoCard title={t("Antes de reservar")}>
