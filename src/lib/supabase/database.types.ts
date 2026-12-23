@@ -904,9 +904,9 @@ export type Database = {
           deposit_cents: number | null;
           ends_at: string | null;
           id: string;
-          notes: string | null;
-          meeting_point: string | null;
           map_url: string | null;
+          meeting_point: string | null;
+          notes: string | null;
           pickup_points: Json | null;
           price_cents: number;
           seats_taken: number;
@@ -922,9 +922,9 @@ export type Database = {
           deposit_cents?: number | null;
           ends_at?: string | null;
           id?: string;
-          notes?: string | null;
-          meeting_point?: string | null;
           map_url?: string | null;
+          meeting_point?: string | null;
+          notes?: string | null;
           pickup_points?: Json | null;
           price_cents: number;
           seats_taken?: number;
@@ -939,9 +939,9 @@ export type Database = {
           deposit_cents?: number | null;
           ends_at?: string | null;
           id?: string;
-          notes?: string | null;
-          meeting_point?: string | null;
           map_url?: string | null;
+          meeting_point?: string | null;
+          notes?: string | null;
           pickup_points?: Json | null;
           price_cents?: number;
           seats_taken?: number;
