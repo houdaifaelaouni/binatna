@@ -1,4 +1,5 @@
 import { getPublishedPosts } from "@/lib/content/queries";
+import { LLMS_DEPARTURE_LINE, llmsTourLine } from "@/lib/seo/llms";
 import { siteUrl } from "@/lib/seo/site-url";
 import { getSiteSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
@@ -12,22 +13,18 @@ export async function GET() {
     getPublishedPosts().catch(() => []),
     getSiteSettings(),
   ]);
-  const euros = (c: number | null) => (c == null ? "" : ` ${Math.round(c / 100)} € / persona.`);
   const lines = [
     `# ${site.name}`,
     "",
     "> Binatna (marca de Tripcelona S.L.) organiza viajes de un día en grupo, en autocar, desde Barcelona para la comunidad árabe en España: Andorra, el Pirineo, Francia y más. También tours a medida para grupos.",
     "",
-    `- Punto de salida: ${s.meetingPoint}`,
+    LLMS_DEPARTURE_LINE,
     `- WhatsApp (solo mensajes, no atendemos llamadas): ${s.phoneDisplay} (https://wa.me/${s.phoneDisplay.replace(/\D/g, "")})`,
     ...(s.email ? [`- Email: ${s.email}`] : []),
     "- Idiomas de la web: español, árabe, francés e inglés",
     "",
     "## Excursiones",
-    ...tours.map(
-      (t) =>
-        `- [${t.title}](${base}/excursiones/${t.slug}): ${t.area ?? "Barcelona"}.${euros(t.priceFromCents)}${t.summary ? ` ${t.summary}` : ""}`,
-    ),
+    ...tours.map((t) => llmsTourLine(t, base)),
     "",
     "## Páginas",
     `- [Todas las excursiones y fechas](${base}/ofertas-de-viajes)`,
