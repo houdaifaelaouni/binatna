@@ -114,11 +114,8 @@ export function PhotoCards({
                   <button
                     type="button"
                     onClick={() => open(i)}
-                    aria-label={
-                      more
-                        ? t("Ver las {n} fotos", { n: total })
-                        : t("Foto {n} de {total}", { n: i + 1, total })
-                    }
+                    // The dark tile's visible "+N fotos" is its name (WCAG 2.5.3).
+                    aria-label={more ? undefined : t("Foto {n} de {total}", { n: i + 1, total })}
                     className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-xl bg-[#E3EDF8]"
                   >
                     <Image

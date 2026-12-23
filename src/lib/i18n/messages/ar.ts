@@ -441,7 +441,6 @@ export const ar: Dictionary = {
   "Mostrar las {n} fotos": "عرض الصور الـ{n}",
   "+{n} fotos": "\u2066+{n}\u2069 تصاور",
   "+1 foto": "\u2066+1\u2069 تصويرة",
-  "Ver las {n} fotos": "شوف {n} تصاور",
   "Cerrar fotos": "إغلاق الصور",
   "Últimas plazas": "آخر المقاعد",
   "Próxima salida: {date} a las {time}": "الخرجة الجاية: {date} مع {time}",
