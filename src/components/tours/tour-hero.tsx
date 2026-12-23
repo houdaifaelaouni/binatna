@@ -9,6 +9,7 @@
  */
 import { CalendarDays, Clock, Info, MapPin, Mountain, Timer } from "lucide-react";
 import Image from "next/image";
+import { Fragment } from "react";
 import { Lora } from "next/font/google";
 import Link from "@/components/i18n/link";
 import { ButtonLink } from "@/components/ui/button";
@@ -63,14 +64,11 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
     fallbackPoint: site.meetingPoint,
     fallbackMapUrl: site.meetingPointMapHref,
   });
-  const cityNames = cities.map((c) => t(c.city));
-  const citiesLabel =
-    cityNames.length > 1
-      ? t("{a} y {b}", {
-          a: cityNames.slice(0, -1).join(", "),
-          b: cityNames[cityNames.length - 1]!,
-        })
-      : (cityNames[0] ?? "");
+  // "Salida: {place}" and "{a} y {b}" split around the linked town names.
+  const [salidaBefore, salidaAfter = ""] = t("Salida: {place}", { place: "\u0000" }).split(
+    "\u0000",
+  );
+  const andWord = t("{a} y {b}", { a: "\u0000", b: "\u0000" }).split("\u0000")[1] ?? " y ";
   const dateFmt = (opts: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale, { ...opts, timeZone: TZ }).format(new Date(next!.startsAt));
 
@@ -207,45 +205,28 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
               </li>
             ))}
           </ul>
-          {/* "Salida: Barcelona y Mataró", each town with its spots underneath;
-              a spot opens its own Google Maps pin (owner 2026-12-23). */}
-          <div className="mt-2.5 inline-block max-w-full rounded-xl bg-white/8 px-3 py-2.5 text-[13px] sm:px-3.5 sm:text-sm">
-            <p className="flex items-center gap-2 font-semibold">
-              <MapPin aria-hidden className="size-[16px] shrink-0 text-yellow sm:size-[18px]" />
-              {t("Salida: {place}", { place: citiesLabel })}
-            </p>
-            <ul className="mt-2 space-y-2 ps-6 sm:ps-[26px]">
-              {cities.map((c) => (
-                <li key={c.city}>
-                  <p className="font-semibold text-white">
+          {/* "Salida: Barcelona y Mataró" on one line; each town name (only)
+              is dotted and opens its own Google Maps pin (owner 2026-12-23). */}
+          <p className="mt-2.5 inline-flex max-w-full items-center gap-2 rounded-xl bg-white/8 px-3 py-2 text-[13px] font-semibold sm:px-3.5 sm:py-2.5 sm:text-sm">
+            <MapPin aria-hidden className="size-[16px] shrink-0 text-yellow sm:size-[18px]" />
+            <span>
+              {salidaBefore}
+              {cities.map((c, i) => (
+                <Fragment key={c.city}>
+                  {i > 0 && (i === cities.length - 1 ? andWord : ", ")}
+                  <a
+                    href={c.stops[0]!.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-dotted underline-offset-4 hover:text-yellow"
+                  >
                     {t(c.city)}
-                    {c.time && <span className="font-medium text-[#B5C3D7]"> · {c.time}</span>}
-                  </p>
-                  <ul className="mt-1 space-y-1">
-                    {c.stops.map((s) => (
-                      <li
-                        key={s.mapUrl + s.place}
-                        className="flex items-start gap-2 text-[#D6E2F2]"
-                      >
-                        <span
-                          aria-hidden
-                          className="mt-[0.5em] size-1.5 shrink-0 rounded-full bg-yellow"
-                        />
-                        <a
-                          href={s.mapUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-medium underline decoration-dotted underline-offset-4 hover:text-yellow"
-                        >
-                          {t(s.place)}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
+                  </a>
+                </Fragment>
               ))}
-            </ul>
-          </div>
+              {salidaAfter}
+            </span>
+          </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-4">
             {price != null && (
               <p className="me-3 flex items-baseline gap-2">
