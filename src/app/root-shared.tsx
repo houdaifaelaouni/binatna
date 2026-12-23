@@ -37,7 +37,7 @@ export function baseMetadata(locale: Locale): Metadata {
       template: "%s | Binatna",
     },
     description: t(
-      "Excursiones de un día desde Barcelona para la comunidad árabe en España: Andorra, Montserrat, Pirineo y más. Viaja tranquilo, vive intensamente.",
+      "Excursiones de un día desde Barcelona para la comunidad árabe en España: Andorra, el Pirineo, Francia y más. Viaja tranquilo, vive intensamente.",
     ),
     // Admin and driver app are never indexed; the public layout overrides this.
     robots: { index: false, follow: false },

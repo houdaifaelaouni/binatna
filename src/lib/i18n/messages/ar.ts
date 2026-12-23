@@ -226,8 +226,8 @@ export const ar: Dictionary = {
   "¿Listo para tu próxima escapada?": "مستعد لرحلتك القادمة؟",
   "Descubre nuestras excursiones y reserva tu plaza.": "اكتشف رحلاتنا واحجز مقعدك.",
   "Binatna - Viaja tranquilo, vive intensamente": "Binatna - سافر مرتاح، عِش بشغف",
-  "Excursiones de un día desde Barcelona para la comunidad árabe en España: Andorra, Montserrat, Pirineo y más. Viaja tranquilo, vive intensamente.":
-    "رحلات يوم واحد من برشلونة للجالية العربية في إسبانيا: أندورا، مونسيرات، البيرينيه وغيرها. سافر مرتاح، عِش بشغف.",
+  "Excursiones de un día desde Barcelona para la comunidad árabe en España: Andorra, el Pirineo, Francia y más. Viaja tranquilo, vive intensamente.":
+    "رحلات يوم واحد من برشلونة للجالية العربية في إسبانيا: أندورا، البيرينيه، فرنسا وغيرها. سافر مرتاح، عِش بشغف.",
   viajero: "مسافر",
   viajeros: "مسافرين",
   Referencia: "رقم الحجز",
@@ -509,14 +509,14 @@ export const ar: Dictionary = {
   "De 60 a 80 €": "من 60 إلى 80 €",
   "Más de 80 €": "أكثر من 80 €",
   "Viaja tranquilo, vive intensamente": "سافر مرتاح، وعيش كل لحظة",
-  "Excursiones de un día desde Barcelona pensadas para nuestra comunidad: Andorra, Montserrat, la Costa Brava y el Pirineo. Tú eliges destino; nosotros ponemos el autocar, el guía y la logística.":
-    "خرجات ديال نهار من برشلونة، موجدينهم غير ليكم يا ولاد البلاد: أندورا، مونتسيرات، كوستا برافا والبيرينيه. نتا غير ختار فين بغيتي تمشي، والكار، الغيد والتنظيم علينا من الألف حتى للياء.",
+  "Excursiones de un día desde Barcelona pensadas para nuestra comunidad: Andorra, el Pirineo y el sur de Francia. Tú eliges destino; nosotros ponemos el autocar, el guía y la logística.":
+    "خرجات ديال نهار من برشلونة، موجدينهم غير ليكم يا ولاد البلاد: أندورا، البيرينيه وجنوب فرانسا. نتا غير ختار فين بغيتي تمشي، والكار، الغيد والتنظيم علينا من الألف حتى للياء.",
   "Tú disfrutas del día, nosotros nos ocupamos del resto": "نتا غير تهنى وتبرع، والباقي علينا",
   "Reservar es muy fácil": "الحجز ساهل بزاف",
   "¿Organizas una salida en grupo?": "تنظّم رحلة لمجموعة؟",
   "Excursiones de un día desde Barcelona | Binatna": "رحلات يوم واحد من برشلونة | Binatna",
-  "Excursiones de un día en autocar desde Barcelona: Andorra, Montserrat, Costa Brava y Pirineo. Viajes en grupo en árabe, español y francés. Reserva online.":
-    "رحلات يوم واحد بالحافلة من برشلونة: أندورا، مونسيرات، كوستا برافا والبيرينيه. رحلات جماعية بالعربية والإسبانية والفرنسية. احجز عبر الإنترنت.",
+  "Excursiones de un día en autocar desde Barcelona y Mataró: Andorra, Pirineo y sur de Francia. Viajes en grupo en árabe, español y francés. Reserva online.":
+    "رحلات يوم واحد بالحافلة من برشلونة وماطارو: أندورا، البيرينيه وجنوب فرنسا. رحلات جماعية بالعربية والإسبانية والفرنسية. احجز عبر الإنترنت.",
   "Fecha y destino a vuestra medida": "التاريخ والوجهة حسب رغبتكم",
   "Autocar y guía para todo el grupo": "حافلة ومرشد للمجموعة كلها",
   "Presupuesto sin compromiso": "عرض سعر دون التزام",
@@ -526,22 +526,23 @@ export const ar: Dictionary = {
   "Hablamos tu idioma": "كنهضرو بلغتك",
   "Te atendemos en árabe, darija, español y francés, por WhatsApp y en el viaje.":
     "بالدارجة، العربية، الإسبانية والفرنسية، ف واتساب وف الرحلة.",
-  "Salida céntrica": "كنخرجو من وسط البلاد",
+  "Dos puntos de salida": "جوج بلايص ديال الخروج",
   "Quedamos en Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf.":
     "كنتلاقاو ف Arc de Triomf، حدا Estació del Nord (برا المحطة)، ميترو L1 Arc de Triomf.",
   "Vuelves el mismo día": "كترجع ف نفس النهار",
   "Salidas en fin de semana, con regreso a Barcelona al final del día.":
     "الرحلات ف الويكاند، وكترجع لبرشلونة ف آخر النهار.",
   "Reserva en dos minutos": "كتحجز ف دقيقتين",
-  "Pago seguro con tarjeta y confirmación por email al momento.":
-    "خلاص آمن بالكارطة، والتأكيد كيوصلك ف الإيميل ف الحين.",
+  "Pagas una parte online con tarjeta y el resto en efectivo al subir al autocar. Confirmación por email al momento.":
+    "كتخلص جزء أونلاين بالكارطة والباقي كاش ملي تطلع للكار. والتأكيد كيوصلك ف الإيميل ف الحين.",
   "También para grupos": "حتى للمجموعات",
   "Empresas, colegios o amigos: preparamos un tour a medida.":
     "شركة، مدرسة ولا غير الصحاب: كنوجدو ليكم خرجة على قدكم.",
   "Elige tu excursión": "ختار رحلتك",
   "Mira las próximas salidas y elige fecha.": "شوف الرحلات الجايين وختار النهار اللي بغيتي.",
   "Reserva online": "حجز من التيليفون",
-  "Indica cuántas personas sois y paga con tarjeta.": "ختار شحال من واحد غادي وخلص بالكارطة.",
+  "Indica cuántas personas sois y paga la parte online con tarjeta.":
+    "ختار شحال من واحد غادي وخلص الجزء ديال الأونلاين بالكارطة.",
   "Recibe la confirmación": "توصلك التأكيد",
   "Te llega por email con todos los detalles.": "ف الإيميل، فيه كاع التفاصيل.",
   "¡A disfrutar!": "تهنى!",
@@ -828,8 +829,8 @@ export const ar: Dictionary = {
   "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf":
     "Arc de Triomf، بجانب Estació del Nord (خارج المحطة)، مترو L1 Arc de Triomf",
   "Salidas desde Plaça de Catalunya": "كنخرجو من Plaça de Catalunya",
-  "Quedamos en la parada al lado de Plaça de Catalunya, en pleno centro de Barcelona.":
-    "كنتلاقاو ف البلاصة اللي حدا Plaça de Catalunya، ف قلب برشلونة.",
+  "Salimos de Barcelona (parada al lado de Plaça de Catalunya) y de Mataró (Estación de Servicio Repsol).":
+    "كنخرجو من برشلونة (المحطة اللي حدا Plaça de Catalunya) ومن ماطارو (محطة الوقود Repsol).",
   "Parada al lado de Plaça de Catalunya, Barcelona": "المحطة اللي حدا Plaça de Catalunya، برشلونة",
   // One ticket per passenger (2026-12-22).
   "Billete {n} de {total}": "التذكرة {n} من {total}",

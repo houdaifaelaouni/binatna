@@ -28,7 +28,7 @@ export type HomeContent = {
 export const HOME_DEFAULTS: HomeContent = {
   heroTitle: "Viaja tranquilo, vive intensamente",
   heroLead:
-    "Excursiones de un día desde Barcelona pensadas para nuestra comunidad: Andorra, Montserrat, la Costa Brava y el Pirineo. Tú eliges destino; nosotros ponemos el autocar, el guía y la logística.",
+    "Excursiones de un día desde Barcelona pensadas para nuestra comunidad: Andorra, el Pirineo y el sur de Francia. Tú eliges destino; nosotros ponemos el autocar, el guía y la logística.",
   whyTitle: "Tú disfrutas del día, nosotros nos ocupamos del resto",
   reasons: [
     {
@@ -40,8 +40,8 @@ export const HOME_DEFAULTS: HomeContent = {
       body: "Te atendemos en árabe, darija, español y francés, por WhatsApp y en el viaje.",
     },
     {
-      title: "Salida céntrica",
-      body: "Quedamos en la parada al lado de Plaça de Catalunya, en pleno centro de Barcelona.",
+      title: "Dos puntos de salida",
+      body: "Salimos de Barcelona (parada al lado de Plaça de Catalunya) y de Mataró (Estación de Servicio Repsol).",
     },
     {
       title: "Vuelves el mismo día",
@@ -49,7 +49,7 @@ export const HOME_DEFAULTS: HomeContent = {
     },
     {
       title: "Reserva en dos minutos",
-      body: "Pago seguro con tarjeta y confirmación por email al momento.",
+      body: "Pagas una parte online con tarjeta y el resto en efectivo al subir al autocar. Confirmación por email al momento.",
     },
     {
       title: "También para grupos",
@@ -59,7 +59,10 @@ export const HOME_DEFAULTS: HomeContent = {
   stepsTitle: "Reservar es muy fácil",
   steps: [
     { title: "Elige tu excursión", body: "Mira las próximas salidas y elige fecha." },
-    { title: "Reserva online", body: "Indica cuántas personas sois y paga con tarjeta." },
+    {
+      title: "Reserva online",
+      body: "Indica cuántas personas sois y paga la parte online con tarjeta.",
+    },
     { title: "Recibe la confirmación", body: "Te llega por email con todos los detalles." },
     { title: "¡A disfrutar!", body: "Te esperamos en el punto de salida el día de la excursión." },
   ],
@@ -71,7 +74,7 @@ export const HOME_DEFAULTS: HomeContent = {
   ],
   seoTitle: "Excursiones de un día desde Barcelona | Binatna",
   seoDescription:
-    "Excursiones de un día en autocar desde Barcelona: Andorra, Montserrat, Costa Brava y Pirineo. Viajes en grupo en árabe, español y francés. Reserva online.",
+    "Excursiones de un día en autocar desde Barcelona y Mataró: Andorra, Pirineo y sur de Francia. Viajes en grupo en árabe, español y francés. Reserva online.",
 };
 
 export const HOME_LIMITS = { reasons: [2, 8], steps: [3, 6], groupPoints: [1, 6] } as const;
