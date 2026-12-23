@@ -25,6 +25,8 @@ export const site = {
   // Owner 2026-12-21: every Barcelona departure leaves from here (their own Maps pin).
   meetingPoint: "Parada al lado de Plaça de Catalunya, Barcelona",
   meetingPointMapHref: "https://maps.app.goo.gl/wYhPp2Zf6cc6NRmq7",
+  // Owner 2026-12-23: general departure line (home, contact, footer, llms.txt) names both stops.
+  departureSummary: "Barcelona (Plaça de Catalunya) y Mataró (Estación de Servicio Repsol)",
   // Owner 2026-12-23: every trip leaves from these two points, new trips included.
   defaultPickupPoints: [
     "Barcelona · 08:00 · Parada al lado de Plaça de Catalunya · https://maps.app.goo.gl/wYhPp2Zf6cc6NRmq7",
