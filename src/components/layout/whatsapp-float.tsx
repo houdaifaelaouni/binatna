@@ -43,6 +43,13 @@ export function WhatsAppFloat({ locale }: { locale: Locale }) {
           "max-lg:[body:has([data-sticky-cta=lg])_&]:bottom-24",
         )}
       >
+        {/* Soft green glow that "breathes" behind the button (owner request
+            2026-12-23, option 3). Only opacity/transform animate; it never
+            takes taps and stays still when the phone asks for less motion. */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-[#25D366] opacity-30 blur-[12px] animate-[wa-glow_2.8s_ease-in-out_infinite] motion-reduce:animate-none"
+        />
         {/* The owner's WhatsApp app logo (green squircle), shown as is. */}
         <WhatsAppIcon
           aria-hidden

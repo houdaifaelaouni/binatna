@@ -384,3 +384,16 @@ html[dir="rtl"]
   ) {
   transform: scaleX(-1);
 }
+
+/* WhatsApp float glow (components/layout/whatsapp-float.tsx). */
+@keyframes wa-glow {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
