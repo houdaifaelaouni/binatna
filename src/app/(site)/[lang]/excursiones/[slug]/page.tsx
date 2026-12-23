@@ -97,6 +97,13 @@ async function TourPageBody({
   // A trip with no upcoming departure is shown as a past trip: programme and
   // price only, no booking or contact buttons (owner, 2026-12-13).
   const past = tour.departures.length === 0;
+  const cities = departureCities({
+    pickupPoints: tour.pickupPoints,
+    meetingPoint: tour.meetingPoint,
+    mapUrl: tour.mapUrl,
+    fallbackPoint: site.meetingPoint,
+    fallbackMapUrl: site.meetingPointMapHref,
+  });
   // The cover is the hero photo; the rest become the "Qué vas a vivir" cards.
   const cover = tour.image ?? tour.images[0];
   const photos = tour.images.filter((img) => img.url !== cover?.url);
@@ -163,7 +170,14 @@ async function TourPageBody({
 
           <div className="min-w-0 divide-y divide-secondary pt-4 lg:col-start-1 lg:row-start-2">
             <Section title={t("Programa del viaje")}>
-              <TripRoute stops={tour.itinerary} fallback={tour.area ?? tour.title} />
+              <TripRoute
+                stops={tour.itinerary}
+                fallback={tour.area ?? tour.title}
+                departures={cities.map((c) => ({
+                  names: [c.city, t(c.city)],
+                  stops: c.stops.map((s) => ({ place: t(s.place), mapUrl: s.mapUrl })),
+                }))}
+              />
             </Section>
 
             {tour.description && tour.description.content.length > 0 && (
@@ -204,13 +218,7 @@ async function TourPageBody({
                   <InfoCard title={t("Punto de encuentro")} tinted>
                     {/* Each spot opens its own Maps pin (owner 2026-12-21, 2026-12-23). */}
                     <ul className="space-y-3 text-sm">
-                      {departureCities({
-                        pickupPoints: tour.pickupPoints,
-                        meetingPoint: tour.meetingPoint,
-                        mapUrl: tour.mapUrl,
-                        fallbackPoint: site.meetingPoint,
-                        fallbackMapUrl: site.meetingPointMapHref,
-                      }).map((c) => (
+                      {cities.map((c) => (
                         <li key={c.city}>
                           <p className="font-semibold text-primary">
                             {t(c.city)}
