@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { PAYMENT_METHODS } from "@/lib/brand-assets";
 import { cn } from "@/lib/cn";
+import { BizumBadge } from "./bizum-badge";
 import { useT } from "@/components/i18n/provider";
 import type { PaymentProvider } from "@/lib/payments/config";
 
@@ -83,8 +84,16 @@ const GATEWAY: Record<PaymentProvider | "choice", string> = {
 /**
  * The payment method card. The site takes card payments through one gateway
  * at a time (PAYMENT_PROVIDER), so this shows that single option as selected.
+ * With Redsys, Bizum is listed too: the customer picks card or Bizum on the
+ * next page, right before going to the bank.
  */
-export function PaymentMethodCard({ provider }: { provider: PaymentProvider | "choice" | null }) {
+export function PaymentMethodCard({
+  provider,
+  bizum = false,
+}: {
+  provider: PaymentProvider | "choice" | null;
+  bizum?: boolean;
+}) {
   const t = useT();
   return (
     <fieldset className="mt-6">
@@ -118,6 +127,17 @@ export function PaymentMethodCard({ provider }: { provider: PaymentProvider | "c
             </li>
           ))}
         </ul>
+        {bizum && (
+          <div className="mt-4 flex items-start gap-3 border-t border-secondary pt-4">
+            <BizumBadge className="mt-0.5 text-sm" />
+            <div>
+              <p className="font-semibold text-primary">{t("Bizum")}</p>
+              <p className="mt-0.5 text-sm text-tertiary">
+                {t("Paga desde tu móvil. Eliges tarjeta o Bizum en el siguiente paso.")}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
     </fieldset>
   );

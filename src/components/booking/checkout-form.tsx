@@ -25,6 +25,7 @@ export function CheckoutForm({
   initialTravellers,
   summary,
   provider,
+  bizum = false,
 }: {
   departureId: string;
   unitCents: number;
@@ -36,6 +37,8 @@ export function CheckoutForm({
   initialTravellers: number;
   summary: ReactNode;
   provider: PaymentProvider | "choice" | null;
+  /** Bizum is offered next to the card (Redsys only). */
+  bizum?: boolean;
 }) {
   const locale = useLocale();
   const t = useT();
@@ -243,7 +246,7 @@ export function CheckoutForm({
             />
           )}
 
-          <PaymentMethodCard provider={provider} />
+          <PaymentMethodCard provider={provider} bizum={bizum} />
 
           <div className="mt-5">
             <Checkbox

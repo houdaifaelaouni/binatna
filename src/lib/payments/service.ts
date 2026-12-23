@@ -10,6 +10,7 @@ import {
   paymentUrls,
   redsysConfig,
   stripeConfig,
+  bizumAvailable,
 } from "./config";
 import {
   buildCheckoutSession,
@@ -49,6 +50,7 @@ export async function startPayment(
   bookingId: string,
   locale: Locale = "es",
   chosen?: string,
+  method?: string,
 ): Promise<StartPaymentResult> {
   const available = await availableProviders();
   const provider = available.find((p) => p === chosen) ?? available[0];
@@ -150,6 +152,7 @@ export async function startPayment(
     amountCents: totalCents,
     description,
     holder: booking.customer_name,
+    payMethod: method === "bizum" && bizumAvailable("redsys") ? "bizum" : "card",
     ...urls,
   });
   return { ok: true, kind: "form", action: config.redirectUrl, fields };

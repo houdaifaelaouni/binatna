@@ -99,7 +99,12 @@ export type PaymentRequestInput = {
   notificationUrl: string;
   okUrl: string;
   koUrl: string;
+  /** "bizum" sends the customer straight to Bizum instead of the card form. */
+  payMethod?: "card" | "bizum";
 };
+
+/** Redsys code for Bizum in DS_MERCHANT_PAYMETHODS. */
+export const PAYMETHOD_BIZUM = "z";
 
 export function buildPaymentRequest(creds: RedsysCredentials, input: PaymentRequestInput) {
   if (!isValidOrderId(input.order)) throw new Error(`Invalid Redsys order ${input.order}`);
@@ -119,6 +124,7 @@ export function buildPaymentRequest(creds: RedsysCredentials, input: PaymentRequ
     DS_MERCHANT_PRODUCTDESCRIPTION: input.description.slice(0, 125),
     DS_MERCHANT_MERCHANTNAME: "Binatna",
   };
+  if (input.payMethod === "bizum") params.DS_MERCHANT_PAYMETHODS = PAYMETHOD_BIZUM;
   if (input.holder) params.DS_MERCHANT_TITULAR = input.holder.slice(0, 60);
   const encoded = encodeParameters(params);
   return {

@@ -8,7 +8,8 @@ import { WhatsAppCta } from "@/components/tours/empty-state";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { PageSkeleton } from "@/components/ui/page-skeleton";
 import { getBookingDetails } from "@/lib/booking/details";
-import { availableProviders } from "@/lib/payments/config";
+import { availableProviders, bizumAvailable } from "@/lib/payments/config";
+import { BizumBadge } from "@/components/booking/bizum-badge";
 import { createT } from "@/lib/i18n/translate";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { formatPrice } from "@/lib/tours/format";
@@ -118,6 +119,8 @@ async function Pending({
   const providers = await availableProviders();
   const provider = providers[0];
   const canPay = providers.length > 0;
+  const bizum = providers.length === 1 && bizumAvailable(provider);
+  const payAmount = formatPrice(booking.cart?.onlineCents ?? booking.onlineCents, locale);
   return (
     <>
       <ClearCart />
@@ -155,20 +158,37 @@ async function Pending({
               ))}
             </fieldset>
           )}
-          <Button type="submit" size="lg" className="w-full sm:w-auto">
-            {t("Pagar {amount} con tarjeta", {
-              amount: formatPrice(booking.cart?.onlineCents ?? booking.onlineCents, locale),
-            })}
-          </Button>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button type="submit" name="method" value="card" size="lg" className="w-full sm:w-auto">
+              {t("Pagar {amount} con tarjeta", { amount: payAmount })}
+            </Button>
+            {bizum && (
+              <Button
+                type="submit"
+                name="method"
+                value="bizum"
+                variant="outline"
+                size="lg"
+                className="w-full sm:w-auto"
+              >
+                {t("Pagar {amount} con Bizum", { amount: payAmount })}
+                <BizumBadge className="ms-1" />
+              </Button>
+            )}
+          </div>
           <p className="mt-2 text-sm text-tertiary">
-            {providers.length > 1
-              ? t("Pago seguro con 3D Secure en la pasarela que elijas.")
-              : t(
-                  "Pago seguro en la pasarela del banco ({provider}), con verificación 3D Secure.",
-                  {
-                    provider: GATEWAY_NAME[provider],
-                  },
-                )}
+            {bizum
+              ? t(
+                  "Pago seguro en la pasarela del banco: con tarjeta (3D Secure) o con Bizum desde tu móvil.",
+                )
+              : providers.length > 1
+                ? t("Pago seguro con 3D Secure en la pasarela que elijas.")
+                : t(
+                    "Pago seguro en la pasarela del banco ({provider}), con verificación 3D Secure.",
+                    {
+                      provider: GATEWAY_NAME[provider],
+                    },
+                  )}
           </p>
         </form>
       ) : (

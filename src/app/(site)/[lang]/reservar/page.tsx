@@ -11,7 +11,7 @@ import { FormAlert } from "@/components/forms/form-bits";
 import { PageSkeleton } from "@/components/ui/page-skeleton";
 import { getCheckoutDeparture, getLiveDepartures } from "@/lib/booking/queries";
 import { QUOTE_ERRORS, quoteDeparture } from "@/lib/booking/quote";
-import { checkoutGateway } from "@/lib/payments/config";
+import { bizumAvailable, checkoutGateway } from "@/lib/payments/config";
 import { site } from "@/lib/site";
 import { formatDateLong, formatPrice, formatTime } from "@/lib/tours/format";
 import { createT } from "@/lib/i18n/translate";
@@ -56,7 +56,9 @@ async function Checkout({
   if (!isLocale(locale)) notFound();
   const t = createT(locale);
   const params = await searchParams;
-  if (first(params.carrito) === "1") return <CartCheckout provider={await checkoutGateway()} />;
+  const gateway = await checkoutGateway();
+  const bizum = bizumAvailable(gateway);
+  if (first(params.carrito) === "1") return <CartCheckout provider={gateway} bizum={bizum} />;
   const departureId = first(params.salida) ?? "";
   const travellers = Number.parseInt(first(params.personas) ?? "1", 10) || 1;
   const departure = departureId ? await getCheckoutDeparture(departureId) : null;
@@ -98,7 +100,8 @@ async function Checkout({
         pickupPoints={departure.tour.pickupPoints}
         seatsLeft={quote.seatsLeft}
         initialTravellers={travellers}
-        provider={await checkoutGateway()}
+        provider={gateway}
+        bizum={bizum}
         summary={
           <div className="mt-4">
             <p className="text-sm text-tertiary">
