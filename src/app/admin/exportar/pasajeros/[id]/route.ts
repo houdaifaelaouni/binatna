@@ -1,9 +1,9 @@
 import { csvResponse, ownerOnly, stamp, toCsv } from "@/lib/admin/csv";
-import { pickupLabel } from "@/lib/booking/pickup";
+import { NO_PICKUP, pickupLabel, pickupPlace } from "@/lib/booking/pickup";
 import { createClient } from "@/lib/supabase/server";
 
 /** Passenger list of one departure: paid bookings only, one row per traveller once named. */
-export async function GET(_request: Request, ctx: RouteContext<"/admin/exportar/pasajeros/[id]">) {
+export async function GET(request: Request, ctx: RouteContext<"/admin/exportar/pasajeros/[id]">) {
   const denied = await ownerOnly();
   if (denied) return denied;
   const { id } = await ctx.params;
@@ -19,6 +19,13 @@ export async function GET(_request: Request, ctx: RouteContext<"/admin/exportar/
     .eq("status", "paid")
     .order("customer_name");
   if (error) return new Response("Error", { status: 500 });
+  // Grouped by boarding place; ?punto=Mataró keeps only that stop.
+  const placeOf = (b: { pickup_point: string | null }) =>
+    b.pickup_point ? pickupPlace(b.pickup_point) : NO_PICKUP;
+  const punto = new URL(request.url).searchParams.get("punto") ?? "";
+  const rows = (data ?? [])
+    .filter((b) => !punto || placeOf(b) === punto)
+    .sort((x, y) => placeOf(x).localeCompare(placeOf(y), "es"));
 
   return csvResponse(
     `pasajeros-${stamp()}.csv`,
@@ -31,10 +38,11 @@ export async function GET(_request: Request, ctx: RouteContext<"/admin/exportar/
         "Email",
         "Teléfono",
         "Personas",
+        "Sube en",
         "Punto de recogida",
         "Notas",
       ],
-      (data ?? []).flatMap((b) => {
+      rows.flatMap((b) => {
         const named = [...b.booking_travellers].sort((x, y) => x.position - y.position);
         const people = named.length ? named : [{ name: "", document_id: null }];
         return people.map((p) => [
@@ -45,6 +53,7 @@ export async function GET(_request: Request, ctx: RouteContext<"/admin/exportar/
           b.email,
           b.phone,
           b.travellers,
+          placeOf(b),
           [b.pickup_point && pickupLabel(b.pickup_point), b.pickup_note]
             .filter(Boolean)
             .join(" · "),

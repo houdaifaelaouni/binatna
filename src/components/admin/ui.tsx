@@ -442,3 +442,8 @@ export function ProgressSteps({
     </ol>
   );
 }
+
+/** Where a booking boards ("Barcelona", "Mataró"); grey when none was saved. */
+export function PickupBadge({ place, none }: { place: string; none?: boolean }) {
+  return <StatusBadge tone={none ? "neutral" : "brand"}>{place}</StatusBadge>;
+}

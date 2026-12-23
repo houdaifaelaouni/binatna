@@ -3,6 +3,7 @@ import {
   pickupLabel,
   pickupMapUrl,
   pickupMinutes,
+  pickupPlace,
   pickupStartsAt,
   departureCities,
 } from "@/lib/booking/pickup";
@@ -65,6 +66,18 @@ describe("pickup points", () => {
     expect(mail.html).toContain("(tu punto de subida)");
     expect(mail.text).toContain("- Mataró · 08:30 · Renfe (tu punto de subida)");
     expect(ownerAlertEmail(b).text).toContain("Punto de subida");
+  });
+});
+
+describe("pickupPlace", () => {
+  it("is the first part of the line, without time or link", () => {
+    expect(
+      pickupPlace("Mataró · 10:30 · Estación de Servicio Repsol · https://maps.app.goo.gl/x"),
+    ).toBe("Mataró");
+    expect(pickupPlace("Barcelona · 08:00 · Parada al lado de Plaça de Catalunya")).toBe(
+      "Barcelona",
+    );
+    expect(pickupPlace("Estació del Nord")).toBe("Estació del Nord");
   });
 });
 

@@ -1,11 +1,11 @@
 import { cashCents } from "@/lib/booking/quote";
-import { pickupLabel } from "@/lib/booking/pickup";
+import { NO_PICKUP, pickupLabel, pickupList, pickupPlace } from "@/lib/booking/pickup";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/admin/print-button";
 import { ButtonLink } from "@/components/admin/button";
-import { EmptyState, PageTitle, Panel, Table, td, th } from "@/components/admin/ui";
+import { EmptyState, PageTitle, Panel, PickupBadge, Table, td, th } from "@/components/admin/ui";
 import { requireStaff } from "@/lib/auth/staff";
 import { createClient } from "@/lib/supabase/server";
 import { CopyButton } from "@/components/admin/copy-button";
@@ -16,15 +16,22 @@ import { formatDateShort, formatPrice } from "@/lib/tours/format";
 export const metadata: Metadata = { title: "Lista de pasajeros" };
 
 /** Who is on a departure: paid bookings with phone and pickup notes, printable. */
-export default async function PassengerList({ params }: PageProps<"/admin/salidas/[id]">) {
+export default async function PassengerList({
+  params,
+  searchParams,
+}: PageProps<"/admin/salidas/[id]">) {
   await requireStaff("owner");
   const { id } = await params;
+  const rawPoint = (await searchParams).punto;
+  const pointFilter = (Array.isArray(rawPoint) ? rawPoint[0] : rawPoint) ?? "";
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
 
   const db = await createClient();
   const { data: departure } = await db
     .from("tour_departures")
-    .select("id, starts_at, capacity, seats_taken, status, tour_id, tours(title)")
+    .select(
+      "id, starts_at, capacity, seats_taken, status, tour_id, pickup_points, tours(title, pickup_points)",
+    )
     .eq("id", id)
     .maybeSingle();
   if (!departure) notFound();
@@ -37,16 +44,52 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
     .in("status", ["paid", "pending"])
     .order("customer_name");
 
-  const paid = (bookings ?? []).filter((b) => b.status === "paid");
-  const pending = (bookings ?? []).filter((b) => b.status === "pending");
-  const pax = paid.reduce((n, b) => n + b.travellers, 0);
-  const boarded = paid.reduce(
+  // Boarding point of each booking, by place ("Barcelona", "Mataró"), so the
+  // staff see who gets on where. Bookings without a saved point stay apart.
+  const placeOf = (b: { pickup_point: string | null }) =>
+    b.pickup_point ? pickupPlace(b.pickup_point) : NO_PICKUP;
+  const tourPlaces = pickupList(departure.pickup_points ?? departure.tours.pickup_points).map(
+    pickupPlace,
+  );
+  const all = bookings ?? [];
+  const places = [...new Set([...tourPlaces, ...all.map(placeOf).filter((p) => p !== NO_PICKUP)])];
+  if (all.some((b) => !b.pickup_point)) places.push(NO_PICKUP);
+  const showPlaces = places.length > 1;
+  const byPlace = places.map((place) => {
+    const inPlace = all.filter((b) => placeOf(b) === place);
+    const paidHere = inPlace.filter((b) => b.status === "paid");
+    return {
+      place,
+      paid: paidHere.reduce((n, b) => n + b.travellers, 0),
+      bookings: paidHere.length,
+      boarded: paidHere.reduce(
+        (n, b) =>
+          n + Math.min(b.travellers, b.booking_travellers.filter((t) => t.checked_in_at).length),
+        0,
+      ),
+      pending: inPlace.filter((b) => b.status === "pending").reduce((n, b) => n + b.travellers, 0),
+    };
+  });
+  const filtered =
+    showPlaces && places.includes(pointFilter)
+      ? all.filter((b) => placeOf(b) === pointFilter)
+      : all;
+  const order = (b: { pickup_point: string | null }) => places.indexOf(placeOf(b));
+  const sorted = [...filtered].sort((x, y) => order(x) - order(y));
+
+  const paid = sorted.filter((b) => b.status === "paid");
+  const pending = sorted.filter((b) => b.status === "pending");
+  const allPaid = all.filter((b) => b.status === "paid");
+  const pax = allPaid.reduce((n, b) => n + b.travellers, 0);
+  const boarded = allPaid.reduce(
     (n, b) =>
       n + Math.min(b.travellers, b.booking_travellers.filter((t) => t.checked_in_at).length),
     0,
   );
-  const cashToCollect = paid.reduce((n, b) => n + cashCents(b), 0);
+  const cashToCollect = allPaid.reduce((n, b) => n + cashCents(b), 0);
   const driver = driverUrl(id);
+  const exportQuery =
+    showPlaces && places.includes(pointFilter) ? `?punto=${encodeURIComponent(pointFilter)}` : "";
 
   return (
     <>
@@ -60,10 +103,13 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
         actions={
           <div className="flex gap-2 print:hidden">
             <PrintButton />
-            <ButtonLink href={`/admin/exportar/pasajeros/${id}/pdf`} variant="secondary">
+            <ButtonLink
+              href={`/admin/exportar/pasajeros/${id}/pdf${exportQuery}`}
+              variant="secondary"
+            >
               Descargar PDF
             </ButtonLink>
-            <ButtonLink href={`/admin/exportar/pasajeros/${id}`} variant="secondary">
+            <ButtonLink href={`/admin/exportar/pasajeros/${id}${exportQuery}`} variant="secondary">
               Descargar CSV
             </ButtonLink>
           </div>
@@ -114,11 +160,58 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
           </div>
         </div>
       </Panel>
-      <Panel title={`Reservas pagadas (${paid.length})`}>
+      {showPlaces && (
+        <Panel
+          title="Por punto de subida"
+          description="Cuántas personas suben en cada parada. Pulsa una para ver solo esa lista."
+        >
+          <div className="flex flex-wrap gap-3 px-4 pb-5 md:px-5">
+            {byPlace.map((p) => {
+              const active = pointFilter === p.place;
+              return (
+                <Link
+                  key={p.place}
+                  href={
+                    active
+                      ? `/admin/salidas/${id}`
+                      : `/admin/salidas/${id}?punto=${encodeURIComponent(p.place)}`
+                  }
+                  className={`min-w-40 rounded-xl p-3 ring-1 ring-inset print:ring-0 ${active ? "bg-brand-primary_alt ring-brand" : "bg-secondary ring-transparent hover:ring-primary"}`}
+                >
+                  <span
+                    className={`block text-sm font-semibold ${p.place === NO_PICKUP ? "text-warning-primary" : "text-primary"}`}
+                  >
+                    {p.place}
+                  </span>
+                  <span className="block text-2xl font-semibold">{p.paid}</span>
+                  <span className="block text-xs text-tertiary">
+                    {p.paid === 1 ? "persona" : "personas"} · {p.bookings}{" "}
+                    {p.bookings === 1 ? "reserva" : "reservas"}
+                    {p.boarded > 0 && ` · ${p.boarded} a bordo`}
+                    {p.pending > 0 && ` · +${p.pending} pendientes`}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+          {pointFilter && places.includes(pointFilter) && (
+            <p className="px-4 pb-4 text-sm md:px-5 print:hidden">
+              Mostrando solo: <strong>{pointFilter}</strong> ·{" "}
+              <Link href={`/admin/salidas/${id}`} className="text-brand-secondary hover:underline">
+                ver todos
+              </Link>
+            </p>
+          )}
+        </Panel>
+      )}
+      <Panel
+        title={`Reservas pagadas (${paid.length})${showPlaces && places.includes(pointFilter) ? ` · ${pointFilter}` : ""}`}
+      >
         {paid.length ? (
           <Table>
             <thead>
               <tr>
+                {showPlaces && <th className={th}>Sube en</th>}
                 <th className={th}>Cliente</th>
                 <th className={th}>Teléfono</th>
                 <th className={th}>Pasajeros</th>
@@ -130,6 +223,11 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
             <tbody>
               {paid.map((b) => (
                 <tr key={b.id}>
+                  {showPlaces && (
+                    <td className={`${td} whitespace-nowrap`}>
+                      <PickupBadge place={placeOf(b)} none={!b.pickup_point} />
+                    </td>
+                  )}
                   <td className={td}>
                     <Link
                       href={`/admin/reservas/${b.id}`}
