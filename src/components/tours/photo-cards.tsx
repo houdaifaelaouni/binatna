@@ -37,7 +37,11 @@ export function PhotoCards({
 
   const go = useCallback((index: number, smooth = true) => {
     const el = track.current?.children[index] as HTMLElement | undefined;
-    el?.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "nearest", inline: "start" });
+    el?.scrollIntoView({
+      behavior: smooth ? "smooth" : "instant",
+      block: "nearest",
+      inline: "start",
+    });
   }, []);
 
   const open = (index: number) => {
