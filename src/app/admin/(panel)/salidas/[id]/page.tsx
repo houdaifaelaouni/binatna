@@ -29,7 +29,9 @@ export default async function PassengerList({
   const db = await createClient();
   const { data: departure } = await db
     .from("tour_departures")
-    .select("id, starts_at, capacity, seats_taken, status, tour_id, tours(title, pickup_points)")
+    .select(
+      "id, starts_at, capacity, seats_taken, status, tour_id, pickup_points, tours(title, pickup_points)",
+    )
     .eq("id", id)
     .maybeSingle();
   if (!departure) notFound();
@@ -46,7 +48,9 @@ export default async function PassengerList({
   // staff see who gets on where. Bookings without a saved point stay apart.
   const placeOf = (b: { pickup_point: string | null }) =>
     b.pickup_point ? pickupPlace(b.pickup_point) : NO_PICKUP;
-  const tourPlaces = pickupList(departure.tours.pickup_points).map(pickupPlace);
+  const tourPlaces = pickupList(departure.pickup_points ?? departure.tours.pickup_points).map(
+    pickupPlace,
+  );
   const all = bookings ?? [];
   const places = [...new Set([...tourPlaces, ...all.map(placeOf).filter((p) => p !== NO_PICKUP)])];
   if (all.some((b) => !b.pickup_point)) places.push(NO_PICKUP);

@@ -9,6 +9,7 @@
  */
 import { CalendarDays, Clock, Info, MapPin, Mountain, Timer } from "lucide-react";
 import Image from "next/image";
+import { Fragment } from "react";
 import { Lora } from "next/font/google";
 import Link from "@/components/i18n/link";
 import { ButtonLink } from "@/components/ui/button";
@@ -24,6 +25,7 @@ import {
   formatTime,
 } from "@/lib/tours/format";
 import { site } from "@/lib/site";
+import { departureCities } from "@/lib/booking/pickup";
 import type { TourDetail } from "@/lib/tours/types";
 
 const lora = Lora({
@@ -55,8 +57,18 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
   const cover = tour.image ?? tour.images[0] ?? null;
   const price = next?.priceCents ?? tour.priceFromCents;
   const minutes = tour.durationMinutes ?? (next ? departureMinutes(next) : null);
-  const meeting = t(tour.meetingPoint ?? site.meetingPoint);
-  const meetingShort = meeting.split(/[,(]/)[0]?.trim() || meeting;
+  const cities = departureCities({
+    pickupPoints: tour.pickupPoints,
+    meetingPoint: tour.meetingPoint,
+    mapUrl: tour.mapUrl,
+    fallbackPoint: site.meetingPoint,
+    fallbackMapUrl: site.meetingPointMapHref,
+  });
+  // "Salida: {place}" and "{a} y {b}" split around the linked town names.
+  const [salidaBefore, salidaAfter = ""] = t("Salida: {place}", { place: "\u0000" }).split(
+    "\u0000",
+  );
+  const andWord = t("{a} y {b}", { a: "\u0000", b: "\u0000" }).split("\u0000")[1] ?? " y ";
   const dateFmt = (opts: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale, { ...opts, timeZone: TZ }).format(new Date(next!.startsAt));
 
@@ -75,7 +87,6 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
         ? `${formatTime(next.startsAt, locale)} – ${formatTime(next.endsAt, locale)} h`
         : t("Salida {time}", { time: formatTime(next.startsAt, locale) }),
     },
-    { icon: MapPin, label: t("Salida: {place}", { place: meetingShort }) },
     !next?.endsAt && minutes ? { icon: Timer, label: formatDuration(minutes) } : null,
     tour.difficulty ? { icon: Mountain, label: t(tour.difficulty) } : null,
   ].filter((f): f is { icon: typeof Clock; label: string } => Boolean(f));
@@ -194,6 +205,28 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
               </li>
             ))}
           </ul>
+          {/* "Salida: Barcelona y Mataró" on one line; each town name (only)
+              is dotted and opens its own Google Maps pin (owner 2026-12-23). */}
+          <p className="mt-2.5 inline-flex max-w-full items-center gap-2 rounded-xl bg-white/8 px-3 py-2 text-[13px] font-semibold sm:px-3.5 sm:py-2.5 sm:text-sm">
+            <MapPin aria-hidden className="size-[16px] shrink-0 text-yellow sm:size-[18px]" />
+            <span>
+              {salidaBefore}
+              {cities.map((c, i) => (
+                <Fragment key={c.city}>
+                  {i > 0 && (i === cities.length - 1 ? andWord : ", ")}
+                  <a
+                    href={c.stops[0]!.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-dotted underline-offset-4 hover:text-yellow"
+                  >
+                    {t(c.city)}
+                  </a>
+                </Fragment>
+              ))}
+              {salidaAfter}
+            </span>
+          </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-4">
             {price != null && (
               <p className="me-3 flex items-baseline gap-2">

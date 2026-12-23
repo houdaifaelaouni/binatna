@@ -24,6 +24,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { verification } = await getSiteSettings();
   return {
     ...baseMetadata(lang),
+    // iPhone Safari underlines words it takes for addresses or dates ("en
+    // ruta", "Llegada") and turns them into map links; only our own links
+    // should open a map (owner 2026-12-23).
+    formatDetection: { telephone: false, date: false, address: false, email: false },
     // Pre-launch and previews stay out of search until indexing is switched on.
     robots: (await indexingEnabled()) ? undefined : { index: false, follow: false },
     verification: {

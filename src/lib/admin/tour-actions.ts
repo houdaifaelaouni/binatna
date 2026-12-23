@@ -1,5 +1,6 @@
 "use server";
 
+import { site } from "@/lib/site";
 import { randomBytes } from "node:crypto";
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
@@ -92,10 +93,21 @@ export async function createTour() {
       title: "Nueva excursión",
       slug: `borrador-${randomBytes(3).toString("hex")}`,
       status: "draft",
+      // Every trip leaves from Barcelona and Mataró (owner 2026-12-23).
+      meeting_point: site.meetingPoint,
+      map_url: site.meetingPointMapHref,
+      pickup_points: [...site.defaultPickupPoints],
     })
     .select("id")
     .single();
   if (error) backWith("/admin/excursiones", { error: `No se pudo crear: ${error.message}` });
+  await db.from("tour_itinerary").insert([
+    { tour_id: data.id, sort_order: 1, time_label: "08:00", title: "Salida desde Barcelona" },
+    { tour_id: data.id, sort_order: 2, time_label: "08:30", title: "Salida desde Mataró" },
+    // The way back always drops Mataró first (owner 2026-12-23, no fixed time).
+    { tour_id: data.id, sort_order: 98, time_label: null, title: "Llegada a Mataró" },
+    { tour_id: data.id, sort_order: 99, time_label: null, title: "Llegada aproximada a Barcelona" },
+  ]);
   await audit(staff.id, "tour.create", "tours", data.id);
   redirect(`/admin/excursiones/${data.id}`);
 }

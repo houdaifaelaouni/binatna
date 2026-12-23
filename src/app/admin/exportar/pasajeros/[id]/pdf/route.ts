@@ -18,7 +18,7 @@ export async function GET(
   const [{ data: departure }, { data: bookings, error }] = await Promise.all([
     db
       .from("tour_departures")
-      .select("starts_at, capacity, tours(title, slug, pickup_points)")
+      .select("starts_at, capacity, pickup_points, tours(title, slug, pickup_points)")
       .eq("id", id)
       .maybeSingle(),
     db
@@ -36,7 +36,7 @@ export async function GET(
   // Grouped by boarding place; ?punto=Mataró keeps only that stop.
   const placeOf = (b: { pickup_point: string | null }) =>
     b.pickup_point ? pickupPlace(b.pickup_point) : NO_PICKUP;
-  const several = pickupList(departure.tours.pickup_points).length > 1;
+  const several = pickupList(departure.pickup_points ?? departure.tours.pickup_points).length > 1;
   const punto = new URL(request.url).searchParams.get("punto") ?? "";
   const list = (bookings ?? [])
     .filter((b) => !punto || placeOf(b) === punto)
