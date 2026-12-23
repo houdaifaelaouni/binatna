@@ -7,7 +7,8 @@
  * Any photo opens the full-screen viewer at that photo; the dark tile opens
  * it at the photo behind it. The viewer is a native <dialog> (focus trap,
  * Escape and inert page for free) on black, with one photo per screen:
- * swipe on a phone, arrows or the keyboard on a computer, and a counter.
+ * swipe or the soft arrows (hidden at the first/last photo), the keyboard on a
+ * computer, and a counter.
  */
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
@@ -149,7 +150,7 @@ export function PhotoCards({
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-black p-0 text-white backdrop:bg-black"
       >
         <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pt-[max(12px,env(safe-area-inset-top))] pb-6">
-          <p className="text-sm font-semibold tabular-nums" aria-live="polite">
+          <p dir="ltr" className="text-sm font-semibold tabular-nums" aria-live="polite">
             {current + 1} / {total}
           </p>
           <button
@@ -205,18 +206,19 @@ export function PhotoCards({
               onClick={() => go(Math.max(0, current - 1))}
               disabled={current === 0}
               aria-label={t("Foto anterior")}
-              className="absolute start-3 top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25 disabled:opacity-0 md:grid"
+              className="absolute start-3 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-black/25 text-white/85 backdrop-blur-sm transition hover:bg-black/40 disabled:invisible md:size-12"
             >
-              <ChevronLeft aria-hidden size={26} className="rtl:rotate-180" />
+              {/* globals.css mirrors chevrons in RTL */}
+              <ChevronLeft aria-hidden size={24} strokeWidth={2.25} />
             </button>
             <button
               type="button"
               onClick={() => go(Math.min(total - 1, current + 1))}
               disabled={current === total - 1}
               aria-label={t("Foto siguiente")}
-              className="absolute end-3 top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25 disabled:opacity-0 md:grid"
+              className="absolute end-3 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-black/25 text-white/85 backdrop-blur-sm transition hover:bg-black/40 disabled:invisible md:size-12"
             >
-              <ChevronRight aria-hidden size={26} className="rtl:rotate-180" />
+              <ChevronRight aria-hidden size={24} strokeWidth={2.25} />
             </button>
           </>
         )}
