@@ -64,3 +64,12 @@ export function pickupList(value: unknown): string[] {
     ? value.filter((v): v is string => typeof v === "string" && v.trim() !== "")
     : [];
 }
+
+/** The point's place, e.g. "Mataró": the line's first part, used to group passengers. */
+export function pickupPlace(point: string): string {
+  const label = pickupLabel(point);
+  return label.split("·")[0].trim() || label;
+}
+
+/** Label for bookings that have no boarding point saved. */
+export const NO_PICKUP = "Sin punto elegido";

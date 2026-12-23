@@ -1,4 +1,5 @@
 import { cashCents } from "@/lib/booking/quote";
+import { pickupList, pickupPlace } from "@/lib/booking/pickup";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TicketRefLink } from "@/components/admin/ticket-links";
@@ -7,6 +8,7 @@ import {
   EmptyState,
   PageTitle,
   Panel,
+  PickupBadge,
   ResultCount,
   Table,
   td,
@@ -29,12 +31,18 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
   const params = await searchParams;
   const status = one(params.estado) as Status | "";
   const q = one(params.q).trim();
+  const punto = one(params.punto).trim();
 
   const db = await createClient();
+  // Boarding places offered on any trip ("Barcelona", "Mataró"), for the filter.
+  const { data: tours } = await db.from("tours").select("pickup_points");
+  const places = [
+    ...new Set((tours ?? []).flatMap((t) => pickupList(t.pickup_points).map(pickupPlace))),
+  ].sort((a, b) => a.localeCompare(b, "es"));
   let query = db
     .from("bookings")
     .select(
-      "id, reference, customer_name, email, travellers, total_cents, deposit_cents, status, created_at, tour_departures(starts_at, tours(title))",
+      "id, reference, customer_name, email, travellers, total_cents, deposit_cents, status, created_at, pickup_point, tour_departures(starts_at, tours(title))",
     )
     .order("created_at", { ascending: false })
     .limit(100);
@@ -44,6 +52,9 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
     query = query.or(
       `reference.ilike.%${safe}%,email.ilike.%${safe}%,customer_name.ilike.%${safe}%`,
     );
+  }
+  if (punto && places.includes(punto)) {
+    query = query.ilike("pickup_point", `${punto.replace(/[%_\\]/g, "")}%`);
   }
   const { data: bookings } = await query;
 
@@ -76,7 +87,7 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
         }
       >
         <form
-          className="-mx-5 -mt-5 grid grid-cols-1 items-end gap-3 border-b border-secondary bg-primary px-5 py-4 sm:grid-cols-[1fr_200px_auto]"
+          className="-mx-5 -mt-5 grid grid-cols-1 items-end gap-3 border-b border-secondary bg-primary px-5 py-4 sm:grid-cols-[1fr_200px_200px_auto]"
           role="search"
         >
           <Input
@@ -92,6 +103,14 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
             <option value="cancelled">Cancelada</option>
             <option value="refunded">Reembolsada</option>
           </Select>
+          <Select label="Sube en" name="punto" defaultValue={punto}>
+            <option value="">Todos los puntos</option>
+            {places.map((p) => (
+              <option key={p} value={p}>
+                {p}
+              </option>
+            ))}
+          </Select>
           <Button type="submit" variant="secondary" className="h-11">
             Filtrar
           </Button>
@@ -104,6 +123,7 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
                 <th className={th}>Cliente</th>
                 <th className={th}>Excursión</th>
                 <th className={th}>Fecha</th>
+                <th className={th}>Sube en</th>
                 <th className={th}>Pax</th>
                 <th className={th}>Total</th>
                 <th className={th}>Efectivo el día</th>
@@ -129,6 +149,13 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
                   <td className={td}>{b.tour_departures.tours.title}</td>
                   <td className={`${td} whitespace-nowrap`}>
                     {formatDateShort(b.tour_departures.starts_at)}
+                  </td>
+                  <td className={`${td} whitespace-nowrap`}>
+                    {b.pickup_point ? (
+                      <PickupBadge place={pickupPlace(b.pickup_point)} />
+                    ) : (
+                      <span className="text-tertiary">-</span>
+                    )}
                   </td>
                   <td className={td}>{b.travellers}</td>
                   <td className={td}>{formatPrice(b.total_cents)}</td>
