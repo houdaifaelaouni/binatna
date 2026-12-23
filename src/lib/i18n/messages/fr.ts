@@ -662,7 +662,8 @@ export const fr: Dictionary = {
   "Editar viajeros": "Modifier les voyageurs",
   Billete: "Billet",
   "Tus acompañantes": "Vos accompagnants",
-  "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.": "Écrivez le nom et prénom de chaque voyageur : chacun reçoit son propre billet à son nom.",
+  "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.":
+    "Écrivez le nom et prénom de chaque voyageur : chacun reçoit son propre billet à son nom.",
   "Escribe el nombre y apellidos de cada viajero.": "Écrivez le nom et prénom de chaque voyageur.",
   "Viajero {n}": "Voyageur {n}",
   Viajero: "Voyageur",

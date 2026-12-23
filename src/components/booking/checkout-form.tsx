@@ -136,9 +136,7 @@ export function CheckoutForm({
               const n = i + 2;
               return (
                 <div key={n} className="grid gap-3 rounded-xl p-4 ring-1 ring-secondary ring-inset">
-                  <p className="text-sm font-semibold text-primary">
-                    {t("Viajero {n}", { n })}
-                  </p>
+                  <p className="text-sm font-semibold text-primary">{t("Viajero {n}", { n })}</p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <Input
                       label={t("Nombre y apellidos")}

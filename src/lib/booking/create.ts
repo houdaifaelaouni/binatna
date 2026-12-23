@@ -132,7 +132,8 @@ export async function createPendingBooking(input: NewBooking): Promise<CreateBoo
       };
     });
     const ins = await db.from("booking_travellers").insert(rows);
-    if (ins.error) console.error(`[booking] companions for ${booking.reference}`, ins.error.message);
+    if (ins.error)
+      console.error(`[booking] companions for ${booking.reference}`, ins.error.message);
   }
 
   return {
