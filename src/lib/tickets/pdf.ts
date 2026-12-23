@@ -730,6 +730,12 @@ async function drawTicket(
     font: fonts.regular,
     color: MUTED,
   });
+  page.drawText(
+    pdfSafe(
+      "Cancelación gratuita hasta 14 días antes del viaje. Después, no podemos devolverte el dinero.",
+    ),
+    { x: M + 6, y: Y(c3Top + c3H + 34), size: 8.5, font: fonts.regular, color: MUTED },
+  );
   link(
     doc,
     page,

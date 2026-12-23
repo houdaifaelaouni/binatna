@@ -7,7 +7,6 @@
     "aviso-legal": "Legal notice"
   },
   "texts": {
-    "Última actualización: 13 de diciembre de 2026.": "Last updated: 13 December 2026.",
     "1. Responsable del tratamiento": "1. Data controller",
     "Titular:": "Owner:",
     "NIF:": "Tax ID (NIF):",
@@ -112,9 +111,6 @@
     "7. Menores": "7. Minors",
     "Las reservas deben hacerlas personas mayores de edad. Los menores de edad pueden participar siempre que vayan acompañados de su padre, madre, tutor o un adulto responsable autorizado.": "Bookings must be made by adults. Minors may take part as long as they are accompanied by their father, mother, guardian or an authorised responsible adult.",
     "8. Cancelación por parte del cliente": "8. Cancellation by the customer",
-    "Más de 15 días antes de la excursión:": "More than 15 days before the trip:",
-    " devolución del 100% del importe. ": " 100% refund of the amount. ",
-    "15 días o menos antes de la excursión, o no presentarse:": "15 days or less before the trip, or no-show:",
     "Política de cancelación y devoluciones": "Cancellation and refund policy",
     "9. Cancelación o cambios por parte de Binatna": "9. Cancellation or changes by Binatna",
     "Binatna puede cancelar o cambiar la fecha de una excursión por mal tiempo, por motivos de seguridad o por no alcanzar el número mínimo de participantes indicado en la ficha. En ese caso te avisaremos lo antes posible y podrás elegir entre una nueva fecha o la devolución del 100% del importe.": "Binatna may cancel a trip or change its date due to bad weather, for safety reasons or because the minimum number of participants shown on the trip page is not reached. In that case we will tell you as soon as possible and you can choose between a new date or a 100% refund of the amount.",
@@ -130,13 +126,6 @@
     "Esta política explica cómo cancelar una reserva y cómo se devuelve el dinero. Completa las ": "This policy explains how to cancel a booking and how money is refunded. Complete the ",
     "Condiciones generales de contratación": "General terms and conditions",
     "1. Cancelación por parte del cliente": "1. Cancellation by the customer",
-    "Cuándo cancelas": "When you cancel",
-    "Devolución": "Refund",
-    "Más de 15 días antes de la excursión": "More than 15 days before the trip",
-    "100% del importe pagado": "100% of the amount paid",
-    "15 días o menos antes de la excursión": "15 days or less before the trip",
-    "Sin devolución": "No refund",
-    "No presentarse el día de la excursión": "No-show on the day of the trip",
     "2. Cómo cancelar": "2. How to cancel",
     "3. Cambio de participante": "3. Changing participant",
     "Puedes ceder tu plaza a otra persona sin coste si nos avisas al menos 10 días antes de la excursión, indicando el nombre de la nueva persona.": "You can transfer your seat to another person at no cost if you tell us at least 10 days before the trip, giving the new person's name.",
@@ -171,9 +160,12 @@
     " [tripola dato=\"domicilio\"], España": " [tripola dato=\"domicilio\"], Spain",
     "Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación del tratamiento y la portabilidad de tus datos, y retirar tu consentimiento, escribiendo a [tripola dato=\"email\"]. Indica qué derecho ejerces. Responderemos en el plazo de un mes. Si pides la supresión, borraremos o anonimizaremos tus datos en nuestra web y pediremos lo mismo a los proveedores que los tengan, salvo lo que la ley nos obligue a conservar.": "You can request access to, rectification, erasure, objection to, restriction of processing and portability of your data, and withdraw your consent, by writing to [tripola dato=\"email\"]. State which right you are exercising. We will reply within one month. If you ask for erasure, we will delete or anonymise your data on our website and ask the providers that hold it to do the same, except where the law requires us to keep it.",
     "Al completarse el pago recibirás un email con la confirmación de la reserva. Si no lo recibes en 24 horas, escríbenos a [tripola dato=\"email\"].": "Once payment is complete you will receive an email confirming the booking. If you do not receive it within 24 hours, write to us at [tripola dato=\"email\"].",
-    " no hay devolución. Para cancelar, escribe a [tripola dato=\"email\"] indicando el número de pedido. Puedes ceder tu plaza a otra persona sin coste avisando al menos 10 días antes de la excursión. Más detalles en la ": " no refund. To cancel, write to [tripola dato=\"email\"] giving your order number. You can transfer your seat to another person at no cost if you tell us at least 10 days before the trip. More details in the ",
     "Puedes contactarnos por email en [tripola dato=\"email\"] o por teléfono en el [tripola dato=\"telefono\"]. Respondemos en un plazo máximo de 48 horas laborables. Tienes a tu disposición hojas oficiales de queja, reclamación y denuncia de la Generalitat de Catalunya: solicítalas por email y te las enviaremos. También puedes acudir a la Agència Catalana del Consum o a la oficina de consumo de tu municipio.": "You can contact us by email at [tripola dato=\"email\"] or by phone on [tripola dato=\"telefono\"]. We reply within a maximum of 48 working hours. You have official complaint, claim and report forms from the Generalitat de Catalunya available: ask for them by email and we will send them to you. You can also go to the Agència Catalana del Consum or the consumer office of your town hall.",
     "Escribe a [tripola dato=\"email\"] con tu número de pedido y el nombre de la persona que hizo la reserva. Te confirmaremos la cancelación por email. La fecha que cuenta es la de recepción de tu email.": "Write to [tripola dato=\"email\"] with your order number and the name of the person who made the booking. We will confirm the cancellation by email. The relevant date is the date we receive your email.",
-    "Escríbenos a [tripola dato=\"email\"] o por WhatsApp al [tripola dato=\"telefono\"]. Tienes a tu disposición hojas oficiales de queja, reclamación y denuncia de la Generalitat de Catalunya: pídenoslas y te las enviaremos.": "Write to us at [tripola dato=\"email\"] or on WhatsApp at [tripola dato=\"telefono\"]. You have official complaint, claim and report forms from the Generalitat de Catalunya available: ask us for them and we will send them to you."
+    "Escríbenos a [tripola dato=\"email\"] o por WhatsApp al [tripola dato=\"telefono\"]. Tienes a tu disposición hojas oficiales de queja, reclamación y denuncia de la Generalitat de Catalunya: pídenoslas y te las enviaremos.": "Write to us at [tripola dato=\"email\"] or on WhatsApp at [tripola dato=\"telefono\"]. You have official complaint, claim and report forms from the Generalitat de Catalunya available: ask us for them and we will send them to you.",
+    " Para cancelar, escribe a [tripola dato=\"email\"] indicando el número de pedido. Puedes ceder tu plaza a otra persona sin coste avisando al menos 10 días antes de la excursión. Más detalles en la ": " To cancel, write to [tripola dato=\"email\"] giving your order number. You can transfer your seat to another person at no cost if you tell us at least 10 days before the trip. More details in the ",
+    "Puedes cancelar hasta 14 días antes del viaje y te devolvemos el 100 % del importe pagado. Después de ese plazo, no podemos devolverte el dinero.": "You can cancel up to 14 days before the trip and we refund 100% of the amount paid. After that, we cannot give you your money back.",
+    "Cancelación gratuita hasta 14 días antes del viaje. Después, no podemos devolverte el dinero.": "Free cancellation up to 14 days before the trip. After that, we cannot give you your money back.",
+    "Última actualización: 23 de diciembre de 2026.": "Last updated: 23 December 2026."
   }
 }
