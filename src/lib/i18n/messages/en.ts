@@ -121,15 +121,15 @@ export const en: Dictionary = {
   "Guía local": "Local guide",
   "Te acompaña durante toda la excursión y conoce cada rincón.":
     "With you for the whole trip, knows every corner.",
-  "Salida céntrica": "Central departure",
+  "Dos puntos de salida": "Two departure points",
   "Quedamos en Estació del Nord, C/ d'Alí Bei 80, Barcelona.":
     "We meet at Estació del Nord, C/ d'Alí Bei 80, Barcelona.",
   "Vuelves el mismo día": "Back the same day",
   "Salidas en fin de semana, con regreso a Barcelona al final del día.":
     "Weekend departures, back in Barcelona at the end of the day.",
   "Reserva en dos minutos": "Book in two minutes",
-  "Pago seguro con tarjeta y confirmación por email al momento.":
-    "Secure card payment and instant email confirmation.",
+  "Pagas una parte online con tarjeta y el resto en efectivo al subir al autocar. Confirmación por email al momento.":
+    "You pay part online by card and the rest in cash when you board the coach. Instant email confirmation.",
   "También para grupos": "Groups too",
   "Empresas, colegios o amigos: preparamos un tour a medida.":
     "Companies, schools or friends: we put together a tailor-made tour.",
@@ -137,8 +137,8 @@ export const en: Dictionary = {
   "Elige tu excursión": "Choose your trip",
   "Mira las próximas salidas y elige fecha.": "Look at the upcoming departures and pick a date.",
   "Reserva online": "Book online",
-  "Indica cuántas personas sois y paga con tarjeta.":
-    "Tell us how many of you there are and pay by card.",
+  "Indica cuántas personas sois y paga la parte online con tarjeta.":
+    "Tell us how many of you there are and pay the online part by card.",
   "Recibe la confirmación": "Get your confirmation",
   "Te llega por email con todos los detalles.": "It arrives by email with all the details.",
   "¡A disfrutar!": "Enjoy!",
@@ -786,8 +786,8 @@ export const en: Dictionary = {
   "Añadir a Apple Wallet": "Add to Apple Wallet",
   "Añadir a Google Wallet": "Add to Google Wallet",
   "Binatna - Viaja tranquilo, vive intensamente": "Binatna - Travel easy, live fully",
-  "Excursiones de un día desde Barcelona para la comunidad árabe en España: Andorra, Montserrat, Pirineo y más. Viaja tranquilo, vive intensamente.":
-    "Day trips from Barcelona for the Arab community in Spain: Andorra, Montserrat, the Pyrenees and more. Travel easy, live fully.",
+  "Excursiones de un día desde Barcelona para la comunidad árabe en España: Andorra, el Pirineo, Francia y más. Viaja tranquilo, vive intensamente.":
+    "Day trips from Barcelona for the Arab community in Spain: Andorra, the Pyrenees, France and more. Travel easy, live fully.",
   "Binatna es una marca de Tripcelona S.L.": "Binatna is a brand of Tripcelona S.L.",
   Viajes: "Trips",
   Andorra: "Andorra",
@@ -798,10 +798,10 @@ export const en: Dictionary = {
   "Andorra y Grandvalira": "Andorra and Grandvalira",
   Pirineo: "Pyrenees",
   "Viaja tranquilo, vive intensamente": "Travel easy, live fully",
-  "Excursiones de un día desde Barcelona pensadas para nuestra comunidad: Andorra, Montserrat, la Costa Brava y el Pirineo. Tú eliges destino; nosotros ponemos el autocar, el guía y la logística.":
-    "Day trips from Barcelona made for our community: Andorra, Montserrat, the Costa Brava and the Pyrenees. You pick the destination; we bring the coach, the guide and the logistics.",
-  "Excursiones de un día en autocar desde Barcelona: Andorra, Montserrat, Costa Brava y Pirineo. Viajes en grupo en árabe, español y francés. Reserva online.":
-    "Coach day trips from Barcelona: Andorra, Montserrat, Costa Brava and the Pyrenees. Group trips in Arabic, Spanish and French. Book online.",
+  "Excursiones de un día desde Barcelona pensadas para nuestra comunidad: Andorra, el Pirineo y el sur de Francia. Tú eliges destino; nosotros ponemos el autocar, el guía y la logística.":
+    "Day trips from Barcelona made for our community: Andorra, the Pyrenees and the south of France. You pick the destination; we bring the coach, the guide and the logistics.",
+  "Excursiones de un día en autocar desde Barcelona y Mataró: Andorra, Pirineo y sur de Francia. Viajes en grupo en árabe, español y francés. Reserva online.":
+    "Coach day trips from Barcelona and Mataró: Andorra, the Pyrenees and the south of France. Group trips in Arabic, Spanish and French. Book online.",
   "Hablamos tu idioma": "We speak your language",
   "Te atendemos en árabe, darija, español y francés, por WhatsApp y en el viaje.":
     "We help you in Arabic, Darija, Spanish and French, on WhatsApp and on the trip.",
@@ -843,8 +843,8 @@ export const en: Dictionary = {
   "Arc de Triomf, junto a la Estació del Nord (fuera de la estación), metro L1 Arc de Triomf":
     "Arc de Triomf, next to the Estació del Nord (outside the station), metro L1 Arc de Triomf",
   "Salidas desde Plaça de Catalunya": "Departures from Plaça de Catalunya",
-  "Quedamos en la parada al lado de Plaça de Catalunya, en pleno centro de Barcelona.":
-    "We meet at the stop next to Plaça de Catalunya, right in the centre of Barcelona.",
+  "Salimos de Barcelona (parada al lado de Plaça de Catalunya) y de Mataró (Estación de Servicio Repsol).":
+    "We leave from Barcelona (the stop next to Plaça de Catalunya) and from Mataró (Estación de Servicio Repsol).",
   "Parada al lado de Plaça de Catalunya, Barcelona": "Stop next to Plaça de Catalunya, Barcelona",
   // One ticket per passenger (2026-12-22).
   "Billete {n} de {total}": "Ticket {n} of {total}",

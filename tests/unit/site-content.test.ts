@@ -81,3 +81,19 @@ describe("home texts", () => {
     expect(pairsToText(home.steps).split("\n")).toHaveLength(3);
   });
 });
+
+describe("home default copy matches the real offer", () => {
+  const all = JSON.stringify(HOME_DEFAULTS);
+  it("only names destinations we run (no Montserrat / Costa Brava)", () => {
+    expect(all).not.toMatch(/Montserrat|Costa Brava/);
+  });
+  it("names both departure stops and the cash part on boarding", () => {
+    expect(all).toContain("Plaça de Catalunya");
+    expect(all).toContain("Mataró");
+    expect(all).toContain("en efectivo al subir al autocar");
+  });
+  it("keeps the SEO description within 140-160 characters", () => {
+    expect(HOME_DEFAULTS.seoDescription.length).toBeGreaterThanOrEqual(140);
+    expect(HOME_DEFAULTS.seoDescription.length).toBeLessThanOrEqual(160);
+  });
+});
