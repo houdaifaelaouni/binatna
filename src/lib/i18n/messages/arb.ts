@@ -71,9 +71,8 @@ export const arb: Dictionary = {
   "Salida a las {time}.": "الانطلاق على الساعة {time}.",
   "Ver en Google Maps": "عرض في خرائط Google",
   "Antes de reservar": "قبل الحجز",
-  "Cancelación gratuita hasta 14 días antes del viaje (reembolso del 100 %).":
-    "إلغاء مجاني حتى 14 يوماً قبل الرحلة (استرجاع 100 %).",
-  "A partir de entonces, no hay reembolso.": "بعد ذلك لا يوجد استرجاع.",
+  "Cancelación gratuita hasta 14 días antes del viaje.": "إلغاء مجاني حتى 14 يوماً قبل الرحلة.",
+  "Después, no podemos devolverte el dinero.": "بعد ذلك، لا يمكننا إعادة المال إليك.",
   "Política de cancelación": "سياسة الإلغاء",
   "¿Dudas? Escríbenos": "عندك سؤال؟ راسلنا",
   "No incluye": "لا يشمل",

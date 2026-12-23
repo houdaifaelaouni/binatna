@@ -7,7 +7,6 @@
     "aviso-legal": "Mentions légales"
   },
   "texts": {
-    "Última actualización: 13 de diciembre de 2026.": "Dernière mise à jour : 13 décembre 2026.",
     "1. Responsable del tratamiento": "1. Responsable du traitement",
     "Titular:": "Titulaire :",
     "NIF:": "Numéro fiscal (NIF) :",
@@ -111,9 +110,6 @@
     "7. Menores": "7. Mineurs",
     "Las reservas deben hacerlas personas mayores de edad. Los menores de edad pueden participar siempre que vayan acompañados de su padre, madre, tutor o un adulto responsable autorizado.": "Les réservations doivent être faites par des personnes majeures. Les mineurs peuvent participer à condition d'être accompagnés de leur père, mère, tuteur ou d'un adulte responsable autorisé.",
     "8. Cancelación por parte del cliente": "8. Annulation par le client",
-    "Más de 15 días antes de la excursión:": "Plus de 15 jours avant l'excursion :",
-    " devolución del 100% del importe. ": " remboursement de 100 % du montant. ",
-    "15 días o menos antes de la excursión, o no presentarse:": "15 jours ou moins avant l'excursion, ou absence :",
     "Política de cancelación y devoluciones": "Politique d'annulation et de remboursement",
     "9. Cancelación o cambios por parte de Binatna": "9. Annulation ou modifications par Binatna",
     "Binatna puede cancelar o cambiar la fecha de una excursión por mal tiempo, por motivos de seguridad o por no alcanzar el número mínimo de participantes indicado en la ficha. En ese caso te avisaremos lo antes posible y podrás elegir entre una nueva fecha o la devolución del 100% del importe.": "Binatna peut annuler une excursion ou en changer la date en cas de mauvais temps, pour des raisons de sécurité ou si le nombre minimum de participants indiqué sur la fiche n'est pas atteint. Dans ce cas, nous te préviendrons au plus tôt et tu pourras choisir entre une nouvelle date ou le remboursement de 100 % du montant.",
@@ -130,13 +126,6 @@
     "Esta política explica cómo cancelar una reserva y cómo se devuelve el dinero. Completa las ": "Cette politique explique comment annuler une réservation et comment l'argent est remboursé. Complète les ",
     "Condiciones generales de contratación": "Conditions générales de contrat",
     "1. Cancelación por parte del cliente": "1. Annulation par le client",
-    "Cuándo cancelas": "Quand tu annules",
-    "Devolución": "Remboursement",
-    "Más de 15 días antes de la excursión": "Plus de 15 jours avant l'excursion",
-    "100% del importe pagado": "100 % du montant payé",
-    "15 días o menos antes de la excursión": "15 jours ou moins avant l'excursion",
-    "Sin devolución": "Sans remboursement",
-    "No presentarse el día de la excursión": "Ne pas se présenter le jour de l'excursion",
     "2. Cómo cancelar": "2. Comment annuler",
     "3. Cambio de participante": "3. Changement de participant",
     "Puedes ceder tu plaza a otra persona sin coste si nos avisas al menos 10 días antes de la excursión, indicando el nombre de la nueva persona.": "Tu peux céder ta place à une autre personne sans frais si tu nous préviens au moins 10 jours avant l'excursion, en indiquant le nom de la nouvelle personne.",
@@ -171,9 +160,12 @@
     " [tripola dato=\"domicilio\"], España": " [tripola dato=\"domicilio\"], Espagne",
     "Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación del tratamiento y la portabilidad de tus datos, y retirar tu consentimiento, escribiendo a [tripola dato=\"email\"]. Indica qué derecho ejerces. Responderemos en el plazo de un mes. Si pides la supresión, borraremos o anonimizaremos tus datos en nuestra web y pediremos lo mismo a los proveedores que los tengan, salvo lo que la ley nos obligue a conservar.": "Tu peux demander l'accès, la rectification, l'effacement, l'opposition, la limitation du traitement et la portabilité de tes données, et retirer ton consentement, en écrivant à [tripola dato=\"email\"]. Indique le droit que tu exerces. Nous répondrons dans un délai d'un mois. Si tu demandes l'effacement, nous supprimerons ou anonymiserons tes données sur notre site et demanderons la même chose aux prestataires qui les détiennent, sauf ce que la loi nous oblige à conserver.",
     "Al completarse el pago recibirás un email con la confirmación de la reserva. Si no lo recibes en 24 horas, escríbenos a [tripola dato=\"email\"].": "Une fois le paiement effectué, tu recevras un email avec la confirmation de la réservation. Si tu ne le reçois pas dans les 24 heures, écris-nous à [tripola dato=\"email\"].",
-    " no hay devolución. Para cancelar, escribe a [tripola dato=\"email\"] indicando el número de pedido. Puedes ceder tu plaza a otra persona sin coste avisando al menos 10 días antes de la excursión. Más detalles en la ": " aucun remboursement. Pour annuler, écris à [tripola dato=\"email\"] en indiquant le numéro de commande. Tu peux céder ta place à une autre personne sans frais en nous prévenant au moins 10 jours avant l'excursion. Plus de détails dans la ",
     "Puedes contactarnos por email en [tripola dato=\"email\"] o por teléfono en el [tripola dato=\"telefono\"]. Respondemos en un plazo máximo de 48 horas laborables. Tienes a tu disposición hojas oficiales de queja, reclamación y denuncia de la Generalitat de Catalunya: solicítalas por email y te las enviaremos. También puedes acudir a la Agència Catalana del Consum o a la oficina de consumo de tu municipio.": "Tu peux nous contacter par email à [tripola dato=\"email\"] ou par téléphone au [tripola dato=\"telefono\"]. Nous répondons dans un délai maximum de 48 heures ouvrées. Tu as à ta disposition les feuilles officielles de plainte, réclamation et dénonciation de la Generalitat de Catalunya : demande-les par email et nous te les enverrons. Tu peux aussi t'adresser à l'Agència Catalana del Consum ou à la permanence de consommation de ta commune.",
     "Escribe a [tripola dato=\"email\"] con tu número de pedido y el nombre de la persona que hizo la reserva. Te confirmaremos la cancelación por email. La fecha que cuenta es la de recepción de tu email.": "Écris à [tripola dato=\"email\"] avec ton numéro de commande et le nom de la personne qui a fait la réservation. Nous te confirmerons l'annulation par email. La date qui compte est celle de la réception de ton email.",
-    "Escríbenos a [tripola dato=\"email\"] o por WhatsApp al [tripola dato=\"telefono\"]. Tienes a tu disposición hojas oficiales de queja, reclamación y denuncia de la Generalitat de Catalunya: pídenoslas y te las enviaremos.": "Écris-nous à [tripola dato=\"email\"] ou sur WhatsApp au [tripola dato=\"telefono\"]. Tu as à ta disposition les feuilles officielles de plainte, réclamation et dénonciation de la Generalitat de Catalunya : demande-les-nous et nous te les enverrons."
+    "Escríbenos a [tripola dato=\"email\"] o por WhatsApp al [tripola dato=\"telefono\"]. Tienes a tu disposición hojas oficiales de queja, reclamación y denuncia de la Generalitat de Catalunya: pídenoslas y te las enviaremos.": "Écris-nous à [tripola dato=\"email\"] ou sur WhatsApp au [tripola dato=\"telefono\"]. Tu as à ta disposition les feuilles officielles de plainte, réclamation et dénonciation de la Generalitat de Catalunya : demande-les-nous et nous te les enverrons.",
+    " Para cancelar, escribe a [tripola dato=\"email\"] indicando el número de pedido. Puedes ceder tu plaza a otra persona sin coste avisando al menos 10 días antes de la excursión. Más detalles en la ": " Pour annuler, écris à [tripola dato=\"email\"] en indiquant le numéro de commande. Tu peux céder ta place à une autre personne sans frais en nous prévenant au moins 10 jours avant l'excursion. Plus de détails dans la ",
+    "Puedes cancelar hasta 14 días antes del viaje y te devolvemos el 100 % del importe pagado. Después de ese plazo, no podemos devolverte el dinero.": "Tu peux annuler jusqu'à 14 jours avant le voyage et nous te remboursons 100 % du montant payé. Passé ce délai, nous ne pouvons pas te rembourser.",
+    "Cancelación gratuita hasta 14 días antes del viaje. Después, no podemos devolverte el dinero.": "Annulation gratuite jusqu'à 14 jours avant le voyage. Ensuite, nous ne pouvons pas te rembourser.",
+    "Última actualización: 23 de diciembre de 2026.": "Dernière mise à jour : 23 décembre 2026."
   }
 }

@@ -750,7 +750,7 @@ export const LEGAL_DEFAULTS: Record<string, { title: string; content: unknown }>
       content: [
         {
           type: "paragraph",
-          content: [{ type: "text", text: "Última actualización: 13 de diciembre de 2026." }],
+          content: [{ type: "text", text: "Última actualización: 23 de diciembre de 2026." }],
         },
         {
           type: "paragraph",
@@ -993,18 +993,12 @@ export const LEGAL_DEFAULTS: Record<string, { title: string; content: unknown }>
           content: [
             {
               type: "text",
-              text: "Más de 15 días antes de la excursión:",
-              marks: [{ type: "bold" }],
-            },
-            { type: "text", text: " devolución del 100% del importe. " },
-            {
-              type: "text",
-              text: "15 días o menos antes de la excursión, o no presentarse:",
+              text: "Cancelación gratuita hasta 14 días antes del viaje. Después, no podemos devolverte el dinero.",
               marks: [{ type: "bold" }],
             },
             {
               type: "text",
-              text: ' no hay devolución. Para cancelar, escribe a [tripola dato="email"] indicando el número de pedido. Puedes ceder tu plaza a otra persona sin coste avisando al menos 10 días antes de la excursión. Más detalles en la ',
+              text: ' Para cancelar, escribe a [tripola dato="email"] indicando el número de pedido. Puedes ceder tu plaza a otra persona sin coste avisando al menos 10 días antes de la excursión. Más detalles en la ',
             },
             {
               type: "text",
@@ -1114,7 +1108,7 @@ export const LEGAL_DEFAULTS: Record<string, { title: string; content: unknown }>
       content: [
         {
           type: "paragraph",
-          content: [{ type: "text", text: "Última actualización: 13 de diciembre de 2026." }],
+          content: [{ type: "text", text: "Última actualización: 23 de diciembre de 2026." }],
         },
         {
           type: "paragraph",
@@ -1137,85 +1131,11 @@ export const LEGAL_DEFAULTS: Record<string, { title: string; content: unknown }>
           content: [{ type: "text", text: "1. Cancelación por parte del cliente" }],
         },
         {
-          type: "table",
+          type: "paragraph",
           content: [
             {
-              type: "tableRow",
-              content: [
-                {
-                  type: "tableHeader",
-                  content: [
-                    { type: "paragraph", content: [{ type: "text", text: "Cuándo cancelas" }] },
-                  ],
-                },
-                {
-                  type: "tableHeader",
-                  content: [{ type: "paragraph", content: [{ type: "text", text: "Devolución" }] }],
-                },
-              ],
-            },
-            {
-              type: "tableRow",
-              content: [
-                {
-                  type: "tableCell",
-                  content: [
-                    {
-                      type: "paragraph",
-                      content: [{ type: "text", text: "Más de 15 días antes de la excursión" }],
-                    },
-                  ],
-                },
-                {
-                  type: "tableCell",
-                  content: [
-                    {
-                      type: "paragraph",
-                      content: [{ type: "text", text: "100% del importe pagado" }],
-                    },
-                  ],
-                },
-              ],
-            },
-            {
-              type: "tableRow",
-              content: [
-                {
-                  type: "tableCell",
-                  content: [
-                    {
-                      type: "paragraph",
-                      content: [{ type: "text", text: "15 días o menos antes de la excursión" }],
-                    },
-                  ],
-                },
-                {
-                  type: "tableCell",
-                  content: [
-                    { type: "paragraph", content: [{ type: "text", text: "Sin devolución" }] },
-                  ],
-                },
-              ],
-            },
-            {
-              type: "tableRow",
-              content: [
-                {
-                  type: "tableCell",
-                  content: [
-                    {
-                      type: "paragraph",
-                      content: [{ type: "text", text: "No presentarse el día de la excursión" }],
-                    },
-                  ],
-                },
-                {
-                  type: "tableCell",
-                  content: [
-                    { type: "paragraph", content: [{ type: "text", text: "Sin devolución" }] },
-                  ],
-                },
-              ],
+              type: "text",
+              text: "Puedes cancelar hasta 14 días antes del viaje y te devolvemos el 100 % del importe pagado. Después de ese plazo, no podemos devolverte el dinero.",
             },
           ],
         },
