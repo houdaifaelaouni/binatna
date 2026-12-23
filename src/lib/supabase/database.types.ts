@@ -110,6 +110,7 @@ export type Database = {
           id: string;
           name: string;
           notes: string | null;
+          phone: string | null;
           position: number;
           updated_at: string;
         };
@@ -124,6 +125,7 @@ export type Database = {
           id?: string;
           name: string;
           notes?: string | null;
+          phone?: string | null;
           position?: number;
           updated_at?: string;
         };
@@ -137,6 +139,7 @@ export type Database = {
           id?: string;
           name?: string;
           notes?: string | null;
+          phone?: string | null;
           position?: number;
           updated_at?: string;
         };

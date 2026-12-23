@@ -31,7 +31,7 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
   const { data: bookings } = await db
     .from("bookings")
     .select(
-      "id, reference, status, customer_name, email, phone, travellers, total_cents, deposit_cents, pickup_point, pickup_note, notes, booking_travellers(name, document_id, position, checked_in_at)",
+      "id, reference, status, customer_name, email, phone, travellers, total_cents, deposit_cents, pickup_point, pickup_note, notes, booking_travellers(name, document_id, phone, position, checked_in_at)",
     )
     .eq("departure_id", id)
     .in("status", ["paid", "pending"])
@@ -161,10 +161,11 @@ export default async function PassengerList({ params }: PageProps<"/admin/salida
                       <ol className="mt-1 list-decimal pl-4 text-tertiary">
                         {[...b.booking_travellers]
                           .sort((x, y) => x.position - y.position)
-                          .map((p) => (
+                          .map((p, i) => (
                             <li key={p.position} className="whitespace-nowrap">
                               {p.name}
                               {p.document_id ? ` · ${p.document_id}` : ""}
+                              {p.phone && i > 0 ? ` · ${p.phone}` : ""}
                               {p.checked_in_at && (
                                 <span className="text-success-primary"> · ✓ embarcado</span>
                               )}

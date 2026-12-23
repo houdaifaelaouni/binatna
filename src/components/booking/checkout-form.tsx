@@ -48,6 +48,14 @@ export function CheckoutForm({
   const [travellers, setTravellers] = useState(
     Number(values.travellers) || Math.min(Math.max(initialTravellers, 1), max),
   );
+  // Travellers 2…n, both fields optional; kept in state so an error keeps them.
+  const [companions, setCompanions] = useState<{ name: string; phone: string }[]>([]);
+  const setCompanion = (i: number, key: "name" | "phone", value: string) =>
+    setCompanions((prev) => {
+      const next = [...prev];
+      next[i] = { ...(next[i] ?? { name: "", phone: "" }), [key]: value };
+      return next;
+    });
 
   return (
     <form
@@ -115,6 +123,45 @@ export function CheckoutForm({
             )}
           />
         </FormCard>
+
+        {travellers > 1 && (
+          <FormCard title="Tus acompañantes">
+            <p className="text-sm text-tertiary">
+              {t(
+                "Opcional: escribe el nombre de cada viajero para que cada uno reciba su propio billete con su nombre.",
+              )}
+            </p>
+            {Array.from({ length: travellers - 1 }, (_, i) => {
+              const n = i + 2;
+              return (
+                <div key={n} className="grid gap-3 rounded-xl p-4 ring-1 ring-secondary ring-inset">
+                  <p className="text-sm font-semibold text-primary">
+                    {t("Viajero {n}", { n })}
+                  </p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Input
+                      label={t("Nombre y apellidos (opcional)")}
+                      name={`companionName:${n}`}
+                      autoComplete="off"
+                      maxLength={120}
+                      value={companions[i]?.name ?? ""}
+                      onChange={(e) => setCompanion(i, "name", e.target.value)}
+                    />
+                    <Input
+                      label={t("Teléfono (opcional)")}
+                      name={`companionPhone:${n}`}
+                      type="tel"
+                      autoComplete="off"
+                      maxLength={30}
+                      value={companions[i]?.phone ?? ""}
+                      onChange={(e) => setCompanion(i, "phone", e.target.value)}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </FormCard>
+        )}
 
         {pickupPoints.length > 0 && (
           <FormCard title="¿Desde dónde subes?">
