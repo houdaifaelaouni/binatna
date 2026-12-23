@@ -191,7 +191,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         phoneHref={site.phoneHref}
         phoneDisplay={site.phoneDisplay}
         whatsappHref={site.whatsappHref}
-        meetingPoint={site.meetingPoint}
+        meetingPoint={site.departureSummary}
         locale={locale}
       />
     </>
