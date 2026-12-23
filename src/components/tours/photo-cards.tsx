@@ -2,10 +2,10 @@
 
 /*
  * Trip photo gallery (owner's request, Dec 2026): one big photo with a row
- * of four small ones under it. When the trip has more than five photos, the
- * last small one is darkened with "+N fotos" on top (N = photos not shown).
+ * of six small ones under it (two rows of three on a phone). With more than
+ * seven photos the sixth small one is darkened with "+N fotos" on top.
  * Any photo opens the full-screen viewer at that photo; the dark tile opens
- * it at the first hidden one. The viewer is a native <dialog> (focus trap,
+ * it at the photo behind it. The viewer is a native <dialog> (focus trap,
  * Escape and inert page for free) on black, with one photo per screen:
  * swipe on a phone, arrows or the keyboard on a computer, and a counter.
  */
@@ -16,9 +16,10 @@ import { useT } from "@/components/i18n/provider";
 import { PhotoCredit } from "@/components/ui/photo-credit";
 import type { TourImage } from "@/lib/tours/types";
 
-/** Photos shown on the page: the big one plus four small ones. */
-const SHOWN = 5;
-const THUMBS = SHOWN - 1;
+/** Photos shown clearly on the page: the big one plus five small ones. */
+const CLEAR = 6;
+/** Small tiles: five clear ones plus the dark "+N fotos" one. */
+const THUMBS = CLEAR;
 
 export function PhotoCards({
   images,
@@ -80,7 +81,9 @@ export function PhotoCards({
 
   const [main, ...rest] = images;
   const thumbs = rest.slice(0, THUMBS);
-  const hidden = total - SHOWN;
+  // With more than seven photos the sixth tile turns into "+N fotos",
+  // N = every photo not shown clearly (its own included).
+  const hidden = total > CLEAR + 1 ? total - CLEAR : 0;
 
   return (
     <>
@@ -102,7 +105,7 @@ export function PhotoCards({
         </button>
 
         {thumbs.length > 0 && (
-          <ul className="mt-2.5 grid grid-cols-4 gap-2.5">
+          <ul className="mt-2.5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
             {thumbs.map((img, j) => {
               const i = j + 1;
               const more = hidden > 0 && j === thumbs.length - 1;
@@ -110,7 +113,7 @@ export function PhotoCards({
                 <li key={img.url}>
                   <button
                     type="button"
-                    onClick={() => open(more ? SHOWN : i)}
+                    onClick={() => open(i)}
                     aria-label={
                       more
                         ? t("Ver las {n} fotos", { n: total })
@@ -123,11 +126,11 @@ export function PhotoCards({
                       alt={more ? "" : img.alt}
                       fill
                       loading="lazy"
-                      sizes="(min-width: 1024px) 170px, 25vw"
+                      sizes="(min-width: 1024px) 120px, (min-width: 640px) 16vw, 33vw"
                       className="object-cover transition-transform duration-600 group-hover:scale-[1.05] motion-reduce:transition-none"
                     />
                     {more && (
-                      <span className="absolute inset-0 grid place-items-center bg-[#0F172A]/60 px-1 text-center text-[15px] leading-tight font-bold text-white transition-colors group-hover:bg-[#0F172A]/70 sm:text-lg">
+                      <span className="absolute inset-0 grid place-items-center bg-[#0F172A]/70 px-1 text-center text-[15px] leading-tight font-bold text-white transition-colors group-hover:bg-[#0F172A]/80 sm:text-lg">
                         {hidden === 1 ? t("+1 foto") : t("+{n} fotos", { n: hidden })}
                       </span>
                     )}
