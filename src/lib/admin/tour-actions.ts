@@ -104,6 +104,9 @@ export async function createTour() {
   await db.from("tour_itinerary").insert([
     { tour_id: data.id, sort_order: 1, time_label: "08:00", title: "Salida desde Barcelona" },
     { tour_id: data.id, sort_order: 2, time_label: "08:30", title: "Salida desde Mataró" },
+    // The way back always drops Mataró first (owner 2026-12-23, no fixed time).
+    { tour_id: data.id, sort_order: 98, time_label: null, title: "Llegada a Mataró" },
+    { tour_id: data.id, sort_order: 99, time_label: null, title: "Llegada aproximada a Barcelona" },
   ]);
   await audit(staff.id, "tour.create", "tours", data.id);
   redirect(`/admin/excursiones/${data.id}`);
