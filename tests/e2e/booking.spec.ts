@@ -30,6 +30,8 @@ test.describe("booking", () => {
     await page.locator("input[name=name]").fill("Prueba E2E");
     await page.locator("input[name=email]").fill("e2e-booking@example.com");
     await page.locator("input[name=phone]").fill("+34 600 000 000");
+    // Every companion's name is required; their phone is optional.
+    await page.locator('input[name="companionName:2"]').fill("Acompañante E2E");
     await page.locator("input[name=terms]").check();
     await page.getByRole("button", { name: "Confirmar y pagar" }).click();
     await page.waitForURL(/\/reservar\/pendiente/);
