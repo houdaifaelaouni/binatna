@@ -52,10 +52,19 @@ test.describe("responsive layout", () => {
       await page.setViewportSize({ width, height: 900 });
       for (const path of PAGES) {
         await page.goto(path);
-        const overflow = await page.evaluate(
-          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        );
-        expect(overflow, `${path} overflows by ${overflow}px at ${width}px`).toBeLessThanOrEqual(0);
+        const [overflow, culprits] = await page.evaluate(() => {
+          const w = document.documentElement.clientWidth;
+          // Name the outermost elements past the edge, so a failure says what to fix.
+          const wide = [...document.querySelectorAll("body *")]
+            .filter((el) => el.getBoundingClientRect().right > w + 1)
+            .slice(0, 4)
+            .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)}`);
+          return [document.documentElement.scrollWidth - w, wide] as const;
+        });
+        expect(
+          overflow,
+          `${path} overflows by ${overflow}px at ${width}px (${culprits.join(" | ")})`,
+        ).toBeLessThanOrEqual(0);
       }
     });
   }
@@ -103,7 +112,7 @@ test("no Content-Security-Policy violations on public pages", async ({ page }) =
 
 test("keyboard: the photo viewer opens, traps focus and closes with Escape", async ({ page }) => {
   await page.goto(`/excursiones/${E2E.tourSlug}`);
-  const opener = page.getByRole("button", { name: /Mostrar las \d+ fotos/ });
+  const opener = page.getByRole("button", { name: /^Foto 1 de \d+$/ });
   await opener.focus();
   await page.keyboard.press("Enter");
   const viewer = page.getByRole("dialog", { name: /Fotos:/ });

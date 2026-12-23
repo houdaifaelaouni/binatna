@@ -320,6 +320,8 @@ export const fr: Dictionary = {
   "Añadir uno ({label})": "Ajouter un ({label})",
   "Mostrar las {n} fotos": "Afficher les {n} photos",
   "Fotos: {title}": "Photos : {title}",
+  "+{n} fotos": "+{n} photos",
+  "+1 foto": "+1 photo",
   "Cerrar fotos": "Fermer les photos",
   "Añadir al carrito": "Ajouter au panier",
   "Añadido.": "Ajouté.",

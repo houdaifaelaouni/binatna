@@ -314,6 +314,8 @@ export const en: Dictionary = {
   "Añadir uno ({label})": "Add one ({label})",
   "Mostrar las {n} fotos": "Show all {n} photos",
   "Fotos: {title}": "Photos: {title}",
+  "+{n} fotos": "+{n} photos",
+  "+1 foto": "+1 photo",
   "Cerrar fotos": "Close photos",
   "Añadir al carrito": "Add to cart",
   "Añadido.": "Added.",

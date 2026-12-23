@@ -135,7 +135,7 @@ async function TourPageBody({
       <TourHero tour={tour} locale={locale} />
 
       <div className={`${loraVariable} container-detail`}>
-        <div className="grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-[minmax(0,1fr)_380px]">
           {photos.length > 0 && (
             <section
               aria-labelledby="vivir-heading"
@@ -151,7 +151,7 @@ async function TourPageBody({
                 {tour.area ? t("Así es {area}", { area: tour.area }) : t("Lo más destacado")}
               </h2>
               <div className="mt-7">
-                <PhotoCards images={photos} captions={tour.highlights} title={tour.title} />
+                <PhotoCards images={photos} title={tour.title} />
               </div>
             </section>
           )}
@@ -159,7 +159,7 @@ async function TourPageBody({
           <aside
             id="reservar"
             aria-label={t("Reserva")}
-            className="mt-10 scroll-mt-24 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[72px] lg:self-start"
+            className="mt-10 min-w-0 scroll-mt-24 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[72px] lg:self-start"
           >
             {past ? (
               <PastTripPanel tour={tour} locale={locale} />
@@ -186,7 +186,7 @@ async function TourPageBody({
               </Section>
             )}
 
-            {tour.highlights.length > photos.length && (
+            {tour.highlights.length > 0 && (
               <Section title={t("Lo más destacado")}>
                 <List items={tour.highlights} kind="yes" columns />
               </Section>

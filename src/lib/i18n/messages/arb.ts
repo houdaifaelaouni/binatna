@@ -447,6 +447,8 @@ export const arb: Dictionary = {
   "Fotos: {title}": "صور: {title}",
   "Foto {n} de {total}": "الصورة {n} من {total}",
   "Mostrar las {n} fotos": "عرض الصور الـ{n}",
+  "+{n} fotos": "\u2066+{n}\u2069 صور",
+  "+1 foto": "\u2066+1\u2069 صورة",
   "Cerrar fotos": "إغلاق الصور",
   "Últimas plazas": "آخر المقاعد",
   "Próxima salida: {date} a las {time}": "الرحلة القادمة: {date} على الساعة {time}",
