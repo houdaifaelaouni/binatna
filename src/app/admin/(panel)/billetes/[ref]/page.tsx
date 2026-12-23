@@ -41,7 +41,7 @@ export default async function Checkin({
         .select(
           `id, reference, status, travellers, customer_name, phone,
            tour_departures!inner(id, starts_at, meeting_point, tours!inner(title, meeting_point)),
-           booking_travellers(id, name, document_id, position, checked_in_at)`,
+           booking_travellers(id, name, document_id, phone, position, checked_in_at)`,
         )
         .eq("reference", ref)
         .maybeSingle()
@@ -96,6 +96,13 @@ export default async function Checkin({
               </p>
               {scanned?.document_id && (
                 <p className="text-sm text-tertiary">{scanned.document_id}</p>
+              )}
+              {scanned?.phone && seat > 1 && (
+                <p className="text-sm text-tertiary">
+                  <a href={`tel:${scanned.phone}`} className="underline">
+                    {scanned.phone}
+                  </a>
+                </p>
               )}
             </div>
             {seat > b.travellers ? (

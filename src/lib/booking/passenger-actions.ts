@@ -48,6 +48,7 @@ export async function savePassengers(
     position: number;
     checked_in_at?: string | null;
     checked_in_by?: string | null;
+    phone?: string | null;
   }[] = [];
   for (const line of bundle.lines) {
     for (let i = 0; i < line.travellers; i++) {
@@ -71,13 +72,15 @@ export async function savePassengers(
   // passenger's QR is seat N, so the check-in belongs to the seat.
   const { data: before } = await db
     .from("booking_travellers")
-    .select("booking_id, position, checked_in_at, checked_in_by")
-    .in("booking_id", ids)
-    .not("checked_in_at", "is", null);
-  const boarded = new Map((before ?? []).map((r) => [`${r.booking_id}:${r.position}`, r] as const));
+    .select("booking_id, position, checked_in_at, checked_in_by, phone")
+    .in("booking_id", ids);
+  const kept = new Map((before ?? []).map((r) => [`${r.booking_id}:${r.position}`, r] as const));
   for (const row of rows) {
-    const was = boarded.get(`${row.booking_id}:${row.position}`);
-    if (was)
+    const was = kept.get(`${row.booking_id}:${row.position}`);
+    if (!was) continue;
+    // The phone typed at checkout stays with its seat too.
+    if (was.phone) Object.assign(row, { phone: was.phone });
+    if (was.checked_in_at)
       Object.assign(row, { checked_in_at: was.checked_in_at, checked_in_by: was.checked_in_by });
   }
   const del = await db.from("booking_travellers").delete().in("booking_id", ids);

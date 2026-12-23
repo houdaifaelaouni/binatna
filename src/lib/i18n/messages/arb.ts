@@ -755,6 +755,10 @@ export const arb: Dictionary = {
   "Descargar billetes (PDF)": "تحميل التذاكر (PDF)",
   "Editar viajeros": "تعديل المسافرين",
   Billete: "تذكرة",
+  "Tus acompañantes": "المرافقون",
+  "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.":
+    "اكتب الاسم الكامل لكل مسافر: يحصل كل واحد على تذكرته الخاصة باسمه.",
+  "Escribe el nombre y apellidos de cada viajero.": "اكتب الاسم الكامل لكل مسافر.",
   "Viajero {n}": "المسافر {n}",
   Viajero: "المسافر",
   Documento: "الوثيقة",

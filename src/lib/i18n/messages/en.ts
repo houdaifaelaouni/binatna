@@ -640,6 +640,10 @@ export const en: Dictionary = {
   "Descargar billetes (PDF)": "Download tickets (PDF)",
   "Editar viajeros": "Edit travellers",
   Billete: "Ticket",
+  "Tus acompañantes": "Your travel companions",
+  "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.":
+    "Write each traveller's full name: everyone gets their own ticket with their name.",
+  "Escribe el nombre y apellidos de cada viajero.": "Write the full name of every traveller.",
   "Viajero {n}": "Traveller {n}",
   Viajero: "Traveller",
   Documento: "Document",

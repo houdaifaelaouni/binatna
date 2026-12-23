@@ -35,6 +35,19 @@ function echo(form: FormData): Partial<Record<CheckoutField, string>> {
  * Validates checkout, then hands over to createPendingBooking (server price,
  * atomic seat hold, pending booking). Payment continues on the pending page.
  */
+/** Optional name + phone of travellers 2…n (fields companionName:N / companionPhone:N). */
+function readCompanions(form: FormData, travellers: number) {
+  const get = (k: string, max: number) =>
+    String(form.get(k) ?? "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, max);
+  return Array.from({ length: Math.max(travellers - 1, 0) }, (_, i) => ({
+    name: get(`companionName:${i + 2}`, 120),
+    phone: get(`companionPhone:${i + 2}`, 30),
+  }));
+}
+
 export async function startCheckout(_prev: CheckoutState, form: FormData): Promise<CheckoutState> {
   const parsed = checkoutSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) {
@@ -48,6 +61,19 @@ export async function startCheckout(_prev: CheckoutState, form: FormData): Promi
   }
   const input = parsed.data;
 
+  // Every traveller's name and surname is required (owner 2026-12-23); phone is optional.
+  const companions = readCompanions(form, input.travellers);
+  const missing = companions.flatMap((c, i) => (c.name.length < 2 ? [i + 2] : []));
+  if (missing.length) {
+    return {
+      status: "error",
+      message: "Escribe el nombre y apellidos de cada viajero.",
+      fieldErrors: {},
+      values: echo(form),
+      missingCompanions: missing,
+    };
+  }
+
   const result = await createPendingBooking({
     departureId: input.departureId,
     travellers: input.travellers,
@@ -57,6 +83,7 @@ export async function startCheckout(_prev: CheckoutState, form: FormData): Promi
     pickupNote: input.pickupNote,
     pickupPoint: input.pickupPoint,
     attribution: await readAttribution(),
+    companions,
   });
   if (!result.ok) {
     return {

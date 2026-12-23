@@ -43,11 +43,20 @@ export function CheckoutForm({
     status: "idle",
   });
   const errors = state.status === "error" ? state.fieldErrors : {};
+  const missing = (state.status === "error" && state.missingCompanions) || [];
   const values = state.status === "error" ? state.values : {};
   const max = Math.min(seatsLeft, MAX_TRAVELLERS);
   const [travellers, setTravellers] = useState(
     Number(values.travellers) || Math.min(Math.max(initialTravellers, 1), max),
   );
+  // Travellers 2…n, both fields optional; kept in state so an error keeps them.
+  const [companions, setCompanions] = useState<{ name: string; phone: string }[]>([]);
+  const setCompanion = (i: number, key: "name" | "phone", value: string) =>
+    setCompanions((prev) => {
+      const next = [...prev];
+      next[i] = { ...(next[i] ?? { name: "", phone: "" }), [key]: value };
+      return next;
+    });
 
   return (
     <form
@@ -115,6 +124,49 @@ export function CheckoutForm({
             )}
           />
         </FormCard>
+
+        {travellers > 1 && (
+          <FormCard title="Tus acompañantes">
+            <p className="text-sm text-tertiary">
+              {t(
+                "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.",
+              )}
+            </p>
+            {Array.from({ length: travellers - 1 }, (_, i) => {
+              const n = i + 2;
+              return (
+                <div key={n} className="grid gap-3 rounded-xl p-4 ring-1 ring-secondary ring-inset">
+                  <p className="text-sm font-semibold text-primary">{t("Viajero {n}", { n })}</p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Input
+                      label={t("Nombre y apellidos")}
+                      name={`companionName:${n}`}
+                      autoComplete="off"
+                      required
+                      maxLength={120}
+                      error={
+                        missing.includes(n) && !(companions[i]?.name.trim().length >= 2)
+                          ? t("Escribe el nombre y apellidos.")
+                          : undefined
+                      }
+                      value={companions[i]?.name ?? ""}
+                      onChange={(e) => setCompanion(i, "name", e.target.value)}
+                    />
+                    <Input
+                      label={t("Teléfono (opcional)")}
+                      name={`companionPhone:${n}`}
+                      type="tel"
+                      autoComplete="off"
+                      maxLength={30}
+                      value={companions[i]?.phone ?? ""}
+                      onChange={(e) => setCompanion(i, "phone", e.target.value)}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </FormCard>
+        )}
 
         {pickupPoints.length > 0 && (
           <FormCard title="¿Desde dónde subes?">
