@@ -65,7 +65,7 @@ export async function getBookingDetails(
     .from("bookings")
     .select(
       `id, reference, status, cart_id, customer_name, email, phone, travellers, total_cents, deposit_cents, pickup_note, pickup_point,
-       tour_departures!inner(id, starts_at, ends_at, status,
+       tour_departures!inner(id, starts_at, ends_at, status, meeting_point, map_url, pickup_points,
          tours!inner(slug, title, meeting_point, pickup_points, map_url, packing_list, duration_minutes))`,
     );
   const { data, error } = await (
@@ -80,7 +80,7 @@ export async function getBookingDetails(
     const { data: rows, error: cartError } = await createAdminClient()
       .from("bookings")
       .select(
-        "id, reference, travellers, total_cents, deposit_cents, pickup_point, tour_departures!inner(starts_at, ends_at, tours!inner(slug, title, meeting_point, map_url))",
+        "id, reference, travellers, total_cents, deposit_cents, pickup_point, tour_departures!inner(starts_at, ends_at, meeting_point, map_url, tours!inner(slug, title, meeting_point, map_url))",
       )
       .eq("cart_id", data.cart_id)
       .order("created_at");
@@ -97,8 +97,10 @@ export async function getBookingDetails(
       onlineCents: onlineCents(r),
       meetingPoint: r.pickup_point
         ? pickupLabel(r.pickup_point)
-        : r.tour_departures.tours.meeting_point,
-      mapUrl: r.pickup_point ? pickupMapUrl(r.pickup_point) : r.tour_departures.tours.map_url,
+        : (r.tour_departures.meeting_point ?? r.tour_departures.tours.meeting_point),
+      mapUrl: r.pickup_point
+        ? pickupMapUrl(r.pickup_point)
+        : (r.tour_departures.map_url ?? r.tour_departures.tours.map_url),
     }));
     cart = {
       lines,
@@ -130,9 +132,12 @@ export async function getBookingDetails(
     tour: {
       slug: t.slug,
       title: t.title,
-      meetingPoint: data.pickup_point ? pickupLabel(data.pickup_point) : t.meeting_point,
-      mapUrl: data.pickup_point ? pickupMapUrl(data.pickup_point) : t.map_url,
-      pickupPoints: pickupList(t.pickup_points),
+      // A departure's own points (if set) win over the trip's.
+      meetingPoint: data.pickup_point
+        ? pickupLabel(data.pickup_point)
+        : (d.meeting_point ?? t.meeting_point),
+      mapUrl: data.pickup_point ? pickupMapUrl(data.pickup_point) : (d.map_url ?? t.map_url),
+      pickupPoints: pickupList(d.pickup_points ?? t.pickup_points),
       packingList: strings(t.packing_list),
       durationMinutes: t.duration_minutes,
     },

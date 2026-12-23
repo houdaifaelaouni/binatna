@@ -19,7 +19,7 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
   const { data: departures } = await db
     .from("tour_departures")
     .select(
-      "id, starts_at, capacity, seats_taken, price_cents, status, tours!inner(title, status, pickup_points)",
+      "id, starts_at, capacity, seats_taken, price_cents, status, pickup_points, tours!inner(title, status, pickup_points)",
     )
     .gt("starts_at", new Date().toISOString())
     .eq("status", "open")
@@ -50,7 +50,7 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
                 departures={(departures ?? []).map((d) => ({
                   id: d.id,
                   label: `${formatDateShort(d.starts_at)} ${formatTime(d.starts_at)} · ${d.tours.title} · ${formatPrice(d.price_cents)} · quedan ${d.capacity - d.seats_taken}`,
-                  points: pickupList(d.tours.pickup_points).map((p) => ({
+                  points: pickupList(d.pickup_points ?? d.tours.pickup_points).map((p) => ({
                     value: p,
                     label: pickupLabel(p),
                   })),

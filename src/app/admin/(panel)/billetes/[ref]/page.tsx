@@ -40,7 +40,7 @@ export default async function Checkin({
         .from("bookings")
         .select(
           `id, reference, status, travellers, customer_name, phone,
-           tour_departures!inner(id, starts_at, tours!inner(title, meeting_point)),
+           tour_departures!inner(id, starts_at, meeting_point, tours!inner(title, meeting_point)),
            booking_travellers(id, name, document_id, position, checked_in_at)`,
         )
         .eq("reference", ref)

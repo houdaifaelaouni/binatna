@@ -45,7 +45,7 @@ export async function createPendingBooking(input: NewBooking): Promise<CreateBoo
   const { data: d, error } = await db
     .from("tour_departures")
     .select(
-      "id, starts_at, capacity, seats_taken, price_cents, deposit_cents, status, tours!inner(status, pickup_points)",
+      "id, starts_at, capacity, seats_taken, price_cents, deposit_cents, status, pickup_points, tours!inner(status, pickup_points)",
     )
     .eq("id", input.departureId)
     .maybeSingle();
@@ -74,7 +74,7 @@ export async function createPendingBooking(input: NewBooking): Promise<CreateBoo
   }
 
   // Trips with several boarding points: the customer must pick one of them.
-  const points = pickupList(d.tours.pickup_points);
+  const points = pickupList(d.pickup_points ?? d.tours.pickup_points);
   const chosen = input.pickupPoint?.trim() ?? "";
   if (points.length > 0 && !points.includes(chosen)) {
     if (points.length === 1) input = { ...input, pickupPoint: points[0] };
