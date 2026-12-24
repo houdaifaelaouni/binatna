@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "@/components/i18n/link";
 import { AddToCartButton } from "@/components/cart/add-to-cart-button";
 import { buttonClasses } from "@/components/ui/button";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
@@ -40,7 +41,6 @@ export function DeparturePicker({
   const current = departures.find((d) => d.id === selected);
   const maxForSelected = Math.min(current?.seatsLeft ?? MAX_TRAVELLERS, MAX_TRAVELLERS);
 
-  if (!firstOpen) return null;
 
   const choose = (d: Departure) => {
     setSelected(d.id);
@@ -118,45 +118,55 @@ export function DeparturePicker({
         </ul>
       </fieldset>
 
-      <QuantityStepper
-        label={t("Viajeros")}
-        name="personas"
-        min={1}
-        max={maxForSelected}
-        value={travellers}
-        onChange={setTravellers}
-        className="mt-5 border-t border-secondary pt-5"
-      />
+      {firstOpen ? (
+        <>
+          <QuantityStepper
+            label={t("Viajeros")}
+            name="personas"
+            min={1}
+            max={maxForSelected}
+            value={travellers}
+            onChange={setTravellers}
+            className="mt-5 border-t border-secondary pt-5"
+          />
 
-      {current && (
-        <p className="mt-5 flex items-baseline justify-between" aria-live="polite">
-          <span className="text-tertiary">{t("Total")}</span>
-          <span className="text-display-sm font-semibold">
-            {formatPrice(current.priceCents * travellers, locale)}
-          </span>
+          {current && (
+            <p className="mt-5 flex items-baseline justify-between" aria-live="polite">
+              <span className="text-tertiary">{t("Total")}</span>
+              <span className="text-display-sm font-semibold">
+                {formatPrice(current.priceCents * travellers, locale)}
+              </span>
+            </p>
+          )}
+          {current && (
+            <DepositLines
+              className="mt-2"
+              totalCents={current.priceCents * travellers}
+              onlineCents={
+                depositDue(current.depositCents, current.priceCents, travellers) ??
+                current.priceCents * travellers
+              }
+              locale={locale}
+            />
+          )}
+
+          <button type="submit" className={buttonClasses({ size: "lg" }, "mt-4 w-full")}>
+            {t("Reservar plaza")}
+          </button>
+          {current && allowCart && (
+            <AddToCartButton
+              departureId={current.id}
+              travellers={travellers}
+              item={tour ? { ...tour, priceCents: current.priceCents } : undefined}
+            />
+          )}
+        </>
+      ) : (
+        <p className="mt-4 text-center">
+          <Link href="/ofertas-de-viajes" className="font-semibold underline underline-offset-2">
+            {t("Ver otras excursiones")}
+          </Link>
         </p>
-      )}
-      {current && (
-        <DepositLines
-          className="mt-2"
-          totalCents={current.priceCents * travellers}
-          onlineCents={
-            depositDue(current.depositCents, current.priceCents, travellers) ??
-            current.priceCents * travellers
-          }
-          locale={locale}
-        />
-      )}
-
-      <button type="submit" className={buttonClasses({ size: "lg" }, "mt-4 w-full")}>
-        {t("Reservar plaza")}
-      </button>
-      {current && allowCart && (
-        <AddToCartButton
-          departureId={current.id}
-          travellers={travellers}
-          item={tour ? { ...tour, priceCents: current.priceCents } : undefined}
-        />
       )}
     </form>
   );
