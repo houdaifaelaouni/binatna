@@ -22,7 +22,7 @@ export async function GET(
   const pdf = await guideListPdf({
     tourTitle: dep.tours?.title ?? "Excursión",
     when: `${date.charAt(0).toUpperCase()}${date.slice(1)} · ${formatTime(dep.starts_at)}`,
-    rows: rows.map((r) => ({ name: r.name, phone: r.phone, cashCents: r.cashCents })),
+    rows: rows.map((r) => ({ name: r.name, phone: r.phone })),
     logoPng: await logoBytes(),
   });
   const day = dep.starts_at.slice(0, 10);

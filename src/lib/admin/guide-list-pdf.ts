@@ -3,12 +3,13 @@ import { pdfSafe } from "@/lib/tickets/pdf";
 
 /*
  * The guide's list for the day of the trip: ONE A4 page, two columns, every
- * passenger in booking order with their phone, boxes to tick on the way out
- * and back, and the cash to collect. Rows shrink so a full coach (54, 70 or
+ * passenger in booking order with their phone and boxes to tick on the way
+ * out, on the way back and when the cash is paid (no amounts: owner's choice).
+ * Rows shrink so a full coach (54, 70 or
  * more) still fits on the single page.
  */
 
-export type GuideRow = { name: string; phone: string | null; cashCents: number };
+export type GuideRow = { name: string; phone: string | null };
 
 export type GuideListInput = {
   tourTitle: string;
@@ -35,21 +36,14 @@ const INK = hex("#0F172A");
 const MUTED = hex("#64748B");
 const LINE = hex("#CBD5E1");
 const ZEBRA = hex("#F8FAFC");
-const GREY = hex("#E2E8F0");
-const CASH_BG = hex("#D1FAE5");
-const CASH_INK = hex("#047857");
 const WHITE = rgb(1, 1, 1);
 
 // Column widths inside one half of the page (sum = COL_W).
 const NUM = 18;
 const IDA = 24;
 const VUELTA = 37;
-const PAGO = 38;
-const COBR = 28;
-const NAME = COL_W - NUM - IDA - VUELTA - PAGO - COBR;
-
-const euros = (cents: number) =>
-  `${(cents / 100).toLocaleString("es-ES", { maximumFractionDigits: 2 })} €`;
+const PAGO = 40;
+const NAME = COL_W - NUM - IDA - VUELTA - PAGO;
 
 function fit(text: string, font: PDFFont, size: number, max: number): string {
   let t = pdfSafe(text);
@@ -82,8 +76,6 @@ export async function guideListPdf(input: GuideListInput): Promise<Uint8Array> {
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const total = input.rows.length;
-  const cashPeople = input.rows.filter((r) => r.cashCents > 0);
-  const cashTotal = cashPeople.reduce((s, r) => s + r.cashCents, 0);
 
   // Header: logo left, title + trip on the right.
   let top = H - M;
@@ -133,11 +125,9 @@ export async function guideListPdf(input: GuideListInput): Promise<Uint8Array> {
   });
   const parts = [
     `Total: ${total} ${total === 1 ? "persona" : "personas"}`,
-    cashPeople.length
-      ? `Efectivo a cobrar: ${euros(cashTotal)} (${cashPeople.length} ${cashPeople.length === 1 ? "persona" : "personas"})`
-      : "Efectivo a cobrar: 0 €",
     `Ida: ___ / ${total}`,
     `Vuelta: ___ / ${total}`,
+    `Pago: ___ / ${total}`,
   ];
   const size = 8.5;
   const widths = parts.map((p) => bold.widthOfTextAtSize(pdfSafe(p), size));
@@ -163,8 +153,7 @@ export async function guideListPdf(input: GuideListInput): Promise<Uint8Array> {
     { label: "Nombre y teléfono", w: NAME },
     { label: "IDA", w: IDA, tick: true },
     { label: "VUELTA", w: VUELTA, tick: true },
-    { label: "Pago", w: PAGO },
-    { label: "Cobr.", w: COBR, tick: true },
+    { label: "PAGO", w: PAGO, tick: true },
   ];
 
   for (let half = 0; half < 2; half++) {
@@ -194,18 +183,6 @@ export async function guideListPdf(input: GuideListInput): Promise<Uint8Array> {
       const n = half * perCol + i + 1;
       const y = top - headH - (i + 1) * rowH;
       if (i % 2 === 1) page.drawRectangle({ x: x0, y, width: COL_W, height: rowH, color: ZEBRA });
-      const cashX = x0 + NUM + NAME + IDA + VUELTA;
-      if (r.cashCents > 0) {
-        page.drawRectangle({ x: cashX, y, width: PAGO + COBR, height: rowH, color: CASH_BG });
-      } else {
-        page.drawRectangle({ x: cashX + PAGO, y, width: COBR, height: rowH, color: GREY });
-      }
-      page.drawLine({
-        start: { x: x0, y },
-        end: { x: x0 + COL_W, y },
-        thickness: 0.4,
-        color: LINE,
-      });
       const num = String(n);
       page.drawText(num, {
         x: x0 + NUM - 3 - regular.widthOfTextAtSize(num, nameSize * 0.9),
@@ -251,17 +228,6 @@ export async function guideListPdf(input: GuideListInput): Promise<Uint8Array> {
             font: regular,
             color: MUTED,
           });
-      }
-      if (r.cashCents > 0) {
-        const t = `Ef. ${euros(r.cashCents)}`;
-        const ts = Math.min(7.5, nameSize);
-        page.drawText(fit(t, bold, ts, PAGO - 4), {
-          x: cashX + 3,
-          y: y + rowH / 2 - ts * 0.32,
-          size: ts,
-          font: bold,
-          color: CASH_INK,
-        });
       }
     });
     slice.forEach((_, i) => {
