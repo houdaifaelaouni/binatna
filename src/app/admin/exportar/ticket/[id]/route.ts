@@ -1,3 +1,4 @@
+import { PASSENGER_VIEW } from "@/lib/auth/access";
 import { checkStaff } from "@/lib/auth/staff";
 import { getBookingDetails } from "@/lib/booking/details";
 import { getTicketBundle } from "@/lib/booking/passengers";
@@ -9,7 +10,7 @@ import { buildTicketPdf } from "@/lib/tickets/pdf";
  * downloaded). One page per passenger; `?p=N` (and `ref` in a cart) for one.
  */
 export async function GET(request: Request, ctx: RouteContext<"/admin/exportar/ticket/[id]">) {
-  const check = await checkStaff("reservas");
+  const check = await checkStaff(PASSENGER_VIEW);
   if (check.status !== "ok")
     return new Response(check.status === "forbidden" ? "Forbidden" : "Unauthorized", {
       status: check.status === "forbidden" ? 403 : 401,

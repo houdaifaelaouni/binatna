@@ -27,7 +27,7 @@ type Status = (typeof STATUSES)[number];
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
 export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/reservas">) {
-  await requireStaff("reservas");
+  const staff = await requireStaff("reservas");
   const params = await searchParams;
   const status = one(params.estado) as Status | "";
   const q = one(params.q).trim();
@@ -63,13 +63,17 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
       <PageTitle
         actions={
           <div className="flex gap-2">
-            <ButtonLink
-              href={`/admin/exportar/reservas${status ? `?estado=${status}` : ""}`}
-              variant="secondary"
-            >
-              Descargar CSV
-            </ButtonLink>
-            <ButtonLink href="/admin/reservas/nueva">Nueva reserva manual</ButtonLink>
+            {staff.isOwner && (
+              <ButtonLink
+                href={`/admin/exportar/reservas${status ? `?estado=${status}` : ""}`}
+                variant="secondary"
+              >
+                Descargar CSV
+              </ButtonLink>
+            )}
+            {staff.isOwner && (
+              <ButtonLink href="/admin/reservas/nueva">Nueva reserva manual</ButtonLink>
+            )}
           </div>
         }
         description="Busca por referencia, email o nombre del cliente."

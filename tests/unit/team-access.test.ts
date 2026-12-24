@@ -36,6 +36,9 @@ describe("team access", () => {
     expect(areaForPath("/admin/billetes/BN-1")).toBe("reservas");
     expect(areaForPath("/admin/exportar/pasajeros/abc/pdf")).toBe("reservas");
     expect(areaForPath("/admin/exportar/ticket/abc")).toBe("reservas");
+    expect(areaForPath("/admin/pasajeros/abc")).toBe("pasajeros");
+    expect(areaForPath("/admin/exportar/pasajeros/abc/lista")).toBe("pasajeros");
+    expect(areaForPath("/admin/reservas/nueva")).toBe("owner");
   });
 
   it("marketing sees its tabs but not reservas or pagos", () => {

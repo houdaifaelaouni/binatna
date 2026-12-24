@@ -34,6 +34,12 @@ export const AREAS = [
     hint: "Reservas, listas de pasajeros y billetes",
   },
   {
+    key: "pasajeros",
+    label: "Listas de pasajeros (solo ver)",
+    href: "/admin/pasajeros",
+    hint: "Ver las excursiones, la lista de cada viaje, los billetes y la lista del guía. No puede cambiar nada.",
+  },
+  {
     key: "solicitudes",
     label: "Solicitudes",
     href: "/admin/solicitudes",
@@ -98,6 +104,9 @@ export type OwnerOnlyArea = (typeof OWNER_ONLY)[number];
 
 /** What a page or action asks for. */
 export type AccessNeed = "any" | "owner" | Area | readonly Area[];
+
+/** Trip board, passenger list, ticket + guide PDFs: full Reservas or view-only Pasajeros. */
+export const PASSENGER_VIEW: readonly Area[] = ["pasajeros", "reservas"];
 
 export const isArea = (v: unknown): v is Area =>
   typeof v === "string" && (AREA_KEYS as readonly string[]).includes(v);
@@ -186,8 +195,13 @@ export function areaForPath(path: string): "any" | "owner" | Area {
     under("/admin/importar")
   )
     return "owner";
+  // Manual bookings: owner only (owner's rule, 2026-12-24).
+  if (under("/admin/reservas/nueva")) return "owner";
+  // Trip passenger list + its PDFs: also open to the view-only "pasajeros" area.
+  if (under("/admin/pasajeros")) return "pasajeros";
+  if (/^\/admin\/exportar\/pasajeros\/[^/]+\/lista$/.test(p)) return "pasajeros";
   // Passenger list of one departure, tickets and their PDFs = Reservas.
-  if (p.startsWith("/admin/salidas/") || under("/admin/pasajeros")) return "reservas";
+  if (p.startsWith("/admin/salidas/")) return "reservas";
   if (under("/admin/billetes")) return "reservas";
   if (under("/admin/exportar/ticket") || /^\/admin\/exportar\/pasajeros\/[^/]+\/pdf$/.test(p))
     return "reservas";

@@ -19,7 +19,7 @@ import { Alert } from "@/components/admin/alert";
 import { ButtonLink } from "@/components/admin/button";
 import { DeparturesCalendar, type CalendarDeparture } from "@/components/admin/departures-calendar";
 import { TourPerformance, type TourPerf } from "@/components/admin/tour-performance";
-import { AREAS, allows, teamTitleLabel } from "@/lib/auth/access";
+import { AREAS, PASSENGER_VIEW, allows, teamTitleLabel } from "@/lib/auth/access";
 import { loadTripBoard } from "@/lib/admin/trip-board";
 import { TripBoard } from "@/components/admin/trip-board";
 import { requireStaff, type Staff } from "@/lib/auth/staff";
@@ -40,7 +40,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
   const { aviso, mes } = await searchParams;
   const db = await createClient();
   const calendar = await loadCalendar(db, typeof mes === "string" ? mes : undefined);
-  const board = allows(staff, "reservas") ? await loadTripBoard(db) : null;
+  const board = allows(staff, PASSENGER_VIEW) ? await loadTripBoard(db) : null;
   const performance = staff.role === "owner" ? await loadPerformance(db) : null;
 
   const { data: departures } = await db
@@ -507,23 +507,25 @@ function HealthPanel({ report }: { report: HealthReport | null }) {
 
 /** Landing page of a team member: their own areas, nothing financial. */
 async function TeamHome({ staff }: { staff: Staff }) {
-  const mine = AREAS.filter((a) => staff.areas.includes(a.key));
+  // The trips board is the "pasajeros" area itself, so it is not a card.
+  const mine = AREAS.filter((a) => a.key !== "pasajeros" && staff.areas.includes(a.key));
   const name = staff.name?.trim() || staff.email.split("@")[0];
-  // With "reservas": the trips and their passenger lists come first.
-  const board = staff.areas.includes("reservas") ? await loadTripBoard(await createClient()) : null;
+  // With "reservas" or "pasajeros": the trips and their passenger lists come first.
+  const board = allows(staff, PASSENGER_VIEW) ? await loadTripBoard(await createClient()) : null;
   return (
     <>
       {board && <TripBoard trips={board} />}
-      {board ? (
-        <h2 className="mb-3 text-lg font-semibold text-primary">Tus secciones</h2>
-      ) : (
+      {!board && (
         <PageTitle description={teamTitleLabel(staff.title) ?? "Equipo"}>Hola, {name}</PageTitle>
       )}
-      {mine.length === 0 ? (
+      {board && mine.length > 0 && (
+        <h2 className="mb-3 text-lg font-semibold text-primary">Tus secciones</h2>
+      )}
+      {mine.length === 0 && !board ? (
         <EmptyState illustration="calendar" title="Todavía no tienes secciones">
           Pide al propietario que te active secciones en Ajustes › Equipo.
         </EmptyState>
-      ) : (
+      ) : mine.length > 0 ? (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {mine.map((a) => (
             <li key={a.key}>
@@ -537,7 +539,7 @@ async function TeamHome({ staff }: { staff: Staff }) {
             </li>
           ))}
         </ul>
-      )}
+      ) : null}
     </>
   );
 }
