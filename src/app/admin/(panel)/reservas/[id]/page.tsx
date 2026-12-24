@@ -40,7 +40,7 @@ export default async function BookingDetail({
   params,
   searchParams,
 }: PageProps<"/admin/reservas/[id]">) {
-  await requireStaff("owner");
+  await requireStaff("reservas");
   const { id } = await params;
   const { ok, error } = await searchParams;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();

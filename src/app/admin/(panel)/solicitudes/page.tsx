@@ -24,7 +24,7 @@ type Status = (typeof STATUSES)[number];
 
 /** FR-42/FR-84: quote requests and contact messages, filterable by status. */
 export default async function Inbox({ searchParams }: PageProps<"/admin/solicitudes">) {
-  await requireStaff("owner");
+  await requireStaff("solicitudes");
   const sp = await searchParams;
   const tab = sp.tipo === "mensajes" ? "mensajes" : "presupuestos";
   const status = STATUSES.includes(sp.estado as Status) ? (sp.estado as Status) : null;

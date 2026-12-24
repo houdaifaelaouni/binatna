@@ -33,7 +33,7 @@ const schema = z.object({
 
 /** Media buyer: a new landing from a title (slug made from it). Always a draft. */
 export async function createLanding(form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("landings");
   const parsed = schema.safeParse(Object.fromEntries(form));
   if (!parsed.success) backWith(BACK, { error: parsed.error.issues[0].message });
   const input = parsed.data;
@@ -57,7 +57,7 @@ export async function createLanding(form: FormData) {
 }
 
 export async function updateLanding(form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("landings");
   const id = String(form.get("id") ?? "");
   if (!UUID.test(id)) backWith(BACK, { error: "Landing no encontrada." });
   const back = `/admin/landings/${id}`;
@@ -88,7 +88,7 @@ export async function updateLanding(form: FormData) {
 }
 
 export async function deleteLanding(form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("landings");
   const id = String(form.get("id") ?? "");
   if (!UUID.test(id)) backWith(BACK, { error: "Landing no encontrada." });
   const db = await createClient();

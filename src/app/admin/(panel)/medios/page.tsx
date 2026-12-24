@@ -22,7 +22,7 @@ const PAGE = 48;
 
 /** FR-87: media library with alt text, search and guarded delete. */
 export default async function MediaAdmin({ searchParams }: PageProps<"/admin/medios">) {
-  const staff = await requireStaff();
+  const staff = await requireStaff("medios");
   const { ok, error, q: rawQ, sin_alt, copiadas, fallidas, error_copia } = await searchParams;
   const q = typeof rawQ === "string" ? rawQ.trim().slice(0, 100) : "";
   const missingAlt = sin_alt === "1";

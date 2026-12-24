@@ -24,7 +24,7 @@ const schema = z.object({
 });
 
 export async function saveRedirect(formData: FormData) {
-  const staff = await assertStaff("owner");
+  const staff = await assertStaff("redirecciones");
   const parsed = schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success)
     backWith(BACK, { error: parsed.error.issues[0]?.message ?? "Datos no válidos." });
@@ -54,7 +54,7 @@ export async function saveRedirect(formData: FormData) {
 }
 
 export async function deleteRedirect(id: string) {
-  const staff = await assertStaff("owner");
+  const staff = await assertStaff("redirecciones");
   const db = await createClient();
   const { error } = await db.from("redirects").delete().eq("id", id);
   if (error) backWith(BACK, { error: `No se pudo eliminar: ${error.message}` });

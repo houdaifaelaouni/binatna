@@ -85,7 +85,7 @@ function firstError(error: z.ZodError): string {
 
 /** Staff create a draft tour and land in its editor. */
 export async function createTour() {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const db = await createClient();
   const { data, error } = await db
     .from("tours")
@@ -114,7 +114,7 @@ export async function createTour() {
 
 /** Staff (owner or editor) edit tour content (US-25). */
 export async function updateTour(tourId: string, form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const back = `/admin/excursiones/${tourId}`;
   const parsed = tourSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) backWith(back, { error: firstError(parsed.error) });
@@ -197,10 +197,17 @@ const departureSchema = z
     return { startsAt, endsAt, capacity: v.capacity, priceCents, depositCents, status: v.status };
   });
 
-/** Owner only: departures carry capacity and prices (RLS enforces it too). */
+/** Forms on the Salidas page send back="salidas"; the trip page sends nothing. */
+function departureBack(tourId: string, form: FormData) {
+  return form.get("back") === "salidas"
+    ? `/admin/salidas#viaje-${tourId}`
+    : `/admin/excursiones/${tourId}#salidas`;
+}
+
+/** "salidas" area: departures carry capacity and prices (RLS enforces it too). */
 export async function createDeparture(tourId: string, form: FormData) {
-  const staff = await assertStaff("owner");
-  const back = `/admin/excursiones/${tourId}#salidas`;
+  const staff = await assertStaff("salidas");
+  const back = departureBack(tourId, form);
   const parsed = departureSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) backWith(back, { error: firstError(parsed.error) });
   const d = parsed.data;
@@ -233,8 +240,8 @@ export async function createDeparture(tourId: string, form: FormData) {
 }
 
 export async function updateDeparture(tourId: string, departureId: string, form: FormData) {
-  const staff = await assertStaff("owner");
-  const back = `/admin/excursiones/${tourId}#salidas`;
+  const staff = await assertStaff("salidas");
+  const back = departureBack(tourId, form);
   const parsed = departureSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) backWith(back, { error: firstError(parsed.error) });
   const d = parsed.data;
@@ -274,8 +281,8 @@ export async function updateDeparture(tourId: string, departureId: string, form:
 
 /** Cancel a departure: refunds every paid booking and emails customers (US-22). */
 export async function cancelDepartureAction(tourId: string, departureId: string, form: FormData) {
-  const staff = await assertStaff("owner");
-  const back = `/admin/excursiones/${tourId}#salidas`;
+  const staff = await assertStaff("salidas");
+  const back = departureBack(tourId, form);
   if (form.get("confirm") !== "on")
     backWith(back, { error: "Marca la casilla de confirmación para cancelar la salida." });
 
@@ -305,7 +312,7 @@ async function nextImageOrder(db: Awaited<ReturnType<typeof createClient>>, tour
 
 /** Adds a photo to a tour: a new upload, or an image already in Medios. */
 export async function addTourImage(tourId: string, form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const back = `/admin/excursiones/${tourId}#fotos`;
   const db = await createClient();
 
@@ -353,7 +360,7 @@ export async function addTourImage(tourId: string, form: FormData) {
 
 /** Takes a photo off the tour. The image stays in Medios. */
 export async function removeTourImage(tourId: string, imageId: string) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const back = `/admin/excursiones/${tourId}#fotos`;
   const db = await createClient();
   const { error } = await db.from("tour_images").delete().eq("id", imageId).eq("tour_id", tourId);
@@ -365,7 +372,7 @@ export async function removeTourImage(tourId: string, imageId: string) {
 
 /** Makes a photo the tour's main one (first in the gallery). */
 export async function setTourCover(tourId: string, imageId: string) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const back = `/admin/excursiones/${tourId}#fotos`;
   const db = await createClient();
   const { data: first } = await db
@@ -394,7 +401,7 @@ export async function reorderTourImages(
   tourId: string,
   ids: string[],
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const db = await createClient();
   const { data: rows, error: readError } = await db
     .from("tour_images")
@@ -428,7 +435,7 @@ export async function reorderTourImages(
  * Renumbers every photo 0..n-1 so gaps or ties left by older edits disappear.
  */
 export async function moveTourImage(tourId: string, imageId: string, dir: -1 | 1) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const back = `/admin/excursiones/${tourId}#fotos`;
   const db = await createClient();
   const { data: rows, error: readError } = await db

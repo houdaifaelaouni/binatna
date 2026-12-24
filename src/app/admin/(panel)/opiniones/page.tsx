@@ -69,7 +69,7 @@ function ReviewFields({ review }: { review?: Review }) {
 
 /** Opinions shown in the home page carousel. Only real, permitted opinions. */
 export default async function ReviewsAdmin({ searchParams }: PageProps<"/admin/opiniones">) {
-  await requireStaff();
+  await requireStaff("opiniones");
   const { ok, error } = await searchParams;
   const db = await createClient();
   const { data } = await db

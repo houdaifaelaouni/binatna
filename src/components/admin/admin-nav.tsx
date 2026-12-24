@@ -56,9 +56,14 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { signOut } from "@/lib/admin/auth-actions";
+import { allows, teamTitleLabel, type AccessNeed, type Area } from "@/lib/auth/access";
 import { AdminLanguageSwitch } from "./admin-language";
 
-type Page = { href: string; label: string; ownerOnly?: boolean };
+/**
+ * `need` = the area from lib/auth/access (or "owner" / "any"). A new admin
+ * page = add its area to AREAS and a line here, nothing else.
+ */
+type Page = { href: string; label: string; need: AccessNeed };
 type Section = { label: string; icon: LucideIcon; href?: string; pages?: Page[] };
 
 /** Every admin page, grouped by what the team does with it. */
@@ -68,69 +73,78 @@ const NAV: Section[] = [
     label: "Ventas",
     icon: TicketIcon,
     pages: [
-      { href: "/admin/excursiones", label: "Excursiones" },
-      { href: "/admin/reservas", label: "Reservas", ownerOnly: true },
-      { href: "/admin/solicitudes", label: "Solicitudes", ownerOnly: true },
+      { href: "/admin/excursiones", label: "Excursiones", need: "excursiones" },
+      { href: "/admin/salidas", label: "Salidas", need: "salidas" },
+      { href: "/admin/reservas", label: "Reservas", need: "reservas" },
+      { href: "/admin/solicitudes", label: "Solicitudes", need: "solicitudes" },
     ],
   },
   {
     label: "Marketing",
     icon: MegaphoneIcon,
     pages: [
-      { href: "/admin/integraciones", label: "Integraciones" },
-      { href: "/admin/landings", label: "Landings" },
+      { href: "/admin/integraciones", label: "Integraciones", need: "integraciones" },
+      { href: "/admin/landings", label: "Landings", need: "landings" },
     ],
   },
   {
     label: "Contenido",
     icon: FileTextIcon,
     pages: [
-      { href: "/admin/inicio", label: "Página de inicio" },
-      { href: "/admin/navegacion", label: "Menú y pie" },
-      { href: "/admin/blog", label: "Blog" },
-      { href: "/admin/paginas", label: "Páginas" },
-      { href: "/admin/faqs", label: "Preguntas frecuentes" },
-      { href: "/admin/opiniones", label: "Opiniones" },
-      { href: "/admin/medios", label: "Medios" },
-      { href: "/admin/traducciones", label: "Traducciones" },
+      { href: "/admin/inicio", label: "Página de inicio", need: "inicio" },
+      { href: "/admin/navegacion", label: "Menú y pie", need: "navegacion" },
+      { href: "/admin/blog", label: "Blog", need: "blog" },
+      { href: "/admin/paginas", label: "Páginas", need: "paginas" },
+      { href: "/admin/faqs", label: "Preguntas frecuentes", need: "faqs" },
+      { href: "/admin/opiniones", label: "Opiniones", need: "opiniones" },
+      { href: "/admin/medios", label: "Medios", need: "medios" },
+      { href: "/admin/traducciones", label: "Traducciones", need: "traducciones" },
     ],
   },
   {
     label: "Operaciones",
     icon: WalletIcon,
     pages: [
-      { href: "/admin/pagos", label: "Pagos", ownerOnly: true },
-      { href: "/admin/actividad", label: "Actividad", ownerOnly: true },
-      { href: "/admin/redirecciones", label: "Redirecciones", ownerOnly: true },
-      { href: "/admin/avisos", label: "Avisos", ownerOnly: true },
+      { href: "/admin/pagos", label: "Pagos", need: "owner" },
+      { href: "/admin/actividad", label: "Actividad", need: "actividad" },
+      { href: "/admin/redirecciones", label: "Redirecciones", need: "redirecciones" },
+      { href: "/admin/avisos", label: "Avisos", need: "avisos" },
     ],
   },
   {
     label: "Configuración",
     icon: Settings2Icon,
     pages: [
-      { href: "/admin/equipo", label: "Equipo", ownerOnly: true },
-      { href: "/admin/ajustes", label: "Ajustes", ownerOnly: true },
-      { href: "/admin/cuenta", label: "Mi cuenta" },
+      { href: "/admin/equipo", label: "Equipo", need: "owner" },
+      { href: "/admin/ajustes", label: "Ajustes", need: "owner" },
+      { href: "/admin/cuenta", label: "Mi cuenta", need: "any" },
     ],
   },
 ];
 
 /** Pages without their own menu entry, shown under a parent in the top bar. */
 const DETAIL_PARENTS: Record<string, string> = {
-  "/admin/salidas": "/admin/excursiones",
+  "/admin/salidas": "/admin/reservas", // a departure's passenger list
   "/admin/billetes": "/admin/reservas",
 };
 
 const isActive = (path: string, href: string) =>
   href === "/admin" ? path === "/admin" : path === href || path.startsWith(`${href}/`);
 
-type Staff = { role: "owner" | "editor"; email: string; name: string | null };
+type Staff = {
+  role: "owner" | "editor";
+  email: string;
+  name: string | null;
+  isOwner: boolean;
+  areas: Area[];
+  title: string | null;
+};
 
-function visibleNav(role: Staff["role"]) {
+/** Only the tabs this person can open. */
+function visibleNav(staff: Staff) {
   return NAV.map((s) => ({
     ...s,
-    pages: s.pages?.filter((p) => role === "owner" || !p.ownerOnly),
+    pages: s.pages?.filter((p) => allows(staff, p.need)),
   })).filter((s) => s.href || s.pages?.length);
 }
 
@@ -313,7 +327,9 @@ function NavUser({ staff }: { staff: Staff }) {
   const { isMobile } = useSidebar();
   const [pending, startTransition] = useTransition();
   const name = staff.name?.trim() || staff.email.split("@")[0];
-  const role = staff.role === "owner" ? "Propietario" : "Editor";
+  const role = staff.isOwner
+    ? "Propietario"
+    : (teamTitleLabel(staff.title) ?? (staff.role === "editor" ? "Editor" : "Equipo"));
   const card = (
     <>
       <Avatar className="size-8 rounded-lg">
@@ -348,7 +364,7 @@ function NavUser({ staff }: { staff: Staff }) {
             <DropdownMenuItem href="/admin/cuenta" icon={UserIcon}>
               Mi cuenta
             </DropdownMenuItem>
-            {staff.role === "owner" ? (
+            {staff.isOwner ? (
               <DropdownMenuItem href="/admin/ajustes" icon={SettingsIcon}>
                 Ajustes
               </DropdownMenuItem>
@@ -422,7 +438,7 @@ export function AdminShell({
   defaultOpen: boolean;
   children: ReactNode;
 }) {
-  const nav = visibleNav(staff.role);
+  const nav = visibleNav(staff);
   return (
     <AdminRouter>
       <SidebarProvider defaultOpen={defaultOpen}>

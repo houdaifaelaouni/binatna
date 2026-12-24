@@ -3,6 +3,17 @@
 import { audit } from "@/lib/auth/audit";
 import { redirect } from "next/navigation";
 import { assertStaff } from "@/lib/auth/staff";
+
+/** Uploading happens from every page that picks photos. */
+const MEDIA_AREAS = [
+  "medios",
+  "excursiones",
+  "blog",
+  "paginas",
+  "landings",
+  "inicio",
+  "opiniones",
+] as const;
 import { syncLegacyMedia } from "@/lib/media/sync";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -13,7 +24,7 @@ const BACK = "/admin/medios";
 
 /** FR-87: upload, resized like the media pipeline (max 2000 px, WebP). */
 export async function uploadMedia(form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff(MEDIA_AREAS);
   const db = await createClient();
   const stored = await storeImage(db, form.get("file"), form.get("alt"));
   if ("error" in stored) backWith(BACK, { error: stored.error });
@@ -22,7 +33,7 @@ export async function uploadMedia(form: FormData) {
 }
 
 export async function updateMediaAlt(id: string, form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff(MEDIA_AREAS);
   const parsed = alt.safeParse(form.get("alt") ?? "");
   if (!parsed.success) backWith(BACK, { error: parsed.error.issues[0].message });
   const db = await createClient();
@@ -35,7 +46,7 @@ export async function updateMediaAlt(id: string, form: FormData) {
 
 /** Guarded delete (FR-87): owner only, and never while the image is in use. */
 export async function deleteMedia(id: string) {
-  const staff = await assertStaff("owner");
+  const staff = await assertStaff("medios");
   const db = await createClient();
   const { data: usage } = await db.rpc("media_usage", { p_media_id: id });
   if ((usage ?? 0) > 0) {

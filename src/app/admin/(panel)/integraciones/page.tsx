@@ -52,7 +52,7 @@ type Row = {
  * fire, a UTM link builder and paid sales per campaign.
  */
 export default async function Integrations({ searchParams }: PageProps<"/admin/integraciones">) {
-  await requireStaff("any");
+  await requireStaff("integraciones");
   const { ok, error } = await searchParams;
   const db = createAdminClient();
   const since = daysAgo(90);

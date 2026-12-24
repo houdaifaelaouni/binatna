@@ -14,7 +14,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  * all with `all=1`), or undo a mistake with `undo=1`.
  */
 export async function setCheckin(form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("reservas");
   const ref = String(form.get("ref") ?? "");
   if (!isReference(ref)) backWith("/admin", { error: "Referencia no válida." });
   // Keep the scanned seat (per-passenger QR) highlighted after the action.

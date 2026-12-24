@@ -718,25 +718,31 @@ export type Database = {
       };
       profiles: {
         Row: {
+          admin_access: string[] | null;
           created_at: string;
           full_name: string | null;
           id: string;
           role: Database["public"]["Enums"]["staff_role"] | null;
+          team_title: string | null;
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
+          admin_access?: string[] | null;
           created_at?: string;
           full_name?: string | null;
           id: string;
           role?: Database["public"]["Enums"]["staff_role"] | null;
+          team_title?: string | null;
           updated_at?: string;
         };
         Update: {
+          admin_access?: string[] | null;
           created_at?: string;
           full_name?: string | null;
           id?: string;
           role?: Database["public"]["Enums"]["staff_role"] | null;
+          team_title?: string | null;
           updated_at?: string;
         };
         Relationships: [];
@@ -1283,6 +1289,8 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Database["public"]["Enums"]["staff_role"];
       };
+      has_admin_access: { Args: { areas: string[] }; Returns: boolean };
+      has_admin_access_or_legacy: { Args: { areas: string[] }; Returns: boolean };
       hit_rate_limit: {
         Args: { p_key: string; p_limit: number; p_window_seconds: number };
         Returns: boolean;
@@ -1306,6 +1314,18 @@ export type Database = {
           id: string;
           last_sign_in_at: string;
           role: Database["public"]["Enums"]["staff_role"];
+        }[];
+      };
+      team_members: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          admin_access: string[];
+          email: string;
+          full_name: string;
+          id: string;
+          last_sign_in_at: string;
+          role: Database["public"]["Enums"]["staff_role"];
+          team_title: string;
         }[];
       };
     };

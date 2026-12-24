@@ -19,7 +19,10 @@ import { Alert } from "@/components/admin/alert";
 import { ButtonLink } from "@/components/admin/button";
 import { DeparturesCalendar, type CalendarDeparture } from "@/components/admin/departures-calendar";
 import { TourPerformance, type TourPerf } from "@/components/admin/tour-performance";
-import { requireStaff } from "@/lib/auth/staff";
+import { AREAS, allows, teamTitleLabel } from "@/lib/auth/access";
+import { loadTripBoard } from "@/lib/admin/trip-board";
+import { TripBoard } from "@/components/admin/trip-board";
+import { requireStaff, type Staff } from "@/lib/auth/staff";
 import { firingRules, loadAlertData, loadAlertRules } from "@/lib/ops/alert-data";
 import { ruleSentence, type AlertEvaluation, type AlertRule } from "@/lib/ops/alert-rules";
 import { assessHealth, loadHealthInput, type HealthReport } from "@/lib/ops/health";
@@ -32,9 +35,12 @@ export const metadata: Metadata = { title: "Panel" };
 
 export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
   const staff = await requireStaff();
+  // Team members never see the CEO/finance dashboard (owner-only).
+  if (staff.restricted) return <TeamHome staff={staff} />;
   const { aviso, mes } = await searchParams;
   const db = await createClient();
   const calendar = await loadCalendar(db, typeof mes === "string" ? mes : undefined);
+  const board = allows(staff, "reservas") ? await loadTripBoard(db) : null;
   const performance = staff.role === "owner" ? await loadPerformance(db) : null;
 
   const { data: departures } = await db
@@ -165,6 +171,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
         Hola{staff.name ? `, ${staff.name}` : ""}
       </PageTitle>
       <Flash ok={aviso} />
+      {board && <TripBoard trips={board} heading="h2" />}
       {pendingSql.length > 0 && (
         <Alert tone="error" title="Falta ejecutar SQL en Supabase" className="mb-6">
           La web ya usa estos cambios de base de datos, pero aún no están en Supabase. Ábrelos en la
@@ -248,7 +255,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
         departures={calendar.departures}
         year={calendar.year}
         month={calendar.month}
-        canSeePassengers={staff.role === "owner"}
+        canSeePassengers={allows(staff, "reservas")}
       />
       {performance && performance.length > 0 && <TourPerformance tours={performance} days={30} />}
       <div>
@@ -495,5 +502,42 @@ function HealthPanel({ report }: { report: HealthReport | null }) {
         </ul>
       )}
     </Panel>
+  );
+}
+
+/** Landing page of a team member: their own areas, nothing financial. */
+async function TeamHome({ staff }: { staff: Staff }) {
+  const mine = AREAS.filter((a) => staff.areas.includes(a.key));
+  const name = staff.name?.trim() || staff.email.split("@")[0];
+  // With "reservas": the trips and their passenger lists come first.
+  const board = staff.areas.includes("reservas") ? await loadTripBoard(await createClient()) : null;
+  return (
+    <>
+      {board && <TripBoard trips={board} />}
+      {board ? (
+        <h2 className="mb-3 text-lg font-semibold text-primary">Tus secciones</h2>
+      ) : (
+        <PageTitle description={teamTitleLabel(staff.title) ?? "Equipo"}>Hola, {name}</PageTitle>
+      )}
+      {mine.length === 0 ? (
+        <EmptyState illustration="calendar" title="Todavía no tienes secciones">
+          Pide al propietario que te active secciones en Ajustes › Equipo.
+        </EmptyState>
+      ) : (
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {mine.map((a) => (
+            <li key={a.key}>
+              <Link
+                href={a.href}
+                className="block h-full rounded-xl border border-secondary bg-primary p-4 shadow-xs transition hover:border-brand"
+              >
+                <p className="font-semibold text-primary">{a.label}</p>
+                <p className="mt-1 text-sm text-tertiary">{a.hint}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   );
 }

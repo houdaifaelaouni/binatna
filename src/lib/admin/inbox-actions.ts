@@ -17,7 +17,7 @@ const schema = z.object({
 
 /** FR-42/FR-84: quote request status and notes (owner: personal data). */
 export async function updateQuoteRequest(id: string, form: FormData) {
-  const staff = await assertStaff("owner");
+  const staff = await assertStaff("solicitudes");
   const back = `/admin/solicitudes/${id}`;
   const parsed = schema.safeParse(Object.fromEntries(form));
   if (!parsed.success) backWith(back, { error: "Estado no válido." });
@@ -30,7 +30,7 @@ export async function updateQuoteRequest(id: string, form: FormData) {
 
 /** Contact messages share the same statuses and notes. */
 export async function updateContactMessage(id: string, form: FormData) {
-  const staff = await assertStaff("owner");
+  const staff = await assertStaff("solicitudes");
   const back = `/admin/solicitudes/mensajes/${id}`;
   const parsed = schema.safeParse(Object.fromEntries(form));
   if (!parsed.success) backWith(back, { error: "Estado no válido." });

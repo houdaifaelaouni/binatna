@@ -9,7 +9,7 @@ import { buildTicketPdf } from "@/lib/tickets/pdf";
  * downloaded). One page per passenger; `?p=N` (and `ref` in a cart) for one.
  */
 export async function GET(request: Request, ctx: RouteContext<"/admin/exportar/ticket/[id]">) {
-  const check = await checkStaff("any");
+  const check = await checkStaff("reservas");
   if (check.status !== "ok")
     return new Response(check.status === "forbidden" ? "Forbidden" : "Unauthorized", {
       status: check.status === "forbidden" ? 403 : 401,

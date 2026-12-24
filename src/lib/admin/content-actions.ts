@@ -87,7 +87,7 @@ const RESERVED = new Set([
 ]);
 
 export async function createPost() {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("blog");
   const db = await createClient();
   const { data, error } = await db
     .from("posts")
@@ -104,7 +104,7 @@ export async function createPost() {
 }
 
 export async function savePost(id: string, form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("blog");
   const back = `/admin/blog/${id}`;
   const parsed = postSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) backWith(back, { error: firstError(parsed.error) });
@@ -133,7 +133,7 @@ export async function savePost(id: string, form: FormData) {
 }
 
 export async function deletePost(id: string) {
-  const staff = await assertStaff("owner");
+  const staff = await assertStaff("blog");
   const db = await createClient();
   const { error } = await db.from("posts").delete().eq("id", id);
   if (error) backWith(`/admin/blog/${id}`, { error: dbError(error.message) });
@@ -143,7 +143,7 @@ export async function deletePost(id: string) {
 }
 
 export async function createPage() {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("paginas");
   const db = await createClient();
   const { data, error } = await db
     .from("pages")
@@ -161,7 +161,7 @@ export async function createPage() {
 
 /** Legal pages can only be changed by the owner (US-32). */
 export async function savePage(id: string, form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("paginas");
   const back = `/admin/paginas/${id}`;
   const db = await createClient();
   const { data: current } = await db
@@ -215,7 +215,7 @@ const faqSchema = z.object({
 });
 
 export async function saveFaq(id: string | null, form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("faqs");
   const parsed = faqSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) backWith("/admin/faqs", { error: firstError(parsed.error) });
   const db = await createClient();
@@ -229,7 +229,7 @@ export async function saveFaq(id: string | null, form: FormData) {
 }
 
 export async function deleteFaq(id: string) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("faqs");
   const db = await createClient();
   const { error } = await db.from("faqs").delete().eq("id", id);
   if (error) backWith("/admin/faqs", { error: dbError(error.message) });
@@ -269,7 +269,7 @@ const reviewSchema = z.object({
 });
 
 export async function saveReview(id: string | null, form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("opiniones");
   const parsed = reviewSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) backWith("/admin/opiniones", { error: firstError(parsed.error) });
   const db = await createClient();
@@ -283,7 +283,7 @@ export async function saveReview(id: string | null, form: FormData) {
 }
 
 export async function deleteReview(id: string) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("opiniones");
   const db = await createClient();
   const { error } = await db.from("reviews").delete().eq("id", id);
   if (error) backWith("/admin/opiniones", { error: dbError(error.message) });

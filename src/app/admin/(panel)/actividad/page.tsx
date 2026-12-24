@@ -32,7 +32,7 @@ const ENTITY_LABELS: Record<string, string> = {
 
 /** Who changed what and when: the append-only audit trail (FR-82). */
 export default async function Activity({ searchParams }: PageProps<"/admin/actividad">) {
-  await requireStaff("owner");
+  await requireStaff("actividad");
   const sp = await searchParams;
   const entity = typeof sp.seccion === "string" ? sp.seccion : "";
   const db = await createClient();

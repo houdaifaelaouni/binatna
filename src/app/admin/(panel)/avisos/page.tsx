@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Avisos" };
 
 /** Owner-only: when Binatna should tell the owner about departures, requests and checkouts. */
 export default async function AlertsAdmin({ searchParams }: PageProps<"/admin/avisos">) {
-  await requireStaff("owner");
+  await requireStaff("avisos");
   const { ok, error } = await searchParams;
   const db = createAdminClient();
   const [rules, data] = await Promise.all([loadAlertRules(db), loadAlertData(db)]);

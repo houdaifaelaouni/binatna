@@ -10,7 +10,7 @@ const BACK = "/admin/avisos";
 
 /** Owner saves the four alert rules (sent by the editor as JSON). */
 export async function saveAlertRules(form: FormData) {
-  const staff = await assertStaff("owner");
+  const staff = await assertStaff("avisos");
   let parsed: unknown;
   try {
     parsed = JSON.parse(String(form.get("rules") ?? ""));

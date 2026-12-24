@@ -16,7 +16,7 @@ export default async function LandingEdit({
   params,
   searchParams,
 }: PageProps<"/admin/landings/[id]">) {
-  await requireStaff("any");
+  await requireStaff("landings");
   const { id } = await params;
   const { ok, error } = await searchParams;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();

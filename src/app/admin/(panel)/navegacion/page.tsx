@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Menú y pie de página" };
 
 /** Header menu and footer link columns, editable without code changes. */
 export default async function NavigationAdmin({ searchParams }: PageProps<"/admin/navegacion">) {
-  await requireStaff("any");
+  await requireStaff("navegacion");
   const { ok, error } = await searchParams;
   const db = await createClient();
   const { data } = await db.from("settings").select("key, value");

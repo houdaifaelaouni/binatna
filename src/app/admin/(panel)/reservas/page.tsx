@@ -27,7 +27,7 @@ type Status = (typeof STATUSES)[number];
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
 export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/reservas">) {
-  await requireStaff("owner");
+  await requireStaff("reservas");
   const params = await searchParams;
   const status = one(params.estado) as Status | "";
   const q = one(params.q).trim();

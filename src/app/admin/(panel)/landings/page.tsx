@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Landings" };
 
 /** Landing pages for ads: the media buyer names them, the owner designs them. */
 export default async function Landings({ searchParams }: PageProps<"/admin/landings">) {
-  await requireStaff("any");
+  await requireStaff("landings");
   const { ok, error } = await searchParams;
   const db = await createClient();
   const [{ data: rows }, { data: tours }] = await Promise.all([

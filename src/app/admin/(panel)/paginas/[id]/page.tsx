@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = { title: "Editar página" };
 
 export default async function PageEdit({ params, searchParams }: PageProps<"/admin/paginas/[id]">) {
-  const staff = await requireStaff();
+  const staff = await requireStaff("paginas");
   const { id } = await params;
   const { ok, error } = await searchParams;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
