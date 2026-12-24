@@ -5,6 +5,18 @@
  * tests/unit/admin-i18n.test.ts lists admin texts that still lack an entry.
  */
 export const adminEn: Record<string, string> = {
+  "Tus secciones": "Your sections",
+  Completo: "Full",
+  Billete: "Ticket",
+  PDF: "PDF",
+  "Excursiones de Binatna": "Binatna trips",
+  "No hay excursiones próximas.": "No upcoming trips.",
+  "Reservado offline": "Booked offline",
+  Nº: "No.",
+  "Todavía no hay pasajeros en esta salida.": "No passengers on this departure yet.",
+  "Reservado offline: las plazas se vendieron fuera del sistema, así que aquí no hay lista.":
+    "Booked offline: the seats were sold outside the system, so there is no list here.",
+  "Sin punto": "No stop",
   "Pasar a miembro del equipo": "Make team member",
   "Hacer propietario": "Make owner",
   "Sin secciones": "No sections",

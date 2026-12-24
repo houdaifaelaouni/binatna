@@ -187,7 +187,7 @@ export function areaForPath(path: string): "any" | "owner" | Area {
   )
     return "owner";
   // Passenger list of one departure, tickets and their PDFs = Reservas.
-  if (p.startsWith("/admin/salidas/")) return "reservas";
+  if (p.startsWith("/admin/salidas/") || under("/admin/pasajeros")) return "reservas";
   if (under("/admin/billetes")) return "reservas";
   if (under("/admin/exportar/ticket") || /^\/admin\/exportar\/pasajeros\/[^/]+\/pdf$/.test(p))
     return "reservas";

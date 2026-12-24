@@ -20,6 +20,8 @@ import { ButtonLink } from "@/components/admin/button";
 import { DeparturesCalendar, type CalendarDeparture } from "@/components/admin/departures-calendar";
 import { TourPerformance, type TourPerf } from "@/components/admin/tour-performance";
 import { AREAS, allows, teamTitleLabel } from "@/lib/auth/access";
+import { loadTripBoard } from "@/lib/admin/trip-board";
+import { TripBoard } from "@/components/admin/trip-board";
 import { requireStaff, type Staff } from "@/lib/auth/staff";
 import { firingRules, loadAlertData, loadAlertRules } from "@/lib/ops/alert-data";
 import { ruleSentence, type AlertEvaluation, type AlertRule } from "@/lib/ops/alert-rules";
@@ -38,6 +40,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
   const { aviso, mes } = await searchParams;
   const db = await createClient();
   const calendar = await loadCalendar(db, typeof mes === "string" ? mes : undefined);
+  const board = allows(staff, "reservas") ? await loadTripBoard(db) : null;
   const performance = staff.role === "owner" ? await loadPerformance(db) : null;
 
   const { data: departures } = await db
@@ -140,6 +143,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
   const occupancy = seats.total ? Math.round((seats.taken / seats.total) * 100) : null;
   return (
     <>
+      {board && <TripBoard trips={board} />}
       <PageTitle
         description={
           <>
@@ -502,12 +506,19 @@ function HealthPanel({ report }: { report: HealthReport | null }) {
 }
 
 /** Landing page of a team member: their own areas, nothing financial. */
-function TeamHome({ staff }: { staff: Staff }) {
+async function TeamHome({ staff }: { staff: Staff }) {
   const mine = AREAS.filter((a) => staff.areas.includes(a.key));
   const name = staff.name?.trim() || staff.email.split("@")[0];
+  // With "reservas": the trips and their passenger lists come first.
+  const board = staff.areas.includes("reservas") ? await loadTripBoard(await createClient()) : null;
   return (
     <>
-      <PageTitle description={teamTitleLabel(staff.title) ?? "Equipo"}>Hola, {name}</PageTitle>
+      {board && <TripBoard trips={board} />}
+      {board ? (
+        <h2 className="mb-3 text-lg font-semibold text-primary">Tus secciones</h2>
+      ) : (
+        <PageTitle description={teamTitleLabel(staff.title) ?? "Equipo"}>Hola, {name}</PageTitle>
+      )}
       {mine.length === 0 ? (
         <EmptyState illustration="calendar" title="Todavía no tienes secciones">
           Pide al propietario que te active secciones en Ajustes › Equipo.
