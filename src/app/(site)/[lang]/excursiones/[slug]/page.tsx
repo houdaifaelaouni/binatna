@@ -559,8 +559,7 @@ function BookingPanel({ tour, locale }: { tour: TourDetail; locale: Locale }) {
 
 async function LiveAvailability({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   const departures = (await getLiveDepartures(tour.slug)).slice(0, 8);
-  const bookable = departures.some((d) => d.status === "open" && d.seatsLeft > 0);
-  if (!bookable) return <NoDates soldOut={departures.length > 0} locale={locale} />;
+  if (departures.length === 0) return <NoDates soldOut={false} locale={locale} />;
   return (
     <DeparturePicker
       departures={departures}
