@@ -718,25 +718,31 @@ export type Database = {
       };
       profiles: {
         Row: {
+          admin_access: string[] | null;
           created_at: string;
           full_name: string | null;
           id: string;
           role: Database["public"]["Enums"]["staff_role"] | null;
+          team_title: string | null;
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
+          admin_access?: string[] | null;
           created_at?: string;
           full_name?: string | null;
           id: string;
           role?: Database["public"]["Enums"]["staff_role"] | null;
+          team_title?: string | null;
           updated_at?: string;
         };
         Update: {
+          admin_access?: string[] | null;
           created_at?: string;
           full_name?: string | null;
           id?: string;
           role?: Database["public"]["Enums"]["staff_role"] | null;
+          team_title?: string | null;
           updated_at?: string;
         };
         Relationships: [];
@@ -1298,6 +1304,20 @@ export type Database = {
       release_booking_seats: { Args: { p_booking_id: string }; Returns: number };
       release_expired_holds: { Args: Record<PropertyKey, never>; Returns: number };
       release_hold: { Args: { p_hold_id: string }; Returns: boolean };
+      has_admin_access: { Args: { areas: string[] }; Returns: boolean };
+      has_admin_access_or_legacy: { Args: { areas: string[] }; Returns: boolean };
+      team_members: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          admin_access: string[] | null;
+          email: string;
+          full_name: string;
+          id: string;
+          last_sign_in_at: string;
+          role: Database["public"]["Enums"]["staff_role"];
+          team_title: string | null;
+        }[];
+      };
       staff_members: {
         Args: Record<PropertyKey, never>;
         Returns: {

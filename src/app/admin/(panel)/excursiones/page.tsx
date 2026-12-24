@@ -21,7 +21,7 @@ import { formatDateShort, formatPrice } from "@/lib/tours/format";
 export const metadata: Metadata = { title: "Excursiones" };
 
 export default async function ToursAdmin({ searchParams }: PageProps<"/admin/excursiones">) {
-  const staff = await requireStaff();
+  const staff = await requireStaff("excursiones");
   const { error } = await searchParams;
   const db = await createClient();
   const now = new Date().toISOString();

@@ -12,7 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = { title: "Editar entrada" };
 
 export default async function PostEdit({ params, searchParams }: PageProps<"/admin/blog/[id]">) {
-  const staff = await requireStaff();
+  const staff = await requireStaff("blog");
   const { id } = await params;
   const { ok, error } = await searchParams;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();

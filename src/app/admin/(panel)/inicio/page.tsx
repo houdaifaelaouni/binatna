@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Página de inicio" };
 
 /** Home page texts and Google title/description, editable without code changes. */
 export default async function HomeContentAdmin({ searchParams }: PageProps<"/admin/inicio">) {
-  await requireStaff("any");
+  await requireStaff("inicio");
   const { ok, error } = await searchParams;
   const db = await createClient();
   const { data } = await db.from("settings").select("key, value");

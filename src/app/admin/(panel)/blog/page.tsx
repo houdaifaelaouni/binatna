@@ -20,7 +20,7 @@ import { formatDateShort } from "@/lib/tours/format";
 export const metadata: Metadata = { title: "Blog" };
 
 export default async function BlogAdmin({ searchParams }: PageProps<"/admin/blog">) {
-  await requireStaff();
+  await requireStaff("blog");
   const { ok, error } = await searchParams;
   const db = await createClient();
   const { data: posts } = await db

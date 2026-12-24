@@ -27,7 +27,7 @@ const LABELS: Record<(typeof TRACKING_KEYS)[number], string> = {
  * Any staff member can do it: this is the media buyer's page.
  */
 export async function saveIntegrations(form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("integraciones");
   const db = createAdminClient();
 
   const ids: Record<string, string | null> = {};

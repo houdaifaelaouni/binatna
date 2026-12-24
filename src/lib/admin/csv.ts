@@ -1,4 +1,5 @@
 import "server-only";
+import type { AccessNeed } from "@/lib/auth/access";
 import { checkStaff } from "@/lib/auth/staff";
 
 /** Spreadsheet programs run cells that start with these characters as formulas. */
@@ -30,6 +31,15 @@ export function csvResponse(filename: string, body: string): Response {
 /** Owner-only guard for download routes: a plain status, never a redirect to HTML. */
 export async function ownerOnly(): Promise<Response | null> {
   const check = await checkStaff("owner");
+  if (check.status === "ok") return null;
+  return new Response(check.status === "forbidden" ? "Forbidden" : "Unauthorized", {
+    status: check.status === "forbidden" ? 403 : 401,
+  });
+}
+
+/** Same, for downloads of one area (PDF passenger lists, tickets). */
+export async function areaOnly(need: AccessNeed): Promise<Response | null> {
+  const check = await checkStaff(need);
   if (check.status === "ok") return null;
   return new Response(check.status === "forbidden" ? "Forbidden" : "Unauthorized", {
     status: check.status === "forbidden" ? 403 : 401,

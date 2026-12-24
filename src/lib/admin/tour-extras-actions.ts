@@ -44,7 +44,7 @@ const isId = (v: string | null) => v === null || /^[0-9a-f-]{36}$/i.test(v);
 
 /** Creates (stopId null) or updates one itinerary stop. */
 export async function saveItineraryStop(tourId: string, stopId: string | null, form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const back = `/admin/excursiones/${tourId}#ruta`;
   if (!isId(tourId) || !isId(stopId)) backWith(back, { error: "Parada no válida." });
   const parsed = stopSchema.safeParse(Object.fromEntries(form));
@@ -79,7 +79,7 @@ export async function saveItineraryStop(tourId: string, stopId: string | null, f
 }
 
 export async function deleteItineraryStop(tourId: string, stopId: string) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const back = `/admin/excursiones/${tourId}#ruta`;
   const db = await createClient();
   const { error } = await db.from("tour_itinerary").delete().eq("id", stopId).eq("tour_id", tourId);
@@ -97,7 +97,7 @@ export async function deleteItineraryStop(tourId: string, stopId: string) {
 
 /** Creates (faqId null) or updates one FAQ of a tour. */
 export async function saveTourFaq(tourId: string, faqId: string | null, form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const back = `/admin/excursiones/${tourId}#preguntas`;
   if (!isId(tourId) || !isId(faqId)) backWith(back, { error: "Pregunta no válida." });
   const parsed = faqSchema.safeParse(Object.fromEntries(form));
@@ -125,7 +125,7 @@ export async function saveTourFaq(tourId: string, faqId: string | null, form: Fo
 }
 
 export async function deleteTourFaq(tourId: string, faqId: string) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("excursiones");
   const back = `/admin/excursiones/${tourId}#preguntas`;
   const db = await createClient();
   const { error } = await db.from("tour_faqs").delete().eq("id", faqId).eq("tour_id", tourId);

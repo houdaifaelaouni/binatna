@@ -44,7 +44,7 @@ async function restore(staffId: string, back: string, keys: string[], action: st
 const HOME = "/admin/inicio";
 
 export async function saveHomeContent(formData: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("inicio");
   const heroTitle = field(formData, "heroTitle");
   const heroLead = field(formData, "heroLead");
   const whyTitle = field(formData, "whyTitle");
@@ -101,14 +101,14 @@ export async function saveHomeContent(formData: FormData) {
 }
 
 export async function resetHomeContent() {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("inicio");
   await restore(staff.id, HOME, [CONTENT_KEYS.home], "content.home.reset");
 }
 
 const NAV = "/admin/navegacion";
 
 export async function saveNavigation(formData: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("navegacion");
   const nav = parseNav(field(formData, "nav"));
   if (!nav.ok) backWith(NAV, { error: nav.error });
   const footer = parseFooter(field(formData, "footer"));
@@ -126,6 +126,6 @@ export async function saveNavigation(formData: FormData) {
 }
 
 export async function resetNavigation() {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("navegacion");
   await restore(staff.id, NAV, [CONTENT_KEYS.nav, CONTENT_KEYS.footer], "content.nav.reset");
 }

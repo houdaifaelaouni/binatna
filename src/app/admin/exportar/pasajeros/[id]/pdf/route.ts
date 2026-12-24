@@ -1,4 +1,4 @@
-import { ownerOnly, stamp } from "@/lib/admin/csv";
+import { areaOnly, stamp } from "@/lib/admin/csv";
 import { NO_PICKUP, pickupLabel, pickupList, pickupPlace } from "@/lib/booking/pickup";
 import { passengerListPdf, type PassengerRow } from "@/lib/admin/passenger-list-pdf";
 import { createClient } from "@/lib/supabase/server";
@@ -9,7 +9,7 @@ export async function GET(
   request: Request,
   ctx: RouteContext<"/admin/exportar/pasajeros/[id]/pdf">,
 ) {
-  const denied = await ownerOnly();
+  const denied = await areaOnly("reservas");
   if (denied) return denied;
   const { id } = await ctx.params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) return new Response("Not found", { status: 404 });

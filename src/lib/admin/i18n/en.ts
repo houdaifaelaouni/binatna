@@ -5,6 +5,30 @@
  * tests/unit/admin-i18n.test.ts lists admin texts that still lack an entry.
  */
 export const adminEn: Record<string, string> = {
+  "Pasar a miembro del equipo": "Make team member",
+  "Hacer propietario": "Make owner",
+  "Sin secciones": "No sections",
+  "Último acceso:": "Last sign-in:",
+  "Propietario (todo)": "Owner (everything)",
+  "Pagos, Equipo, Ajustes y el panel de cifras son siempre solo para propietarios.":
+    "Payments, Team, Settings and the figures dashboard are always owner-only.",
+  "Hola,": "Hi,",
+  "Pide al propietario que te active secciones en Ajustes › Equipo.":
+    "Ask the owner to turn on sections for you in Settings › Team.",
+  "Crea primero una excursión.": "Create a trip first.",
+  "No tienes acceso": "You don't have access",
+  "Si lo necesitas, pide al propietario que te lo active en Ajustes › Equipo.":
+    "If you need it, ask the owner to turn it on in Settings › Team.",
+  "Secciones que puede ver y usar (": "Sections they can see and use (",
+  "Siempre solo propietario": "Always owner-only",
+  "Acceso a todo": "Access to everything",
+  "Añadir a alguien": "Add someone",
+  Puesto: "Role",
+  "Guardar acceso": "Save access",
+  "Más opciones": "More options",
+  "Editar acceso": "Edit access",
+  Gestionar: "Manage",
+  "Ver excursión": "View trip",
   veces: "times",
   vez: "time",
   "% de media": "% average",

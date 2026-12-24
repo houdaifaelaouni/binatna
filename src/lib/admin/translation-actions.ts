@@ -23,7 +23,7 @@ const RICH_SOURCE = {
  * the site falls back to Spanish for it.
  */
 export async function saveTranslations(back: string, locale: string, form: FormData) {
-  const staff = await assertStaff("any");
+  const staff = await assertStaff("traducciones");
   if (!back.startsWith("/admin/traducciones")) back = "/admin/traducciones";
   if (!(TRANSLATION_LOCALES as readonly string[]).includes(locale))
     backWith(back, { error: "Idioma no válido." });

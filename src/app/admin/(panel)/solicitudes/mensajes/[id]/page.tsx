@@ -23,7 +23,7 @@ export default async function ContactMessage({
   params,
   searchParams,
 }: PageProps<"/admin/solicitudes/mensajes/[id]">) {
-  await requireStaff("owner");
+  await requireStaff("solicitudes");
   const { id } = await params;
   const { ok, error } = await searchParams;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();

@@ -20,7 +20,7 @@ export default async function PassengerList({
   params,
   searchParams,
 }: PageProps<"/admin/salidas/[id]">) {
-  await requireStaff("owner");
+  await requireStaff("reservas");
   const { id } = await params;
   const rawPoint = (await searchParams).punto;
   const pointFilter = (Array.isArray(rawPoint) ? rawPoint[0] : rawPoint) ?? "";

@@ -45,7 +45,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 export default async function TranslationsAdmin({
   searchParams,
 }: PageProps<"/admin/traducciones">) {
-  await requireStaff();
+  await requireStaff("traducciones");
   const sp = await searchParams;
   const kind = (one(sp.tipo) ?? "tour") as Kind;
   if (!(kind in KINDS)) notFound();

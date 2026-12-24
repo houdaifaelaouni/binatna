@@ -12,7 +12,7 @@ import { formatDateShort } from "@/lib/tours/format";
 export const metadata: Metadata = { title: "Páginas" };
 
 export default async function PagesAdmin({ searchParams }: PageProps<"/admin/paginas">) {
-  await requireStaff();
+  await requireStaff("paginas");
   const { ok, error } = await searchParams;
   const db = await createClient();
   const { data: pages } = await db

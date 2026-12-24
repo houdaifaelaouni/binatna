@@ -53,7 +53,7 @@ function FaqFields({ faq, nextOrder }: { faq?: Faq; nextOrder: number }) {
 
 /** FR-71: FAQ content, editable without a deploy. */
 export default async function FaqAdmin({ searchParams }: PageProps<"/admin/faqs">) {
-  await requireStaff();
+  await requireStaff("faqs");
   const { ok, error } = await searchParams;
   const db = await createClient();
   const { data } = await db

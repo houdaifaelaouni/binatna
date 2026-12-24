@@ -19,7 +19,7 @@ const LABELS: Record<number, string> = {
 
 /** Old address -> new address, applied by the site within a minute of saving. */
 export default async function Redirects({ searchParams }: PageProps<"/admin/redirecciones">) {
-  await requireStaff("owner");
+  await requireStaff("redirecciones");
   const { ok, error } = await searchParams;
   const db = await createClient();
   const { data: rows } = await db
