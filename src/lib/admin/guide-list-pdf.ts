@@ -9,7 +9,8 @@ import { pdfSafe } from "@/lib/tickets/pdf";
  * more) still fits on the single page.
  */
 
-export type GuideRow = { name: string; phone: string | null };
+/** `mataro`: boards in Mataró, so the PAGO box is light red instead of green. */
+export type GuideRow = { name: string; phone: string | null; mataro?: boolean };
 
 export type GuideListInput = {
   tourTitle: string;
@@ -40,6 +41,8 @@ const WHITE = rgb(1, 1, 1);
 const PAY_HEAD = hex("#10B981");
 const PAY_BG = hex("#DCFCE7");
 const PAY_BG_ALT = hex("#C9F5DA");
+const MATARO_BG = hex("#FEE2E2");
+const MATARO_BG_ALT = hex("#FDD0D0");
 
 // Column widths inside one half of the page (sum = COL_W).
 const NUM = 18;
@@ -194,7 +197,13 @@ export async function guideListPdf(input: GuideListInput): Promise<Uint8Array> {
         y,
         width: PAGO,
         height: rowH,
-        color: i % 2 === 1 ? PAY_BG_ALT : PAY_BG,
+        color: r.mataro
+          ? i % 2 === 1
+            ? MATARO_BG_ALT
+            : MATARO_BG
+          : i % 2 === 1
+            ? PAY_BG_ALT
+            : PAY_BG,
       });
       const num = String(n);
       page.drawText(num, {
