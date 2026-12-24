@@ -169,7 +169,7 @@ function link(
 }
 
 /** The owner's logo, exactly as supplied: from disk, else from the site itself. */
-async function logoBytes(): Promise<Uint8Array | null> {
+export async function logoBytes(): Promise<Uint8Array | null> {
   try {
     return await readFile(path.join(process.cwd(), "public/brand/binatna-logo.png"));
   } catch {

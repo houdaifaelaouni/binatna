@@ -12,6 +12,7 @@ export const adminEn: Record<string, string> = {
   "Excursiones de Binatna": "Binatna trips",
   "No hay excursiones próximas.": "No upcoming trips.",
   "Reservado offline": "Booked offline",
+  "Lista completa del viaje (PDF)": "Full trip list (PDF)",
   Nº: "No.",
   "Todavía no hay pasajeros en esta salida.": "No passengers on this departure yet.",
   "Reservado offline: las plazas se vendieron fuera del sistema, así que aquí no hay lista.":

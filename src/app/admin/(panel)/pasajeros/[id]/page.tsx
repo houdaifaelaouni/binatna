@@ -1,11 +1,11 @@
-import { FileTextIcon } from "lucide-react";
+import { DownloadIcon, FileTextIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/admin/ui";
-import { displayPhone, telHref } from "@/lib/admin/phone";
+import { telHref } from "@/lib/admin/phone";
+import { loadTripPassengers } from "@/lib/admin/trip-passengers";
 import { fillTone } from "@/lib/admin/trip-board";
 import { requireStaff } from "@/lib/auth/staff";
-import { pickupPlace } from "@/lib/booking/pickup";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateLong } from "@/lib/tours/format";
 import { cn } from "@/lib/cn";
@@ -38,55 +38,14 @@ function PlaceBadge({ place }: { place: string | null }) {
   );
 }
 
-type Row = {
-  n: number;
-  name: string;
-  phone: string | null;
-  place: string | null;
-  email: string | null;
-  ticketHref: string;
-};
-
 /** Phone-first passenger list of one trip, numbered in booking order. */
 export default async function TripPassengers({ params }: PageProps<"/admin/pasajeros/[id]">) {
   await requireStaff("reservas");
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const db = await createClient();
-  const [{ data: dep }, { data: bookings }] = await Promise.all([
-    db
-      .from("tour_departures")
-      .select("id, starts_at, capacity, status, tours(title)")
-      .eq("id", id)
-      .maybeSingle(),
-    db
-      .from("bookings")
-      .select(
-        "id, reference, customer_name, email, phone, travellers, pickup_point, created_at, booking_travellers(name, phone, position)",
-      )
-      .eq("departure_id", id)
-      .eq("status", "paid")
-      .order("created_at"),
-  ]);
-  if (!dep) notFound();
-
-  const rows: Row[] = [];
-  for (const b of bookings ?? []) {
-    const byPos = new Map(b.booking_travellers.map((t) => [t.position, t]));
-    const place = b.pickup_point ? pickupPlace(b.pickup_point) : null;
-    for (let i = 0; i < b.travellers; i++) {
-      const t = byPos.get(i);
-      rows.push({
-        n: rows.length + 1,
-        name:
-          t?.name?.trim() || (i === 0 ? b.customer_name : `Viajero ${i + 1} de ${b.customer_name}`),
-        phone: displayPhone(t?.phone || (i === 0 ? b.phone : null)),
-        place,
-        email: i === 0 ? b.email : null,
-        ticketHref: `/admin/exportar/ticket/${b.id}?p=${i + 1}&ref=${encodeURIComponent(b.reference)}`,
-      });
-    }
-  }
+  const trip = await loadTripPassengers(await createClient(), id);
+  if (!trip) notFound();
+  const { dep, rows } = trip;
   const full = dep.status === "sold_out" || rows.length >= dep.capacity;
   const tone = fillTone(rows.length, dep.capacity, full);
   const offline = dep.status === "sold_out" && rows.length === 0;
@@ -193,6 +152,15 @@ export default async function TripPassengers({ params }: PageProps<"/admin/pasaj
             </li>
           ))}
         </ol>
+      )}
+      {rows.length > 0 && (
+        <a
+          href={`/admin/exportar/pasajeros/${dep.id}/lista`}
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#5B1FE8] px-4 py-3 text-sm font-semibold text-white hover:bg-[#4A17C4] md:w-auto md:justify-self-start md:px-6"
+        >
+          <DownloadIcon aria-hidden size={16} />
+          Lista completa del viaje (PDF)
+        </a>
       )}
     </>
   );
