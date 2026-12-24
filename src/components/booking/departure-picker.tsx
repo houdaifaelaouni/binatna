@@ -41,7 +41,6 @@ export function DeparturePicker({
   const current = departures.find((d) => d.id === selected);
   const maxForSelected = Math.min(current?.seatsLeft ?? MAX_TRAVELLERS, MAX_TRAVELLERS);
 
-
   const choose = (d: Departure) => {
     setSelected(d.id);
     setTravellers((n) => Math.min(n, Math.min(d.seatsLeft, MAX_TRAVELLERS)));
