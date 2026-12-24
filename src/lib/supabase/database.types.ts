@@ -1289,6 +1289,8 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Database["public"]["Enums"]["staff_role"];
       };
+      has_admin_access: { Args: { areas: string[] }; Returns: boolean };
+      has_admin_access_or_legacy: { Args: { areas: string[] }; Returns: boolean };
       hit_rate_limit: {
         Args: { p_key: string; p_limit: number; p_window_seconds: number };
         Returns: boolean;
@@ -1304,20 +1306,6 @@ export type Database = {
       release_booking_seats: { Args: { p_booking_id: string }; Returns: number };
       release_expired_holds: { Args: Record<PropertyKey, never>; Returns: number };
       release_hold: { Args: { p_hold_id: string }; Returns: boolean };
-      has_admin_access: { Args: { areas: string[] }; Returns: boolean };
-      has_admin_access_or_legacy: { Args: { areas: string[] }; Returns: boolean };
-      team_members: {
-        Args: Record<PropertyKey, never>;
-        Returns: {
-          admin_access: string[] | null;
-          email: string;
-          full_name: string;
-          id: string;
-          last_sign_in_at: string;
-          role: Database["public"]["Enums"]["staff_role"];
-          team_title: string | null;
-        }[];
-      };
       staff_members: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1326,6 +1314,18 @@ export type Database = {
           id: string;
           last_sign_in_at: string;
           role: Database["public"]["Enums"]["staff_role"];
+        }[];
+      };
+      team_members: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          admin_access: string[];
+          email: string;
+          full_name: string;
+          id: string;
+          last_sign_in_at: string;
+          role: Database["public"]["Enums"]["staff_role"];
+          team_title: string;
         }[];
       };
     };
