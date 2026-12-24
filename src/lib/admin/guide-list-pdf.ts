@@ -37,6 +37,9 @@ const MUTED = hex("#64748B");
 const LINE = hex("#CBD5E1");
 const ZEBRA = hex("#F8FAFC");
 const WHITE = rgb(1, 1, 1);
+const PAY_HEAD = hex("#10B981");
+const PAY_BG = hex("#DCFCE7");
+const PAY_BG_ALT = hex("#C9F5DA");
 
 // Column widths inside one half of the page (sum = COL_W).
 const NUM = 18;
@@ -162,6 +165,9 @@ export async function guideListPdf(input: GuideListInput): Promise<Uint8Array> {
     const x0 = M + half * (COL_W + GAP);
     // Header row.
     page.drawRectangle({ x: x0, y: top - headH, width: COL_W, height: headH, color: LILAC });
+    // The PAGO column is green so it stands apart from IDA / VUELTA.
+    const payX = x0 + NUM + NAME + IDA + VUELTA;
+    page.drawRectangle({ x: payX, y: top - headH, width: PAGO, height: headH, color: PAY_HEAD });
     let cx = x0;
     for (const c of cols) {
       const ls = 6.4;
@@ -183,6 +189,13 @@ export async function guideListPdf(input: GuideListInput): Promise<Uint8Array> {
       const n = half * perCol + i + 1;
       const y = top - headH - (i + 1) * rowH;
       if (i % 2 === 1) page.drawRectangle({ x: x0, y, width: COL_W, height: rowH, color: ZEBRA });
+      page.drawRectangle({
+        x: payX,
+        y,
+        width: PAGO,
+        height: rowH,
+        color: i % 2 === 1 ? PAY_BG_ALT : PAY_BG,
+      });
       const num = String(n);
       page.drawText(num, {
         x: x0 + NUM - 3 - regular.widthOfTextAtSize(num, nameSize * 0.9),
