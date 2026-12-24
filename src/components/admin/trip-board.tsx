@@ -12,19 +12,27 @@ const TONES = {
 };
 
 /** First screen: Binatna's live trips, soonest first, with seats filled. Tap = passenger list. */
-export function TripBoard({ trips }: { trips: BoardTrip[] }) {
+export function TripBoard({
+  trips,
+  heading = "h1",
+}: {
+  trips: BoardTrip[];
+  /** h2 when the page already has its own title (owner dashboard). */
+  heading?: "h1" | "h2";
+}) {
+  const Heading = heading;
   return (
     <section aria-labelledby="excursiones-binatna" className="mb-8">
       <div className="mb-4 flex items-center gap-3">
         <span className="flex size-11 items-center justify-center rounded-xl border border-secondary bg-primary">
           <LogoMark className="h-6 w-auto" />
         </span>
-        <h1
+        <Heading
           id="excursiones-binatna"
           className="text-2xl leading-8 font-semibold text-primary md:text-3xl"
         >
           Excursiones de Binatna
-        </h1>
+        </Heading>
       </div>
       {trips.length === 0 ? (
         <p className="rounded-xl border border-secondary bg-primary p-5 text-sm text-tertiary">

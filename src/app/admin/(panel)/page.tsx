@@ -143,7 +143,6 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
   const occupancy = seats.total ? Math.round((seats.taken / seats.total) * 100) : null;
   return (
     <>
-      {board && <TripBoard trips={board} />}
       <PageTitle
         description={
           <>
@@ -172,6 +171,7 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
         Hola{staff.name ? `, ${staff.name}` : ""}
       </PageTitle>
       <Flash ok={aviso} />
+      {board && <TripBoard trips={board} heading="h2" />}
       {pendingSql.length > 0 && (
         <Alert tone="error" title="Falta ejecutar SQL en Supabase" className="mb-6">
           La web ya usa estos cambios de base de datos, pero aún no están en Supabase. Ábrelos en la
