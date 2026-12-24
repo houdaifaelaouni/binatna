@@ -13,7 +13,7 @@ import { formatDateShort, formatPrice, formatTime } from "@/lib/tours/format";
 export const metadata: Metadata = { title: "Nueva reserva" };
 
 export default async function NewBooking({ searchParams }: PageProps<"/admin/reservas/nueva">) {
-  await requireStaff("reservas");
+  await requireStaff("owner");
   const { error } = await searchParams;
   const db = await createClient();
   const { data: departures } = await db

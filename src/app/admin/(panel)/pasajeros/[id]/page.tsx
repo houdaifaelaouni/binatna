@@ -5,6 +5,7 @@ import { PageTitle } from "@/components/admin/ui";
 import { telHref } from "@/lib/admin/phone";
 import { loadTripPassengers } from "@/lib/admin/trip-passengers";
 import { fillTone } from "@/lib/admin/trip-board";
+import { PASSENGER_VIEW } from "@/lib/auth/access";
 import { requireStaff } from "@/lib/auth/staff";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateLong } from "@/lib/tours/format";
@@ -40,7 +41,7 @@ function PlaceBadge({ place }: { place: string | null }) {
 
 /** Phone-first passenger list of one trip, numbered in booking order. */
 export default async function TripPassengers({ params }: PageProps<"/admin/pasajeros/[id]">) {
-  await requireStaff("reservas");
+  await requireStaff(PASSENGER_VIEW);
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const trip = await loadTripPassengers(await createClient(), id);

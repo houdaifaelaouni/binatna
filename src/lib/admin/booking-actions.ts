@@ -104,7 +104,8 @@ const manualSchema = z.object({
  * Pending: the customer gets the normal payment link instead.
  */
 export async function createManualBooking(form: FormData) {
-  const staff = await assertStaff("reservas");
+  // Only the owner adds bookings/tickets by hand (owner's rule, 2026-12-24).
+  const staff = await assertStaff("owner");
   const parsed = manualSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success)
     backWith("/admin/reservas/nueva", {

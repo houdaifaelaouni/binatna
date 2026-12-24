@@ -1,4 +1,5 @@
 import { areaOnly } from "@/lib/admin/csv";
+import { PASSENGER_VIEW } from "@/lib/auth/access";
 import { guideListPdf } from "@/lib/admin/guide-list-pdf";
 import { loadTripPassengers } from "@/lib/admin/trip-passengers";
 import { createClient } from "@/lib/supabase/server";
@@ -10,7 +11,7 @@ export async function GET(
   _request: Request,
   ctx: RouteContext<"/admin/exportar/pasajeros/[id]/lista">,
 ) {
-  const denied = await areaOnly("reservas");
+  const denied = await areaOnly(PASSENGER_VIEW);
   if (denied) return denied;
   const { id } = await ctx.params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) return new Response("Not found", { status: 404 });
