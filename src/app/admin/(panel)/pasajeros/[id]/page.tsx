@@ -1,4 +1,4 @@
-import { FileTextIcon, MailIcon, PhoneIcon } from "lucide-react";
+import { FileTextIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/admin/ui";
@@ -27,7 +27,12 @@ function PlaceBadge({ place }: { place: string | null }) {
       ? "bg-[#5B1FE8] text-white"
       : "bg-secondary text-tertiary";
   return (
-    <span className={cn("inline-flex rounded-md px-2 py-0.5 text-xs font-semibold", style)}>
+    <span
+      className={cn(
+        "inline-flex rounded px-1.5 py-0.5 text-[11px] leading-tight font-semibold md:rounded-md md:px-2 md:text-xs",
+        style,
+      )}
+    >
       {place ?? "Sin punto"}
     </span>
   );
@@ -117,68 +122,74 @@ export default async function TripPassengers({ params }: PageProps<"/admin/pasaj
         <ol className="overflow-hidden rounded-2xl border border-secondary bg-primary">
           <li
             aria-hidden
-            className="hidden grid-cols-[3rem_minmax(0,1.4fr)_9rem_7rem_minmax(0,1.4fr)_6rem] gap-3 border-b border-secondary bg-secondary px-4 py-2 text-xs font-semibold text-tertiary md:grid"
+            className="hidden grid-cols-[3rem_minmax(0,1.4fr)_9rem_minmax(0,1.4fr)_7rem_6rem] gap-3 border-b border-secondary bg-secondary px-4 py-2 text-xs font-semibold text-tertiary md:grid"
           >
             <span>Nº</span>
             <span>Nombre y apellidos</span>
             <span>Teléfono</span>
-            <span>Sube en</span>
             <span>Email</span>
+            <span>Sube en</span>
             <span>Billete</span>
           </li>
           {rows.map((r) => (
             <li
               key={r.n}
-              className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-b border-secondary px-4 py-3 last:border-0 md:grid-cols-[3rem_minmax(0,1.4fr)_9rem_7rem_minmax(0,1.4fr)_6rem] md:items-center md:gap-3"
+              className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-x-2 border-b border-secondary px-3 py-2 last:border-0 md:grid-cols-[3rem_minmax(0,1.4fr)_9rem_minmax(0,1.4fr)_7rem_6rem] md:gap-3 md:px-4 md:py-3"
             >
-              <span className="row-span-3 flex size-8 items-center justify-center rounded-full bg-secondary text-sm font-bold text-secondary tabular-nums md:row-span-1">
+              <span className="row-span-2 flex size-6 items-center justify-center self-start rounded-full bg-secondary text-xs font-bold text-secondary tabular-nums md:row-span-1 md:size-8 md:self-center md:text-sm">
                 {r.n}
               </span>
-              <span className="font-semibold break-words text-primary">{r.name}</span>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:contents">
-                <span className="text-sm">
-                  {r.phone ? (
-                    <a
-                      href={telHref(r.phone)}
-                      className="inline-flex items-center gap-1.5 whitespace-nowrap text-secondary hover:underline"
-                    >
-                      <PhoneIcon aria-hidden size={14} className="md:hidden" />
-                      {r.phone}
-                    </a>
-                  ) : (
-                    <span className="text-quaternary">—</span>
-                  )}
-                </span>
-                <span>
+              <span className="text-sm leading-tight font-semibold break-words text-primary md:text-base">
+                {r.name}
+              </span>
+              <div className="col-start-3 row-span-2 row-start-1 flex items-center gap-1.5 md:contents">
+                <span className="md:order-5">
                   <PlaceBadge place={r.place} />
                 </span>
-              </div>
-              <div className="flex min-w-0 items-center justify-between gap-3 md:contents">
-                <span className="min-w-0 text-sm">
-                  {r.email ? (
-                    <a
-                      href={`mailto:${r.email}`}
-                      className="inline-flex max-w-full items-center gap-1.5 text-secondary hover:underline"
-                    >
-                      <MailIcon aria-hidden size={14} className="shrink-0 md:hidden" />
-                      <span className="truncate">{r.email}</span>
-                    </a>
-                  ) : (
-                    <span className="hidden text-quaternary md:inline">—</span>
-                  )}
-                </span>
-                <span className="shrink-0">
+                <span className="md:order-6">
                   <a
                     href={r.ticketHref}
                     target="_blank"
                     rel="noopener"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-primary px-2.5 py-1.5 text-sm font-semibold text-brand-secondary hover:bg-primary_hover"
+                    aria-label={`Billete PDF de ${r.name}`}
+                    className="inline-flex items-center gap-1 rounded-md border border-primary px-1.5 py-1 text-xs font-semibold text-brand-secondary hover:bg-primary_hover md:rounded-lg md:px-2.5 md:py-1.5 md:text-sm"
                   >
-                    <FileTextIcon aria-hidden size={14} />
+                    <FileTextIcon aria-hidden size={13} />
                     PDF
                   </a>
                 </span>
               </div>
+              {(r.phone || r.email) && (
+                <div className="col-start-2 flex min-w-0 items-center gap-x-2 text-xs text-tertiary md:contents md:text-sm">
+                  <span className="shrink-0 md:order-3">
+                    {r.phone ? (
+                      <a
+                        href={telHref(r.phone)}
+                        className="whitespace-nowrap text-secondary hover:underline"
+                      >
+                        {r.phone}
+                      </a>
+                    ) : (
+                      <span className="hidden text-quaternary md:inline">—</span>
+                    )}
+                  </span>
+                  <span className="min-w-0 truncate md:order-4">
+                    {r.email ? (
+                      <a href={`mailto:${r.email}`} className="text-secondary hover:underline">
+                        {r.email}
+                      </a>
+                    ) : (
+                      <span className="hidden text-quaternary md:inline">—</span>
+                    )}
+                  </span>
+                </div>
+              )}
+              {!r.phone && !r.email && (
+                <>
+                  <span className="hidden text-quaternary md:order-3 md:inline">—</span>
+                  <span className="hidden text-quaternary md:order-4 md:inline">—</span>
+                </>
+              )}
             </li>
           ))}
         </ol>
