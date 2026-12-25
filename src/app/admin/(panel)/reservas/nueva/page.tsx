@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PhoneInput } from "@/components/ui/phone-input";
 import { Flash } from "@/components/admin/flash";
 import { PageTitle, Panel, ProgressSteps } from "@/components/admin/ui";
 import { Button } from "@/components/admin/button";
@@ -74,7 +75,7 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
               </legend>
               <Input label="Nombre y apellidos" name="name" required />
               <Input label="Email" name="email" type="email" required />
-              <Input label="Teléfono" name="phone" type="tel" />
+              <PhoneInput label="Teléfono" name="phone" autoComplete="off" />
               <Textarea label="Comentarios" name="pickupNote" rows={2} />
             </fieldset>
             <fieldset

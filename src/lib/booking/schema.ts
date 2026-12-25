@@ -1,3 +1,4 @@
+import { phoneLooksValid } from "@/lib/phone/countries";
 import { z } from "zod";
 
 export const MAX_TRAVELLERS = 20;
@@ -19,7 +20,9 @@ export const checkoutSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[0-9 ()-]{9,20}$/, "Escribe un teléfono válido, con prefijo si no es español."),
+    // "+34 612345678" from the country picker: Spain, Morocco and France must
+    // have 9 digits after the code (owner 2026-12-25: always a correct number).
+    .refine(phoneLooksValid, "Escribe un teléfono válido, con prefijo si no es español."),
   pickupNote: z.string().trim().max(500, "Máximo 500 caracteres.").optional().default(""),
   /** Boarding point, one of the tour's pickup_points (required when it has any). */
   pickupPoint: z.string().trim().max(300).optional().default(""),

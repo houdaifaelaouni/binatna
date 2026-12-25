@@ -1,5 +1,6 @@
 "use client";
 
+import { PhoneInput } from "@/components/ui/phone-input";
 import { useLocale, useT } from "@/components/i18n/provider";
 import Link from "@/components/i18n/link";
 import { useActionState, useState, type ReactNode } from "react";
@@ -105,11 +106,9 @@ export function CheckoutForm({
             defaultValue={values.name}
             error={errors.name ? t(errors.name) : undefined}
           />
-          <Input
+          <PhoneInput
             label={t("Teléfono")}
             name="phone"
-            type="tel"
-            autoComplete="tel"
             required
             defaultValue={values.phone}
             error={errors.phone ? t(errors.phone) : undefined}
@@ -155,14 +154,12 @@ export function CheckoutForm({
                       value={companions[i]?.name ?? ""}
                       onChange={(e) => setCompanion(i, "name", e.target.value)}
                     />
-                    <Input
+                    <PhoneInput
                       label={t("Teléfono (opcional)")}
                       name={`companionPhone:${n}`}
-                      type="tel"
                       autoComplete="off"
-                      maxLength={30}
                       value={companions[i]?.phone ?? ""}
-                      onChange={(e) => setCompanion(i, "phone", e.target.value)}
+                      onChange={(v) => setCompanion(i, "phone", v)}
                     />
                   </div>
                 </div>

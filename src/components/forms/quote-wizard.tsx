@@ -1,5 +1,6 @@
 "use client";
 
+import { PhoneInput } from "@/components/ui/phone-input";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Input, Select, Textarea } from "@/components/ui/field";
@@ -302,11 +303,9 @@ export function QuoteWizard({
               defaultValue={v("email")}
               error={tr(errors.email)}
             />
-            <Input
+            <PhoneInput
               label={t("Teléfono / WhatsApp")}
               name="phone"
-              type="tel"
-              autoComplete="tel"
               required
               defaultValue={v("phone")}
               error={tr(errors.phone)}
