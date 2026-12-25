@@ -160,7 +160,12 @@ export type CreateCartResult =
  */
 export async function createPendingCart(
   items: CartItem[],
-  customer: Omit<NewBooking, "departureId" | "travellers" | "cartId">,
+  customer: Omit<
+    NewBooking,
+    "departureId" | "travellers" | "cartId" | "companions" | "pickupPoint"
+  >,
+  /** Per trip (departure id): its boarding point and travellers 2…n. */
+  perTrip: Record<string, Pick<NewBooking, "companions" | "pickupPoint">> = {},
 ): Promise<CreateCartResult> {
   // The same departure twice becomes one line.
   const merged = new Map<string, number>();
@@ -171,7 +176,12 @@ export async function createPendingCart(
   const db = createAdminClient();
   const created: { id: string; totalCents: number }[] = [];
   for (const [index, line] of lines.entries()) {
-    const r = await createPendingBooking({ ...customer, ...line, cartId });
+    const r = await createPendingBooking({
+      ...customer,
+      ...perTrip[line.departureId],
+      ...line,
+      cartId,
+    });
     if (!r.ok) {
       for (const b of created) {
         await db.rpc("release_booking_seats", { p_booking_id: b.id });

@@ -15,6 +15,8 @@ import { formatDateLong, formatPrice } from "@/lib/tours/format";
 import { cartTotal, useCartLines } from "./use-cart-lines";
 import { FormCard, PaymentMethodCard } from "@/components/booking/checkout-ui";
 import type { PaymentProvider } from "@/lib/payments/config";
+import { CompanionFields } from "@/components/booking/companion-fields";
+import { pickupLabel } from "@/lib/booking/pickup";
 
 export function CartCheckout({
   provider,
@@ -32,6 +34,8 @@ export function CartCheckout({
   });
   const errors = state.status === "error" ? state.fieldErrors : {};
   const values = state.status === "error" ? state.values : {};
+  const missingCompanions = (state.status === "error" && state.missingCompanions) || [];
+  const missingPickup = (state.status === "error" && state.missingPickup) || [];
   const tracked = useRef(false);
   useEffect(() => {
     if (tracked.current || loading || !lines.length) return;
@@ -106,6 +110,57 @@ export function CartCheckout({
             )}
           />
         </FormCard>
+        {lines
+          .filter((l) => !l.problem && (l.travellers > 1 || l.pickupPoints.length > 0))
+          .map((l) => (
+            <FormCard key={l.departureId} title={l.title}>
+              {l.startsAt && (
+                <p className="-mt-3 text-sm text-tertiary first-letter:uppercase">
+                  {formatDateLong(l.startsAt, locale)} · {l.travellers}{" "}
+                  {l.travellers === 1 ? t("viajero") : t("viajeros")}
+                </p>
+              )}
+              {l.pickupPoints.length > 0 && (
+                <fieldset>
+                  <input type="hidden" name={`pickupRequired:${l.departureId}`} value="1" />
+                  <legend className="mb-3 text-sm font-semibold text-primary">
+                    {t("¿Desde dónde subes?")}
+                  </legend>
+                  <div className="grid gap-3">
+                    {l.pickupPoints.map((point, i) => (
+                      <label
+                        key={point}
+                        className="flex cursor-pointer items-start gap-3 rounded-xl p-4 ring-1 ring-secondary ring-inset has-[:checked]:bg-brand-primary_alt has-[:checked]:ring-2 has-[:checked]:ring-brand"
+                      >
+                        <input
+                          type="radio"
+                          name={`pickupPoint:${l.departureId}`}
+                          value={point}
+                          required
+                          defaultChecked={l.pickupPoints.length === 1 && i === 0}
+                          className="mt-1 size-4 accent-brand-600"
+                        />
+                        <span className="text-sm text-primary">{pickupLabel(point)}</span>
+                      </label>
+                    ))}
+                  </div>
+                  {missingPickup.includes(l.departureId) && (
+                    <p className="mt-2 text-sm text-error-primary" role="alert">
+                      {t("Elige desde dónde subes al autocar.")}
+                    </p>
+                  )}
+                </fieldset>
+              )}
+              <CompanionFields
+                travellers={l.travellers}
+                prefix={`${l.departureId}:`}
+                missing={missingCompanions
+                  .filter((k) => k.startsWith(`${l.departureId}:`))
+                  .map((k) => Number(k.slice(l.departureId.length + 1)))}
+              />
+            </FormCard>
+          ))}
+
         <FormCard title="Información adicional">
           <Textarea
             label={t("Notas del pedido (opcional)")}

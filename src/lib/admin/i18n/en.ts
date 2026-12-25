@@ -465,6 +465,14 @@ export const adminEn: Record<string, string> = {
     "Enter the 6-digit code from your authenticator app.",
   "Escribe el nombre de quien opina.": "Enter the reviewer's name.",
   "Escribe el nombre del cliente.": "Enter the customer's name.",
+  "Escribe el nombre y apellidos del cliente.": "Enter the customer's first name and surname.",
+  "Escribe el nombre y apellidos del viajero {n}.":
+    "Enter the first name and surname of traveller {n}.",
+  "Nombre y apellidos de cada acompañante: cada uno recibe su propio billete.":
+    "First name and surname of each companion: each one gets their own ticket.",
+  "Viajero {n}": "Traveller {n}",
+  "Teléfono (opcional)": "Phone (optional)",
+  "Teléfono del pasajero": "Passenger phone",
   "Escribe el texto del aviso o desactívalo.": "Write the banner text or turn it off.",
   "Escribe el título de tu primera campaña arriba.": "Type your first campaign's title above.",
   "Escribe la opinión.": "Write the review.",

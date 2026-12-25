@@ -5,6 +5,7 @@ import { PageTitle, Panel, ProgressSteps } from "@/components/admin/ui";
 import { Button } from "@/components/admin/button";
 import { Checkbox, Input, Select, Textarea } from "@/components/admin/fields";
 import { DeparturePickupFields } from "@/components/admin/departure-pickup-fields";
+import { ManualTravellersFields } from "@/components/admin/manual-travellers-fields";
 import { pickupLabel, pickupList } from "@/lib/booking/pickup";
 import { createManualBooking } from "@/lib/admin/booking-actions";
 import { requireStaff } from "@/lib/auth/staff";
@@ -57,14 +58,7 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
                   })),
                 }))}
               />
-              <Input
-                label="Viajeros"
-                name="travellers"
-                type="number"
-                min={1}
-                defaultValue={1}
-                required
-              />
+              <ManualTravellersFields />
             </fieldset>
             <fieldset
               id="paso-cliente"

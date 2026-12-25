@@ -152,6 +152,7 @@ export const ar: Dictionary = {
   "Salida {time}": "الانطلاق {time}",
   "regreso {time}": "العودة {time}",
   "Precio por persona": "السعر للشخص",
+  "Precio por persona (IVA incluido)": "السعر للشخص (فيه الضريبة IVA)",
   "Cambiar fecha": "تغيير التاريخ",
   "Primero elige una excursión y una fecha. Si prefieres, te ayudamos por WhatsApp.":
     "اختر أولاً رحلة وتاريخاً. وإذا أردت، نساعدك عبر واتساب.",
@@ -735,7 +736,8 @@ export const ar: Dictionary = {
   "Ver y descargar mi ticket": "عرض وتحميل تذكرتي",
   "Último paso": "الخطوة الأخيرة",
   "Tu ticket": "تذكرتك",
-  "Escribe el nombre y apellidos.": "اكتب الاسم الكامل.",
+  "Escribe el nombre y apellidos.": "اكتب السمية والكنية.",
+  "Escribe tu nombre y apellidos.": "كتب سميتك وكنيتك.",
   "No hemos podido guardar los datos.": "لم نتمكن من حفظ البيانات.",
   "No encontramos billetes para esta reserva": "لم نجد تذاكر لهذا الحجز",
   "Los billetes aparecen cuando el pago está confirmado.": "تظهر التذاكر عندما يتأكد الدفع.",

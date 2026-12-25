@@ -5,6 +5,7 @@ import { z } from "zod";
 import { audit } from "@/lib/auth/audit";
 import { assertStaff } from "@/lib/auth/staff";
 import { createPendingBooking } from "@/lib/booking/create";
+import { hasNameAndSurname } from "@/lib/booking/schema";
 import { sendBookingEmail } from "@/lib/email/booking-emails";
 import type { EmailKind } from "@/lib/email/templates";
 import { refundBooking } from "@/lib/payments/service";
@@ -89,7 +90,11 @@ export async function cancelPendingBooking(bookingId: string) {
 const manualSchema = z.object({
   departureId: z.uuid({ error: "Elige una salida." }),
   travellers: z.coerce.number().int().min(1, "Mínimo 1 viajero.").max(60),
-  name: z.string().trim().min(2, "Escribe el nombre del cliente."),
+  name: z
+    .string()
+    .trim()
+    .max(120)
+    .refine(hasNameAndSurname, "Escribe el nombre y apellidos del cliente."),
   email: z.email({ error: "Email no válido." }).trim(),
   phone: z.string().trim().max(30).optional().default(""),
   pickupNote: z.string().trim().max(500).optional().default(""),
@@ -113,7 +118,23 @@ export async function createManualBooking(form: FormData) {
     });
   const input = parsed.data;
 
-  const created = await createPendingBooking(input);
+  // Every traveller's name and surname (each gets their own ticket); phone optional.
+  const clean = (k: string, max: number) =>
+    String(form.get(k) ?? "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, max);
+  const companions = Array.from({ length: input.travellers - 1 }, (_, i) => ({
+    name: clean(`companionName:${i + 2}`, 120),
+    phone: clean(`companionPhone:${i + 2}`, 30),
+  }));
+  const unnamed = companions.findIndex((c) => !hasNameAndSurname(c.name));
+  if (unnamed >= 0)
+    backWith("/admin/reservas/nueva", {
+      error: `Escribe el nombre y apellidos del viajero ${unnamed + 2}.`,
+    });
+
+  const created = await createPendingBooking({ ...input, companions });
   if (!created.ok) backWith("/admin/reservas/nueva", { error: created.message });
 
   const db = createAdminClient();

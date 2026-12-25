@@ -242,6 +242,7 @@ export const en: Dictionary = {
   "De 11 a 13 h": "11 to 13 h",
   "Más de 13 h": "Over 13 h",
   "Precio por persona": "Price per person",
+  "Precio por persona (IVA incluido)": "Price per person (VAT included)",
   "Cualquier precio": "Any price",
   "Hasta 60 €": "Up to €60",
   "De 60 a 80 €": "€60 to €80",
@@ -626,7 +627,8 @@ export const en: Dictionary = {
   "Ticket {ref}": "Ticket {ref}",
   Pasajeros: "Passengers",
   "Tu ticket": "Your ticket",
-  "Escribe el nombre y apellidos.": "Write the full name.",
+  "Escribe el nombre y apellidos.": "Write the first name and surname.",
+  "Escribe tu nombre y apellidos.": "Write your first name and surname.",
   "No hemos podido guardar los datos.": "We couldn't save the details.",
   "No encontramos billetes para esta reserva": "We can't find tickets for this booking",
   "Los billetes aparecen cuando el pago está confirmado.":

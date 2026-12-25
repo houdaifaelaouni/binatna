@@ -248,6 +248,7 @@ export const fr: Dictionary = {
   "De 11 a 13 h": "De 11 à 13 h",
   "Más de 13 h": "Plus de 13 h",
   "Precio por persona": "Prix par personne",
+  "Precio por persona (IVA incluido)": "Prix par personne (TVA incluse)",
   "Cualquier precio": "N'importe quel prix",
   "Hasta 60 €": "Jusqu'à 60 €",
   "De 60 a 80 €": "De 60 à 80 €",
@@ -646,6 +647,7 @@ export const fr: Dictionary = {
   Pasajeros: "Passagers",
   "Tu ticket": "Votre billet",
   "Escribe el nombre y apellidos.": "Indiquez le nom et le prénom.",
+  "Escribe tu nombre y apellidos.": "Indiquez votre nom et prénom.",
   "No hemos podido guardar los datos.": "Nous n'avons pas pu enregistrer les informations.",
   "No encontramos billetes para esta reserva":
     "Nous ne trouvons pas de billets pour cette réservation",
