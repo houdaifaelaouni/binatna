@@ -73,10 +73,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     destinations.map((d) => [d.area, slotPhoto(`strip-${d.area}`, locale)]),
   );
   const next = findNextTrip(tours);
+  // Trips you can still book come first (soonest open date), then trips
+  // whose dates are all full, then trips we already did (owner, 2026-12-25).
+  const firstTime = (x: (typeof tours)[number], bookable: boolean) => {
+    const d = x.departures.find((d) => !bookable || (d.status === "open" && d.seatsLeft > 0));
+    return d ? Date.parse(d.startsAt) : Infinity;
+  };
   const bySoonest = [...tours].sort(
     (a, b) =>
-      (a.departures[0] ? Date.parse(a.departures[0].startsAt) : Infinity) -
-      (b.departures[0] ? Date.parse(b.departures[0].startsAt) : Infinity),
+      firstTime(a, true) - firstTime(b, true) || firstTime(a, false) - firstTime(b, false),
   );
   // Upcoming trips (with a departure) on top; trips we already did below,
   // programme + price only (owner, 2026-12-13).
