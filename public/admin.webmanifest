@@ -1,0 +1,10 @@
+{
+  "name": "Binatna Admin",
+  "short_name": "Binatna",
+  "start_url": "/admin/avisos",
+  "scope": "/admin/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#5B1FE8",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
