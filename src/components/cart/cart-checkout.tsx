@@ -1,5 +1,6 @@
 "use client";
 
+import { PhoneInput } from "@/components/ui/phone-input";
 import { useLocale, useT } from "@/components/i18n/provider";
 import Link from "@/components/i18n/link";
 import { useActionState, useEffect, useRef } from "react";
@@ -85,11 +86,9 @@ export function CartCheckout({
             defaultValue={values.name}
             error={errors.name ? t(errors.name) : undefined}
           />
-          <Input
+          <PhoneInput
             label={t("Teléfono")}
             name="phone"
-            type="tel"
-            autoComplete="tel"
             required
             defaultValue={values.phone}
             error={errors.phone ? t(errors.phone) : undefined}

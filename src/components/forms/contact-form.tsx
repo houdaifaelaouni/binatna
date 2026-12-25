@@ -1,5 +1,6 @@
 "use client";
 
+import { PhoneInput } from "@/components/ui/phone-input";
 import { useActionState } from "react";
 import { useT } from "@/components/i18n/provider";
 import { Button } from "@/components/ui/button";
@@ -46,11 +47,9 @@ export function ContactForm() {
           error={errors.email}
         />
       </div>
-      <Input
+      <PhoneInput
         label={t("Teléfono (opcional)")}
         name="phone"
-        type="tel"
-        autoComplete="tel"
         defaultValue={v("phone")}
         error={errors.phone}
       />
