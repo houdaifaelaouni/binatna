@@ -1,6 +1,7 @@
 "use server";
 
 import { updateTag } from "next/cache";
+import { notifyBookingsPaid } from "@/lib/notify/telegram";
 import { z } from "zod";
 import { audit } from "@/lib/auth/audit";
 import { assertStaff } from "@/lib/auth/staff";
@@ -163,6 +164,7 @@ export async function createManualBooking(form: FormData) {
       })
       .eq("id", created.bookingId);
     if (input.notify === "on") await sendBookingEmail(created.bookingId, "confirmation");
+    await notifyBookingsPaid([created.bookingId]);
   } else {
     // Keep the seats for 24 h while the customer pays through the link.
     await db

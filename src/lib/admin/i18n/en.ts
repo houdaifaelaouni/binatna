@@ -1465,4 +1465,32 @@ export const adminEn: Record<string, string> = {
   "✓ Embarcado": "✓ Boarded",
   "Embarcar a este pasajero": "Board this passenger",
   "Este billete no existe en la reserva": "This ticket is not part of the booking",
+  "Aviso en el móvil por cada reserva": "Phone alert for every booking",
+  "Cada vez que alguien paga una reserva te llega una notificación de Telegram: quién ha reservado, cuántas plazas, cuántas quedan en esa salida y en las demás.":
+    "Every time someone pays for a booking you get a Telegram notification: who booked, how many seats, and how many are left on that departure and the others.",
+  "Instala Telegram en tu móvil.": "Install Telegram on your phone.",
+  "Abre el chat con @BotFather, escribe /newbot, ponle un nombre (por ejemplo Binatna Avisos) y copia el token que te da.":
+    "Open the chat with @BotFather, type /newbot, give it a name (for example Binatna Alerts) and copy the token it gives you.",
+  "Pega el token aquí abajo y guarda.": "Paste the token below and save.",
+  "Abre tu bot nuevo en Telegram y pulsa Iniciar.": "Open your new bot in Telegram and tap Start.",
+  "Vuelve aquí y pulsa Conectar mi móvil.": "Come back here and press Connect my phone.",
+  "Token del bot": "Bot token",
+  "Guardado (pega otro para cambiarlo)": "Saved (paste another to change it)",
+  "Guardar token": "Save token",
+  "Conectar mi móvil": "Connect my phone",
+  "Enviar prueba": "Send test",
+  "Quitar avisos": "Remove alerts",
+  "Móviles conectados:": "Connected phones:",
+  "Token del bot guardado. Ahora abre tu bot en Telegram, pulsa Iniciar y luego Conectar mi móvil.":
+    "Bot token saved. Now open your bot in Telegram, tap Start and then Connect my phone.",
+  "Móvil conectado. Te hemos enviado un primer mensaje en Telegram.":
+    "Phone connected. We sent you a first message on Telegram.",
+  "Aviso de prueba enviado a Telegram.": "Test alert sent to Telegram.",
+  "Avisos de Telegram quitados.": "Telegram alerts removed.",
+  "Ese token no parece válido. Cópialo entero desde @BotFather.":
+    "That token doesn't look valid. Copy all of it from @BotFather.",
+  "Aún no hay ningún móvil. Abre tu bot en Telegram, pulsa Iniciar y vuelve a pulsar Conectar.":
+    "No phone yet. Open your bot in Telegram, tap Start and press Connect again.",
+  "No se pudo enviar. Revisa el token y conecta tu móvil.":
+    "Couldn't send. Check the token and connect your phone.",
 };

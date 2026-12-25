@@ -1,4 +1,5 @@
 import "server-only";
+import { notifyBookingsPaid } from "@/lib/notify/telegram";
 import { sendBookingEmail } from "@/lib/email/booking-emails";
 import { sendServerPurchase } from "@/lib/tracking/conversions";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -400,6 +401,8 @@ async function applyVerifiedResult(result: VerifiedResult): Promise<Notification
     }
     // Meta / TikTok server-side Purchase (no-op without tokens or consent).
     await sendServerPurchase(ids);
+    // Phone alert for the owner (Telegram): who booked, seats, seats left.
+    await notifyBookingsPaid(ids);
   } else if (typed === "failed") {
     await sendBookingEmail(payment.booking_id, "payment_failed");
   } else {
