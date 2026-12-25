@@ -148,3 +148,12 @@ describe("ticket emails", () => {
     );
   });
 });
+
+describe("IVA incluida", () => {
+  it("shows once in the confirmation email, on the total", () => {
+    const urls = { booking: "https://x/b", calendar: "https://x/c" };
+    const email = confirmationEmail({ ...booking, onlineCents: 6000, totalCents: 8000 }, urls);
+    expect(email.html.match(/IVA incluida/g)).toHaveLength(1);
+    expect(email.text.match(/IVA incluida/g)).toHaveLength(1);
+  });
+});
