@@ -6,7 +6,20 @@ import {
 } from "@/components/admin/admin-language";
 import { baseMetadata, RootDocument, rootViewport } from "../root-shared";
 
-export const metadata: Metadata = baseMetadata("es");
+const base = baseMetadata("es");
+// The admin can be added to the iPhone Home Screen as "Binatna", which is
+// what lets iOS show the booking notifications (Web Push).
+export const metadata: Metadata = {
+  ...base,
+  manifest: "/admin.webmanifest",
+  appleWebApp: { capable: true, title: "Binatna", statusBarStyle: "default" },
+  icons: {
+    ...(typeof base.icons === "object" && base.icons && !Array.isArray(base.icons)
+      ? base.icons
+      : {}),
+    apple: "/icon.png",
+  },
+};
 export const viewport = rootViewport;
 
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {

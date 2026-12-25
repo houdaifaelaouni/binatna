@@ -1465,32 +1465,29 @@ export const adminEn: Record<string, string> = {
   "✓ Embarcado": "✓ Boarded",
   "Embarcar a este pasajero": "Board this passenger",
   "Este billete no existe en la reserva": "This ticket is not part of the booking",
-  "Aviso en el móvil por cada reserva": "Phone alert for every booking",
-  "Cada vez que alguien paga una reserva te llega una notificación de Telegram: quién ha reservado, cuántas plazas, cuántas quedan en esa salida y en las demás.":
-    "Every time someone pays for a booking you get a Telegram notification: who booked, how many seats, and how many are left on that departure and the others.",
-  "Instala Telegram en tu móvil.": "Install Telegram on your phone.",
-  "Abre el chat con @BotFather, escribe /newbot, ponle un nombre (por ejemplo Binatna Avisos) y copia el token que te da.":
-    "Open the chat with @BotFather, type /newbot, give it a name (for example Binatna Alerts) and copy the token it gives you.",
-  "Pega el token aquí abajo y guarda.": "Paste the token below and save.",
-  "Abre tu bot nuevo en Telegram y pulsa Iniciar.": "Open your new bot in Telegram and tap Start.",
-  "Vuelve aquí y pulsa Conectar mi móvil.": "Come back here and press Connect my phone.",
-  "Token del bot": "Bot token",
-  "Guardado (pega otro para cambiarlo)": "Saved (paste another to change it)",
-  "Guardar token": "Save token",
-  "Conectar mi móvil": "Connect my phone",
+  "Notificaciones en el móvil": "Phone notifications",
+  "Activas en este móvil": "On for this phone",
+  "Cada vez que alguien paga una reserva te llega un aviso al móvil: quién, cuántas plazas y cuántas quedan en esa salida y en las demás.":
+    "Every time someone pays for a booking you get a phone notification: who, how many seats and how many are left on that departure and the others.",
+  "Abre esta página en": "Open this page in",
+  "y pulsa el botón": "and tap the",
+  "(el cuadrado con la flecha ⬆️).": "button (the square with the arrow ⬆️).",
+  Elige: "Choose",
+  "y pulsa": "and tap",
+  "«Añadir a pantalla de inicio»": "«Add to Home Screen»",
+  Abre: "Open",
+  "desde el icono nuevo, entra en": "from the new icon, go to",
+  "Activar notificaciones": "Turn on notifications",
+  "Este navegador no puede recibir avisos. En iPhone usa Safari (iOS 16.4 o más nuevo).":
+    "This browser can't receive notifications. On iPhone use Safari (iOS 16.4 or newer).",
+  "Las notificaciones están bloqueadas. Actívalas en Ajustes del móvil, Notificaciones, Binatna, y vuelve a abrir esta página.":
+    "Notifications are blocked. Turn them on in the phone's Settings, Notifications, Binatna, and open this page again.",
+  "Activar notificaciones en este móvil": "Turn on notifications on this phone",
   "Enviar prueba": "Send test",
-  "Quitar avisos": "Remove alerts",
-  "Móviles conectados:": "Connected phones:",
-  "Token del bot guardado. Ahora abre tu bot en Telegram, pulsa Iniciar y luego Conectar mi móvil.":
-    "Bot token saved. Now open your bot in Telegram, tap Start and then Connect my phone.",
-  "Móvil conectado. Te hemos enviado un primer mensaje en Telegram.":
-    "Phone connected. We sent you a first message on Telegram.",
-  "Aviso de prueba enviado a Telegram.": "Test alert sent to Telegram.",
-  "Avisos de Telegram quitados.": "Telegram alerts removed.",
-  "Ese token no parece válido. Cópialo entero desde @BotFather.":
-    "That token doesn't look valid. Copy all of it from @BotFather.",
-  "Aún no hay ningún móvil. Abre tu bot en Telegram, pulsa Iniciar y vuelve a pulsar Conectar.":
-    "No phone yet. Open your bot in Telegram, tap Start and press Connect again.",
-  "No se pudo enviar. Revisa el token y conecta tu móvil.":
-    "Couldn't send. Check the token and connect your phone.",
+  "Desactivar en este móvil": "Turn off on this phone",
+  "Móviles con notificaciones:": "Phones with notifications:",
+  "Aviso de prueba enviado.": "Test notification sent.",
+  "No se pudo enviar el aviso.": "Couldn't send the notification.",
+  "No se pudo activar. Vuelve a intentarlo.": "Couldn't turn it on. Try again.",
+  Safari: "Safari",
 };

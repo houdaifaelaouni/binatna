@@ -26,11 +26,6 @@ const MESSAGES: Record<string, string> = {
   estado: "Solicitud actualizada.",
   restaurado: "Textos originales restaurados.",
   ajustes: "Ajustes guardados. La web ya muestra los nuevos datos.",
-  telegram_bot:
-    "Token del bot guardado. Ahora abre tu bot en Telegram, pulsa Iniciar y luego Conectar mi móvil.",
-  telegram_conectado: "Móvil conectado. Te hemos enviado un primer mensaje en Telegram.",
-  telegram_prueba: "Aviso de prueba enviado a Telegram.",
-  telegram_quitado: "Avisos de Telegram quitados.",
   claves: "Claves de pago guardadas (cifradas). Ya se usan para cobrar.",
   embarcado: "Viajero marcado como embarcado.",
   checkin_deshecho: "Embarque deshecho.",

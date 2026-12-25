@@ -1,7 +1,7 @@
 "use server";
 
 import { updateTag } from "next/cache";
-import { notifyBookingsPaid } from "@/lib/notify/telegram";
+import { notifyBookingsPaid } from "@/lib/notify/booking-alert";
 import { z } from "zod";
 import { audit } from "@/lib/auth/audit";
 import { assertStaff } from "@/lib/auth/staff";
