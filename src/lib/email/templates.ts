@@ -66,13 +66,14 @@ export function paidRows(
   paidLabel = "Total pagado",
 ): [string, string][] {
   const online = b.onlineCents ?? b.totalCents;
-  // Prices to the public in Spain always show that VAT (IVA) is included.
-  const money = (cents: number) => `${formatPrice(cents)} (IVA incluida)`;
-  if (online >= b.totalCents) return [[paidLabel, money(b.totalCents)]];
+  // Prices to the public in Spain show that VAT (IVA) is included: once, on
+  // the total (owner 2026-12-25), not on every amount.
+  const total = `${formatPrice(b.totalCents)} (IVA incluida)`;
+  if (online >= b.totalCents) return [[paidLabel, total]];
   return [
-    ["Total", money(b.totalCents)],
-    ["Pagado online (señal)", money(online)],
-    ["En efectivo el día del viaje", money(b.totalCents - online)],
+    ["Total", total],
+    ["Pagado online (señal)", formatPrice(online)],
+    ["En efectivo el día del viaje", formatPrice(b.totalCents - online)],
   ];
 }
 
