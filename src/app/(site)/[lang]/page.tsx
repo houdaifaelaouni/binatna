@@ -80,8 +80,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     return d ? Date.parse(d.startsAt) : Infinity;
   };
   const bySoonest = [...tours].sort(
-    (a, b) =>
-      firstTime(a, true) - firstTime(b, true) || firstTime(a, false) - firstTime(b, false),
+    (a, b) => firstTime(a, true) - firstTime(b, true) || firstTime(a, false) - firstTime(b, false),
   );
   // Upcoming trips (with a departure) on top; trips we already did below,
   // programme + price only (owner, 2026-12-13).
