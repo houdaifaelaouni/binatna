@@ -91,7 +91,7 @@ export async function getTicketBundle(booking: BookingDetails): Promise<TicketBu
 }
 
 /**
- * Makes sure a booking has one traveller row per seat (buyer + "Viajero n")
+ * Makes sure a booking has one traveller row per seat (buyer + "Pasajero n")
  * so it can be boarded before the customer names anyone. Never overwrites.
  */
 export async function ensureTravellerRows(booking: {
@@ -108,7 +108,7 @@ export async function ensureTravellerRows(booking: {
   if ((count ?? 0) > 0) return;
   const rows = Array.from({ length: booking.travellers }, (_, i) => ({
     booking_id: booking.id,
-    name: i === 0 ? booking.customerName : `Viajero ${i + 1}`,
+    name: i === 0 ? booking.customerName : `Pasajero ${i + 1}`,
     position: i,
   }));
   const ins = await db.from("booking_travellers").insert(rows);

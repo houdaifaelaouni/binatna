@@ -22,7 +22,7 @@ test.describe("booking", () => {
     // The radios are visually hidden inside the date cells; click the cell.
     await page.locator("label:has(input[name=salida]:not([disabled]))").last().click();
     await expect(page.locator("input[name=salida]:not([disabled])").last()).toBeChecked();
-    await page.getByRole("button", { name: "Añadir uno (Viajeros)" }).click();
+    await page.getByRole("button", { name: "Añadir uno (Pasajeros)" }).click();
     await expect(page.locator("input[name=personas]")).toHaveValue("2");
     await page.getByRole("button", { name: "Reservar plaza" }).click();
     await page.waitForURL(/\/reservar\?/);

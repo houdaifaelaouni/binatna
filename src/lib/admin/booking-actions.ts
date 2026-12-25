@@ -89,7 +89,7 @@ export async function cancelPendingBooking(bookingId: string) {
 
 const manualSchema = z.object({
   departureId: z.uuid({ error: "Elige una salida." }),
-  travellers: z.coerce.number().int().min(1, "Mínimo 1 viajero.").max(60),
+  travellers: z.coerce.number().int().min(1, "Mínimo 1 pasajero.").max(60),
   name: z
     .string()
     .trim()
@@ -131,7 +131,7 @@ export async function createManualBooking(form: FormData) {
   const unnamed = companions.findIndex((c) => !hasNameAndSurname(c.name));
   if (unnamed >= 0)
     backWith("/admin/reservas/nueva", {
-      error: `Escribe el nombre y apellidos del viajero ${unnamed + 2}.`,
+      error: `Escribe el nombre y apellidos del pasajero ${unnamed + 2}.`,
     });
 
   const created = await createPendingBooking({ ...input, companions });

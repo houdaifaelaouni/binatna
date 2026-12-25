@@ -92,7 +92,7 @@ export default async function Checkin({
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-5 md:px-5">
             <div>
               <p className="text-lg font-semibold">
-                {scanned?.name ?? (seat === 1 ? b.customer_name : `Viajero ${seat}`)}
+                {scanned?.name ?? (seat === 1 ? b.customer_name : `Pasajero ${seat}`)}
               </p>
               {scanned?.document_id && (
                 <p className="text-sm text-tertiary">{scanned.document_id}</p>

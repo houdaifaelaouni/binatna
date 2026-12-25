@@ -76,7 +76,7 @@ export function CheckoutForm({
         <FormCard title="Detalles de facturación">
           <div className="rounded-xl border border-secondary p-4">
             <QuantityStepper
-              label={t("Viajeros")}
+              label={t("Pasajeros")}
               hint={t("Quedan {n} plazas en esta salida.", { n: seatsLeft })}
               name="travellers"
               min={1}

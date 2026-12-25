@@ -38,7 +38,7 @@ export default async function NewBooking({ searchParams }: PageProps<"/admin/res
         <div className="lg:sticky lg:top-8">
           <ProgressSteps
             steps={[
-              { id: "paso-salida", title: "Salida", description: "Fecha y número de viajeros." },
+              { id: "paso-salida", title: "Salida", description: "Fecha y número de pasajeros." },
               { id: "paso-cliente", title: "Cliente", description: "A nombre de quién va." },
               { id: "paso-pago", title: "Pago", description: "Cómo ha pagado y aviso." },
             ]}

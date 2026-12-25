@@ -396,8 +396,9 @@ export const fr: Dictionary = {
   "Quedan {n} plazas.": "Il reste {n} places.",
   "Excursión no disponible": "Excursion indisponible",
   "La salida seleccionada no es válida.": "Le départ sélectionné n'est pas valide.",
-  "Indica el número de viajeros.": "Indiquez le nombre de voyageurs.",
-  "Indica un número entero de viajeros.": "Indiquez un nombre entier de voyageurs.",
+  "Mínimo 1 pasajero.": "Minimum 1 passager.",
+  "Indica el número de pasajeros.": "Indiquez le nombre de voyageurs.",
+  "Indica un número entero de pasajeros.": "Indiquez un nombre entier de voyageurs.",
   "Mínimo {n} viajero.": "Minimum {n} voyageur.",
   "Para más de {n} personas, pide un presupuesto de grupo.":
     "Pour plus de {n} personnes, demandez un devis de groupe.",
@@ -464,7 +465,9 @@ export const fr: Dictionary = {
   "Hola, tengo la reserva {ref} pendiente de pago.":
     "Bonjour, j'ai la réservation {ref} en attente de paiement.",
   viajero: "voyageur",
+  pasajero: "passager",
   viajeros: "voyageurs",
+  pasajeros: "passagers",
   Referencia: "Référence",
   Excursión: "Excursion",
   "Tu carrito": "Votre panier",
@@ -628,7 +631,7 @@ export const fr: Dictionary = {
   "Ver y descargar mi ticket": "Voir et télécharger mon billet",
   "Último paso": "Dernière étape",
   "Datos de los pasajeros": "Informations des passagers",
-  "Escribe el nombre de cada viajero. Te enviaremos el ticket a {email}.":
+  "Escribe el nombre de cada pasajero. Te enviaremos el ticket a {email}.":
     "Indiquez le nom de chaque voyageur. Nous enverrons le billet à {email}.",
   "Editar pasajeros": "Modifier les passagers",
   "Ticket listo": "Billet prêt",
@@ -638,7 +641,7 @@ export const fr: Dictionary = {
   "Muéstralo en el móvil o impreso el día de la excursión.":
     "Montrez-le sur votre téléphone ou imprimé le jour de l'excursion.",
   "Descargar ticket (PDF)": "Télécharger le billet (PDF)",
-  "Viajero {n}: nombre y apellidos": "Voyageur {n} : nom et prénom",
+  "Pasajero {n}: nombre y apellidos": "Voyageur {n} : nom et prénom",
   "DNI o pasaporte (opcional)": "Pièce d'identité ou passeport (facultatif)",
   "Generando tu ticket…": "Création de votre billet…",
   "Guardar y reenviar el ticket": "Enregistrer et renvoyer le billet",
@@ -666,10 +669,10 @@ export const fr: Dictionary = {
   "Editar viajeros": "Modifier les voyageurs",
   Billete: "Billet",
   "Tus acompañantes": "Vos accompagnants",
-  "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.":
+  "Escribe el nombre y apellidos de cada pasajero: cada uno recibe su propio billete con su nombre.":
     "Écrivez le nom et prénom de chaque voyageur : chacun reçoit son propre billet à son nom.",
-  "Escribe el nombre y apellidos de cada viajero.": "Écrivez le nom et prénom de chaque voyageur.",
-  "Viajero {n}": "Voyageur {n}",
+  "Escribe el nombre y apellidos de cada pasajero.": "Écrivez le nom et prénom de chaque voyageur.",
+  "Pasajero {n}": "Voyageur {n}",
   Viajero: "Voyageur",
   Documento: "Pièce d'identité",
   "Código QR del billete": "Code QR du billet",
@@ -712,7 +715,7 @@ export const fr: Dictionary = {
   "Después de pagar recibes el ticket con código QR por email.":
     "Après le paiement, vous recevez le billet avec code QR par e-mail.",
   "Ver mi ticket": "Voir mon billet",
-  "Añadir el nombre de cada viajero al ticket (opcional)":
+  "Añadir el nombre de cada pasajero al ticket (opcional)":
     "Ajouter le nom de chaque voyageur au billet (facultatif)",
   "Añadir nombres de los pasajeros": "Ajouter les noms des passagers",
   "Enviar el ticket a un email": "Envoyer le billet à un e-mail",

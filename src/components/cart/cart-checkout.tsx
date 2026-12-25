@@ -117,7 +117,7 @@ export function CartCheckout({
               {l.startsAt && (
                 <p className="-mt-3 text-sm text-tertiary first-letter:uppercase">
                   {formatDateLong(l.startsAt, locale)} · {l.travellers}{" "}
-                  {l.travellers === 1 ? t("viajero") : t("viajeros")}
+                  {l.travellers === 1 ? t("pasajero") : t("pasajeros")}
                 </p>
               )}
               {l.pickupPoints.length > 0 && (

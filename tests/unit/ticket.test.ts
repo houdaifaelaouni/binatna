@@ -47,7 +47,7 @@ export const bundle = (passengers: number): TicketBundle => ({
       mapUrl: "https://maps.app.goo.gl/V7QCXqumeqdD4YBFA",
       coverUrl: null,
       passengers: Array.from({ length: passengers }, (_, i) => ({
-        name: i ? `Viajero Ñandú ${i}` : "Núria Puig",
+        name: i ? `Pasajero Ñandú ${i}` : "Núria Puig",
         documentId: i % 2 ? null : "12345678Z",
       })),
       totalCents: 4000 * passengers,
@@ -82,8 +82,8 @@ describe("e-ticket PDF", () => {
     const pdfs = await buildPassengerPdfs(bundle(3));
     expect(pdfs.map((p) => [p.seat, p.of, p.name])).toEqual([
       [1, 3, "Núria Puig"],
-      [2, 3, "Viajero Ñandú 1"],
-      [3, 3, "Viajero Ñandú 2"],
+      [2, 3, "Pasajero Ñandú 1"],
+      [3, 3, "Pasajero Ñandú 2"],
     ]);
     for (const p of pdfs) expect((await PDFDocument.load(p.pdf)).getPageCount()).toBe(1);
   });
@@ -99,19 +99,19 @@ describe("one ticket per passenger", () => {
     const t = passengerTickets(bundle(3).lines[0], booking.customerName);
     expect(t.map((x) => `${x.seat}/${x.of} ${x.passenger.name}`)).toEqual([
       "1/3 Núria Puig",
-      "2/3 Viajero Ñandú 1",
-      "3/3 Viajero Ñandú 2",
+      "2/3 Pasajero Ñandú 1",
+      "3/3 Pasajero Ñandú 2",
     ]);
     expect(t[0]).toMatchObject({ priceCents: 4000, onlineCents: 3000, cashCents: 1000 });
     expect(t[0].passenger.documentId).toBe("12345678Z");
   });
 
-  it("names unnamed seats like the ticket does (buyer, then Viajero n)", () => {
+  it("names unnamed seats like the ticket does (buyer, then Pasajero n)", () => {
     const line = { ...bundle(3).lines[0], passengers: [] };
     expect(passengerTickets(line, "Ana").map((x) => x.passenger.name)).toEqual([
       "Ana",
-      "Viajero 2",
-      "Viajero 3",
+      "Pasajero 2",
+      "Pasajero 3",
     ]);
   });
 });
@@ -122,7 +122,7 @@ describe("ticket emails", () => {
     const email = ticketEmail(booking, b.lines, { ticket: "https://x/t", pdf: "https://x/p" });
     expect(email.subject).toContain(booking.reference);
     expect(email.html).toContain("Núria Puig");
-    expect(email.html).toContain("Viajero Ñandú 1");
+    expect(email.html).toContain("Pasajero Ñandú 1");
     expect(email.text).toContain("https://x/p");
   });
 

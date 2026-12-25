@@ -120,7 +120,7 @@ export function DeparturePicker({
       {firstOpen ? (
         <>
           <QuantityStepper
-            label={t("Viajeros")}
+            label={t("Pasajeros")}
             name="personas"
             min={1}
             max={maxForSelected}

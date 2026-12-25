@@ -36,14 +36,14 @@ export function CompanionFields({
     <>
       <p className="text-sm text-tertiary">
         {t(
-          "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.",
+          "Escribe el nombre y apellidos de cada pasajero: cada uno recibe su propio billete con su nombre.",
         )}
       </p>
       {Array.from({ length: travellers - 1 }, (_, i) => {
         const n = i + 2;
         return (
           <div key={n} className="grid gap-3 rounded-xl p-4 ring-1 ring-secondary ring-inset">
-            <p className="text-sm font-semibold text-primary">{t("Viajero {n}", { n })}</p>
+            <p className="text-sm font-semibold text-primary">{t("Pasajero {n}", { n })}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               <Input
                 label={t("Nombre y apellidos")}

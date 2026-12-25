@@ -63,7 +63,7 @@ export function PassengerForm({
                   className="grid gap-3 border-t border-secondary pt-4 first:border-0 first:pt-0 sm:grid-cols-[1fr_12rem]"
                 >
                   <Input
-                    label={t("Viajero {n}: nombre y apellidos", { n: i + 1 })}
+                    label={t("Pasajero {n}: nombre y apellidos", { n: i + 1 })}
                     name={nameKey}
                     autoComplete={i === 0 ? "name" : "off"}
                     required

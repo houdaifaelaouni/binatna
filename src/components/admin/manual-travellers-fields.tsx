@@ -14,7 +14,7 @@ export function ManualTravellersFields() {
   return (
     <>
       <Input
-        label="Viajeros"
+        label="Pasajeros"
         name="travellers"
         type="number"
         min={1}
@@ -35,7 +35,7 @@ export function ManualTravellersFields() {
                 key={n}
                 className="grid gap-3 rounded-xl p-4 ring-1 ring-secondary ring-inset md:grid-cols-2"
               >
-                <p className="text-sm font-semibold text-primary md:col-span-2">{`Viajero ${n}`}</p>
+                <p className="text-sm font-semibold text-primary md:col-span-2">{`Pasajero ${n}`}</p>
                 <Input
                   label="Nombre y apellidos"
                   name={`companionName:${n}`}

@@ -23,9 +23,9 @@ export function hasNameAndSurname(raw: string): boolean {
 export const checkoutSchema = z.object({
   departureId: z.uuid({ error: "La salida seleccionada no es válida." }),
   travellers: z.coerce
-    .number({ error: "Indica el número de viajeros." })
-    .int("Indica un número entero de viajeros.")
-    .min(1, "Mínimo 1 viajero.")
+    .number({ error: "Indica el número de pasajeros." })
+    .int("Indica un número entero de pasajeros.")
+    .min(1, "Mínimo 1 pasajero.")
     .max(MAX_TRAVELLERS, `Para más de ${MAX_TRAVELLERS} personas, pide un presupuesto de grupo.`),
   name: z.string().trim().max(120).refine(hasNameAndSurname, "Escribe tu nombre y apellidos."),
   email: z.email({ error: "Escribe un email válido." }).trim().max(254),

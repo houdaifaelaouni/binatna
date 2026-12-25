@@ -152,7 +152,8 @@ export const arb: Dictionary = {
   "Descargar ticket (PDF)": "تحميل التذكرة (PDF)",
   "Ver mi ticket": "عرض تذكرتي",
   "Editar pasajeros": "تعديل المسافرين",
-  "Añadir el nombre de cada viajero al ticket (opcional)": "أضف اسم كل مسافر إلى التذكرة (اختياري)",
+  "Añadir el nombre de cada pasajero al ticket (opcional)":
+    "أضف اسم كل مسافر إلى التذكرة (اختياري)",
   "Ver en el mapa": "عرض على الخريطة",
   "Añadir al calendario": "إضافة إلى التقويم",
   "Hola, tengo la reserva {ref}.": "السلام عليكم، عندي الحجز {ref}.",
@@ -188,7 +189,7 @@ export const arb: Dictionary = {
   "Hola, tengo la reserva {ref} pendiente de pago.":
     "السلام عليكم، عندي الحجز {ref} في انتظار الدفع.",
   "Datos de los pasajeros": "بيانات المسافرين",
-  "Escribe el nombre de cada viajero. Te enviaremos el ticket a {email}.":
+  "Escribe el nombre de cada pasajero. Te enviaremos el ticket a {email}.":
     "اكتب اسم كل مسافر. سنرسل التذكرة إلى {email}.",
   "Ticket listo": "التذكرة جاهزة",
   "Aquí tienes tu ticket": "هذه تذكرتك",
@@ -239,7 +240,9 @@ export const arb: Dictionary = {
   "Excursiones de un día desde Barcelona para la comunidad árabe en España: Andorra, el Pirineo, Francia y más. Viaja tranquilo, vive intensamente.":
     "رحلات يوم واحد من برشلونة للجالية العربية في إسبانيا: أندورا، البيرينيه، فرنسا وغيرها. سافر مرتاح، عِش بشغف.",
   viajero: "مسافر",
+  pasajero: "مسافر",
   viajeros: "مسافرين",
+  pasajeros: "مسافرين",
   Referencia: "رقم الحجز",
   Total: "المجموع",
   Excursión: "الرحلة",
@@ -277,7 +280,7 @@ export const arb: Dictionary = {
   Completo: "مكتمل",
   "¡Quedan {n}!": "بقي {n}!",
   "Quedan {n} plazas": "بقيت {n} مقاعد",
-  "Viajero {n}: nombre y apellidos": "المسافر {n}: الاسم الكامل",
+  "Pasajero {n}: nombre y apellidos": "المسافر {n}: الاسم الكامل",
   "DNI o pasaporte (opcional)": "بطاقة التعريف أو جواز السفر (اختياري)",
   "Generando tu ticket…": "نحضّر تذكرتك…",
   "Guardar y reenviar el ticket": "حفظ وإعادة إرسال التذكرة",
@@ -636,8 +639,9 @@ export const arb: Dictionary = {
   "Quedan {n} plazas.": "بقيت {n} مقاعد.",
   "Excursión no disponible": "الرحلة غير متاحة",
   "La salida seleccionada no es válida.": "الرحلة المختارة غير صالحة.",
-  "Indica el número de viajeros.": "حدّد عدد المسافرين.",
-  "Indica un número entero de viajeros.": "اكتب عدداً صحيحاً من المسافرين.",
+  "Mínimo 1 pasajero.": "مسافر واحد على الأقل.",
+  "Indica el número de pasajeros.": "حدّد عدد المسافرين.",
+  "Indica un número entero de pasajeros.": "اكتب عدداً صحيحاً من المسافرين.",
   "Mínimo {n} viajero.": "الحد الأدنى {n} مسافر.",
   "Para más de {n} personas, pide un presupuesto de grupo.":
     "لأكثر من {n} أشخاص، اطلب عرض سعر للمجموعة.",
@@ -760,10 +764,10 @@ export const arb: Dictionary = {
   "Editar viajeros": "تعديل المسافرين",
   Billete: "تذكرة",
   "Tus acompañantes": "المرافقون",
-  "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.":
+  "Escribe el nombre y apellidos de cada pasajero: cada uno recibe su propio billete con su nombre.":
     "اكتب الاسم الكامل لكل مسافر: يحصل كل واحد على تذكرته الخاصة باسمه.",
-  "Escribe el nombre y apellidos de cada viajero.": "اكتب الاسم الكامل لكل مسافر.",
-  "Viajero {n}": "المسافر {n}",
+  "Escribe el nombre y apellidos de cada pasajero.": "اكتب الاسم الكامل لكل مسافر.",
+  "Pasajero {n}": "المسافر {n}",
   Viajero: "المسافر",
   Documento: "الوثيقة",
   "Código QR del billete": "رمز QR للتذكرة",

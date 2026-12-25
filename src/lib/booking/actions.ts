@@ -77,7 +77,7 @@ export async function startCheckout(_prev: CheckoutState, form: FormData): Promi
   if (missing.length) {
     return {
       status: "error",
-      message: "Escribe el nombre y apellidos de cada viajero.",
+      message: "Escribe el nombre y apellidos de cada pasajero.",
       fieldErrors: {},
       values: echo(form),
       missingCompanions: missing,
@@ -166,7 +166,7 @@ export async function startCartCheckout(
     return {
       status: "error",
       message: missingCompanions.length
-        ? "Escribe el nombre y apellidos de cada viajero."
+        ? "Escribe el nombre y apellidos de cada pasajero."
         : "Elige desde dónde subes al autocar.",
       fieldErrors: {},
       values,

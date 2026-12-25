@@ -180,7 +180,7 @@ async function Confirmed({
           >
             {bundle.completedAt
               ? t("Editar pasajeros")
-              : t("Añadir el nombre de cada viajero al ticket (opcional)")}
+              : t("Añadir el nombre de cada pasajero al ticket (opcional)")}
           </Link>
         </p>
       </section>

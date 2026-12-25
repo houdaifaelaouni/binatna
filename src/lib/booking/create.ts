@@ -119,14 +119,14 @@ export async function createPendingBooking(input: NewBooking): Promise<CreateBoo
   await db.from("seat_holds").update({ booking_id: booking.id }).eq("id", holdId);
 
   // Companions typed at checkout: one row per seat so each ticket carries its
-  // owner's name (blank ones stay "Viajero n" until the customer names them).
+  // owner's name (blank ones stay "Pasajero n" until the customer names them).
   const companions = (input.companions ?? []).slice(0, input.travellers - 1);
   if (companions.some((c) => c.name || c.phone)) {
     const rows = Array.from({ length: input.travellers }, (_, i) => {
       const c = i > 0 ? companions[i - 1] : undefined;
       return {
         booking_id: booking.id,
-        name: i === 0 ? input.name : c?.name || `Viajero ${i + 1}`,
+        name: i === 0 ? input.name : c?.name || `Pasajero ${i + 1}`,
         phone: i === 0 ? input.phone || null : c?.phone || null,
         position: i,
       };
