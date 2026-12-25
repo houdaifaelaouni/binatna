@@ -40,6 +40,7 @@ export const primaryNav: NavItem[] = [
   { label: "Inicio", href: "/" },
   { label: "Viajes", href: "/ofertas-de-viajes" },
   { label: "Sobre nosotros", href: "/sobre-nosotros" },
+  { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/preguntas-frecuentes" },
   { label: "Contáctanos", href: "/contactanos" },
 ];
