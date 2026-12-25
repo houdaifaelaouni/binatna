@@ -40,7 +40,8 @@ export async function loadTripPassengers(db: SupabaseClient<Database>, id: strin
       rows.push({
         n: rows.length + 1,
         name:
-          t?.name?.trim() || (i === 0 ? b.customer_name : `Viajero ${i + 1} de ${b.customer_name}`),
+          t?.name?.trim() ||
+          (i === 0 ? b.customer_name : `Pasajero ${i + 1} de ${b.customer_name}`),
         phone: displayPhone(t?.phone || (i === 0 ? b.phone : null)),
         place,
         email: i === 0 ? b.email : null,

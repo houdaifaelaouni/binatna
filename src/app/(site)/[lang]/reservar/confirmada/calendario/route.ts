@@ -15,7 +15,7 @@ export async function GET(request: Request) {
     endsAt: booking.departure.endsAt,
     durationMinutes: booking.tour.durationMinutes,
     location: booking.tour.meetingPoint,
-    description: `Reserva ${booking.reference} · ${booking.travellers} viajero(s)`,
+    description: `Reserva ${booking.reference} · ${booking.travellers} pasajero(s)`,
     url: `${siteUrl()}/reservar/confirmada?id=${booking.id}`,
   });
   return new Response(ics, {

@@ -16,6 +16,7 @@ import { FormCard, PaymentMethodCard } from "./checkout-ui";
 import { DepositLines } from "./deposit-lines";
 import { depositDue } from "@/lib/booking/quote";
 import { pickupLabel } from "@/lib/booking/pickup";
+import { CompanionFields } from "./companion-fields";
 
 export function CheckoutForm({
   departureId,
@@ -53,15 +54,6 @@ export function CheckoutForm({
   const [travellers, setTravellers] = useState(
     Number(values.travellers) || Math.min(Math.max(initialTravellers, 1), max),
   );
-  // Travellers 2…n, both fields optional; kept in state so an error keeps them.
-  const [companions, setCompanions] = useState<{ name: string; phone: string }[]>([]);
-  const setCompanion = (i: number, key: "name" | "phone", value: string) =>
-    setCompanions((prev) => {
-      const next = [...prev];
-      next[i] = { ...(next[i] ?? { name: "", phone: "" }), [key]: value };
-      return next;
-    });
-
   return (
     <form
       action={action}
@@ -84,7 +76,7 @@ export function CheckoutForm({
         <FormCard title="Detalles de facturación">
           <div className="rounded-xl border border-secondary p-4">
             <QuantityStepper
-              label={t("Viajeros")}
+              label={t("Pasajeros")}
               hint={t("Quedan {n} plazas en esta salida.", { n: seatsLeft })}
               name="travellers"
               min={1}
@@ -129,42 +121,7 @@ export function CheckoutForm({
 
         {travellers > 1 && (
           <FormCard title="Tus acompañantes">
-            <p className="text-sm text-tertiary">
-              {t(
-                "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.",
-              )}
-            </p>
-            {Array.from({ length: travellers - 1 }, (_, i) => {
-              const n = i + 2;
-              return (
-                <div key={n} className="grid gap-3 rounded-xl p-4 ring-1 ring-secondary ring-inset">
-                  <p className="text-sm font-semibold text-primary">{t("Viajero {n}", { n })}</p>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <Input
-                      label={t("Nombre y apellidos")}
-                      name={`companionName:${n}`}
-                      autoComplete="off"
-                      required
-                      maxLength={120}
-                      error={
-                        missing.includes(n) && !(companions[i]?.name.trim().length >= 2)
-                          ? t("Escribe el nombre y apellidos.")
-                          : undefined
-                      }
-                      value={companions[i]?.name ?? ""}
-                      onChange={(e) => setCompanion(i, "name", e.target.value)}
-                    />
-                    <PhoneInput
-                      label={t("Teléfono (opcional)")}
-                      name={`companionPhone:${n}`}
-                      autoComplete="off"
-                      value={companions[i]?.phone ?? ""}
-                      onChange={(v) => setCompanion(i, "phone", v)}
-                    />
-                  </div>
-                </div>
-              );
-            })}
+            <CompanionFields travellers={travellers} missing={missing} />
           </FormCard>
         )}
 

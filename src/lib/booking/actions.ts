@@ -13,6 +13,8 @@ import {
   cartCheckoutSchema,
   checkoutSchema,
   fieldErrors,
+  hasNameAndSurname,
+  MAX_TRAVELLERS,
   type CartCheckoutState,
   type CheckoutField,
   type CheckoutState,
@@ -35,16 +37,19 @@ function echo(form: FormData): Partial<Record<CheckoutField, string>> {
  * Validates checkout, then hands over to createPendingBooking (server price,
  * atomic seat hold, pending booking). Payment continues on the pending page.
  */
-/** Optional name + phone of travellers 2…n (fields companionName:N / companionPhone:N). */
-function readCompanions(form: FormData, travellers: number) {
+/**
+ * Name + phone of travellers 2…n (fields companionName:{prefix}N /
+ * companionPhone:{prefix}N; the cart's prefix is "{departureId}:").
+ */
+function readCompanions(form: FormData, travellers: number, prefix = "") {
   const get = (k: string, max: number) =>
     String(form.get(k) ?? "")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, max);
   return Array.from({ length: Math.max(travellers - 1, 0) }, (_, i) => ({
-    name: get(`companionName:${i + 2}`, 120),
-    phone: get(`companionPhone:${i + 2}`, 30),
+    name: get(`companionName:${prefix}${i + 2}`, 120),
+    phone: get(`companionPhone:${prefix}${i + 2}`, 30),
   }));
 }
 
@@ -52,22 +57,27 @@ export async function startCheckout(_prev: CheckoutState, form: FormData): Promi
   const parsed = checkoutSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) {
     // A filled honeypot gets the same generic answer as any invalid form.
+    // The companions are checked too, so every missing name shows at once.
+    const count = Math.min(Math.max(Number(form.get("travellers")) || 1, 1), MAX_TRAVELLERS);
     return {
       status: "error",
       message: "Revisa los campos marcados.",
       fieldErrors: fieldErrors(parsed.error),
       values: echo(form),
+      missingCompanions: readCompanions(form, count).flatMap((c, i) =>
+        hasNameAndSurname(c.name) ? [] : [i + 2],
+      ),
     };
   }
   const input = parsed.data;
 
   // Every traveller's name and surname is required (owner 2026-12-23); phone is optional.
   const companions = readCompanions(form, input.travellers);
-  const missing = companions.flatMap((c, i) => (c.name.length < 2 ? [i + 2] : []));
+  const missing = companions.flatMap((c, i) => (hasNameAndSurname(c.name) ? [] : [i + 2]));
   if (missing.length) {
     return {
       status: "error",
-      message: "Escribe el nombre y apellidos de cada viajero.",
+      message: "Escribe el nombre y apellidos de cada pasajero.",
       fieldErrors: {},
       values: echo(form),
       missingCompanions: missing,
@@ -131,13 +141,45 @@ export async function startCartCheckout(
     };
   }
   const { items, name, email, phone, pickupNote } = parsed.data;
-  const result = await createPendingCart(items, {
-    name,
-    email,
-    phone,
-    pickupNote,
-    attribution: await readAttribution(),
-  });
+
+  // Each trip: its own boarding point (checked against the trip's list when
+  // the booking is created) and every traveller's name and surname.
+  const perTrip: Record<
+    string,
+    { companions: { name: string; phone: string }[]; pickupPoint: string }
+  > = {};
+  const missingCompanions: string[] = [];
+  const missingPickup: string[] = [];
+  const counts = new Map<string, number>();
+  for (const i of items) counts.set(i.departureId, (counts.get(i.departureId) ?? 0) + i.travellers);
+  for (const [departureId, travellers] of counts) {
+    const companions = readCompanions(form, travellers, `${departureId}:`);
+    companions.forEach((c, i) => {
+      if (!hasNameAndSurname(c.name)) missingCompanions.push(`${departureId}:${i + 2}`);
+    });
+    const pickupPoint = String(form.get(`pickupPoint:${departureId}`) ?? "").trim();
+    if (form.get(`pickupRequired:${departureId}`) === "1" && !pickupPoint)
+      missingPickup.push(departureId);
+    perTrip[departureId] = { companions, pickupPoint };
+  }
+  if (missingCompanions.length || missingPickup.length) {
+    return {
+      status: "error",
+      message: missingCompanions.length
+        ? "Escribe el nombre y apellidos de cada pasajero."
+        : "Elige desde dónde subes al autocar.",
+      fieldErrors: {},
+      values,
+      missingCompanions,
+      missingPickup,
+    };
+  }
+
+  const result = await createPendingCart(
+    items,
+    { name, email, phone, pickupNote, attribution: await readAttribution() },
+    perTrip,
+  );
   if (!result.ok) {
     return { status: "error", message: result.message, fieldErrors: {}, values };
   }

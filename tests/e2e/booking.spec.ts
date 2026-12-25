@@ -22,7 +22,7 @@ test.describe("booking", () => {
     // The radios are visually hidden inside the date cells; click the cell.
     await page.locator("label:has(input[name=salida]:not([disabled]))").last().click();
     await expect(page.locator("input[name=salida]:not([disabled])").last()).toBeChecked();
-    await page.getByRole("button", { name: "Añadir uno (Viajeros)" }).click();
+    await page.getByRole("button", { name: "Añadir uno (Pasajeros)" }).click();
     await expect(page.locator("input[name=personas]")).toHaveValue("2");
     await page.getByRole("button", { name: "Reservar plaza" }).click();
     await page.waitForURL(/\/reservar\?/);
@@ -82,6 +82,12 @@ test.describe("booking", () => {
     // Country box shows +34 by default; the number goes in the box next to it.
     await page.locator("input[type=tel]").first().fill("600 000 001");
     await expect(page.locator("input[name=phone]")).toHaveValue("+34 600000001");
+    // Trips with several boarding points: pick the first one of each trip.
+    const pickups = page.locator('input[type=radio][name^="pickupPoint:"]');
+    const groups = new Set(
+      await pickups.evaluateAll((els) => els.map((e) => (e as HTMLInputElement).name)),
+    );
+    for (const name of groups) await page.locator(`input[name="${name}"]`).first().check();
     await page.locator("input[name=terms]").check();
     await page.getByRole("button", { name: "Confirmar y pagar" }).click();
     await page.waitForURL(/\/reservar\/pendiente/);

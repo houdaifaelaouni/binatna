@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 
+import { pickupList } from "@/lib/booking/pickup";
 import { MAX_CART_LINES, MAX_TRAVELLERS } from "@/lib/booking/schema";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -14,6 +15,8 @@ export type CartLine = {
   startsAt: string;
   unitCents: number;
   seatsLeft: number;
+  /** Boarding points to choose from (Barcelona, Mataró…); empty = nothing to choose. */
+  pickupPoints: string[];
   /** Why this line cannot be bought now, in Spanish; null when it can. */
   problem: string | null;
 };
@@ -39,7 +42,7 @@ export async function loadCartLines(raw: unknown): Promise<CartLine[]> {
   const { data, error } = await createPublicClient()
     .from("tour_departures")
     .select(
-      "id, starts_at, capacity, seats_taken, price_cents, status, tours!inner(slug, title, area, status)",
+      "id, starts_at, capacity, seats_taken, price_cents, status, pickup_points, tours!inner(slug, title, area, status, pickup_points)",
     )
     .in(
       "id",
@@ -58,6 +61,7 @@ export async function loadCartLines(raw: unknown): Promise<CartLine[]> {
         startsAt: "",
         unitCents: 0,
         seatsLeft: 0,
+        pickupPoints: [],
         problem: "Esta salida ya no está disponible.",
       };
     }
@@ -79,6 +83,7 @@ export async function loadCartLines(raw: unknown): Promise<CartLine[]> {
       startsAt: d.starts_at,
       unitCents: d.price_cents,
       seatsLeft,
+      pickupPoints: pickupList(d.pickup_points ?? d.tours.pickup_points),
       problem,
     };
   });

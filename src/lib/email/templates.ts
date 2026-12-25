@@ -130,7 +130,7 @@ function tripFacts(b: EmailBooking): [string, string][] {
       formatTime(b.departure.startsAt) +
         (b.departure.endsAt ? ` · regreso aprox. ${formatTime(b.departure.endsAt)}` : ""),
     ],
-    ["Viajeros", String(b.travellers)],
+    ["Pasajeros", String(b.travellers)],
     ...paidRows(b),
   ];
   return facts;
@@ -185,7 +185,7 @@ ${
           : "Muéstralo en el móvil o impreso el día de la excursión."
       }${
         urls.passengers
-          ? ` Si quieres, <a href="${urls.passengers}">añade el nombre de cada viajero</a> y te lo reenviamos.`
+          ? ` Si quieres, <a href="${urls.passengers}">añade el nombre de cada pasajero</a> y te lo reenviamos.`
           : ""
       }</p>
 <a href="${urls.ticketPdf}" style="background:#10B981;color:#0f1720;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">${
@@ -219,7 +219,7 @@ ${
             : `Tu ticket (PDF, también adjunto): ${urls.ticketPdf}`,
         ]
       : []),
-    ...(urls.passengers ? [`Añadir el nombre de cada viajero: ${urls.passengers}`, ``] : []),
+    ...(urls.passengers ? [`Añadir el nombre de cada pasajero: ${urls.passengers}`, ``] : []),
     CANCELLATION_POLICY,
     ``,
     `Ver mi reserva: ${urls.booking}`,
@@ -251,7 +251,7 @@ export function paymentFailedEmail(b: EmailBooking, retryUrl: string): EmailCont
   const facts: [string, string][] = [
     ["Referencia", b.reference],
     ["Excursión", b.tour.title],
-    ["Viajeros", String(b.travellers)],
+    ["Pasajeros", String(b.travellers)],
     ["Total", `${formatPrice(b.totalCents)} (IVA incluida)`],
   ];
   return {
@@ -309,7 +309,7 @@ export function paymentRequestEmail(b: EmailBooking, payUrl: string): EmailConte
     ["Referencia", b.reference],
     ["Excursión", b.tour.title],
     ["Fecha", date.charAt(0).toUpperCase() + date.slice(1)],
-    ["Viajeros", String(b.travellers)],
+    ["Pasajeros", String(b.travellers)],
     ...paidRows(b, "Total"),
   ];
   return {
@@ -438,7 +438,7 @@ export function ticketBlock(l: TicketEmailLine, wallet?: EmailWallet): string {
 <tr><td style="padding:16px 22px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td valign="top"><div style="font-size:11px;font-weight:bold;letter-spacing:.8px;color:#545e67;text-transform:uppercase">Referencia</div>
 <div style="font-size:24px;font-weight:bold;color:#5B1FE8;font-family:'SFMono-Regular',Menlo,Consolas,monospace">${esc(l.reference)}</div></td>
-<td valign="top" align="right"><div style="font-size:11px;font-weight:bold;letter-spacing:.8px;color:#545e67;text-transform:uppercase">Viajeros</div>
+<td valign="top" align="right"><div style="font-size:11px;font-weight:bold;letter-spacing:.8px;color:#545e67;text-transform:uppercase">Pasajeros</div>
 <div style="font-size:24px;font-weight:bold;color:#0f1720">${l.travellers ?? l.passengers.length}</div></td></tr></table></td></tr>
 <tr><td style="padding:4px 22px 14px"><div style="font-size:11px;font-weight:bold;letter-spacing:.8px;color:#545e67;text-transform:uppercase;margin-bottom:4px">${l.passengers.length > 1 ? "Pasajeros · un billete cada uno" : "Pasajero"}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${pax}</table>

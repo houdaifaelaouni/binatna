@@ -71,7 +71,7 @@ export function CartView() {
             {l.startsAt && l.seatsLeft > 0 && (
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                 <QuantityStepper
-                  label={t("Viajeros")}
+                  label={t("Pasajeros")}
                   min={1}
                   max={Math.min(l.seatsLeft, MAX_TRAVELLERS)}
                   value={Math.min(l.travellers, Math.min(l.seatsLeft, MAX_TRAVELLERS))}

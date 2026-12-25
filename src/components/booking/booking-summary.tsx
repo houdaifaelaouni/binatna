@@ -26,7 +26,7 @@ export function BookingSummary({
                     {formatDateLong(l.startsAt, locale)}
                   </span>{" "}
                   · {t("Salida {time}", { time: formatTime(l.startsAt, locale) })} · {l.travellers}{" "}
-                  {l.travellers === 1 ? t("viajero") : t("viajeros")}
+                  {l.travellers === 1 ? t("pasajero") : t("pasajeros")}
                 </p>
                 <p className="text-sm text-tertiary">
                   {t("Referencia")} {l.reference}
@@ -67,7 +67,7 @@ export function BookingSummary({
               : "")
           }
         />
-        <Item label={t("Viajeros")} value={String(booking.travellers)} />
+        <Item label={t("Pasajeros")} value={String(booking.travellers)} />
         <div>
           <dt className="text-sm text-tertiary">{t("Total")}</dt>
           <dd className="text-display-lg font-semibold">

@@ -4,6 +4,18 @@ import { z } from "zod";
 export const MAX_TRAVELLERS = 20;
 
 /**
+ * Name AND surname (owner 2026-12-25): at least two words with letters in
+ * them, e.g. "Ana García" or "محمد العلوي". "Ana" or "Patricia" alone fail.
+ */
+export function hasNameAndSurname(raw: string): boolean {
+  const words = raw
+    .trim()
+    .split(/\s+/)
+    .filter((w) => /\p{L}/u.test(w));
+  return words.length >= 2 && raw.trim().length >= 4;
+}
+
+/**
  * Checkout input (FR-30). Shared by the form (error messages) and the server
  * action (authoritative validation). There is deliberately no price field:
  * the total is always recomputed on the server from the departure.
@@ -11,11 +23,11 @@ export const MAX_TRAVELLERS = 20;
 export const checkoutSchema = z.object({
   departureId: z.uuid({ error: "La salida seleccionada no es válida." }),
   travellers: z.coerce
-    .number({ error: "Indica el número de viajeros." })
-    .int("Indica un número entero de viajeros.")
-    .min(1, "Mínimo 1 viajero.")
+    .number({ error: "Indica el número de pasajeros." })
+    .int("Indica un número entero de pasajeros.")
+    .min(1, "Mínimo 1 pasajero.")
     .max(MAX_TRAVELLERS, `Para más de ${MAX_TRAVELLERS} personas, pide un presupuesto de grupo.`),
-  name: z.string().trim().min(2, "Escribe tu nombre y apellidos.").max(120),
+  name: z.string().trim().max(120).refine(hasNameAndSurname, "Escribe tu nombre y apellidos."),
   email: z.email({ error: "Escribe un email válido." }).trim().max(254),
   phone: z
     .string()
@@ -92,4 +104,8 @@ export type CartCheckoutState =
       message: string;
       fieldErrors: Partial<Record<CheckoutField, string>>;
       values: Partial<Record<CheckoutField, string>>;
+      /** "departureId:n" of the travellers (2…n of that trip) whose name is missing. */
+      missingCompanions?: string[];
+      /** Trips (departure ids) whose boarding point is missing. */
+      missingPickup?: string[];
     };

@@ -103,3 +103,15 @@ describe("checkoutSchema", () => {
     expect(Object.keys(errors).sort()).toEqual(["company", "departureId", "email", "phone"]);
   });
 });
+
+describe("name and surname", () => {
+  it("needs two words with letters", async () => {
+    const { hasNameAndSurname } = await import("@/lib/booking/schema");
+    expect(hasNameAndSurname("Ana García")).toBe(true);
+    expect(hasNameAndSurname("  Mariam Abdellah El Kheaddaj ")).toBe(true);
+    expect(hasNameAndSurname("محمد العلوي")).toBe(true);
+    expect(hasNameAndSurname("Patricia")).toBe(false);
+    expect(hasNameAndSurname("Ana 1")).toBe(false);
+    expect(hasNameAndSurname("")).toBe(false);
+  });
+});

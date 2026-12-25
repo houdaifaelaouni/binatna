@@ -9,6 +9,7 @@ import { allowSubmission } from "@/lib/forms/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getBookingDetails } from "./details";
 import { getTicketBundle } from "./passengers";
+import { hasNameAndSurname } from "./schema";
 
 export type PassengerFormState = {
   status: "idle" | "error";
@@ -58,7 +59,7 @@ export async function savePassengers(
       const doc = clean(form.get(docKey)).slice(0, 40);
       values[nameKey] = name;
       values[docKey] = doc;
-      if (name.length < 2) errors[nameKey] = "Escribe el nombre y apellidos.";
+      if (!hasNameAndSurname(name)) errors[nameKey] = "Escribe el nombre y apellidos.";
       rows.push({ booking_id: line.bookingId, name, document_id: doc || null, position: i });
     }
   }

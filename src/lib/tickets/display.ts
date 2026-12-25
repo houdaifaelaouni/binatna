@@ -2,12 +2,12 @@ import type { Passenger, TicketLine } from "@/lib/booking/passengers";
 
 /**
  * The names printed on a ticket: the saved passengers, or until the customer
- * names them, the buyer plus "Viajero 2…n", so a ticket exists from payment on.
+ * names them, the buyer plus "Pasajero 2…n", so a ticket exists from payment on.
  */
 export function shownPassengers(line: TicketLine, customerName: string): Passenger[] {
   if (line.passengers.length) return line.passengers;
   return Array.from({ length: line.travellers }, (_, i) => ({
-    name: i === 0 ? customerName : `Viajero ${i + 1}`,
+    name: i === 0 ? customerName : `Pasajero ${i + 1}`,
     documentId: null,
   }));
 }

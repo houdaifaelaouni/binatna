@@ -82,7 +82,7 @@ describe("pass data", () => {
     expect(data.boardingTime).toBe("07:45");
     expect(data.departureTime).toBe("08:00");
     expect(data.holder).toBe("Núria Puig");
-    expect(data.passengers).toEqual(["Núria Puig", "Viajero 2"]);
+    expect(data.passengers).toEqual(["Núria Puig", "Pasajero 2"]);
     expect(data.coverUrl).toMatch(/^https?:\/\/.+\/photos\/tours\/andorra\/01\.jpg$/);
   });
 });
@@ -186,8 +186,8 @@ describe("Apple Wallet", () => {
 describe("per-passenger pass", () => {
   it("holds only that passenger and a QR that boards only their seat", () => {
     const one = passData(bundle, bundle.lines[0], 2);
-    expect(one.holder).toBe("Viajero 2");
-    expect(one.passengers).toEqual(["Viajero 2"]);
+    expect(one.holder).toBe("Pasajero 2");
+    expect(one.passengers).toEqual(["Pasajero 2"]);
     expect(one.seat).toEqual({ n: 2, of: 2 });
     expect(one.qr).toMatch(/\/admin\/billetes\/BN-2026-0042\?p=2$/);
     expect(one.serial).not.toBe(data.serial);

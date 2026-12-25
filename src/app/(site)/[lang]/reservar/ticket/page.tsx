@@ -60,7 +60,7 @@ async function Ticket({
           {bundle.completedAt ? t("Editar pasajeros") : t("Datos de los pasajeros")}
         </h1>
         <p className="mt-2 mb-6 text-tertiary">
-          {t("Escribe el nombre de cada viajero. Te enviaremos el ticket a {email}.", {
+          {t("Escribe el nombre de cada pasajero. Te enviaremos el ticket a {email}.", {
             email: booking.email,
           })}
         </p>

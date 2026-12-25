@@ -242,6 +242,7 @@ export const en: Dictionary = {
   "De 11 a 13 h": "11 to 13 h",
   "Más de 13 h": "Over 13 h",
   "Precio por persona": "Price per person",
+  "Precio por persona (IVA incluido)": "Price per person (VAT included)",
   "Cualquier precio": "Any price",
   "Hasta 60 €": "Up to €60",
   "De 60 a 80 €": "€60 to €80",
@@ -388,8 +389,9 @@ export const en: Dictionary = {
   "Quedan {n} plazas.": "{n} seats left.",
   "Excursión no disponible": "Trip not available",
   "La salida seleccionada no es válida.": "The selected departure isn't valid.",
-  "Indica el número de viajeros.": "Enter the number of travellers.",
-  "Indica un número entero de viajeros.": "Enter a whole number of travellers.",
+  "Mínimo 1 pasajero.": "Minimum 1 passenger.",
+  "Indica el número de pasajeros.": "Enter the number of travellers.",
+  "Indica un número entero de pasajeros.": "Enter a whole number of travellers.",
   "Mínimo {n} viajero.": "Minimum {n} traveller.",
   "Para más de {n} personas, pide un presupuesto de grupo.":
     "For more than {n} people, request a group quote.",
@@ -448,7 +450,9 @@ export const en: Dictionary = {
     "Online payment isn't available right now. Message us on WhatsApp with your reference and we'll help you complete the booking.",
   "Hola, tengo la reserva {ref} pendiente de pago.": "Hi, I have booking {ref} awaiting payment.",
   viajero: "traveller",
+  pasajero: "passenger",
   viajeros: "travellers",
+  pasajeros: "passengers",
   Referencia: "Reference",
   Excursión: "Trip",
   "Tu carrito": "Your cart",
@@ -608,7 +612,7 @@ export const en: Dictionary = {
   "Ver y descargar mi ticket": "See and download my ticket",
   "Último paso": "Last step",
   "Datos de los pasajeros": "Passenger details",
-  "Escribe el nombre de cada viajero. Te enviaremos el ticket a {email}.":
+  "Escribe el nombre de cada pasajero. Te enviaremos el ticket a {email}.":
     "Write the name of each traveller. We'll send the ticket to {email}.",
   "Editar pasajeros": "Edit passengers",
   "Ticket listo": "Ticket ready",
@@ -618,7 +622,7 @@ export const en: Dictionary = {
   "Muéstralo en el móvil o impreso el día de la excursión.":
     "Show it on your phone or printed on the day of the trip.",
   "Descargar ticket (PDF)": "Download ticket (PDF)",
-  "Viajero {n}: nombre y apellidos": "Traveller {n}: full name",
+  "Pasajero {n}: nombre y apellidos": "Traveller {n}: full name",
   "DNI o pasaporte (opcional)": "ID card or passport (optional)",
   "Generando tu ticket…": "Creating your ticket…",
   "Guardar y reenviar el ticket": "Save and resend the ticket",
@@ -626,7 +630,8 @@ export const en: Dictionary = {
   "Ticket {ref}": "Ticket {ref}",
   Pasajeros: "Passengers",
   "Tu ticket": "Your ticket",
-  "Escribe el nombre y apellidos.": "Write the full name.",
+  "Escribe el nombre y apellidos.": "Write the first name and surname.",
+  "Escribe tu nombre y apellidos.": "Write your first name and surname.",
   "No hemos podido guardar los datos.": "We couldn't save the details.",
   "No encontramos billetes para esta reserva": "We can't find tickets for this booking",
   "Los billetes aparecen cuando el pago está confirmado.":
@@ -643,10 +648,10 @@ export const en: Dictionary = {
   "Editar viajeros": "Edit travellers",
   Billete: "Ticket",
   "Tus acompañantes": "Your travel companions",
-  "Escribe el nombre y apellidos de cada viajero: cada uno recibe su propio billete con su nombre.":
+  "Escribe el nombre y apellidos de cada pasajero: cada uno recibe su propio billete con su nombre.":
     "Write each traveller's full name: everyone gets their own ticket with their name.",
-  "Escribe el nombre y apellidos de cada viajero.": "Write the full name of every traveller.",
-  "Viajero {n}": "Traveller {n}",
+  "Escribe el nombre y apellidos de cada pasajero.": "Write the full name of every traveller.",
+  "Pasajero {n}": "Traveller {n}",
   Viajero: "Traveller",
   Documento: "Document",
   "Código QR del billete": "Ticket QR code",
@@ -689,7 +694,7 @@ export const en: Dictionary = {
   "Después de pagar recibes el ticket con código QR por email.":
     "After paying you get the ticket with a QR code by email.",
   "Ver mi ticket": "See my ticket",
-  "Añadir el nombre de cada viajero al ticket (opcional)":
+  "Añadir el nombre de cada pasajero al ticket (opcional)":
     "Add each traveller's name to the ticket (optional)",
   "Añadir nombres de los pasajeros": "Add passenger names",
   "Enviar el ticket a un email": "Send the ticket to an email",

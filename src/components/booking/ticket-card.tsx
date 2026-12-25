@@ -256,7 +256,7 @@ export async function TicketCard({
               </div>
               <div className="min-w-0">
                 <dt className="text-xs font-semibold tracking-wide text-quaternary uppercase">
-                  {t("Precio por persona")}
+                  {t("Precio por persona (IVA incluido)")}
                 </dt>
                 <dd className="text-sm font-semibold">
                   {formatPrice(ticket.priceCents, locale)}

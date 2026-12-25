@@ -646,7 +646,7 @@ async function drawTicket(
   const rowH = rowsN > 6 ? 15 : 18;
   const tips = [
     `Llega al punto de encuentro ${BOARDING_MINUTES} minutos antes de la salida.`,
-    "Este QR es solo para este pasajero: cada viajero muestra el suyo al subir.",
+    "Este QR es solo para este pasajero: cada pasajero muestra el suyo al subir.",
     "Lleva tu documento de identidad (DNI, NIE o pasaporte).",
   ];
   // Deposit bookings: the rest is paid in cash when boarding.
