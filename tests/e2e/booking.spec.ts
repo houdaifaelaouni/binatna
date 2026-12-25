@@ -29,7 +29,9 @@ test.describe("booking", () => {
 
     await page.locator("input[name=name]").fill("Prueba E2E");
     await page.locator("input[name=email]").fill("e2e-booking@example.com");
-    await page.locator("input[name=phone]").fill("+34 600 000 000");
+    // Country box shows +34 by default; the number goes in the box next to it.
+    await page.locator("input[type=tel]").first().fill("600 000 000");
+    await expect(page.locator("input[name=phone]")).toHaveValue("+34 600000000");
     // Every companion's name is required; their phone is optional.
     await page.locator('input[name="companionName:2"]').fill("Acompañante E2E");
     await page.locator("input[name=terms]").check();
@@ -77,7 +79,9 @@ test.describe("booking", () => {
     await page.waitForLoadState("networkidle");
     await page.locator("input[name=name]").fill("Carrito E2E");
     await page.locator("input[name=email]").fill("e2e-cart@example.com");
-    await page.locator("input[name=phone]").fill("+34 600 000 001");
+    // Country box shows +34 by default; the number goes in the box next to it.
+    await page.locator("input[type=tel]").first().fill("600 000 001");
+    await expect(page.locator("input[name=phone]")).toHaveValue("+34 600000001");
     await page.locator("input[name=terms]").check();
     await page.getByRole("button", { name: "Confirmar y pagar" }).click();
     await page.waitForURL(/\/reservar\/pendiente/);
