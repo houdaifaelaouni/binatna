@@ -58,3 +58,17 @@ describe("team access", () => {
     expect(LEGACY_EDITOR_AREAS).not.toContain("reservas");
   });
 });
+
+describe("trips board order", () => {
+  it("puts filling trips first, full ones last, nearest first in each", async () => {
+    const { sortBoard } = await import("@/lib/admin/trip-board");
+    const t = (id: string, startsAt: string, full: boolean) => ({ id, startsAt, full });
+    const out = sortBoard([
+      t("noel26", "2026-12-26T09:00:00Z", true),
+      t("pas2", "2027-01-02T07:00:00Z", false),
+      t("noel9", "2027-01-09T09:00:00Z", true),
+      t("x16", "2027-01-16T07:00:00Z", false),
+    ]);
+    expect(out.map((x) => x.id)).toEqual(["pas2", "x16", "noel26", "noel9"]);
+  });
+});

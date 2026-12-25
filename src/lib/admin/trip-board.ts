@@ -38,7 +38,7 @@ export async function loadTripBoard(db: Db): Promise<BoardTrip[]> {
   const count = new Map<string, number>();
   for (const b of bookings ?? [])
     count.set(b.departure_id, (count.get(b.departure_id) ?? 0) + b.travellers);
-  return list.map((d) => {
+  const trips = list.map((d) => {
     const passengers = count.get(d.id) ?? 0;
     return {
       id: d.id,
@@ -50,6 +50,17 @@ export async function loadTripBoard(db: Db): Promise<BoardTrip[]> {
       offline: d.status === "sold_out" && passengers === 0,
     };
   });
+  return sortBoard(trips);
+}
+
+/**
+ * Owner's order: trips still filling first, then full ones (incl. "Reservado
+ * offline"); nearest date first inside each group.
+ */
+export function sortBoard<T extends { full: boolean; startsAt: string }>(trips: T[]): T[] {
+  return [...trips].sort(
+    (a, b) => Number(a.full) - Number(b.full) || a.startsAt.localeCompare(b.startsAt),
+  );
 }
 
 /**
