@@ -857,4 +857,6 @@ export const arb: Dictionary = {
   Bizum: "Bizum",
   "Paga desde tu móvil. Eliges tarjeta o Bizum en el siguiente paso.":
     "ادفع من هاتفك. ستختار البطاقة أو Bizum في الخطوة التالية.",
+  "Buscar país o prefijo": "ابحث عن الدولة أو الرمز",
+  "No encontramos ese país.": "لم نجد هذه الدولة.",
 };

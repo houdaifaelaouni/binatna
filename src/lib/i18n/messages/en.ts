@@ -868,4 +868,6 @@ export const en: Dictionary = {
   Bizum: "Bizum",
   "Paga desde tu móvil. Eliges tarjeta o Bizum en el siguiente paso.":
     "Pay from your phone. You choose card or Bizum in the next step.",
+  "Buscar país o prefijo": "Search country or code",
+  "No encontramos ese país.": "We can’t find that country.",
 };
