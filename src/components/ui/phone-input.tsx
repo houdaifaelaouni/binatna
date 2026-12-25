@@ -4,14 +4,18 @@
  * Phone field with a country-code picker (owner, 2026-12-25): a small box with
  * the flag and code (🇪🇸 +34 by default) that opens a list of every country,
  * Spain and Morocco first, then the Arab countries; next to it the number,
+ * The list drops down under the box (about half a phone screen) with a
+ * "Buscar país o prefijo" search on top; the keyboard only opens when the
+ * search is tapped (owner, 2026-12-25).
  * with a grey hint ("666 6** ***") so people know to start with 6.
  * The form receives one field, `name`, as "+34 612345678" ("" when empty),
  * so the server actions and the database stay as they were.
  */
-import { ChevronDown } from "lucide-react";
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
-import { useLocale } from "@/components/i18n/provider";
+import { Check, ChevronDown, Search } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useLocale, useT } from "@/components/i18n/provider";
 import { controlClasses } from "@/components/ui/field";
+import { dirOf } from "@/lib/i18n/config";
 import { cn } from "@/lib/cn";
 import {
   DEFAULT_COUNTRY,
@@ -74,14 +78,17 @@ export function PhoneInput({
   labelClassName,
 }: Props) {
   const locale = useLocale();
+  const t = useT();
   const id = useId();
+  const listId = `${id}-countries`;
   const initial = splitPhone(value ?? defaultValue);
   const [country, setCountry] = useState(initial.country);
   const [rest, setRest] = useState(initial.rest);
-  // Country names depend on the browser's Intl data: build the full list only
-  // after hydration, so the server and browser render the same markup.
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const numberRef = useRef<HTMLInputElement>(null);
   const { top, rest: others } = useCountryOptions(locale);
 
   const dial = DIAL_CODES[country] ?? DIAL_CODES[DEFAULT_COUNTRY];
@@ -98,11 +105,90 @@ export function PhoneInput({
     onChange?.(joinPhone(c, r));
   };
 
-  const option = ({ iso, name: n }: { iso: string; name: string }) => (
-    <option key={iso} value={iso}>
-      {`${flagEmoji(iso)} ${n} +${DIAL_CODES[iso]}`}
-    </option>
-  );
+  const pick = (iso: string) => {
+    update(iso, rest);
+    setOpen(false);
+    setQuery("");
+    numberRef.current?.focus({ preventScroll: true });
+  };
+
+  // Close on a tap outside or Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const q = query
+    .trim()
+    .toLocaleLowerCase(locale)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+  const qDigits = q.replace(/^\+|^00/, "");
+  const matches = (c: { iso: string; name: string }) => {
+    if (!q) return true;
+    const n = c.name
+      .toLocaleLowerCase(locale)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+    if (/^\d+$/.test(qDigits)) return DIAL_CODES[c.iso].startsWith(qDigits);
+    return n.includes(q) || c.iso.toLowerCase() === q;
+  };
+  const shownTop = top.filter(matches);
+  // Names that start with the search come first ("mar" → Marruecos, Martinica…).
+  const starts = (c: { name: string }) =>
+    q &&
+    !/^\d+$/.test(qDigits) &&
+    c.name
+      .toLocaleLowerCase(locale)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .startsWith(q)
+      ? 0
+      : 1;
+  const shownOthers = others.filter(matches).sort((a, b) => starts(a) - starts(b));
+
+  const row = (c: { iso: string; name: string }) => {
+    const selected = c.iso === country;
+    return (
+      <li key={c.iso} role="option" aria-selected={selected}>
+        <button
+          type="button"
+          onClick={() => pick(c.iso)}
+          className={cn(
+            "flex w-full items-center gap-3 px-3.5 py-2.5 text-start text-md text-primary",
+            "hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-none",
+            selected && "bg-secondary",
+          )}
+        >
+          <span aria-hidden className="text-lg leading-none">
+            {flagEmoji(c.iso)}
+          </span>
+          <span className="min-w-0 flex-1 truncate">{c.name}</span>
+          <span dir="ltr" className="text-tertiary tabular-nums">
+            +{DIAL_CODES[c.iso]}
+          </span>
+          <Check
+            aria-hidden
+            className={cn("size-4 shrink-0 text-brand-secondary", !selected && "invisible")}
+          />
+        </button>
+      </li>
+    );
+  };
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -115,40 +201,33 @@ export function PhoneInput({
         )}
       </label>
       <input type="hidden" name={name} value={joined} />
-      <div dir="ltr" className="flex gap-2">
-        <div
+      <div ref={rootRef} dir="ltr" className="relative flex gap-2">
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={open ? listId : undefined}
+          aria-label={`${label}: +${dial}`}
+          onClick={() => setOpen((o) => !o)}
           className={cn(
             controlClasses,
-            "relative flex w-auto shrink-0 items-center gap-1.5 px-3",
-            "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand",
-            error && "ring-error_subtle",
+            "flex w-auto shrink-0 cursor-pointer items-center gap-1.5 px-3",
+            open && "ring-2 ring-brand",
+            error && !open && "ring-error_subtle",
           )}
         >
           <span aria-hidden className="text-lg leading-none">
             {flagEmoji(country)}
           </span>
-          <span aria-hidden className="tabular-nums">
-            +{dial}
-          </span>
-          <ChevronDown aria-hidden className="size-4 text-quaternary" />
-          <select
-            aria-label={`${label}: ${dial ? `+${dial}` : ""}`}
-            value={country}
-            onChange={(e) => update(e.target.value, rest)}
-            className="absolute inset-0 cursor-pointer appearance-none opacity-0"
-          >
-            {ready ? (
-              <>
-                {top.map(option)}
-                <option disabled>──────────</option>
-                {others.map(option)}
-              </>
-            ) : (
-              <option value={country}>{`${flagEmoji(country)} +${dial}`}</option>
-            )}
-          </select>
-        </div>
+          <span className="tabular-nums">+{dial}</span>
+          <ChevronDown
+            aria-hidden
+            className={cn("size-4 text-quaternary transition-transform", open && "rotate-180")}
+          />
+        </button>
         <input
+          ref={numberRef}
           id={id}
           type="tel"
           inputMode="tel"
@@ -162,6 +241,50 @@ export function PhoneInput({
           aria-describedby={describedBy}
           className={cn(controlClasses, "min-w-0 flex-1", controlClassName)}
         />
+        {open && (
+          <div
+            dir={dirOf(locale)}
+            className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-xl bg-primary shadow-lg ring-1 ring-secondary"
+          >
+            <div className="flex items-center gap-2 border-b border-secondary px-3.5">
+              <Search aria-hidden className="size-4 shrink-0 text-quaternary" />
+              {/* Not focused on open, so the phone keyboard only shows when tapped. */}
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t("Buscar país o prefijo")}
+                aria-label={t("Buscar país o prefijo")}
+                aria-controls={listId}
+                autoComplete="off"
+                enterKeyHint="search"
+                dir="auto"
+                className="h-11 min-w-0 flex-1 bg-transparent text-md text-primary outline-none placeholder:text-placeholder"
+              />
+            </div>
+            <ul
+              id={listId}
+              role="listbox"
+              aria-label={label}
+              className="max-h-[min(45vh,320px)] overflow-y-auto overscroll-contain py-1"
+            >
+              {shownTop.map(row)}
+              {shownTop.length > 0 && shownOthers.length > 0 && (
+                <li
+                  role="presentation"
+                  aria-hidden
+                  className="mx-3.5 my-1 border-t border-secondary"
+                />
+              )}
+              {shownOthers.map(row)}
+              {shownTop.length + shownOthers.length === 0 && (
+                <li className="px-3.5 py-3 text-sm text-tertiary" dir="auto">
+                  {t("No encontramos ese país.")}
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
       </div>
       {error ? (
         <p id={`${id}-error`} className="text-sm text-error-primary" role="alert">

@@ -892,4 +892,6 @@ export const fr: Dictionary = {
   Bizum: "Bizum",
   "Paga desde tu móvil. Eliges tarjeta o Bizum en el siguiente paso.":
     "Payez depuis votre téléphone. Vous choisissez carte ou Bizum à l'étape suivante.",
+  "Buscar país o prefijo": "Rechercher un pays ou un indicatif",
+  "No encontramos ese país.": "Nous ne trouvons pas ce pays.",
 };
