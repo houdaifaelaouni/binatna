@@ -169,7 +169,7 @@ export function PhoneInput({
           type="button"
           onClick={() => pick(c.iso)}
           className={cn(
-            "flex w-full items-center gap-3 px-3.5 py-2.5 text-start text-md text-primary",
+            "flex w-full items-center gap-2 px-3 py-2.5 text-start text-sm text-primary",
             "hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-none",
             selected && "bg-secondary",
           )}
@@ -177,7 +177,7 @@ export function PhoneInput({
           <span aria-hidden className="text-lg leading-none">
             {flagEmoji(c.iso)}
           </span>
-          <span className="min-w-0 flex-1 truncate">{c.name}</span>
+          <span className="min-w-0 flex-1 leading-snug">{c.name}</span>
           <span dir="ltr" className="text-tertiary tabular-nums">
             +{DIAL_CODES[c.iso]}
           </span>
@@ -244,9 +244,9 @@ export function PhoneInput({
         {open && (
           <div
             dir={dirOf(locale)}
-            className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-xl bg-primary shadow-lg ring-1 ring-secondary"
+            className="absolute top-full left-0 z-30 mt-2 w-1/2 min-w-[12.5rem] overflow-hidden rounded-xl bg-primary shadow-lg ring-1 ring-secondary"
           >
-            <div className="flex items-center gap-2 border-b border-secondary px-3.5">
+            <div className="flex items-center gap-2 border-b border-secondary px-3">
               <Search aria-hidden className="size-4 shrink-0 text-quaternary" />
               {/* Not focused on open, so the phone keyboard only shows when tapped. */}
               <input
@@ -259,7 +259,7 @@ export function PhoneInput({
                 autoComplete="off"
                 enterKeyHint="search"
                 dir="auto"
-                className="h-11 min-w-0 flex-1 bg-transparent text-md text-primary outline-none placeholder:text-placeholder"
+                className="h-11 min-w-0 flex-1 bg-transparent text-sm text-primary outline-none placeholder:text-placeholder"
               />
             </div>
             <ul
