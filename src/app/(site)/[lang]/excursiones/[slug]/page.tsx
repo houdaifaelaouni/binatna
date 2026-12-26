@@ -14,7 +14,12 @@ import { PhotoCards } from "@/components/tours/photo-cards";
 import { TourHero, loraVariable, serif } from "@/components/tours/tour-hero";
 import { TripRoute } from "@/components/tours/trip-route";
 import { Testimonials } from "@/components/home/testimonials";
-import { isGoogleReview, ratingSummary, tripReviewsFirst, uniqueReviews } from "@/lib/content/reviews";
+import {
+  isGoogleReview,
+  ratingSummary,
+  tripReviewsFirst,
+  uniqueReviews,
+} from "@/lib/content/reviews";
 import { getSiteSettings } from "@/lib/settings";
 import { PAYMENT_METHODS } from "@/lib/brand-assets";
 import { Reveal } from "@/components/motion/reveal";
