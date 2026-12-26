@@ -27,7 +27,26 @@ export function organizationJsonLd(s: SiteSettings): Json {
     description: site.tagline,
     telephone: s.phoneDisplay.replace(/\s/g, ""),
     ...(s.email ? { email: s.email } : {}),
-    areaServed: { "@type": "AdministrativeArea", name: "España" },
+    // City level only: the site never shows a street address (owner rule).
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Barcelona",
+      addressRegion: "Cataluña",
+      addressCountry: "ES",
+    },
+    // Coaches leave from Barcelona and Mataró; customers live all over Spain.
+    areaServed: [
+      { "@type": "City", name: "Barcelona" },
+      { "@type": "City", name: "Mataró" },
+      { "@type": "Country", name: "España" },
+    ],
+    // Contact is by WhatsApp message only (no calls).
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      url: s.whatsappHref,
+      availableLanguage: ["es", "ar", "fr", "en"],
+    },
     ...(sameAs.length ? { sameAs } : {}),
   };
 }
