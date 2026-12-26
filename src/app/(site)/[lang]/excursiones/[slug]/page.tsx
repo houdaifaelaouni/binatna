@@ -14,7 +14,7 @@ import { PhotoCards } from "@/components/tours/photo-cards";
 import { TourHero, loraVariable, serif } from "@/components/tours/tour-hero";
 import { TripRoute } from "@/components/tours/trip-route";
 import { Testimonials } from "@/components/home/testimonials";
-import { isGoogleReview, ratingSummary, uniqueReviews } from "@/lib/content/reviews";
+import { isGoogleReview, ratingSummary, tripReviewsFirst, uniqueReviews } from "@/lib/content/reviews";
 import { getSiteSettings } from "@/lib/settings";
 import { PAYMENT_METHODS } from "@/lib/brand-assets";
 import { Reveal } from "@/components/motion/reveal";
@@ -316,8 +316,8 @@ async function TourPageBody({
       </div>
 
       <Testimonials
-        reviews={uniqueReviews(googleReviews.filter((r) => r.tourId === tour.id))}
-        summary={ratingSummary(googleReviews)}
+        reviews={uniqueReviews(tripReviewsFirst(googleReviews, tour.id))}
+        summary={settings.googleRating ?? ratingSummary(googleReviews)}
         reviewUrl={settings.reviewUrl}
         locale={locale}
       />

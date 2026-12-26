@@ -66,6 +66,17 @@ const schema = z.object({
   verify_google: text(300),
   verify_bing: text(300),
   review_url: https,
+  google_rating: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? v.replace(",", ".") : ""))
+    .refine(
+      (v) => v === "" || (/^\d(\.\d)?$/.test(v) && +v >= 1 && +v <= 5),
+      "La nota de Google va de 1 a 5 (ej. 4,9).",
+    )
+    .transform((v) => (v ? Number(v) : null)),
+  google_count: stat,
   hero_image: https,
   stat_travellers: stat,
   stat_trips: stat,
@@ -112,6 +123,11 @@ export async function saveSettings(form: FormData) {
       value: { google: verificationCode(d.verify_google), bing: verificationCode(d.verify_bing) },
     },
     { key: "review_url", value: d.review_url ?? "" },
+    {
+      key: "google_rating",
+      value:
+        d.google_rating && d.google_count ? { rating: d.google_rating, count: d.google_count } : {},
+    },
     { key: "hero_image", value: d.hero_image ?? "" },
     {
       key: "community_stats",

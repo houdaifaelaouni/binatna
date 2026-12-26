@@ -46,6 +46,11 @@ export type SiteSettings = {
   verification: { google: string | null; bing: string | null };
   /** "Leave a review" link from Google Business Profile; the review email and QR point here. */
   reviewUrl: string | null;
+  /**
+   * The Google Business Profile's own score and number of reviews (typed by the owner in
+   * Ajustes), shown above the reviews. Null: computed from the reviews copied to the site.
+   */
+  googleRating: { rating: number; count: number } | null;
   /** Real community numbers typed by the owner (owner plan, stage 4). Null hides a figure. */
   stats: CommunityStats;
   /** Home hero photo chosen in Admin > Ajustes (https URL), or null for the built-in one. */
@@ -58,6 +63,16 @@ export type CommunityStats = {
   destinations: number | null;
   followers: number | null;
 };
+
+/** { rating: 4.9, count: 117 } from the settings row, or null when unset or out of range. */
+function googleRating(x: unknown): { rating: number; count: number } | null {
+  const r = (x ?? {}) as Record<string, unknown>;
+  const rating = Number(r.rating);
+  const n = Number(r.count);
+  if (!Number.isFinite(rating) || rating < 1 || rating > 5) return null;
+  if (!Number.isInteger(n) || n < 1) return null;
+  return { rating: Math.round(rating * 10) / 10, count: n };
+}
 
 const count = (x: unknown): number | null =>
   typeof x === "number" && Number.isInteger(x) && x > 0 ? x : null;
@@ -128,6 +143,7 @@ export function settingsFromRows(rows: { key: string; value: unknown }[]): SiteS
       bing: verificationCode((v.get("search_verification") as Record<string, unknown>)?.bing),
     },
     reviewUrl: /^https:\/\/\S+$/.test(str("review_url") ?? "") ? str("review_url") : null,
+    googleRating: googleRating(v.get("google_rating")),
     stats: {
       travellers: count(statsRaw.travellers),
       trips: count(statsRaw.trips),
