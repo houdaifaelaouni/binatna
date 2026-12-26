@@ -432,7 +432,15 @@ function GoogleWord({ className = "h-6" }: { className?: string }) {
   ];
   return (
     <svg aria-hidden viewBox="0 0 74 26" className={className + " w-auto"}>
-      <text x="0" y="20" fontSize="22" fontWeight="600" fontFamily="Arial, Helvetica, sans-serif">
+      <text
+        x="0"
+        y="20"
+        direction="ltr"
+        textAnchor="start"
+        fontSize="22"
+        fontWeight="600"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
         {letters.map(([l, c], i) => (
           <tspan key={i} fill={c}>
             {l}

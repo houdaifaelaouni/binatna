@@ -17,6 +17,20 @@ export function uniqueReviews<T extends { text: string }>(reviews: T[]): T[] {
   });
 }
 
+/**
+ * Every trip page shows all the Google reviews (owner, 2026-12-26), the ones about this trip
+ * first. A review about another trip never goes in front of it.
+ */
+export function tripReviewsFirst<T extends { tourId: string | null; displayOrder?: number | null }>(
+  reviews: T[],
+  tourId: string,
+): T[] {
+  const own = reviews
+    .filter((r) => r.tourId === tourId)
+    .map((r, i) => ({ ...r, displayOrder: -1000 + i }));
+  return [...own, ...reviews.filter((r) => r.tourId !== tourId)];
+}
+
 /** Average rating (one decimal, like Google shows it) and number of reviews. */
 export function ratingSummary(reviews: { rating: number | null }[]): {
   rating: number;
