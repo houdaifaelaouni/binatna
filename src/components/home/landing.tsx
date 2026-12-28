@@ -212,11 +212,20 @@ const TICKET_NOTCH_MASK = [
   "radial-gradient(circle 11px at 100% 9rem, #0000 98%, #000) right / 51% 100% no-repeat",
 ].join(", ");
 
+/** Cover photo -> zoomed-out copy for the "Próxima salida" ticket card. */
+const TICKET_PHOTOS: Record<string, string> = {
+  "/photos/andorra-nieve/nueva-portada.webp": "/photos/andorra-nieve/nueva-portada-tarjeta.webp",
+};
+
 function NextTripCard({ next, locale }: { next: NonNullable<NextTrip>; locale: Locale }) {
   const t = createT(locale);
   const { tour, departure } = next;
   const date = dateParts(departure.startsAt, locale);
-  const photo = tour.image ?? tour.gallery?.[0] ?? null;
+  const cover = tour.image ?? tour.gallery?.[0] ?? null;
+  // A wide, zoomed-out copy for this short ticket frame, when a cover's
+  // group would be cut off by the crop (frame and layout unchanged).
+  const photo =
+    cover && TICKET_PHOTOS[cover.url] ? { ...cover, url: TICKET_PHOTOS[cover.url] } : cover;
   return (
     // Drop shadow lives on the wrapper: the notch mask would clip a box-shadow.
     <TicketMotion className="relative z-10 w-full max-w-md drop-shadow-[0_10px_18px_rgb(0_0_0/0.22)] lg:w-[360px]">
