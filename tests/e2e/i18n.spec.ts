@@ -31,6 +31,8 @@ test.describe("languages", () => {
     await expect(
       page.getByRole("button", { name: "Réserver une place", exact: true }),
     ).toBeVisible();
+    // With two or more open dates nothing is pre-selected: pick one first.
+    await page.locator("label:has(input[name=salida]:not([disabled]))").last().click();
     await page.getByRole("button", { name: "Réserver une place", exact: true }).click();
     await page.waitForURL(/\/fr\/reservar\?/);
     await expect(page.getByRole("heading", { name: "Finaliser la commande" })).toBeVisible();
