@@ -15,7 +15,7 @@ import type { PaymentProvider } from "@/lib/payments/config";
 import { FormCard, PaymentMethodCard } from "./checkout-ui";
 import { DepositLines } from "./deposit-lines";
 import { depositDue } from "@/lib/booking/quote";
-import { pickupSiteLabel } from "@/lib/booking/pickup";
+import { pickupLabel } from "@/lib/booking/pickup";
 import { CompanionFields } from "./companion-fields";
 
 export function CheckoutForm({
@@ -147,7 +147,7 @@ export function CheckoutForm({
                       }
                       className="mt-1 size-4 accent-brand-600"
                     />
-                    <span className="text-sm text-primary">{pickupSiteLabel(point)}</span>
+                    <span className="text-sm text-primary">{pickupLabel(point)}</span>
                   </label>
                 ))}
               </div>

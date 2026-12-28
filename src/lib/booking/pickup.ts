@@ -8,30 +8,13 @@
  */
 
 const LINK = /https:\/\/\S+/;
-/**
- * Ticket-only detail in square brackets, e.g. "Estación del Norte [andén 1]"
- * (owner 2026-12-28): tickets, emails and staff lists show it, the public
- * trip page and checkout don't.
- */
-const TICKET_ONLY = /\s*\[([^\]]*)\]/g;
 
-function withoutLink(point: string): string {
+/** The line as customers read it: without the map link. */
+export function pickupLabel(point: string): string {
   return point
     .replace(LINK, "")
     .replace(/(\s*·\s*)+$/, "")
     .trim();
-}
-
-/** The line as the customer's ticket reads it: without the map link, with any [detail] as ", detail". */
-export function pickupLabel(point: string): string {
-  return withoutLink(point).replace(TICKET_ONLY, (_, detail: string) =>
-    detail.trim() ? `, ${detail.trim()}` : "",
-  );
-}
-
-/** The line as the public site shows it: without the map link or any [ticket-only] detail. */
-export function pickupSiteLabel(point: string): string {
-  return withoutLink(point).replace(TICKET_ONLY, "").replace(/\s+·/g, " ·").trim();
 }
 
 const TIME = /\b([01]?\d|2[0-3])[:.h]([0-5]\d)\b/;
@@ -67,7 +50,7 @@ export function pickupStartsAt(startsAt: string, point: string | null | undefine
 export function pickupMapUrl(point: string): string {
   const link = point.match(LINK)?.[0];
   if (link) return link;
-  const place = pickupSiteLabel(point)
+  const place = pickupLabel(point)
     .replace(TIME, "")
     .replace(/(\s*·\s*)+/g, " · ")
     .replace(/^\s*·\s*|\s*·\s*$/g, "")
@@ -118,7 +101,7 @@ export function departureCities(tour: {
   fallbackMapUrl: string;
 }): DepartureCity[] {
   const stops: DepartureStop[] = tour.pickupPoints.map((line) => {
-    const parts = pickupSiteLabel(line)
+    const parts = pickupLabel(line)
       .split("·")
       .map((p) => p.trim())
       .filter(Boolean);
