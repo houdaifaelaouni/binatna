@@ -143,8 +143,7 @@ describe("departureCities", () => {
 });
 
 describe("ticket-only [detail]", () => {
-  const line =
-    "Barcelona · 08:00 · Estación del Norte [andén 1] · https://maps.app.goo.gl/x";
+  const line = "Barcelona · 08:00 · Estación del Norte [andén 1] · https://maps.app.goo.gl/x";
 
   it("shows the detail on tickets and emails", () => {
     expect(pickupLabel(line)).toBe("Barcelona · 08:00 · Estación del Norte, andén 1");
@@ -159,6 +158,10 @@ describe("ticket-only [detail]", () => {
       fallbackPoint: "",
       fallbackMapUrl: "",
     });
-    expect(c.stops[0]).toMatchObject({ city: "Barcelona", time: "08:00", place: "Estación del Norte" });
+    expect(c.stops[0]).toMatchObject({
+      city: "Barcelona",
+      time: "08:00",
+      place: "Estación del Norte",
+    });
   });
 });
