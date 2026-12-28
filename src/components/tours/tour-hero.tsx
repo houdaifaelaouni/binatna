@@ -84,9 +84,11 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
         fmtAt(d.startsAt, { month: "numeric", year: "numeric" }) ===
         dateFmt({ month: "numeric", year: "numeric" }),
     );
-  const badgeDay = oneMonth
-    ? badgeDates.map((d) => fmtAt(d.startsAt, { day: "numeric" })).join(" · ")
-    : dateFmt({ day: "numeric" });
+  const badgeDay = !next
+    ? ""
+    : oneMonth
+      ? badgeDates.map((d) => fmtAt(d.startsAt, { day: "numeric" })).join(" · ")
+      : dateFmt({ day: "numeric" });
 
   const facts = [
     {
