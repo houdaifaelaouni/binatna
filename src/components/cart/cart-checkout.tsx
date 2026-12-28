@@ -16,7 +16,7 @@ import { cartTotal, useCartLines } from "./use-cart-lines";
 import { FormCard, PaymentMethodCard } from "@/components/booking/checkout-ui";
 import type { PaymentProvider } from "@/lib/payments/config";
 import { CompanionFields } from "@/components/booking/companion-fields";
-import { pickupLabel } from "@/lib/booking/pickup";
+import { pickupSiteLabel } from "@/lib/booking/pickup";
 
 export function CartCheckout({
   provider,
@@ -140,7 +140,7 @@ export function CartCheckout({
                           defaultChecked={l.pickupPoints.length === 1 && i === 0}
                           className="mt-1 size-4 accent-brand-600"
                         />
-                        <span className="text-sm text-primary">{pickupLabel(point)}</span>
+                        <span className="text-sm text-primary">{pickupSiteLabel(point)}</span>
                       </label>
                     ))}
                   </div>

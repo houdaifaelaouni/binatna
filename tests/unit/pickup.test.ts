@@ -4,6 +4,7 @@ import {
   pickupMapUrl,
   pickupMinutes,
   pickupPlace,
+  pickupSiteLabel,
   pickupStartsAt,
   departureCities,
 } from "@/lib/booking/pickup";
@@ -138,5 +139,26 @@ describe("departureCities", () => {
         { place: "Parada al lado de Plaça de Catalunya", mapUrl: "https://maps.app.goo.gl/x" },
       ],
     });
+  });
+});
+
+describe("ticket-only [detail]", () => {
+  const line =
+    "Barcelona · 08:00 · Estación del Norte [andén 1] · https://maps.app.goo.gl/x";
+
+  it("shows the detail on tickets and emails", () => {
+    expect(pickupLabel(line)).toBe("Barcelona · 08:00 · Estación del Norte, andén 1");
+  });
+
+  it("hides the detail on the public site", () => {
+    expect(pickupSiteLabel(line)).toBe("Barcelona · 08:00 · Estación del Norte");
+    const [c] = departureCities({
+      pickupPoints: [line],
+      meetingPoint: null,
+      mapUrl: null,
+      fallbackPoint: "",
+      fallbackMapUrl: "",
+    });
+    expect(c.stops[0]).toMatchObject({ city: "Barcelona", time: "08:00", place: "Estación del Norte" });
   });
 });
