@@ -31,12 +31,14 @@ export function llmsTourLine(t: TourSummary, base: string): string {
       parts.push(
         `Pago: ${euros(next.depositCents)} online al reservar y ${euros(next.priceCents - next.depositCents)} en efectivo al subir al autocar.`,
       );
-    // A date with its own boarding points (e.g. Pas de la Casa 3 Jan 2027 leaves
-    // from Estación del Norte) says so; the line goes away once that date has passed.
-    const own = (next.pickupPoints ?? []).map(pickupLabel);
-    const usual = (t.pickupPoints ?? []).map(pickupLabel);
-    if (own.length && own.join("|") !== usual.join("|"))
-      parts.push(`Salida de esta fecha: ${own.join(" / ")}.`);
+    // The next date's boarding points (its own, else the trip's) are spelled out
+    // when Barcelona is not the usual Plaça de Catalunya stop of the line above
+    // (e.g. Pas de la Casa 3 Jan 2027 leaves from Estación del Norte, andén 1).
+    const points = (next.pickupPoints?.length ? next.pickupPoints : (t.pickupPoints ?? [])).map(
+      pickupLabel,
+    );
+    if (points.length && !points.some((p) => /pla[çc]a de catalunya/i.test(p)))
+      parts.push(`Salida de esta fecha: ${points.join(" / ")}.`);
   } else {
     parts.push("Próximas fechas muy pronto.");
   }

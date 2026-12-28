@@ -62,9 +62,12 @@ describe("llms.txt lines", () => {
     expect(line.match(/Próximas fechas muy pronto/g)).toHaveLength(1);
     expect(line).not.toContain("Próxima salida");
   });
-  it("names a date's own boarding points only when they differ from the trip's", () => {
+  it("spells out the next date's boarding points when Barcelona is not Plaça de Catalunya", () => {
     const usual = [
       "Barcelona · 08:00 · Parada al lado de Plaça de Catalunya · https://maps.app.goo.gl/a",
+    ];
+    const moved = [
+      "Barcelona · 08:00 · Estación del Norte, andén 1 · https://www.google.com/maps/x",
     ];
     const dep = (pickupPoints?: string[]) => ({
       id: "c",
@@ -75,23 +78,12 @@ describe("llms.txt lines", () => {
       status: "open" as const,
       ...(pickupPoints ? { pickupPoints } : {}),
     });
-    const moved = llmsTourLine(
-      tour({
-        pickupPoints: usual,
-        departures: [
-          dep(["Barcelona · 08:00 · Estación del Norte, andén 1 · https://www.google.com/maps/x"]),
-        ],
-      }),
-      "https://x",
-    );
-    expect(moved).toContain(
-      "Salida de esta fecha: Barcelona · 08:00 · Estación del Norte, andén 1.",
-    );
-    expect(moved).not.toContain("google.com");
-    const same = llmsTourLine(tour({ pickupPoints: usual, departures: [dep(usual)] }), "https://x");
+    const own = llmsTourLine(tour({ pickupPoints: usual, departures: [dep(moved)] }), "https://x");
+    expect(own).toContain("Salida de esta fecha: Barcelona · 08:00 · Estación del Norte, andén 1.");
+    expect(own).not.toContain("google.com");
+    const trip = llmsTourLine(tour({ pickupPoints: moved, departures: [dep()] }), "https://x");
+    expect(trip).toContain("Estación del Norte, andén 1");
+    const same = llmsTourLine(tour({ pickupPoints: usual, departures: [dep()] }), "https://x");
     expect(same).not.toContain("Salida de esta fecha");
-    expect(
-      llmsTourLine(tour({ pickupPoints: usual, departures: [dep()] }), "https://x"),
-    ).not.toContain("Salida de esta fecha");
   });
 });
