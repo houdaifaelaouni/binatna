@@ -214,7 +214,7 @@ const TICKET_NOTCH_MASK = [
 
 /** Cover photo -> zoomed-out copy for the "Próxima salida" ticket card. */
 const TICKET_PHOTOS: Record<string, string> = {
-  "/photos/andorra-nieve/nueva-portada.webp": "/photos/andorra-nieve/nueva-portada-tarjeta.webp",
+  "/photos/andorra-nieve/nueva-portada.webp": "/photos/andorra-nieve/tarjeta-inicio-andorra.webp",
 };
 
 function NextTripCard({ next, locale }: { next: NonNullable<NextTrip>; locale: Locale }) {
