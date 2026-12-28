@@ -1,3 +1,4 @@
+import { pickupLabel } from "@/lib/booking/pickup";
 import type { TourSummary } from "@/lib/tours/types";
 
 /** Every trip leaves from these two stops (owner, 2026-12-23); times are on each trip page. */
@@ -30,6 +31,12 @@ export function llmsTourLine(t: TourSummary, base: string): string {
       parts.push(
         `Pago: ${euros(next.depositCents)} online al reservar y ${euros(next.priceCents - next.depositCents)} en efectivo al subir al autocar.`,
       );
+    // A date with its own boarding points (e.g. Pas de la Casa 3 Jan 2027 leaves
+    // from Estación del Norte) says so; the line goes away once that date has passed.
+    const own = (next.pickupPoints ?? []).map(pickupLabel);
+    const usual = (t.pickupPoints ?? []).map(pickupLabel);
+    if (own.length && own.join("|") !== usual.join("|"))
+      parts.push(`Salida de esta fecha: ${own.join(" / ")}.`);
   } else {
     parts.push("Próximas fechas muy pronto.");
   }

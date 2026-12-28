@@ -62,4 +62,28 @@ describe("llms.txt lines", () => {
     expect(line.match(/Próximas fechas muy pronto/g)).toHaveLength(1);
     expect(line).not.toContain("Próxima salida");
   });
+  it("names a date's own boarding points only when they differ from the trip's", () => {
+    const usual = ["Barcelona · 08:00 · Parada al lado de Plaça de Catalunya · https://maps.app.goo.gl/a"];
+    const dep = (pickupPoints?: string[]) => ({
+      id: "c",
+      startsAt: "2027-01-03T07:00:00Z",
+      endsAt: null,
+      seatsLeft: 10,
+      priceCents: 3600,
+      status: "open" as const,
+      ...(pickupPoints ? { pickupPoints } : {}),
+    });
+    const moved = llmsTourLine(
+      tour({
+        pickupPoints: usual,
+        departures: [dep(["Barcelona · 08:00 · Estación del Norte, andén 1 · https://www.google.com/maps/x"])],
+      }),
+      "https://x",
+    );
+    expect(moved).toContain("Salida de esta fecha: Barcelona · 08:00 · Estación del Norte, andén 1.");
+    expect(moved).not.toContain("google.com");
+    const same = llmsTourLine(tour({ pickupPoints: usual, departures: [dep(usual)] }), "https://x");
+    expect(same).not.toContain("Salida de esta fecha");
+    expect(llmsTourLine(tour({ pickupPoints: usual, departures: [dep()] }), "https://x")).not.toContain("Salida de esta fecha");
+  });
 });
