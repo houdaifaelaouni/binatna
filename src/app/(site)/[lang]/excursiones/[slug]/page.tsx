@@ -139,7 +139,7 @@ async function TourPageBody({
           {photos.length > 0 && (
             <section
               aria-labelledby="vivir-heading"
-              className="min-w-0 pt-12 pb-4 md:pt-[72px] lg:col-start-1 lg:row-start-1"
+              className="order-1 min-w-0 pt-12 pb-4 md:pt-[72px] lg:order-none lg:col-start-1 lg:row-start-1"
             >
               <p className="text-[13px] font-bold tracking-[0.14em] text-[#0072A8] uppercase">
                 {t("Qué vas a vivir")}
@@ -159,7 +159,7 @@ async function TourPageBody({
           <aside
             id="reservar"
             aria-label={t("Reserva")}
-            className="mt-10 min-w-0 scroll-mt-24 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[72px] lg:self-start"
+            className="order-3 mt-10 min-w-0 scroll-mt-24 lg:order-none lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[72px] lg:self-start"
           >
             {past ? (
               <PastTripPanel tour={tour} locale={locale} />
@@ -168,8 +168,10 @@ async function TourPageBody({
             )}
           </aside>
 
-          <div className="min-w-0 divide-y divide-secondary pt-4 lg:col-start-1 lg:row-start-2">
-            <Section title={t("Programa del viaje")}>
+          {/* Owner 2026-12-28: on phones the full programme comes first, then the
+              date choice, then the rest (display:contents lets the grid reorder them). */}
+          <div className="contents divide-y divide-secondary lg:block lg:min-w-0 lg:pt-4 lg:col-start-1 lg:row-start-2 [&>*]:order-4 lg:[&>*]:order-none">
+            <Section title={t("Programa del viaje")} className="!order-2 lg:!order-none">
               <TripRoute
                 stops={tour.itinerary}
                 fallback={tour.area ?? tour.title}
@@ -348,9 +350,17 @@ async function TourPageBody({
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  title,
+  children,
+  className = "",
+}: {
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <section className="py-8">
+    <section className={`py-8 ${className}`}>
       <h2 className="mb-5 text-xl font-semibold text-primary">{title}</h2>
       {children}
     </section>
