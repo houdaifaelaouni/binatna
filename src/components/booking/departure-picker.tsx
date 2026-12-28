@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "@/components/i18n/link";
 import { AddToCartButton } from "@/components/cart/add-to-cart-button";
 import { buttonClasses } from "@/components/ui/button";
@@ -35,21 +35,63 @@ export function DeparturePicker({
 }) {
   const t = useT();
   const locale = useLocale();
-  const firstOpen = departures.find((d) => d.status === "open" && d.seatsLeft > 0);
-  const [selected, setSelected] = useState(firstOpen?.id ?? "");
+  const open = departures.filter((d) => d.status === "open" && d.seatsLeft > 0);
+  const firstOpen = open[0];
+  // Owner 2026-12-28: never pick a date for the customer. Only a trip with a
+  // single open date starts selected; with two or more, the customer chooses
+  // (or the date they clicked elsewhere on the site arrives as ?salida=).
+  const [selected, setSelected] = useState(open.length === 1 ? open[0]!.id : "");
+  const [missing, setMissing] = useState(false);
+  const listRef = useRef<HTMLFieldSetElement>(null);
   const [travellers, setTravellers] = useState(1);
   const current = departures.find((d) => d.id === selected);
   const maxForSelected = Math.min(current?.seatsLeft ?? MAX_TRAVELLERS, MAX_TRAVELLERS);
 
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("salida");
+    const hit = wanted ? open.find((d) => d.id === wanted) : undefined;
+    if (hit) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is only readable after mount
+      setSelected(hit.id);
+      setTravellers((n) => Math.min(n, Math.min(hit.seatsLeft, MAX_TRAVELLERS)));
+    }
+    // Run once on mount: the URL is the only input.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const choose = (d: Departure) => {
     setSelected(d.id);
+    setMissing(false);
     setTravellers((n) => Math.min(n, Math.min(d.seatsLeft, MAX_TRAVELLERS)));
   };
 
   return (
-    <form action={localizePath("/reservar", locale)} method="get" className="mt-4">
-      <fieldset>
+    <form
+      action={localizePath("/reservar", locale)}
+      method="get"
+      className="mt-4"
+      onSubmit={(e) => {
+        if (current) return;
+        e.preventDefault();
+        setMissing(true);
+        listRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }}
+    >
+      <fieldset ref={listRef}>
         <legend className="text-md font-semibold text-primary">{t("Elige fecha")}</legend>
+        {open.length > 1 && (
+          <p
+            className={cn(
+              "mt-1 text-sm",
+              missing ? "font-semibold text-error-primary" : "text-tertiary",
+            )}
+            aria-live="polite"
+          >
+            {missing
+              ? t("Elige una fecha para continuar.")
+              : t("Hay {n} fechas disponibles. Elige la tuya.", { n: open.length })}
+          </p>
+        )}
         <ul className="mt-3 space-y-2">
           {departures.map((d) => {
             const soldOut = d.status !== "open" || d.seatsLeft === 0;
@@ -69,6 +111,12 @@ export function DeparturePicker({
                     name="salida"
                     value={d.id}
                     disabled={soldOut}
+                    required
+                    onInvalid={(e) => {
+                      // Our own message replaces the browser bubble.
+                      e.preventDefault();
+                      setMissing(true);
+                    }}
                     checked={selected === d.id}
                     onChange={() => choose(d)}
                     className="sr-only"

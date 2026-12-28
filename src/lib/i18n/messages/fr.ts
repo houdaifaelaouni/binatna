@@ -330,6 +330,9 @@ export const fr: Dictionary = {
   "El carrito admite hasta 6 excursiones distintas. Paga o quita alguna primero.":
     "Le panier accepte jusqu'à 6 excursions différentes. Payez-en ou retirez-en une d'abord.",
   "Elige fecha": "Choisissez une date",
+  "Elige una fecha para continuar.": "Choisissez une date pour continuer.",
+  "Hay {n} fechas disponibles. Elige la tuya.":
+    "Il y a {n} dates disponibles. Choisissez la vôtre.",
   "¡Quedan {n}!": "Plus que {n} !",
   "Quedan {n} plazas": "Plus que {n} places",
   "{n} plazas": "{n} places",

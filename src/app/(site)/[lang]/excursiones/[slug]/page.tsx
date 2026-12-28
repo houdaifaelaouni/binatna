@@ -27,7 +27,7 @@ import { departureCities } from "@/lib/booking/pickup";
 import { createT } from "@/lib/i18n/translate";
 import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n/config";
-import { formatDateLong, formatPrice, formatTime } from "@/lib/tours/format";
+import { formatDateList, formatDateLong, formatPrice, formatTime } from "@/lib/tours/format";
 import { getLiveDepartures } from "@/lib/booking/queries";
 import { getPublishedTours, getTourBySlug, getTourSlugs, relatedTours } from "@/lib/tours/queries";
 import type { TourDetail } from "@/lib/tours/types";
@@ -420,6 +420,7 @@ function List({
 function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   const t = createT(locale);
   const next = tour.departures.find((d) => d.status === "open") ?? null;
+  const openDates = tour.departures.filter((d) => d.status === "open" && d.seatsLeft > 0);
   const price = next?.priceCents ?? tour.priceFromCents;
   return (
     <div
@@ -438,7 +439,14 @@ function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }
               {formatPrice(price, locale)}
             </b>
             <small className="block truncate text-[12px] leading-tight text-[#545E67] first-letter:uppercase">
-              {next ? formatDateLong(next.startsAt, locale) : t("por persona")}
+              {openDates.length > 1
+                ? formatDateList(
+                    openDates.map((d) => d.startsAt),
+                    locale,
+                  )
+                : next
+                  ? formatDateLong(next.startsAt, locale)
+                  : t("por persona")}
             </small>
           </p>
         ) : (

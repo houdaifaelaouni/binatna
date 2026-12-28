@@ -41,6 +41,12 @@ export function formatDateShort(iso: string, locale: Locale = "es"): string {
   }).format(new Date(iso));
 }
 
+/** "sáb, 2 ene · dom, 3 ene": every open date, so no single date looks like the only one. */
+export function formatDateList(isos: string[], locale: Locale = "es"): string {
+  const shown = isos.slice(0, 3).map((iso) => formatDateShort(iso, locale));
+  return isos.length > 3 ? `${shown.join(" · ")} · +${isos.length - 3}` : shown.join(" · ");
+}
+
 /**
  * A departure whose time is not fixed yet (owner 2026-12-28: "remove the
  * departure times until I give them to you") is saved with its start at

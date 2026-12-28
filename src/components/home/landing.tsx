@@ -73,7 +73,7 @@ export function AnnouncementBar({ next, locale }: { next: NextTrip; locale: Loca
           </span>
         )}
         <Link
-          href={`/excursiones/${tour.slug}`}
+          href={`/excursiones/${tour.slug}?salida=${departure.id}#reservar`}
           className="inline-flex items-center gap-1 font-semibold underline underline-offset-2 hover:text-brand-secondary_hover"
         >
           {t("Reservar plaza")}
@@ -221,7 +221,7 @@ function NextTripCard({ next, locale }: { next: NonNullable<NextTrip>; locale: L
     // Drop shadow lives on the wrapper: the notch mask would clip a box-shadow.
     <TicketMotion className="relative z-10 w-full max-w-md drop-shadow-[0_10px_18px_rgb(0_0_0/0.22)] lg:w-[360px]">
       <Link
-        href={`/excursiones/${tour.slug}`}
+        href={`/excursiones/${tour.slug}?salida=${departure.id}#reservar`}
         className="group block overflow-hidden rounded-2xl bg-primary text-primary"
         style={{ mask: TICKET_NOTCH_MASK, WebkitMask: TICKET_NOTCH_MASK }}
       >

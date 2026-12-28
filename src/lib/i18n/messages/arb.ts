@@ -277,6 +277,8 @@ export const arb: Dictionary = {
   "Tarjeta de crédito o débito": "بطاقة ائتمان أو بطاقة بنكية",
   "Pago con tarjeta no disponible ahora mismo": "الدفع بالبطاقة غير متاح حالياً",
   "Elige fecha": "اختر التاريخ",
+  "Elige una fecha para continuar.": "اختر تاريخاً للمتابعة.",
+  "Hay {n} fechas disponibles. Elige la tuya.": "تتوفر {n} تواريخ. اختر التاريخ المناسب لك.",
   Completo: "مكتمل",
   "¡Quedan {n}!": "بقي {n}!",
   "Quedan {n} plazas": "بقيت {n} مقاعد",

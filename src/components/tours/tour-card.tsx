@@ -46,7 +46,10 @@ export function TourCard({
   // No upcoming departure: a trip we already did (programme + price only).
   const past = !departure && tour.departures.length === 0;
   const price = next?.priceCents ?? tour.priceFromCents;
-  const href = `/excursiones/${tour.slug}`;
+  // A card for one specific date opens the trip with that date already chosen.
+  const href = departure
+    ? `/excursiones/${tour.slug}?salida=${departure.id}#reservar`
+    : `/excursiones/${tour.slug}`;
   const fewSeats = next !== null && next.seatsLeft > 0 && next.seatsLeft <= 10;
   const minutes = tour.durationMinutes ?? (next ? departureMinutes(next) : null);
 
