@@ -41,8 +41,29 @@ export function formatDateShort(iso: string, locale: Locale = "es"): string {
   }).format(new Date(iso));
 }
 
-/** "08:00" */
+/**
+ * A departure whose time is not fixed yet (owner 2026-12-28: "remove the
+ * departure times until I give them to you") is saved with its start at
+ * second :01 (e.g. 09:00:01). Every place that prints the time then shows
+ * "por confirmar" instead of 09:00; setting the real time (seconds :00) in
+ * the admin brings the time back everywhere.
+ */
+export function isTimeTbc(iso: string): boolean {
+  const d = new Date(iso);
+  return d.getUTCSeconds() === 1 && d.getUTCMilliseconds() === 0;
+}
+
+const TIME_TBC: Record<Locale, string> = {
+  es: "hora por confirmar",
+  ar: "الساعة باقي ما تأكدات",
+  arb: "الساعة لم تُحدَّد بعد",
+  fr: "heure à confirmer",
+  en: "time to be confirmed",
+};
+
+/** "08:00", or "hora por confirmar" for a time that is not fixed yet. */
 export function formatTime(iso: string, locale: Locale = "es"): string {
+  if (isTimeTbc(iso)) return TIME_TBC[locale];
   return new Intl.DateTimeFormat(INTL[locale], {
     hour: "2-digit",
     minute: "2-digit",

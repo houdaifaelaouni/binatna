@@ -23,6 +23,7 @@ import {
   formatDuration,
   formatPrice,
   formatTime,
+  isTimeTbc,
 } from "@/lib/tours/format";
 import { site } from "@/lib/site";
 import { departureCities } from "@/lib/booking/pickup";
@@ -83,9 +84,12 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
     },
     next && {
       icon: Clock,
-      label: next.endsAt
-        ? `${formatTime(next.startsAt, locale)} – ${formatTime(next.endsAt, locale)} h`
-        : t("Salida {time}", { time: formatTime(next.startsAt, locale) }),
+      label:
+        next.endsAt && isTimeTbc(next.startsAt)
+          ? `${formatTime(next.startsAt, locale)} · ${t("regreso aprox. {time}", { time: formatTime(next.endsAt, locale) })}`
+          : next.endsAt
+            ? `${formatTime(next.startsAt, locale)} – ${formatTime(next.endsAt, locale)} h`
+            : t("Salida {time}", { time: formatTime(next.startsAt, locale) }),
     },
     !next?.endsAt && minutes ? { icon: Timer, label: formatDuration(minutes) } : null,
     tour.difficulty ? { icon: Mountain, label: t(tour.difficulty) } : null,
