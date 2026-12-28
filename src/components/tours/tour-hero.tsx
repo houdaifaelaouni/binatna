@@ -20,6 +20,7 @@ import type { Locale } from "@/lib/i18n/config";
 import {
   departureMinutes,
   formatDateLong,
+  formatDateList,
   formatDuration,
   formatPrice,
   formatTime,
@@ -53,7 +54,8 @@ function splitTitle(title: string): [string, string | null] {
 
 export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   const t = createT(locale);
-  const next = tour.departures.find((d) => d.status === "open" && d.seatsLeft > 0) ?? null;
+  const openDates = tour.departures.filter((d) => d.status === "open" && d.seatsLeft > 0);
+  const next = openDates[0] ?? null;
   const [head, tail] = splitTitle(tour.title);
   const cover = tour.image ?? tour.images[0] ?? null;
   const price = next?.priceCents ?? tour.priceFromCents;
@@ -70,14 +72,34 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
     "\u0000",
   );
   const andWord = t("{a} y {b}", { a: "\u0000", b: "\u0000" }).split("\u0000")[1] ?? " y ";
-  const dateFmt = (opts: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale, { ...opts, timeZone: TZ }).format(new Date(next!.startsAt));
+  const fmtAt = (iso: string, opts: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(locale, { ...opts, timeZone: TZ }).format(new Date(iso));
+  const dateFmt = (opts: Intl.DateTimeFormatOptions) => fmtAt(next!.startsAt, opts);
+  // Two or more open dates: the badge names them all ("2 · 3 ENE"), never only the nearest.
+  const badgeDates = openDates.slice(0, 3);
+  const oneMonth =
+    badgeDates.length > 1 &&
+    badgeDates.every(
+      (d) =>
+        fmtAt(d.startsAt, { month: "numeric", year: "numeric" }) ===
+        dateFmt({ month: "numeric", year: "numeric" }),
+    );
+  const badgeDay = !next
+    ? ""
+    : oneMonth
+      ? badgeDates.map((d) => fmtAt(d.startsAt, { day: "numeric" })).join(" · ")
+      : dateFmt({ day: "numeric" });
 
   const facts = [
     {
       icon: CalendarDays,
       label: next
-        ? formatDateLong(next.startsAt, locale)
+        ? openDates.length > 1
+          ? formatDateList(
+              openDates.map((d) => d.startsAt),
+              locale,
+            )
+          : formatDateLong(next.startsAt, locale)
         : tour.departures.length === 0
           ? t("Viaje ya realizado")
           : t("Nuevas fechas próximamente"),
@@ -136,9 +158,7 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
             <figcaption
               className={`${serif} absolute top-5 end-5 z-[3] flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#0F172A] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-auto lg:end-auto lg:bottom-12 lg:-start-6 lg:rounded-[20px] lg:px-[18px] lg:py-3.5`}
             >
-              <span className="text-[32px] leading-none font-bold lg:text-[42px]">
-                {dateFmt({ day: "numeric" })}
-              </span>
+              <span className="text-[32px] leading-none font-bold lg:text-[42px]">{badgeDay}</span>
               <span className="font-sans text-[11px] leading-tight font-bold tracking-[0.1em] uppercase lg:text-[12px]">
                 {dateFmt({ month: "short" }).replace(".", "")}
                 <br />

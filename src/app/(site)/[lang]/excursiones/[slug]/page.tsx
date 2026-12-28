@@ -27,7 +27,7 @@ import { departureCities } from "@/lib/booking/pickup";
 import { createT } from "@/lib/i18n/translate";
 import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n/config";
-import { formatDateLong, formatPrice, formatTime } from "@/lib/tours/format";
+import { formatDateList, formatDateLong, formatPrice, formatTime } from "@/lib/tours/format";
 import { getLiveDepartures } from "@/lib/booking/queries";
 import { getPublishedTours, getTourBySlug, getTourSlugs, relatedTours } from "@/lib/tours/queries";
 import type { TourDetail } from "@/lib/tours/types";
@@ -97,6 +97,10 @@ async function TourPageBody({
   // A trip with no upcoming departure is shown as a past trip: programme and
   // price only, no booking or contact buttons (owner, 2026-12-13).
   const past = tour.departures.length === 0;
+  // Owner 2026-12-28: only a trip with two or more open dates moves the date
+  // choice below the programme on phones; one-date trips keep their layout.
+  const manyDates =
+    tour.departures.filter((d) => d.status === "open" && d.seatsLeft > 0).length > 1;
   const cities = departureCities({
     pickupPoints: tour.pickupPoints,
     meetingPoint: tour.meetingPoint,
@@ -139,7 +143,7 @@ async function TourPageBody({
           {photos.length > 0 && (
             <section
               aria-labelledby="vivir-heading"
-              className="min-w-0 pt-12 pb-4 md:pt-[72px] lg:col-start-1 lg:row-start-1"
+              className={`${manyDates ? "order-1 lg:order-none" : ""} min-w-0 pt-12 pb-4 md:pt-[72px] lg:col-start-1 lg:row-start-1`}
             >
               <p className="text-[13px] font-bold tracking-[0.14em] text-[#0072A8] uppercase">
                 {t("Qué vas a vivir")}
@@ -159,7 +163,7 @@ async function TourPageBody({
           <aside
             id="reservar"
             aria-label={t("Reserva")}
-            className="mt-10 min-w-0 scroll-mt-24 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[72px] lg:self-start"
+            className={`${manyDates ? "order-3 lg:order-none" : ""} mt-10 min-w-0 scroll-mt-24 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[72px] lg:self-start`}
           >
             {past ? (
               <PastTripPanel tour={tour} locale={locale} />
@@ -168,8 +172,19 @@ async function TourPageBody({
             )}
           </aside>
 
-          <div className="min-w-0 divide-y divide-secondary pt-4 lg:col-start-1 lg:row-start-2">
-            <Section title={t("Programa del viaje")}>
+          {/* Two or more dates: on phones the full programme comes first, then the
+              date choice, then the rest (display:contents lets the grid reorder them). */}
+          <div
+            className={
+              manyDates
+                ? "contents divide-y divide-secondary lg:col-start-1 lg:row-start-2 lg:block lg:min-w-0 lg:pt-4 [&>*]:order-4 lg:[&>*]:order-none"
+                : "min-w-0 divide-y divide-secondary pt-4 lg:col-start-1 lg:row-start-2"
+            }
+          >
+            <Section
+              title={t("Programa del viaje")}
+              className={manyDates ? "!order-2 lg:!order-none" : ""}
+            >
               <TripRoute
                 stops={tour.itinerary}
                 fallback={tour.area ?? tour.title}
@@ -348,9 +363,17 @@ async function TourPageBody({
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  title,
+  children,
+  className = "",
+}: {
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <section className="py-8">
+    <section className={`py-8 ${className}`}>
       <h2 className="mb-5 text-xl font-semibold text-primary">{title}</h2>
       {children}
     </section>
@@ -420,6 +443,7 @@ function List({
 function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   const t = createT(locale);
   const next = tour.departures.find((d) => d.status === "open") ?? null;
+  const openDates = tour.departures.filter((d) => d.status === "open" && d.seatsLeft > 0);
   const price = next?.priceCents ?? tour.priceFromCents;
   return (
     <div
@@ -438,7 +462,14 @@ function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }
               {formatPrice(price, locale)}
             </b>
             <small className="block truncate text-[12px] leading-tight text-[#545E67] first-letter:uppercase">
-              {next ? formatDateLong(next.startsAt, locale) : t("por persona")}
+              {openDates.length > 1
+                ? formatDateList(
+                    openDates.map((d) => d.startsAt),
+                    locale,
+                  )
+                : next
+                  ? formatDateLong(next.startsAt, locale)
+                  : t("por persona")}
             </small>
           </p>
         ) : (

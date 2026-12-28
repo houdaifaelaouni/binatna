@@ -56,6 +56,23 @@ test.describe("booking", () => {
     expect(await ics.text()).toContain("BEGIN:VEVENT");
     expect(csp, "CSP violations during booking").toEqual([]);
   });
+  test("two open dates: none is pre-selected, the chosen one is booked", async ({ page }) => {
+    await page.goto(`/excursiones/${E2E.tourSlug}`);
+    const open = page.locator("input[name=salida]:not([disabled])");
+    test.skip((await open.count()) < 2, "needs two open departures");
+
+    await expect(page.locator("input[name=salida]:checked")).toHaveCount(0);
+    await page.getByRole("button", { name: "Reservar plaza" }).click();
+    await expect(page.getByText("Elige una fecha para continuar.")).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`/excursiones/${E2E.tourSlug}`));
+
+    const wanted = await open.last().getAttribute("value");
+    await page.locator("label:has(input[name=salida]:not([disabled]))").last().click();
+    await page.getByRole("button", { name: "Reservar plaza" }).click();
+    await page.waitForURL(/\/reservar\?/);
+    expect(new URL(page.url()).searchParams.get("salida")).toBe(wanted);
+  });
+
   test("cart: two dates, one payment, both confirmed", async ({ page }) => {
     await page.goto(`/excursiones/${E2E.tourSlug}`);
     const open = page.locator("label:has(input[name=salida]:not([disabled]))");

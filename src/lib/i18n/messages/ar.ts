@@ -268,6 +268,8 @@ export const ar: Dictionary = {
   "Tarjeta de crédito o débito": "بطاقة ائتمان أو بطاقة بنكية",
   "Pago con tarjeta no disponible ahora mismo": "الدفع بالبطاقة غير متاح حالياً",
   "Elige fecha": "اختر التاريخ",
+  "Elige una fecha para continuar.": "ختار نهار باش تكمل.",
+  "Hay {n} fechas disponibles. Elige la tuya.": "كاينين {n} ديال التواريخ. ختار النهار ديالك.",
   Completo: "مكتمل",
   "¡Quedan {n}!": "بقي {n}!",
   "Quedan {n} plazas": "بقيت {n} مقاعد",

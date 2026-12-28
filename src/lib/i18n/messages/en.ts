@@ -324,6 +324,8 @@ export const en: Dictionary = {
   "El carrito admite hasta 6 excursiones distintas. Paga o quita alguna primero.":
     "The cart holds up to 6 different trips. Pay for or remove one first.",
   "Elige fecha": "Choose a date",
+  "Elige una fecha para continuar.": "Choose a date to continue.",
+  "Hay {n} fechas disponibles. Elige la tuya.": "There are {n} dates available. Choose yours.",
   "¡Quedan {n}!": "Only {n} left!",
   "Quedan {n} plazas": "{n} seats left",
   "{n} plazas": "{n} seats",
