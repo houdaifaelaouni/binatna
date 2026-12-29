@@ -1,6 +1,7 @@
 import { DownloadIcon, FileTextIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PdfDownloadButton } from "@/components/admin/pdf-download-button";
 import { PageTitle } from "@/components/admin/ui";
 import { telHref } from "@/lib/admin/phone";
 import { loadTripPassengers } from "@/lib/admin/trip-passengers";
@@ -107,16 +108,15 @@ export default async function TripPassengers({ params }: PageProps<"/admin/pasaj
                   <PlaceBadge place={r.place} />
                 </span>
                 <span className="md:order-6">
-                  <a
+                  <PdfDownloadButton
                     href={r.ticketHref}
-                    target="_blank"
-                    rel="noopener"
-                    aria-label={`Billete PDF de ${r.name}`}
+                    fallbackName="binatna-billete.pdf"
+                    ariaLabel={`Billete PDF de ${r.name}`}
                     className="inline-flex items-center gap-1 rounded-md border border-primary px-1.5 py-1 text-xs font-semibold text-brand-secondary hover:bg-primary_hover md:rounded-lg md:px-2.5 md:py-1.5 md:text-sm"
                   >
                     <FileTextIcon aria-hidden size={13} />
                     PDF
-                  </a>
+                  </PdfDownloadButton>
                 </span>
               </div>
               {(r.phone || r.email) && (
@@ -155,13 +155,14 @@ export default async function TripPassengers({ params }: PageProps<"/admin/pasaj
         </ol>
       )}
       {rows.length > 0 && (
-        <a
+        <PdfDownloadButton
           href={`/admin/exportar/pasajeros/${dep.id}/lista`}
+          fallbackName="lista-viaje.pdf"
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#5B1FE8] px-4 py-3 text-sm font-semibold text-white hover:bg-[#4A17C4] md:w-auto md:justify-self-start md:px-6"
         >
           <DownloadIcon aria-hidden size={16} />
           Lista completa del viaje (PDF)
-        </a>
+        </PdfDownloadButton>
       )}
     </>
   );
