@@ -80,9 +80,13 @@ export function PdfDownloadButton({
       const res = await fetch(href, { credentials: "same-origin", cache: "no-store" });
       if (!res.ok) throw new Error(String(res.status));
       const blob = await res.blob();
-      const file = new File([blob], fileName(res.headers.get("Content-Disposition"), fallbackName), {
-        type: "application/pdf",
-      });
+      const file = new File(
+        [blob],
+        fileName(res.headers.get("Content-Disposition"), fallbackName),
+        {
+          type: "application/pdf",
+        },
+      );
       setBusy(false);
       await deliver(file);
     } catch {
