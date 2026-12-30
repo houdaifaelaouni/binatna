@@ -9,7 +9,7 @@ import { createPendingBooking } from "@/lib/booking/create";
 import { hasNameAndSurname } from "@/lib/booking/schema";
 import { sendBookingEmail } from "@/lib/email/booking-emails";
 import type { EmailKind } from "@/lib/email/templates";
-import { refundBooking } from "@/lib/payments/service";
+import { cancelPaidBooking, refundBooking } from "@/lib/payments/service";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { TOURS_TAG } from "@/lib/tours/queries";
 import { backWith } from "./redirect";
@@ -85,6 +85,23 @@ export async function cancelPendingBooking(bookingId: string) {
     .eq("status", "pending");
   await audit(staff.id, "booking.cancel_pending", "bookings", bookingId);
   updateTag(TOURS_TAG);
+  backWith(back, { ok: "cancelada" });
+}
+
+/**
+ * Cancels a paid booking and keeps the money: no gateway call and no email.
+ * The ticket stops working because every ticket and boarding check needs "paid".
+ */
+export async function cancelPaidWithoutRefund(bookingId: string, form: FormData) {
+  const staff = await assertStaff("reservas");
+  const back = `/admin/reservas/${bookingId}`;
+  if (form.get("confirm") !== "on")
+    backWith(back, { error: "Marca la casilla para confirmar la cancelación." });
+
+  const result = await cancelPaidBooking(bookingId);
+  await audit(staff.id, "booking.cancel_no_refund", "bookings", bookingId, result);
+  updateTag(TOURS_TAG);
+  if (!result.ok) backWith(back, { error: result.error });
   backWith(back, { ok: "cancelada" });
 }
 

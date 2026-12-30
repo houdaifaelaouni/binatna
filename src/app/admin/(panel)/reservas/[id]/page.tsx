@@ -9,6 +9,7 @@ import { BookingStatus, PageTitle, Panel, Table, td, th } from "@/components/adm
 import { Button } from "@/components/admin/button";
 import { Checkbox, Select } from "@/components/admin/fields";
 import {
+  cancelPaidWithoutRefund,
   cancelPendingBooking,
   refundBookingAction,
   resendBookingEmail,
@@ -258,6 +259,21 @@ export default async function BookingDetail({
               />
               <Button type="submit" variant="outline" className="self-start text-error-primary">
                 Reembolsar reserva
+              </Button>
+            </form>
+          )}
+          {b.status === "paid" && (
+            <form
+              action={cancelPaidWithoutRefund.bind(null, b.id)}
+              className="mt-4 flex flex-col gap-2 border-t border-secondary pt-4 text-sm"
+            >
+              <Checkbox
+                name="confirm"
+                required
+                label="Cancelar sin devolver el dinero: el ticket deja de valer y las plazas se liberan. Una salida completa sigue cerrada en la web. No se avisa al cliente. No se puede deshacer."
+              />
+              <Button type="submit" variant="outline" className="self-start text-error-primary">
+                Cancelar sin reembolso
               </Button>
             </form>
           )}
