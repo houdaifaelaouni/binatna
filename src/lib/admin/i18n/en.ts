@@ -207,6 +207,9 @@ export const adminEn: Record<string, string> = {
   "Cancelar esta salida…": "Cancel this departure…",
   "Cancelar reserva pendiente": "Cancel pending booking",
   "Cancelar salida y reembolsar": "Cancel departure and refund",
+  "Cancelar sin devolver el dinero: el ticket deja de valer y las plazas se liberan. No se avisa al cliente. No se puede deshacer.":
+    "Cancel without returning the money: the ticket stops working and the seats are released. The customer is not notified. This can't be undone.",
+  "Cancelar sin reembolso": "Cancel without refund",
   "Cargando datos...": "Loading data...",
   "Carrito y pago": "Cart and checkout",
   "Cartel QR de reseñas": "Reviews QR poster",
@@ -720,6 +723,7 @@ export const adminEn: Record<string, string> = {
   Marca: "Brand",
   "Marca la casilla de confirmación para cancelar la salida.":
     "Tick the confirmation box to cancel the departure.",
+  "Marca la casilla para confirmar la cancelación.": "Tick the box to confirm the cancellation.",
   "Marca la casilla para confirmar el reembolso.": "Tick the box to confirm the refund.",
   "Marca la casilla para confirmar la anonimización.": "Tick the box to confirm anonymisation.",
   Medio: "Medium",
@@ -1124,6 +1128,7 @@ export const adminEn: Record<string, string> = {
   "Solo lectura": "Read only",
   "Solo reservas pagadas. Las reservas anteriores a esta función salen como «directo».":
     "Paid bookings only. Bookings from before this feature show as “direct”.",
+  "Solo se cancelan así las reservas pagadas.": "Only paid bookings can be cancelled this way.",
   "Solo se cancelan así las reservas pendientes.":
     "Only pending bookings can be cancelled this way.",
   "Solo se muestran en el pie de página las que tengan enlace.":

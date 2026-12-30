@@ -638,6 +638,27 @@ export async function refundBooking(
   return { ok: true };
 }
 
+/**
+ * Cancel a paid booking without returning the money. Its payment stays
+ * "succeeded"; the seats go back on sale. Nobody is notified.
+ */
+export async function cancelPaidBooking(bookingId: string): Promise<RefundResult> {
+  const db = createAdminClient();
+  // Only from "paid", in one step, so a refund at the same time can't be overwritten.
+  const { data, error } = await db
+    .from("bookings")
+    .update({ status: "cancelled" })
+    .eq("id", bookingId)
+    .eq("status", "paid")
+    .select("id");
+  if (error) return { ok: false, error: `No se pudo cancelar: ${error.message}` };
+  if (!data.length) return { ok: false, error: "Solo se cancelan así las reservas pagadas." };
+  const { error: seats } = await db.rpc("release_booking_seats", { p_booking_id: bookingId });
+  if (seats)
+    return { ok: false, error: `Cancelada, pero no se liberaron las plazas: ${seats.message}` };
+  return { ok: true };
+}
+
 export type CancelReport = {
   refunded: string[];
   cancelledPending: string[];

@@ -49,6 +49,9 @@ Hay dos tipos de cuenta:
 - **Reembolsar**: sección **Acciones** → **Reembolsar reserva**. Devuelve el
   pago con tarjeta por Redsys, libera las plazas y avisa al cliente. El dinero
   llega al cliente en unos días, según su banco.
+- **Cancelar sin reembolso**: sección **Acciones** → **Cancelar sin
+  reembolso**. El ticket y su QR dejan de valer, el nombre sale de la lista y
+  las plazas vuelven a la venta. No devuelve el dinero ni avisa al cliente.
 - **Reserva por teléfono o en efectivo**: Reservas → **Nueva reserva manual**. Elige la
   salida, los viajeros y la forma de pago (efectivo o transferencia).
   Marca si quieres que el cliente reciba el email de confirmación.
