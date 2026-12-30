@@ -51,7 +51,9 @@ Hay dos tipos de cuenta:
   llega al cliente en unos días, según su banco.
 - **Cancelar sin reembolso**: sección **Acciones** → **Cancelar sin
   reembolso**. El ticket y su QR dejan de valer, el nombre sale de la lista y
-  las plazas vuelven a la venta. No devuelve el dinero ni avisa al cliente.
+  las plazas se liberan. Si la salida estaba completa, sigue cerrada en la
+  web: para venderlas, ponla **Abierta** en Salidas. No devuelve el dinero ni
+  avisa al cliente.
 - **Reserva por teléfono o en efectivo**: Reservas → **Nueva reserva manual**. Elige la
   salida, los viajeros y la forma de pago (efectivo o transferencia).
   Marca si quieres que el cliente reciba el email de confirmación.

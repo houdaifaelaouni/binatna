@@ -640,7 +640,8 @@ export async function refundBooking(
 
 /**
  * Cancel a paid booking without returning the money. Its payment stays
- * "succeeded"; the seats go back on sale. Nobody is notified.
+ * "succeeded" and nobody is notified. The seats are freed, but a trip that was
+ * full stays closed online, so staff can give the seat to someone themselves.
  */
 export async function cancelPaidBooking(bookingId: string): Promise<RefundResult> {
   const db = createAdminClient();
@@ -650,12 +651,22 @@ export async function cancelPaidBooking(bookingId: string): Promise<RefundResult
     .update({ status: "cancelled" })
     .eq("id", bookingId)
     .eq("status", "paid")
-    .select("id");
+    .select("id, departure_id, tour_departures(status)");
   if (error) return { ok: false, error: `No se pudo cancelar: ${error.message}` };
   if (!data.length) return { ok: false, error: "Solo se cancelan así las reservas pagadas." };
   const { error: seats } = await db.rpc("release_booking_seats", { p_booking_id: bookingId });
   if (seats)
     return { ok: false, error: `Cancelada, pero no se liberaron las plazas: ${seats.message}` };
+  // Releasing seats reopens a full trip: close it again.
+  if (data[0].tour_departures.status === "sold_out") {
+    const { error: closed } = await db
+      .from("tour_departures")
+      .update({ status: "sold_out" })
+      .eq("id", data[0].departure_id)
+      .eq("status", "open");
+    if (closed)
+      return { ok: false, error: `Cancelada, pero la salida sigue a la venta: ${closed.message}` };
+  }
   return { ok: true };
 }
 

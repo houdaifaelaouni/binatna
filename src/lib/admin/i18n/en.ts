@@ -207,8 +207,8 @@ export const adminEn: Record<string, string> = {
   "Cancelar esta salida…": "Cancel this departure…",
   "Cancelar reserva pendiente": "Cancel pending booking",
   "Cancelar salida y reembolsar": "Cancel departure and refund",
-  "Cancelar sin devolver el dinero: el ticket deja de valer y las plazas se liberan. No se avisa al cliente. No se puede deshacer.":
-    "Cancel without returning the money: the ticket stops working and the seats are released. The customer is not notified. This can't be undone.",
+  "Cancelar sin devolver el dinero: el ticket deja de valer y las plazas se liberan. Una salida completa sigue cerrada en la web. No se avisa al cliente. No se puede deshacer.":
+    "Cancel without returning the money: the ticket stops working and the seats are released. A full trip stays closed online. The customer is not notified. This can't be undone.",
   "Cancelar sin reembolso": "Cancel without refund",
   "Cargando datos...": "Loading data...",
   "Carrito y pago": "Cart and checkout",

@@ -270,7 +270,7 @@ export default async function BookingDetail({
               <Checkbox
                 name="confirm"
                 required
-                label="Cancelar sin devolver el dinero: el ticket deja de valer y las plazas se liberan. No se avisa al cliente. No se puede deshacer."
+                label="Cancelar sin devolver el dinero: el ticket deja de valer y las plazas se liberan. Una salida completa sigue cerrada en la web. No se avisa al cliente. No se puede deshacer."
               />
               <Button type="submit" variant="outline" className="self-start text-error-primary">
                 Cancelar sin reembolso

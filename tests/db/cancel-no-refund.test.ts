@@ -1,5 +1,5 @@
 // A paid booking can be cancelled while keeping the money: the ticket stops
-// working and the seats go back on sale, but the payment is not touched.
+// working and the seat is freed (not put on sale), but the payment is not touched.
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { connectLocalSupabase, waitForSupabaseApi } from "./local-env";
@@ -41,7 +41,7 @@ describe("cancel a paid booking without refund", () => {
       .insert({
         tour_id: tour!.id,
         starts_at: new Date(Date.now() + 5 * 864e5).toISOString(),
-        capacity: 5,
+        capacity: 1,
         price_cents: 3600,
       })
       .select("id")
@@ -83,10 +83,11 @@ describe("cancel a paid booking without refund", () => {
     expect(b).toEqual({ status: "cancelled", payments: [{ status: "succeeded" }] });
     const { data: d } = await db
       .from("tour_departures")
-      .select("seats_taken")
+      .select("seats_taken, status")
       .eq("id", dep!.id)
       .single();
-    expect(d!.seats_taken).toBe(0);
+    // It was full, so the freed seat is not offered online.
+    expect(d).toEqual({ seats_taken: 0, status: "sold_out" });
 
     // The driver's scan is refused and the name is off the list.
     expect((await boardBooking(dep!.id, created.reference, { seat: 1 })).status).toBe("not_paid");
