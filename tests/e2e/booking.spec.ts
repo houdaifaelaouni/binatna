@@ -39,13 +39,13 @@ test.describe("booking", () => {
     await page.waitForURL(/\/reservar\/pendiente/);
 
     // Declined first: the booking stays payable.
-    await page.getByRole("button", { name: /^Pagar .+ con tarjeta$/ }).click();
+    await page.getByRole("button", { name: /^Pagar \d/ }).click();
     await expect(page.locator("text=firma válida")).toBeVisible();
     await page.getByRole("button", { name: "Denegar" }).click();
     await page.waitForURL(/pago=error/);
     await expect(page.getByText("El pago no se ha completado.")).toBeVisible();
 
-    await page.getByRole("button", { name: /^Pagar .+ con tarjeta$/ }).click();
+    await page.getByRole("button", { name: /^Pagar \d/ }).click();
     await page.getByRole("button", { name: "Autorizar" }).click();
     await page.waitForURL(/\/reservar\/confirmada/);
     await expect(page.getByText("¡Reserva confirmada!")).toBeVisible({ timeout: 15_000 });
@@ -110,7 +110,7 @@ test.describe("booking", () => {
     await page.waitForURL(/\/reservar\/pendiente/);
     await expect(page.getByText("Referencia").first()).toBeVisible();
 
-    await page.getByRole("button", { name: /^Pagar .+ con tarjeta$/ }).click();
+    await page.getByRole("button", { name: /^Pagar \d/ }).click();
     await page.getByRole("button", { name: "Autorizar" }).click();
     await page.waitForURL(/\/reservar\/confirmada/);
     await expect(page.getByText("¡Reserva confirmada!")).toBeVisible({ timeout: 15_000 });
