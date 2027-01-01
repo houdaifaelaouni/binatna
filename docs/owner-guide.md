@@ -57,6 +57,10 @@ Hay dos tipos de cuenta:
 - **Reserva por teléfono o en efectivo**: Reservas → **Nueva reserva manual**. Elige la
   salida, los viajeros y la forma de pago (efectivo o transferencia).
   Marca si quieres que el cliente reciba el email de confirmación.
+- **Pagado completo a mano**: si un cliente ya te ha pagado todo, abre su
+  reserva manual → **Acciones** → **Marcar pagado completo**. Su ticket deja de
+  pedir efectivo al subir; las demás reservas no cambian. No envía ningún
+  email: para mandarle el ticket, usa después **Reenviar** → Confirmación.
 - **Reservas abandonadas**: el cliente empezó y no pagó. Las plazas se
   liberan solas a los 15 minutos. Puedes escribirle si quieres.
 

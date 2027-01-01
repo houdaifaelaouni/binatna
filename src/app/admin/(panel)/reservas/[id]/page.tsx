@@ -1,4 +1,4 @@
-import { cashCents, onlineCents } from "@/lib/booking/quote";
+import { cashCents, depositDue, onlineCents } from "@/lib/booking/quote";
 import { pickupLabel } from "@/lib/booking/pickup";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,6 +13,7 @@ import {
   cancelPendingBooking,
   refundBookingAction,
   resendBookingEmail,
+  setPaidInFull,
 } from "@/lib/admin/booking-actions";
 import { bookingCanBeAnonymised } from "@/lib/admin/privacy";
 import { anonymiseBookingAction } from "@/lib/admin/privacy-actions";
@@ -49,7 +50,9 @@ export default async function BookingDetail({
   const db = await createClient();
   const { data: b } = await db
     .from("bookings")
-    .select("*, tour_departures(id, starts_at, ends_at, tours(id, title))")
+    .select(
+      "*, tour_departures(id, starts_at, ends_at, price_cents, deposit_cents, tours(id, title))",
+    )
     .eq("id", id)
     .maybeSingle();
   if (!b) notFound();
@@ -73,6 +76,11 @@ export default async function BookingDetail({
       .limit(20),
   ]);
   const dep = b.tour_departures;
+  const paidByHand =
+    b.status === "paid" &&
+    !!payments?.some((p) => p.provider === "manual" && p.status === "succeeded");
+  const cashDue = cashCents(b) > 0;
+  const hasDeposit = depositDue(dep.deposit_cents, dep.price_cents, b.travellers) !== null;
 
   return (
     <>
@@ -247,6 +255,21 @@ export default async function BookingDetail({
           </form>
         </Panel>
         <Panel title="Acciones">
+          {paidByHand && (cashDue || hasDeposit) && (
+            <form
+              action={setPaidInFull.bind(null, b.id, cashDue)}
+              className="mb-4 flex flex-col gap-2 border-b border-secondary pb-4 text-sm"
+            >
+              <p>
+                {cashDue
+                  ? "¿Ya lo ha pagado todo? El ticket deja de pedir efectivo al subir. Solo cambia esta reserva y no se avisa al cliente."
+                  : "Pagado completo: el ticket no pide efectivo al subir."}
+              </p>
+              <Button type="submit" variant="outline" className="self-start">
+                {cashDue ? "Marcar pagado completo" : "Volver a pedir el efectivo"}
+              </Button>
+            </form>
+          )}
           {b.status === "paid" && (
             <form
               action={refundBookingAction.bind(null, b.id)}

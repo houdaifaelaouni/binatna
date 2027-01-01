@@ -209,6 +209,17 @@ export const adminEn: Record<string, string> = {
   "Cancelar salida y reembolsar": "Cancel departure and refund",
   "Cancelar sin devolver el dinero: el ticket deja de valer y las plazas se liberan. Una salida completa sigue cerrada en la web. No se avisa al cliente. No se puede deshacer.":
     "Cancel without returning the money: the ticket stops working and the seats are released. A full trip stays closed online. The customer is not notified. This can't be undone.",
+  "¿Ya lo ha pagado todo? El ticket deja de pedir efectivo al subir. Solo cambia esta reserva y no se avisa al cliente.":
+    "Already paid everything? The ticket stops asking for cash when boarding. Only this booking changes and the customer is not notified.",
+  "Pagado completo: el ticket no pide efectivo al subir.":
+    "Paid in full: the ticket asks for no cash when boarding.",
+  "Marcar pagado completo": "Mark as paid in full",
+  "Volver a pedir el efectivo": "Ask for the cash again",
+  "Pagado completo. El ticket ya no pide efectivo.":
+    "Paid in full. The ticket no longer asks for cash.",
+  "El ticket vuelve a pedir el efectivo del día.": "The ticket asks for the cash on the day again.",
+  "Solo se puede en reservas pagadas a mano.": "Only for bookings paid by hand.",
+  "No se pudo guardar el cambio.": "The change could not be saved.",
   "Cancelar sin reembolso": "Cancel without refund",
   "Cargando datos...": "Loading data...",
   "Carrito y pago": "Cart and checkout",

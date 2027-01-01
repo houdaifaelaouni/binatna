@@ -13,6 +13,8 @@ const MESSAGES: Record<string, string> = {
   cancelada: "Reserva cancelada y plazas liberadas.",
   anonimizado: "Datos personales anonimizados.",
   creada: "Reserva creada.",
+  pagado_completo: "Pagado completo. El ticket ya no pide efectivo.",
+  efectivo_repuesto: "El ticket vuelve a pedir el efectivo del día.",
   invitado: "Persona añadida. Si no tenía cuenta, le hemos enviado una invitación por email.",
   acceso: "Acceso guardado. Ya ve solo las secciones marcadas.",
   acceso_quitado: "Acceso quitado. Su sesión se ha cerrado.",
