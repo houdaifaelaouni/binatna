@@ -60,4 +60,20 @@ describe("Stripe events", () => {
     expect(p.get("line_items[0][price_data][unit_amount]")).toBe("16500");
     expect(p.get("line_items[0][price_data][currency]")).toBe("eur");
   });
+  it("limits the page to PayPal when asked, and otherwise lets Stripe choose", () => {
+    const base = {
+      order: "O2",
+      amountCents: 2600,
+      description: "BN-1 · Tour",
+      okUrl: "https://x/ok",
+      koUrl: "https://x/ko",
+      expiresAt: 1,
+    };
+    const paypal = buildCheckoutSession({ ...base, methodTypes: ["paypal"], locale: "fr" });
+    expect(paypal.get("payment_method_types[0]")).toBe("paypal");
+    expect(paypal.get("locale")).toBe("fr");
+    const any = buildCheckoutSession(base);
+    expect(any.has("payment_method_types[0]")).toBe(false);
+    expect(any.get("locale")).toBe("es");
+  });
 });

@@ -135,6 +135,35 @@ export async function checkoutGateway(
   return list.length > 1 ? "choice" : (list[0] ?? null);
 }
 
+/**
+ * The ways a customer can pay, in the order the checkout lists them:
+ * - card: the card gateway (Redsys today)
+ * - bizum: through the Redsys terminal
+ * - stripe: Stripe Checkout (card, Apple Pay, Google Pay…), when Stripe keys are
+ *   saved and Stripe is not already the card gateway
+ * - paypal: PayPal through the same Stripe account (PayPal must be turned on in
+ *   Stripe → Payment methods). STRIPE_PAYPAL=off hides it without a code change.
+ */
+export type PayMethod = "card" | "bizum" | "stripe" | "paypal";
+export const PAY_METHODS: readonly PayMethod[] = ["card", "bizum", "stripe", "paypal"];
+
+export async function payMethods(env?: PaymentEnv): Promise<PayMethod[]> {
+  const e = env ?? (await paymentEnv());
+  const card = await checkoutGateway(e);
+  const list: PayMethod[] = [];
+  if (card) list.push("card");
+  if (bizumAvailable(card)) list.push("bizum");
+  if (await stripeConfig(e)) {
+    if (card !== "stripe") list.push("stripe");
+    if (process.env.STRIPE_PAYPAL !== "off") list.push("paypal");
+  }
+  return list;
+}
+
+export function isPayMethod(value: unknown): value is PayMethod {
+  return typeof value === "string" && (PAY_METHODS as readonly string[]).includes(value);
+}
+
 /** Return pages keep the customer in the language they paid in. */
 export const paymentUrls = (bookingId: string, locale: Locale = "es") => ({
   notificationUrl: `${appUrl()}/api/pagos/redsys/notificacion`,

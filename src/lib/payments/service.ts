@@ -53,8 +53,10 @@ export async function startPayment(
   chosen?: string,
   method?: string,
 ): Promise<StartPaymentResult> {
+  // Stripe and PayPal go through Stripe Checkout, whatever the card gateway is.
+  const viaStripe = (method === "stripe" || method === "paypal") && (await stripeConfig()) !== null;
   const available = await availableProviders();
-  const provider = available.find((p) => p === chosen) ?? available[0];
+  const provider = viaStripe ? "stripe" : (available.find((p) => p === chosen) ?? available[0]);
   if (!provider) return { ok: false, reason: "not_configured" };
   const db = createAdminClient();
 
@@ -112,6 +114,8 @@ export async function startPayment(
       email: booking.email,
       okUrl: urls.okUrl,
       koUrl: urls.koUrl,
+      methodTypes: method === "paypal" ? ["paypal"] : undefined,
+      locale: locale === "fr" || locale === "en" ? locale : "es",
     });
     if (!url) {
       await db

@@ -7,7 +7,7 @@ export type StripeCredentials = { secretKey: string; webhookSecret: string };
 
 export { newOrderId } from "./redsys";
 
-/** Form-encoded body for POST /v1/checkout/sessions (one line, card only, EUR). */
+/** Form-encoded body for POST /v1/checkout/sessions (one line, EUR). */
 export function buildCheckoutSession(payment: {
   order: string;
   amountCents: number;
@@ -16,13 +16,18 @@ export function buildCheckoutSession(payment: {
   okUrl: string;
   koUrl: string;
   expiresAt: number;
+  /** Only these Stripe methods (e.g. ["paypal"]); empty = what the Stripe account has turned on. */
+  methodTypes?: string[];
+  /** Stripe page language (Stripe has no Arabic, so es). */
+  locale?: string;
 }): URLSearchParams {
   const p = new URLSearchParams();
   p.set("mode", "payment");
   p.set("client_reference_id", payment.order);
   p.set("success_url", payment.okUrl);
   p.set("cancel_url", payment.koUrl);
-  p.set("locale", "es");
+  p.set("locale", payment.locale ?? "es");
+  (payment.methodTypes ?? []).forEach((m, i) => p.set(`payment_method_types[${i}]`, m));
   p.set("expires_at", String(payment.expiresAt));
   p.set("line_items[0][quantity]", "1");
   p.set("line_items[0][price_data][currency]", "eur");
