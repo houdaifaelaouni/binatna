@@ -902,4 +902,10 @@ export const fr: Dictionary = {
     "Payez depuis votre téléphone. Vous choisissez carte ou Bizum à l'étape suivante.",
   "Buscar país o prefijo": "Rechercher un pays ou un indicatif",
   "No encontramos ese país.": "Nous ne trouvons pas ce pays.",
+  // Trip page "De un vistazo" facts table (2027-01-01)
+  "De un vistazo": "En un coup d'œil",
+  Cancelación: "Annulation",
+  unas: "environ",
+  "{online} online + {cash} en efectivo al subir al autocar":
+    "{online} en ligne + {cash} en espèces en montant dans l'autocar",
 };

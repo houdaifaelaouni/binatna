@@ -864,4 +864,10 @@ export const ar: Dictionary = {
     "خلّص من التيليفون ديالك. غادي تختار الكارطة ولا Bizum فالخطوة الجاية.",
   "Buscar país o prefijo": "قلّب على البلاد ولا الرقم",
   "No encontramos ese país.": "ما لقيناش هاد البلاد.",
+  // Trip page "De un vistazo" facts table (2027-01-01)
+  "De un vistazo": "نظرة سريعة",
+  Cancelación: "الإلغاء",
+  unas: "تقريباً",
+  "{online} online + {cash} en efectivo al subir al autocar":
+    "{online} أونلاين + {cash} كاش ملي تطلع للكار",
 };
