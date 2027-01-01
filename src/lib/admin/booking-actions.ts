@@ -6,6 +6,7 @@ import { z } from "zod";
 import { audit } from "@/lib/auth/audit";
 import { assertStaff } from "@/lib/auth/staff";
 import { createPendingBooking } from "@/lib/booking/create";
+import { depositDue } from "@/lib/booking/quote";
 import { hasNameAndSurname } from "@/lib/booking/schema";
 import { sendBookingEmail } from "@/lib/email/booking-emails";
 import type { EmailKind } from "@/lib/email/templates";
@@ -103,6 +104,43 @@ export async function cancelPaidWithoutRefund(bookingId: string, form: FormData)
   updateTag(TOURS_TAG);
   if (!result.ok) backWith(back, { error: result.error });
   backWith(back, { ok: "cancelada" });
+}
+
+/**
+ * For one booking the customer already paid in full by hand: drops the cash
+ * due on the day, so the ticket, emails and driver list ask for nothing more.
+ * `paidInFull: false` puts the departure's deposit split back. Only bookings
+ * with a manual payment: an online deposit must stay as what the card paid.
+ */
+export async function setPaidInFull(bookingId: string, paidInFull: boolean) {
+  const staff = await assertStaff("reservas");
+  const back = `/admin/reservas/${bookingId}`;
+  const db = createAdminClient();
+  const { data: b } = await db
+    .from("bookings")
+    .select(
+      "status, travellers, deposit_cents, payments(provider, status), tour_departures!inner(price_cents, deposit_cents)",
+    )
+    .eq("id", bookingId)
+    .single();
+  const manual = b?.payments.some((p) => p.provider === "manual" && p.status === "succeeded");
+  if (b?.status !== "paid" || !manual)
+    backWith(back, { error: "Solo se puede en reservas pagadas a mano." });
+
+  const dep = b.tour_departures;
+  const deposit = paidInFull ? null : depositDue(dep.deposit_cents, dep.price_cents, b.travellers);
+  const { error } = await db
+    .from("bookings")
+    .update({ deposit_cents: deposit })
+    .eq("id", bookingId)
+    .eq("status", "paid");
+  if (error) backWith(back, { error: "No se pudo guardar el cambio." });
+  await audit(staff.id, "booking.paid_in_full", "bookings", bookingId, {
+    paidInFull,
+    from: b.deposit_cents,
+    to: deposit,
+  });
+  backWith(back, { ok: paidInFull ? "pagado_completo" : "efectivo_repuesto" });
 }
 
 const manualSchema = z.object({

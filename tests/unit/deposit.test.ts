@@ -23,3 +23,13 @@ describe("deposit + cash on the day", () => {
     ]);
   });
 });
+
+describe("booking marked as paid in full", () => {
+  it("leaves no cash for any passenger once its deposit is cleared", () => {
+    const b = { total_cents: 7200, deposit_cents: null };
+    expect(onlineCents(b)).toBe(7200);
+    expect(cashCents(b)).toBe(0);
+    // Putting the cash back restores the departure's own split.
+    expect(cashCents({ total_cents: 7200, deposit_cents: depositDue(2600, 3600, 2) })).toBe(2000);
+  });
+});
