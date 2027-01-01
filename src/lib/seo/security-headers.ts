@@ -7,7 +7,7 @@
  *   Next's inline bootstrap scripts cannot carry a per-request nonce there.
  *   Everything else is locked to this origin.
  * - form-action allows Redsys and PAYCOMET: "Pagar con tarjeta" posts the signed
- *   form to Redsys, or is redirected to the PAYCOMET or Stripe hosted page.
+ *   form to Redsys, or is redirected to the PAYCOMET, Stripe or PayPal hosted page.
  * - Outside Vercel production, localhost is allowed for the e2e fake gateway.
  * - Ad pixels (Meta, TikTok, Google tag / GTM) load only after the visitor
  *   accepts the cookie banner; their hosts are allowed here so the media
@@ -67,7 +67,7 @@ export function securityHeaders(env: {
     `connect-src ${src("'self'", supabase, supabaseWs, adConnect, vercel, local)}`,
     // GTM preview mode and Google Ads conversion frames, plus the Vimeo player.
     `frame-src ${src("https://www.googletagmanager.com", "https://td.doubleclick.net", "https://player.vimeo.com", vercel)}`,
-    `form-action ${src("'self'", "https://sis.redsys.es", "https://sis-t.redsys.es:25443", "https://*.paycomet.com", "https://checkout.stripe.com", local)}`,
+    `form-action ${src("'self'", "https://sis.redsys.es", "https://sis-t.redsys.es:25443", "https://*.paycomet.com", "https://checkout.stripe.com", "https://www.paypal.com", "https://www.sandbox.paypal.com", local)}`,
     `frame-ancestors 'none'`,
     `base-uri 'self'`,
     `object-src 'none'`,

@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     bookingId,
     locale,
     String(form.get("provider") ?? ""),
-    String(form.get("method") ?? ""),
+    String(form.get("payMethod") ?? form.get("method") ?? ""),
   );
 
   if (!result.ok) {

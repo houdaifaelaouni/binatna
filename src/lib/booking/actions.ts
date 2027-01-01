@@ -5,7 +5,10 @@ import { isLocale, localizePath } from "@/lib/i18n/config";
 
 const pendingPath = (form: FormData, id: string) => {
   const raw = String(form.get("locale") ?? "");
-  return localizePath(`/reservar/pendiente?id=${id}`, isLocale(raw) ? raw : "es");
+  // The payment method picked on the checkout is pre-selected on the pay page.
+  const method = String(form.get("payMethod") ?? "");
+  const metodo = /^[a-z]{1,10}$/.test(method) ? `&metodo=${method}` : "";
+  return localizePath(`/reservar/pendiente?id=${id}${metodo}`, isLocale(raw) ? raw : "es");
 };
 import { readAttribution } from "@/lib/tracking/attribution-server";
 import { createPendingBooking, createPendingCart } from "./create";

@@ -883,4 +883,15 @@ export const en: Dictionary = {
   unas: "about",
   "{online} online + {cash} en efectivo al subir al autocar":
     "{online} online + {cash} in cash when you board the coach",
+  // Payment methods list: card, Bizum, Stripe, PayPal (2027-01-01)
+  "Paga con tu móvil, sin tarjeta": "Pay with your phone, no card needed",
+  "Tarjeta o Apple Pay": "Card or Apple Pay",
+  "Pago seguro con tu cuenta PayPal": "Secure payment with your PayPal account",
+  "Pago 100 % seguro con apps bancarias verificadas":
+    "100% secure payment with verified banking apps",
+  "Pagar {amount}": "Pay {amount}",
+  "Te llevamos a la página de pago segura del método que elijas.":
+    "We'll take you to the secure payment page of the method you choose.",
+  "El pago no se ha completado. Puedes intentarlo de nuevo, con el mismo u otro método de pago.":
+    "The payment didn't go through. You can try again with the same or another payment method.",
 };

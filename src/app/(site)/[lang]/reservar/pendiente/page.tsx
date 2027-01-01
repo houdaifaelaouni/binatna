@@ -8,8 +8,8 @@ import { WhatsAppCta } from "@/components/tours/empty-state";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { PageSkeleton } from "@/components/ui/page-skeleton";
 import { getBookingDetails } from "@/lib/booking/details";
-import { availableProviders, bizumAvailable } from "@/lib/payments/config";
-import { BizumBadge } from "@/components/booking/bizum-badge";
+import { availableProviders, isPayMethod, payMethods } from "@/lib/payments/config";
+import { PaymentOptions } from "@/components/booking/payment-options";
 import { createT } from "@/lib/i18n/translate";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { formatPrice } from "@/lib/tours/format";
@@ -24,10 +24,9 @@ export async function generateMetadata({
   return { title: isLocale(lang) ? createT(lang)(title) : title, robots: { index: false } };
 }
 
-const GATEWAY_NAME = { stripe: "Stripe", paycomet: "Banco Sabadell", redsys: "Redsys" } as const;
-
 const NOTICES: Record<string, string> = {
-  error: "El pago no se ha completado. Puedes intentarlo de nuevo, con la misma u otra tarjeta.",
+  error:
+    "El pago no se ha completado. Puedes intentarlo de nuevo, con el mismo u otro método de pago.",
   no_seats: "Lo sentimos: mientras tanto se han agotado las plazas de esta salida.",
   not_configured: "El pago con tarjeta no está disponible ahora mismo.",
   not_pending: "Esta reserva ya no está pendiente de pago.",
@@ -117,9 +116,10 @@ async function Pending({
   }
 
   const providers = await availableProviders();
-  const provider = providers[0];
-  const canPay = providers.length > 0;
-  const bizum = providers.length === 1 && bizumAvailable(provider);
+  const provider = providers.length > 1 ? "choice" : (providers[0] ?? null);
+  const methods = await payMethods();
+  const canPay = methods.length > 0;
+  const picked = first(params.metodo);
   const payAmount = formatPrice(booking.cart?.onlineCents ?? booking.onlineCents, locale);
   return (
     <>
@@ -142,53 +142,17 @@ async function Pending({
         <form method="post" action="/api/pagos/iniciar" className="mt-6">
           <input type="hidden" name="bookingId" value={booking.id} />
           <input type="hidden" name="locale" value={locale} />
-          {providers.length > 1 && (
-            <fieldset className="mb-4 space-y-2">
-              <legend className="mb-2 text-sm font-semibold text-primary">
-                {t("Elige la pasarela de pago")}
-              </legend>
-              {providers.map((p, i) => (
-                <label
-                  key={p}
-                  className="flex cursor-pointer items-center gap-3 rounded-xl bg-primary p-3 ring-1 ring-secondary ring-inset has-[:checked]:ring-2 has-[:checked]:ring-brand"
-                >
-                  <input type="radio" name="provider" value={p} defaultChecked={i === 0} />
-                  <span className="font-medium text-primary">{GATEWAY_NAME[p]}</span>
-                </label>
-              ))}
-            </fieldset>
-          )}
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button type="submit" name="method" value="card" size="lg" className="w-full sm:w-auto">
-              {t("Pagar {amount} con tarjeta", { amount: payAmount })}
-            </Button>
-            {bizum && (
-              <Button
-                type="submit"
-                name="method"
-                value="bizum"
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto"
-              >
-                {t("Pagar {amount} con Bizum", { amount: payAmount })}
-                <BizumBadge className="ms-1" />
-              </Button>
-            )}
-          </div>
+          <PaymentOptions
+            methods={methods}
+            provider={provider}
+            defaultMethod={isPayMethod(picked) ? picked : null}
+            className="mt-0"
+          />
+          <Button type="submit" size="lg" className="mt-5 w-full sm:w-auto">
+            {t("Pagar {amount}", { amount: payAmount })}
+          </Button>
           <p className="mt-2 text-sm text-tertiary">
-            {bizum
-              ? t(
-                  "Pago seguro en la pasarela del banco: con tarjeta (3D Secure) o con Bizum desde tu móvil.",
-                )
-              : providers.length > 1
-                ? t("Pago seguro con 3D Secure en la pasarela que elijas.")
-                : t(
-                    "Pago seguro en la pasarela del banco ({provider}), con verificación 3D Secure.",
-                    {
-                      provider: GATEWAY_NAME[provider],
-                    },
-                  )}
+            {t("Te llevamos a la página de pago segura del método que elijas.")}
           </p>
         </form>
       ) : (

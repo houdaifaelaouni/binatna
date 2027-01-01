@@ -11,8 +11,9 @@ import { buttonClasses } from "@/components/ui/button";
 import { startCheckout } from "@/lib/booking/actions";
 import { MAX_TRAVELLERS, type CheckoutState } from "@/lib/booking/schema";
 import { formatPrice } from "@/lib/tours/format";
-import type { PaymentProvider } from "@/lib/payments/config";
-import { FormCard, PaymentMethodCard } from "./checkout-ui";
+import type { PayMethod, PaymentProvider } from "@/lib/payments/config";
+import { FormCard } from "./checkout-ui";
+import { PaymentOptions } from "./payment-options";
 import { DepositLines } from "./deposit-lines";
 import { depositDue } from "@/lib/booking/quote";
 import { pickupLabel } from "@/lib/booking/pickup";
@@ -27,7 +28,7 @@ export function CheckoutForm({
   initialTravellers,
   summary,
   provider,
-  bizum = false,
+  methods = [],
 }: {
   departureId: string;
   unitCents: number;
@@ -39,8 +40,8 @@ export function CheckoutForm({
   initialTravellers: number;
   summary: ReactNode;
   provider: PaymentProvider | "choice" | null;
-  /** Bizum is offered next to the card (Redsys only). */
-  bizum?: boolean;
+  /** Ways to pay, in order (card, Bizum, Stripe, PayPal). */
+  methods?: PayMethod[];
 }) {
   const locale = useLocale();
   const t = useT();
@@ -200,7 +201,7 @@ export function CheckoutForm({
             />
           )}
 
-          <PaymentMethodCard provider={provider} bizum={bizum} />
+          <PaymentOptions provider={provider} methods={methods} />
 
           <p className="mt-4 text-sm text-secondary">
             <strong className="font-semibold text-primary">

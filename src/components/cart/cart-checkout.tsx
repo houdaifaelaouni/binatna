@@ -13,17 +13,18 @@ import type { CartCheckoutState } from "@/lib/booking/schema";
 import { useCart } from "@/lib/cart/store";
 import { formatDateLong, formatPrice } from "@/lib/tours/format";
 import { cartTotal, useCartLines } from "./use-cart-lines";
-import { FormCard, PaymentMethodCard } from "@/components/booking/checkout-ui";
-import type { PaymentProvider } from "@/lib/payments/config";
+import { FormCard } from "@/components/booking/checkout-ui";
+import { PaymentOptions } from "@/components/booking/payment-options";
+import type { PayMethod, PaymentProvider } from "@/lib/payments/config";
 import { CompanionFields } from "@/components/booking/companion-fields";
 import { pickupLabel } from "@/lib/booking/pickup";
 
 export function CartCheckout({
   provider,
-  bizum = false,
+  methods = [],
 }: {
   provider: PaymentProvider | "choice" | null;
-  bizum?: boolean;
+  methods?: PayMethod[];
 }) {
   const items = useCart();
   const { lines, loading, empty } = useCartLines();
@@ -214,7 +215,7 @@ export function CartCheckout({
             </span>
           </p>
 
-          <PaymentMethodCard provider={provider} bizum={bizum} />
+          <PaymentOptions provider={provider} methods={methods} />
 
           <div className="mt-5">
             <Checkbox

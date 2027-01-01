@@ -5,6 +5,7 @@ import { PAYCOMET_BASE_URL, type PaycometCredentials } from "./paycomet";
 import { STRIPE_BASE_URL, type StripeCredentials } from "./stripe";
 import { paymentEnv, type PaymentEnv } from "./secrets";
 import { REDSYS_URLS, type RedsysCredentials } from "./redsys";
+import { PAYPAL_URLS, type PaypalCredentials } from "./paypal";
 
 export type RedsysConfig = RedsysCredentials & {
   redirectUrl: string;
@@ -82,6 +83,25 @@ export async function stripeConfig(env?: PaymentEnv): Promise<StripeConfig | nul
   return { secretKey, webhookSecret, baseUrl: override || STRIPE_BASE_URL };
 }
 
+export type PaypalConfig = PaypalCredentials & { baseUrl: string };
+
+/**
+ * PayPal settings (the owner's own PayPal business account, saved in the admin
+ * or Vercel env). Null when the client id or secret is missing. PAYPAL_ENV
+ * "sandbox" uses PayPal's test site; anything else is live. PAYPAL_BASE_URL
+ * only points local checks at a fake gateway; ignored in production.
+ */
+export async function paypalConfig(env?: PaymentEnv): Promise<PaypalConfig | null> {
+  const e = env ?? (await paymentEnv());
+  const clientId = e.PAYPAL_CLIENT_ID;
+  const clientSecret = e.PAYPAL_CLIENT_SECRET;
+  if (!clientId || !clientSecret) return null;
+  const override =
+    process.env.VERCEL_ENV !== "production" ? process.env.PAYPAL_BASE_URL?.replace(/\/$/, "") : "";
+  const base = e.PAYPAL_ENV === "sandbox" ? PAYPAL_URLS.sandbox : PAYPAL_URLS.live;
+  return { clientId, clientSecret, baseUrl: override || base };
+}
+
 export type PaymentProvider = "redsys" | "paycomet" | "stripe";
 
 /**
@@ -133,6 +153,33 @@ export async function checkoutGateway(
 ): Promise<PaymentProvider | "choice" | null> {
   const list = await availableProviders(env);
   return list.length > 1 ? "choice" : (list[0] ?? null);
+}
+
+/**
+ * The ways a customer can pay, in the order the checkout lists them:
+ * - card: the card gateway (Redsys today)
+ * - bizum: through the Redsys terminal
+ * - stripe: Stripe Checkout (card, Apple Pay, Google Pay…), when Stripe keys are
+ *   saved and Stripe is not already the card gateway
+ * - paypal: the owner's own PayPal account (PAYPAL_CLIENT_ID + PAYPAL_CLIENT_SECRET),
+ *   money goes straight to PayPal, never through Stripe
+ */
+export type PayMethod = "card" | "bizum" | "stripe" | "paypal";
+export const PAY_METHODS: readonly PayMethod[] = ["card", "bizum", "stripe", "paypal"];
+
+export async function payMethods(env?: PaymentEnv): Promise<PayMethod[]> {
+  const e = env ?? (await paymentEnv());
+  const card = await checkoutGateway(e);
+  const list: PayMethod[] = [];
+  if (card) list.push("card");
+  if (bizumAvailable(card)) list.push("bizum");
+  if (card !== "stripe" && (await stripeConfig(e))) list.push("stripe");
+  if (await paypalConfig(e)) list.push("paypal");
+  return list;
+}
+
+export function isPayMethod(value: unknown): value is PayMethod {
+  return typeof value === "string" && (PAY_METHODS as readonly string[]).includes(value);
 }
 
 /** Return pages keep the customer in the language they paid in. */

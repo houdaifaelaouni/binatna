@@ -981,6 +981,13 @@ export const adminEn: Record<string, string> = {
   "Quitar foto": "Remove photo",
   "Quitar las claves de PAYCOMET guardadas aquí": "Remove the PAYCOMET keys saved here",
   "Quitar las claves de Redsys guardadas aquí": "Remove the Redsys keys saved here",
+  "No cambiar (por defecto: real)": "Don't change (default: live)",
+  "Pruebas (sandbox)": "Test (sandbox)",
+  "Quitar las claves de PayPal guardadas aquí": "Remove the PayPal keys saved here",
+  "PayPal (tu cuenta)": "PayPal (your account)",
+  "Sí (opción extra)": "Yes (extra option)",
+  "Tu cuenta PayPal Business: developer.paypal.com > Apps & Credentials > Live > tu app (Client ID y Secret). El dinero va directo a tu PayPal.":
+    "Your PayPal Business account: developer.paypal.com > Apps & Credentials > Live > your app (Client ID and Secret). The money goes straight to your PayPal.",
   "Quitar las claves de Stripe guardadas aquí": "Remove the Stripe keys saved here",
   "Quitar tabla": "Remove table",
   "Quitar uno ({label})": "Remove one ({label})",

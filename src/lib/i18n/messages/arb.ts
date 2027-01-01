@@ -873,4 +873,14 @@ export const arb: Dictionary = {
   unas: "نحو",
   "{online} online + {cash} en efectivo al subir al autocar":
     "{online} عبر الإنترنت + {cash} نقداً عند صعود الحافلة",
+  // Payment methods list: card, Bizum, Stripe, PayPal (2027-01-01)
+  "Paga con tu móvil, sin tarjeta": "ادفع من هاتفك، دون بطاقة",
+  "Tarjeta o Apple Pay": "بطاقة أو Apple Pay",
+  "Pago seguro con tu cuenta PayPal": "دفع آمن بحسابك في PayPal",
+  "Pago 100 % seguro con apps bancarias verificadas": "دفع آمن 100 % عبر تطبيقات بنكية موثوقة",
+  "Pagar {amount}": "ادفع {amount}",
+  "Te llevamos a la página de pago segura del método que elijas.":
+    "سننقلك إلى صفحة الدفع الآمنة للطريقة التي تختارها.",
+  "El pago no se ha completado. Puedes intentarlo de nuevo, con el mismo u otro método de pago.":
+    "لم يكتمل الدفع. يمكنك المحاولة مرة أخرى بالطريقة نفسها أو بطريقة أخرى.",
 };

@@ -19,6 +19,9 @@ export const PAYMENT_FIELDS = [
   "REDSYS_TERMINAL",
   "REDSYS_SECRET_KEY",
   "REDSYS_ENV",
+  "PAYPAL_CLIENT_ID",
+  "PAYPAL_CLIENT_SECRET",
+  "PAYPAL_ENV",
 ] as const;
 export type PaymentField = (typeof PAYMENT_FIELDS)[number];
 
