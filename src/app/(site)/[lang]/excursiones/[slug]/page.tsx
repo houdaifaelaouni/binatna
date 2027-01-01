@@ -13,6 +13,7 @@ import { breadcrumbJsonLd, faqJsonLd, tourJsonLd } from "@/lib/seo/json-ld";
 import { PhotoCards } from "@/components/tours/photo-cards";
 import { TourHero, loraVariable, serif } from "@/components/tours/tour-hero";
 import { TripRoute } from "@/components/tours/trip-route";
+import { TripFacts } from "@/components/tours/trip-facts";
 import { Testimonials } from "@/components/home/testimonials";
 import {
   isGoogleReview,
@@ -144,6 +145,7 @@ async function TourPageBody({
       <TourHero tour={tour} locale={locale} />
 
       <div className={`${loraVariable} container-detail`}>
+        <TripFacts tour={tour} locale={locale} />
         <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-[minmax(0,1fr)_380px]">
           {photos.length > 0 && (
             <section

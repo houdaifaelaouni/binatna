@@ -867,4 +867,10 @@ export const arb: Dictionary = {
     "ادفع من هاتفك. ستختار البطاقة أو Bizum في الخطوة التالية.",
   "Buscar país o prefijo": "ابحث عن الدولة أو الرمز",
   "No encontramos ese país.": "لم نجد هذه الدولة.",
+  // Trip page "De un vistazo" facts table (2027-01-01)
+  "De un vistazo": "لمحة سريعة",
+  Cancelación: "الإلغاء",
+  unas: "نحو",
+  "{online} online + {cash} en efectivo al subir al autocar":
+    "{online} عبر الإنترنت + {cash} نقداً عند صعود الحافلة",
 };

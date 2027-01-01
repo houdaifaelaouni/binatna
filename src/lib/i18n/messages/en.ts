@@ -877,4 +877,10 @@ export const en: Dictionary = {
     "Pay from your phone. You choose card or Bizum in the next step.",
   "Buscar país o prefijo": "Search country or code",
   "No encontramos ese país.": "We can’t find that country.",
+  // Trip page "De un vistazo" facts table (2027-01-01)
+  "De un vistazo": "At a glance",
+  Cancelación: "Cancellation",
+  unas: "about",
+  "{online} online + {cash} en efectivo al subir al autocar":
+    "{online} online + {cash} in cash when you board the coach",
 };
