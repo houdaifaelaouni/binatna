@@ -184,7 +184,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Testimonials
         reviews={uniqueReviews(reviews.filter(isGoogleReview))}
         reviewUrl={site.reviewUrl}
-        summary={ratingSummary(reviews.filter(isGoogleReview))}
+        summary={site.googleRating ?? ratingSummary(reviews.filter(isGoogleReview))}
         locale={locale}
       />
       <HowItWorks title={home.stepsTitle} steps={home.steps} locale={locale} />

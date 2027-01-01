@@ -156,6 +156,23 @@ export default async function SettingsAdmin({ searchParams }: PageProps<"/admin/
             defaultValue={s.reviewUrl ?? ""}
             hint="Perfil de empresa de Google → Pedir reseñas → Copiar enlace. Sin enlace no se envía el email."
           />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label="Nota en Google"
+              name="google_rating"
+              inputMode="decimal"
+              placeholder="4,9"
+              defaultValue={s.googleRating ? String(s.googleRating.rating).replace(".", ",") : ""}
+              hint="La que sale en Google Maps. Se muestra encima de las opiniones."
+            />
+            <Input
+              label="Número de reseñas en Google"
+              name="google_count"
+              inputMode="numeric"
+              placeholder="117"
+              defaultValue={s.googleRating?.count ?? ""}
+            />
+          </div>
           <p className="text-sm">
             <Link
               className="font-semibold text-primary hover:underline"

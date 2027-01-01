@@ -14,13 +14,30 @@ import { useT } from "@/components/i18n/provider";
 
 const LONG = 240;
 
-function initials(name: string): string {
-  const letters = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() ?? "");
-  return letters.join("") || "?";
+/** First letter of the name, like Google shows it when a reviewer has no photo. */
+function initial(name: string): string {
+  return Array.from(name.trim())[0]?.toLocaleUpperCase() || "?";
+}
+
+/** Google's own palette for letter avatars; the same name always gets the same colour. */
+const AVATAR_COLORS = [
+  "#1b5e20",
+  "#33691e",
+  "#0d47a1",
+  "#4a148c",
+  "#880e4f",
+  "#bf360c",
+  "#e65100",
+  "#006064",
+  "#3e2723",
+  "#5d4037",
+  "#ad1457",
+  "#7b1fa2",
+];
+function avatarColor(name: string): string {
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.codePointAt(0)!) >>> 0;
+  return AVATAR_COLORS[h % AVATAR_COLORS.length];
 }
 
 /** Reviewer photo from Google, or their initials when there is none or it fails to load. */
@@ -51,9 +68,10 @@ function Avatar({ name, src }: { name: string; src: string | null }) {
   return (
     <span
       aria-hidden
-      className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-primary text-sm font-semibold text-fg-brand-primary ring-1 ring-brand-200/60 ring-inset"
+      style={{ backgroundColor: avatarColor(name) }}
+      className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-medium text-white"
     >
-      {initials(name)}
+      {initial(name)}
     </span>
   );
 }
@@ -87,8 +105,8 @@ function ReviewCard({ review, inSlider = true }: { review: Review; inSlider?: bo
                 aria-hidden
                 className={
                   i < review.rating!
-                    ? "size-4 fill-[#5B1FE8] text-[#5B1FE8]"
-                    : "size-4 text-quaternary"
+                    ? "size-5 fill-[#fbbc05] text-[#fbbc05]"
+                    : "size-5 fill-[#dadce0] text-[#dadce0]"
                 }
               />
             ))}
@@ -432,7 +450,15 @@ function GoogleWord({ className = "h-6" }: { className?: string }) {
   ];
   return (
     <svg aria-hidden viewBox="0 0 74 26" className={className + " w-auto"}>
-      <text x="0" y="20" fontSize="22" fontWeight="600" fontFamily="Arial, Helvetica, sans-serif">
+      <text
+        x="0"
+        y="20"
+        direction="ltr"
+        textAnchor="start"
+        fontSize="22"
+        fontWeight="600"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
         {letters.map(([l, c], i) => (
           <tspan key={i} fill={c}>
             {l}
@@ -460,7 +486,7 @@ function Stars({ rating, locale }: { rating: number; locale: string }) {
           <span key={i} aria-hidden className="relative size-9 md:size-10">
             <Star className="absolute inset-0 size-full fill-[#d4d4d4] text-[#d4d4d4]" />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-              <Star className="size-9 fill-[#5B1FE8] text-[#5B1FE8] md:size-10" />
+              <Star className="size-9 fill-[#fbbc05] text-[#fbbc05] md:size-10" />
             </span>
           </span>
         );
