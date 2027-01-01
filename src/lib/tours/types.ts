@@ -7,6 +7,8 @@ export type Departure = {
   /** Deposit per person paid online; the rest in cash on the day. Null = full price online. */
   depositCents?: number | null;
   status: "open" | "sold_out" | "cancelled";
+  /** This date's own boarding points when they differ from the trip's (tour_departures.pickup_points). */
+  pickupPoints?: string[];
 };
 
 export type TourImage = {
