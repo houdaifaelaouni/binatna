@@ -27,6 +27,7 @@ import {
 import {
   activeProvider,
   paycometConfig,
+  paypalConfig,
   redsysConfig,
   stripeConfig,
   stripeKeyProblem,
@@ -53,6 +54,11 @@ const PROVIDERS = {
     label: "Redsys",
     configured: (e: PaymentEnv) => redsysConfig(e),
     hook: "/api/pagos/redsys/notificacion",
+  },
+  paypal: {
+    label: "PayPal (tu cuenta)",
+    configured: (e: PaymentEnv) => paypalConfig(e),
+    hook: "/api/pagos/paypal/retorno",
   },
 } as const;
 
@@ -82,6 +88,7 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
     stripe: !!(await stripeConfig(env)),
     paycomet: !!(await paycometConfig(env)),
     redsys: !!(await redsysConfig(env)),
+    paypal: !!(await paypalConfig(env)),
   };
   /** Where a setting comes from, never its value. */
   const source = (f: PaymentField) =>
@@ -187,7 +194,15 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
                         </span>
                       )}
                     </td>
-                    <td className={td}>{active === k ? "Sí" : "No"}</td>
+                    <td className={td}>
+                      {active === k || (k === "paypal" && configured.paypal)
+                        ? k === "paypal"
+                          ? "Sí (opción extra)"
+                          : "Sí"
+                        : k === "stripe" && configured.stripe
+                          ? "Sí (opción extra)"
+                          : "No"}
+                    </td>
                     <td className={td}>{last ? when(last) : "Nunca"}</td>
                     <td className={`${td} font-mono text-xs`}>{appUrl() + p.hook}</td>
                   </tr>
@@ -304,6 +319,29 @@ export default async function Payments({ searchParams }: PageProps<"/admin/pagos
                 <option value="live">Real</option>
               </Select>
               <Checkbox label="Quitar las claves de Redsys guardadas aquí" name="clear_redsys" />
+            </SettingsRow>
+            <SettingsRow
+              label="PayPal"
+              description="Tu cuenta PayPal Business: developer.paypal.com > Apps & Credentials > Live > tu app (Client ID y Secret). El dinero va directo a tu PayPal."
+            >
+              <Input
+                label="Client ID"
+                name="PAYPAL_CLIENT_ID"
+                autoComplete="off"
+                placeholder={source("PAYPAL_CLIENT_ID")}
+              />
+              <PasswordInput
+                label="Secret"
+                name="PAYPAL_CLIENT_SECRET"
+                autoComplete="off"
+                placeholder={source("PAYPAL_CLIENT_SECRET")}
+              />
+              <Select name="PAYPAL_ENV" label="Entorno" defaultValue="" hint={source("PAYPAL_ENV")}>
+                <option value="">No cambiar (por defecto: real)</option>
+                <option value="sandbox">Pruebas (sandbox)</option>
+                <option value="live">Real</option>
+              </Select>
+              <Checkbox label="Quitar las claves de PayPal guardadas aquí" name="clear_paypal" />
             </SettingsRow>
             <div className="mt-5 flex justify-end">
               <Button type="submit">Guardar claves</Button>

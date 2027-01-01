@@ -60,7 +60,7 @@ describe("Stripe events", () => {
     expect(p.get("line_items[0][price_data][unit_amount]")).toBe("16500");
     expect(p.get("line_items[0][price_data][currency]")).toBe("eur");
   });
-  it("limits the page to PayPal when asked, and otherwise lets Stripe choose", () => {
+  it("sets the Stripe page language", () => {
     const base = {
       order: "O2",
       amountCents: 2600,
@@ -69,9 +69,8 @@ describe("Stripe events", () => {
       koUrl: "https://x/ko",
       expiresAt: 1,
     };
-    const paypal = buildCheckoutSession({ ...base, methodTypes: ["paypal"], locale: "fr" });
-    expect(paypal.get("payment_method_types[0]")).toBe("paypal");
-    expect(paypal.get("locale")).toBe("fr");
+    const fr = buildCheckoutSession({ ...base, locale: "fr" });
+    expect(fr.get("locale")).toBe("fr");
     const any = buildCheckoutSession(base);
     expect(any.has("payment_method_types[0]")).toBe(false);
     expect(any.get("locale")).toBe("es");

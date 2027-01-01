@@ -16,8 +16,6 @@ export function buildCheckoutSession(payment: {
   okUrl: string;
   koUrl: string;
   expiresAt: number;
-  /** Only these Stripe methods (e.g. ["paypal"]); empty = what the Stripe account has turned on. */
-  methodTypes?: string[];
   /** Stripe page language (Stripe has no Arabic, so es). */
   locale?: string;
 }): URLSearchParams {
@@ -27,7 +25,6 @@ export function buildCheckoutSession(payment: {
   p.set("success_url", payment.okUrl);
   p.set("cancel_url", payment.koUrl);
   p.set("locale", payment.locale ?? "es");
-  (payment.methodTypes ?? []).forEach((m, i) => p.set(`payment_method_types[${i}]`, m));
   p.set("expires_at", String(payment.expiresAt));
   p.set("line_items[0][quantity]", "1");
   p.set("line_items[0][price_data][currency]", "eur");

@@ -19,6 +19,7 @@ const GROUPS: Record<string, PaymentField[]> = {
     "PAYCOMET_PASSWORD",
   ],
   redsys: ["REDSYS_MERCHANT_CODE", "REDSYS_TERMINAL", "REDSYS_SECRET_KEY", "REDSYS_ENV"],
+  paypal: ["PAYPAL_CLIENT_ID", "PAYPAL_CLIENT_SECRET", "PAYPAL_ENV"],
 };
 
 /** Per field: how it is checked. Anything not listed only needs to be non-empty text. */
@@ -31,6 +32,7 @@ const CHECKS: Partial<Record<PaymentField, (v: string) => string | null>> = {
   STRIPE_WEBHOOK_SECRET: (v) =>
     v.startsWith("whsec_") ? null : "El secreto del webhook de Stripe empieza por whsec_.",
   REDSYS_ENV: (v) => (["live", "test"].includes(v) ? null : "Redsys: elige real o pruebas."),
+  PAYPAL_ENV: (v) => (["live", "sandbox"].includes(v) ? null : "PayPal: elige real o pruebas."),
   PAYCOMET_TERMINAL: (v) =>
     /^\d{3,12}$/.test(v) ? null : "El terminal PAYCOMET son solo números.",
 };
