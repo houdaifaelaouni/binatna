@@ -912,8 +912,11 @@ export const fr: Dictionary = {
   "Paga con tu móvil, sin tarjeta": "Payez avec votre mobile, sans carte",
   "Tarjeta o Apple Pay": "Carte ou Apple Pay",
   "Pago seguro con tu cuenta PayPal": "Paiement sécurisé avec votre compte PayPal",
-  "Pago 100 % seguro con apps bancarias verificadas": "Paiement 100 % sécurisé avec des applis bancaires vérifiées",
+  "Pago 100 % seguro con apps bancarias verificadas":
+    "Paiement 100 % sécurisé avec des applis bancaires vérifiées",
   "Pagar {amount}": "Payer {amount}",
-  "Te llevamos a la página de pago segura del método que elijas.": "Nous vous emmenons vers la page de paiement sécurisée du moyen choisi.",
-  "El pago no se ha completado. Puedes intentarlo de nuevo, con el mismo u otro método de pago.": "Le paiement n'a pas abouti. Vous pouvez réessayer avec le même moyen de paiement ou un autre.",
+  "Te llevamos a la página de pago segura del método que elijas.":
+    "Nous vous emmenons vers la page de paiement sécurisée du moyen choisi.",
+  "El pago no se ha completado. Puedes intentarlo de nuevo, con el mismo u otro método de pago.":
+    "Le paiement n'a pas abouti. Vous pouvez réessayer avec le même moyen de paiement ou un autre.",
 };

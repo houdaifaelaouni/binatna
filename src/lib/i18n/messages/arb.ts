@@ -879,6 +879,8 @@ export const arb: Dictionary = {
   "Pago seguro con tu cuenta PayPal": "دفع آمن بحسابك في PayPal",
   "Pago 100 % seguro con apps bancarias verificadas": "دفع آمن 100 % عبر تطبيقات بنكية موثوقة",
   "Pagar {amount}": "ادفع {amount}",
-  "Te llevamos a la página de pago segura del método que elijas.": "سننقلك إلى صفحة الدفع الآمنة للطريقة التي تختارها.",
-  "El pago no se ha completado. Puedes intentarlo de nuevo, con el mismo u otro método de pago.": "لم يكتمل الدفع. يمكنك المحاولة مرة أخرى بالطريقة نفسها أو بطريقة أخرى.",
+  "Te llevamos a la página de pago segura del método que elijas.":
+    "سننقلك إلى صفحة الدفع الآمنة للطريقة التي تختارها.",
+  "El pago no se ha completado. Puedes intentarlo de nuevo, con el mismo u otro método de pago.":
+    "لم يكتمل الدفع. يمكنك المحاولة مرة أخرى بالطريقة نفسها أو بطريقة أخرى.",
 };
