@@ -8,6 +8,7 @@ import {
   formatDuration,
   formatPrice,
   formatTime,
+  isTimeTbc,
 } from "@/lib/tours/format";
 import type { TourDetail } from "@/lib/tours/types";
 
@@ -76,8 +77,10 @@ export function tripFacts(tour: TourDetail, locale: Locale): FactRow[] {
     stops,
   });
 
-  const minutes = dep ? departureMinutes(dep) : null;
-  const length = minutes && minutes > 0 ? minutes : tour.durationMinutes;
+  // No length while the start time is not fixed (it would be a guess).
+  const tbc = dep ? isTimeTbc(dep.startsAt) : false;
+  const minutes = dep && !tbc ? departureMinutes(dep) : null;
+  const length = tbc ? null : minutes && minutes > 0 ? minutes : tour.durationMinutes;
   if (length && length > 0) {
     rows.push({ label: t("Duración del día"), value: `${t("unas")} ${formatDuration(length)}` });
   }

@@ -77,6 +77,7 @@ describe("tripFacts", () => {
     expect(value(tripFacts(tour, "es"), "Salida")).toBe(
       "Mataró · hora por confirmar · Estación de Servicio Repsol / Barcelona · hora por confirmar · Estación del Norte, andén 1",
     );
+    expect(value(tripFacts(tour, "es"), "Duración del día")).toBeUndefined();
   });
 
   it("marks a sold-out date and says new dates are coming when there is none", () => {
