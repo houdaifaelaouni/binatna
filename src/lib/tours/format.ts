@@ -108,3 +108,20 @@ export function dateParts(iso: string, locale: Locale = "es"): { day: string; mo
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
   return { day: get("day"), month: get("month").replace(".", "") };
 }
+
+/**
+ * Card line for the next departure: "Próxima salida: sáb, 16 ene a las 08:00",
+ * or "Próxima salida: sáb, 16 ene · hora por confirmar" while the time is not
+ * fixed (avoids "a las hora por confirmar").
+ */
+export function nextDepartureLine(
+  t: (text: string, vars?: Record<string, string | number>) => string,
+  iso: string,
+  locale: Locale = "es",
+): string {
+  const date = formatDateShort(iso, locale);
+  const time = formatTime(iso, locale);
+  return isTimeTbc(iso)
+    ? `${t("Próxima salida:")} ${date} · ${time}`
+    : t("Próxima salida: {date} a las {time}", { date, time });
+}
