@@ -4,15 +4,16 @@ import { z } from "zod";
 export const MAX_TRAVELLERS = 20;
 
 /**
- * Name AND surname (owner 2026-12-25): at least two words with letters in
- * them, e.g. "Ana García" or "محمد العلوي". "Ana" or "Patricia" alone fail.
+ * Name is required, surname optional (owner 2027-01-02): "Saida" alone or
+ * "Ana García" both pass. Only an empty name (or one with no letters, or a
+ * single letter) fails. Name kept for the callers.
  */
 export function hasNameAndSurname(raw: string): boolean {
   const words = raw
     .trim()
     .split(/\s+/)
     .filter((w) => /\p{L}/u.test(w));
-  return words.length >= 2 && raw.trim().length >= 4;
+  return words.length >= 1 && raw.trim().length >= 2;
 }
 
 /**

@@ -105,13 +105,17 @@ describe("checkoutSchema", () => {
 });
 
 describe("name and surname", () => {
-  it("needs two words with letters", async () => {
+  it("accepts a first name alone or name + surname", async () => {
     const { hasNameAndSurname } = await import("@/lib/booking/schema");
     expect(hasNameAndSurname("Ana García")).toBe(true);
     expect(hasNameAndSurname("  Mariam Abdellah El Kheaddaj ")).toBe(true);
     expect(hasNameAndSurname("محمد العلوي")).toBe(true);
-    expect(hasNameAndSurname("Patricia")).toBe(false);
-    expect(hasNameAndSurname("Ana 1")).toBe(false);
+    expect(hasNameAndSurname("Patricia")).toBe(true);
+    expect(hasNameAndSurname("سعيدة")).toBe(true);
+    expect(hasNameAndSurname("Ana 1")).toBe(true);
+    expect(hasNameAndSurname("   ")).toBe(false);
+    expect(hasNameAndSurname("A")).toBe(false);
+    expect(hasNameAndSurname("12")).toBe(false);
     expect(hasNameAndSurname("")).toBe(false);
   });
 });
