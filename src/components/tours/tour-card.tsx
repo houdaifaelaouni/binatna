@@ -7,10 +7,9 @@ import { ArrowRight, Calendar, Clock, MapPin } from "lucide-react";
 import {
   dateParts,
   departureMinutes,
-  formatDateShort,
   formatDuration,
   formatPrice,
-  formatTime,
+  nextDepartureLine,
 } from "@/lib/tours/format";
 import type { Departure, TourSummary } from "@/lib/tours/types";
 import { createT } from "@/lib/i18n/translate";
@@ -122,10 +121,7 @@ export function TourCard({
             </IconDot>
             {next ? (
               <span>
-                {t("Próxima salida: {date} a las {time}", {
-                  date: formatDateShort(next.startsAt, locale),
-                  time: formatTime(next.startsAt, locale),
-                })}
+                {nextDepartureLine(t, next.startsAt, locale)}
                 {fewSeats && (
                   <span className="font-medium text-error-primary">
                     {" "}
